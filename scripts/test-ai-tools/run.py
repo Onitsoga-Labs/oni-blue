@@ -96,7 +96,19 @@ def says(got, text, *args):
 
 
 def app(id):
-    return next(r['app'] for r in m.ROWS if r['app'] and r['app']['id'] == id)
+    """A desktop app or code editor, by its id."""
+    return next(p for r in m.ROWS for p in (r['app'], r['editor']) if p and p['id'] == id)
+
+
+def targz(top, files):
+    """A .tar.gz with one top folder: {path: (data, mode)}."""
+    b = io.BytesIO()
+    with tarfile.open(fileobj=b, mode='w:gz') as t:
+        for name, (data, mode) in files.items():
+            i = tarfile.TarInfo(f'{top}/{name}')
+            i.size, i.mode, i.mtime = len(data), mode, 1700000000
+            t.addfile(i, io.BytesIO(data))
+    return b.getvalue()
 
 
 try:
@@ -318,6 +330,68 @@ try:
           f'Exec="{r}/current/antigravity" --password-store=gnome-libsecret %U' in entry, entry)
     check('its icon comes out of app.asar',
           'Icon=antigravity' in entry and read(f'{icons}/512x512/apps/antigravity.png', 'rb') == b'PNG', entry)
+
+    print("== A code editor on its own (Antigravity IDE): a feed with the SHA-256, a space in the address")
+    ide = app('antigravity-ide')
+    rr = m.root(ide)
+    os.remove(f'{m.LOCAL_BIN}/agy')                                # no command line: an editor doesn't need it
+    arch = ide['src']['arch'].get(m.ARCH, m.ARCH)
+    dl = f'https://edgedl.me.gvt1.com/edgedl/antigravity/stable/2.10.0-5643617398816768/linux-{arch}/Antigravity IDE.tar.gz'
+    tb = targz('Antigravity IDE', {'antigravity-ide': (b'#!/bin/sh\n', 0o755), 'chrome-sandbox': (b'', 0o755),
+                                   'resources/app/resources/linux/code.png': (b'IDEPNG', 0o644)})
+    feed = ide['src']['url'].format(arch=arch)
+    put(dl.replace(' ', '%20'), tb)
+    put(feed, json.dumps(dict(version='e7125479', url=dl, sha256hash='0' * 64)))
+    got, out, err = run(m.install_app, ide)
+    check("a download that doesn't match the feed's SHA-256 isn't installed",
+          got is False and tr("The download doesn't match its checksum. Nothing was installed.") in out
+          and not os.path.exists(f'{rr}/current'), (got, out, err))
+    put(feed, json.dumps(dict(version='e7125479', url=dl, sha256hash=hashlib.sha256(tb).hexdigest())))
+    got, out, err = run(m.install_app, ide)
+    check('with the right one it installs, named by the version in its address',
+          got is True and os.readlink(f'{rr}/current') == '2.10.0-5643617398816768', (got, out, err))
+    check("…without installing Antigravity's command line", not os.path.exists(f'{m.LOCAL_BIN}/agy'))
+    entry = (read(f'{apps}/antigravity-ide.desktop') or '').splitlines()
+    check('…with a menu entry and icon of its own',
+          f'Exec="{rr}/current/antigravity-ide" --password-store=gnome-libsecret %U' in entry
+          and read(f'{icons}/512x512/apps/antigravity-ide.png', 'rb') == b'IDEPNG', entry)
+
+    print("== Zed: GitHub's checksum, its own menu entry and icons, and a variable it starts with")
+    zed = app('zed')
+    rz = m.root(zed)
+    tb = targz('zed.app', {
+        'bin/zed': (b'#!/bin/sh\necho "$ZED_UPDATE_EXPLANATION|$*"\n', 0o755),
+        'libexec/zed-editor': (b'', 0o755),
+        'share/applications/dev.zed.Zed.desktop': (b'[Desktop Entry]\nName=Zed\nExec=zed %U\nIcon=zed\n'
+                                                   b'[Desktop Action NewWorkspace]\nExec=zed --new %U\n', 0o644),
+        'share/icons/hicolor/512x512/apps/zed.png': (b'ZEDPNG', 0o644)})
+    asset = f'https://github.com/zed-industries/zed/releases/download/v1.32.0/zed-linux-{m.ARCH}.tar.gz'
+    put(asset, tb)
+    put('https://api.github.com/repos/zed-industries/zed/releases/latest', json.dumps(dict(
+        tag_name='v1.32.0', assets=[dict(name=f'zed-linux-{m.ARCH}.tar.gz', browser_download_url=asset,
+                                         digest='sha256:' + hashlib.sha256(tb).hexdigest())])))
+    got, out, err = run(m.install_app, zed)
+    check('it installs', got is True and os.readlink(f'{rz}/current') == '1.32.0', (got, out, err))
+    entry = (read(f'{apps}/dev.zed.Zed.desktop') or '').splitlines()
+    want = f'env "ZED_UPDATE_EXPLANATION={zed["env"]["ZED_UPDATE_EXPLANATION"]}" "{rz}/current/bin/zed"'
+    check("its own menu entry, with the window's name, starts our copy with the variable",
+          f'Exec={want} %U' in entry and f'Exec={want} --new %U' in entry, entry)
+    check("…and no second entry of ours", not os.path.exists(f'{apps}/zed.desktop'))
+    check('its icons are copied', read(f'{icons}/512x512/apps/zed.png', 'rb') == b'ZEDPNG')
+    got = subprocess.run([f'{m.LOCAL_BIN}/zed', 'a b'], capture_output=True, text=True).stdout
+    check('~/.local/bin/zed starts it with the variable too, and passes arguments on',
+          got == f'{zed["env"]["ZED_UPDATE_EXPLANATION"]}|a b\n', got)
+
+    print("== Kiro's feed: the release's tarball, not its certificate or signature")
+    kiro = app('kiro')
+    arch = kiro['src']['arch'].get(m.ARCH, m.ARCH)
+    base = f'https://prod.download.desktop.kiro.dev/releases/stable/linux-{arch}/signed/1.7.2/tar/'
+    put(kiro['src']['url'].format(arch=arch), json.dumps(dict(currentRelease='1.7.2', releases=[
+        dict(version='1.7.2', updateTo=dict(url=base + n)) for n in
+        ('certificate.pem', f'kiro-ide-1.7.2-stable-linux-{arch}.tar.gz', 'signature.bin')] + [
+        dict(version='1.7.1', updateTo=dict(url=base.replace('1.7.2', '1.7.1') + 'kiro-ide-1.7.1.tar.gz'))])))
+    got, out, err = run(m.latest, kiro, tmp)
+    check('it picks 1.7.2\'s .tar.gz', got == ('1.7.2', base + f'kiro-ide-1.7.2-stable-linux-{arch}.tar.gz', None), got)
 finally:
     for what in ('--kill', '--remove-socketdir'):                 # the signing key's gpg-agent
         subprocess.run(['gpgconf', what] + (['gpg-agent'] if what == '--kill' else []),

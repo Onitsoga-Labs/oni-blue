@@ -718,6 +718,14 @@ whose `.spec.image` is null on a layered system). So `/usr/bin/dnf` and `yum` po
 - **sudo without a terminal** (`etc/pam.d/sudo`): an app passing the password to `sudo -S`
   has no TTY, and the security key and fingerprint lines could wait for a touch nobody
   sees. `pam_succeed_if tty !~ /dev/*` skips both then.
+- **Hermes's app asks for the password itself** (Bot Screen → Install): its own masked
+  card, not the system's dialog, and it hands the answer to `sudo -S`. On 45.20261210.111
+  the owner typed it and got "install cancelled: no sudo password provided". That's
+  Hermes: its gateway dropped the card's answer, waited 300 s and read an empty
+  password, before running sudo at all (hermes-agent #161877, fixed on main 2026-12-10 in
+  a174da77, not yet in a stable release or canary that day). Until `hermes update`
+  brings it: `hermes computer-use screen install -y` in a terminal asks through sudo
+  there and works (tested below); the app's screen is ready after it.
 - **Who asked:** the nearest known program up the process tree (`AGENTS` in dnf-door:
   Hermes Agent, Claude Code, Codex and 20 more), "you" when a terminal comes first,
   else the program's name. Each change is a line in `packages/history.jsonl` (trimmed past
@@ -843,17 +851,35 @@ and update. Two ways in:
   hermes` runs a tool's extra setup again (only Hermes has one: its voice). `ai-tools`
   with no arguments and no terminal opens the window.
 
-Each row is one maker's agent: its command line, and its desktop app when the maker has
-one for Linux. The owner asked (2026-12-07) for the choice of command lines alone or with
-the apps, and that a desktop app always comes with its command line:
-- In the window, each has its own Install, Open and Remove. The app's card says it comes
-  with its command line; the command line's says removing it removes the app.
-- In the terminal list, `3` installs row 3's command line, `3+` the command line and the
-  app. `all` installs every command line not installed yet, `all+` the apps too. `r 3`
-  removes the app, then the command line. `r 3+` removes only the app.
+Each row is one maker's tool, in up to three forms, the ones its maker makes for Linux:
+a **command line**, a **desktop app** (its own window: Claude Desktop, ChatGPT, Grok Bot)
+and a **code editor** (an editor with the AI built in: Antigravity IDE, Devin Desktop,
+Kiro, Zed). The owner asked (2026-12-07) for the choice of command lines alone or with the
+apps, and that a desktop app always comes with its command line; and (2026-12-09) that
+bots like Hermes sit apart from the coding tools, that Antigravity offers its app and its
+IDE, and that the tools be easy to find under their old names:
+- Three groups, in this order: **Assistants** (agents that do everyday work and that you
+  can message from chat apps: Hermes, OpenClaw, Grok Bot, ZeroClaw, nanobot, Moltis),
+  **Coding agents**, and **Run AI models on this PC** (Ollama, LM Studio). Password
+  managers are rows too, but only the Security app shows them.
+- In the window, each form has its own card with Install, Open and Remove, and a line
+  saying what it is ("Works in a terminal.", "Works in its own window.", "A code editor
+  with the AI built in."). The app's card says it comes with its command line; the
+  command line's says removing it removes the app. Install is the main button on the
+  first form that isn't installed.
+- An assistant's page says where it runs (`runs`): on this PC with the model you pick, or
+  (Grok Bot) on a computer in the cloud that keeps going while the PC is off and gets
+  what you give it. When it has a background service (`bg`), the page names the command
+  that turns it on: nothing of theirs starts at login until you run it.
+- In the terminal list, `3` installs row 3's command line, `3+` its desktop app (with its
+  command line), `3e` its code editor. A row without that form takes its first one (Zed:
+  `3` is its editor). `all` installs every command line not installed yet, `all+` the apps
+  too; editors only by name. `r 3` removes the app, then the command line; `r 3+` only
+  the app; `r 3e` only the editor.
 - Installing an app installs its command line first; removing a command line removes its
-  app first. `ai-tools install` and `remove` take either id (`codex`, `chatgpt`).
-- Two groups: Agents, and "Run AI models on this PC" (Ollama, LM Studio).
+  app first. A code editor stands on its own: it installs without the command line and
+  stays when the command line goes. `ai-tools install` and `remove` take any form's id
+  (`codex`, `chatgpt`, `antigravity-ide`).
 
 The window (2026-12-07), our own Quickshell app like Security; it runs only while open:
 
@@ -861,32 +887,47 @@ The window (2026-12-07), our own Quickshell app like Security; it runs only whil
 |---|---|
 | The window | `system_files/usr/share/oni-blue/ai-tools-app/shell.qml` (`FloatingWindow`, title `AI Tools`, never translated, class `org.quickshell`). The search and the list on the left, the picked tool on the right. Floats in the middle (`oni-ai-tools-app` in `hypr/rules.lua`), no title bar (`hypr/hyprbars-defaults.txt`), its own maximize and close (`OniWindowButtons.qml`). Colors and font from DMS's cache, icons from DMS's Material Symbols font, as in Security. Words in `translations/<lang>.json` through `OniI18n.qml`; tool names and makers stay as they are |
 | Launcher | `/usr/libexec/oni-blue/ai-tools-app`: focuses the open window (`hyprctl clients -j`, title and class), else `exec qs -n -p …/shell.qml` |
-| The list | `ai-tools list --json` (after `remove_old_entries`, like the terminal list): one object per row with `id` (the command line's), `name`, `by`, `group` (`agents` or `local`), `logo` (its file in `ai-tools-app/logos`, or empty), `letters` and `color` (the tile for a tool with no logo, from `LOOKS`), `cli` {`id`, `name`, `cmd`, `ok` (made for this PC), `installed`, `open` (an agent: Open starts it in the terminal)} and `app` {`id`, `name`, `ok`, `installed`, `own`, `open`} or null. Rows whose command line isn't made for this PC are hidden |
-| Search | Every word typed must be in the name, maker, command or app name (accents ignored), so "chatgpt" finds Codex. The pick follows the typing: a name or command that starts with the first word, else the first match. Arrows move through the list, Enter goes to the tool's first button, Escape clears the search, then closes. Typing anywhere goes to the search. All, or Installed only |
+| The list | `ai-tools list --json` (after `remove_old_entries`, like the terminal list): one object per row with `id` (its first form's: the command line's, else the app's or editor's), `name`, `by`, `group` (`assistants`, `coding` or `local`), `runs` (`pc`, `cloud` or null), `bg` (the command that starts its background service, or null), `also` (old and other names for search), `logo` (its file in `ai-tools-app/logos`, or empty), `letters` and `color` (the tile for a tool with no logo, from `LOOKS`), `cli` {`id`, `name`, `cmd`, `ok` (made for this PC), `installed`, `open` (Open starts it in the terminal)} or null, and `app` and `editor`, each {`id`, `name`, `ok`, `installed`, `own`, `open`} or null. A row with no form made for this PC is hidden |
+| A tool's page | Its tile, name and "AI assistant / Coding agent / AI models on this PC, by" its maker; for an assistant the `runs` and `bg` lines; then one card per form. In the list each row shows one small icon per form (terminal, window, code), filled and in the accent color once installed |
+| Search | Every word typed must be in the name, maker, command, a form's name, the old names in `also` (Cursor, Windsurf, Gemini, Clawdbot, Cowork…), the group's name, or a kind word: "terminal", "cli", "app", "desktop", "editor", "ide", "bot", "assistant", "agent", in English and in the person's language (accents ignored), so "chatgpt" finds Codex and "ide" the editors. The pick follows the typing: a name or command that starts with the first word, else the first match. Arrows move through the list, Enter goes to the tool's first button, Escape clears the search, then closes. Typing anywhere goes to the search. All, or Installed only |
 | Changes | One at a time: `bash -c 'ai-tools install\|remove ID 2>&1 \| stdbuf -oL tr "\r" "\n"'`, so a progress bar's redraws arrive as lines. A line that's only a bar and a percentage moves the bar (`line()`); the others show under the tool, the last 300, selectable, without color codes. More clicks wait in line (`queue`). The exit code says done or not, then the list is read again. Closing while one runs asks once more, Super+Q too: the window comes straight back with the warning (VM test: `scripts/vm-checks/run.sh closeback`) |
 | Open | An agent's command line: `ai-tools run ID`, in the default terminal. A desktop app: `ai-tools open ID` starts its menu entry with `gio launch` (found in the app's `files` list), else our launcher script in `~/.local/bin`, else (Hermes Desktop) the program itself. Factory gets no Open button: its own installer writes its entry, which the launcher shows |
-| Testing | `scripts/test-aitools-app/run.sh [OUT]`, in the dev image (it needs python3, and DMS's icon font for the real look): `podman run --rm -v "$PWD:/repo:z" -w /repo -e HOME=/tmp/h -e XDG_RUNTIME_DIR=/tmp/xdg localhost/oni-blue-dx:dev bash -c 'mkdir -p /tmp/h /tmp/xdg && chmod 700 /tmp/xdg && scripts/test-aitools-app/run.sh output/aitools-shots'`. Ten states with a stand-in `ai-tools` (`bin/`): start, a search, Installed only, installing with its bar, a failure, done, no match, models, German, Arabic. `ONI_AI_TOOLS_CMD`, `ONI_AI_SEARCH`, `ONI_AI_FILTER`, `ONI_AI_PICK`, `ONI_AI_DO`, `ONI_AI_SHOT` |
+| Testing | `scripts/test-aitools-app/run.sh [OUT]`, in the dev image (it needs python3, and DMS's icon font for the real look): `podman run --rm -v "$PWD:/repo:z" -w /repo -e HOME=/tmp/h -e XDG_RUNTIME_DIR=/tmp/xdg localhost/oni-blue-dx:dev bash -c 'mkdir -p /tmp/h /tmp/xdg && chmod 700 /tmp/xdg && scripts/test-aitools-app/run.sh output/aitools-shots'`. Sixteen states with a stand-in `ai-tools` (`bin/`): start, a search, Installed only, installing with its bar, a failure, done, no match, models, German, Arabic, an assistant in the cloud (Grok Bot), three forms (Antigravity), a search for "ide", an old name ("windsurf"), an assistant on this PC (ZeroClaw), an editor only (Zed). `ONI_AI_TOOLS_CMD`, `ONI_AI_SEARCH`, `ONI_AI_FILTER`, `ONI_AI_PICK`, `ONI_AI_DO`, `ONI_AI_SHOT` |
 
-The list (2026-12-07), command line and then app:
+The list (2026-12-07, groups and editors 2026-12-09): command line, then desktop app or code
+editor (where from, how it's checked).
 
-| Row | Maker | Command line | Desktop app (where from, how it's checked) |
+Assistants:
+
+| Row | Maker | Command line | Desktop app or code editor |
+|---|---|---|---|
+| Hermes | Nous Research | `hermes` | Hermes Desktop: built on the PC by `hermes desktop --build-only`. Runs on this PC; `hermes gateway install` |
+| OpenClaw | OpenClaw | `openclaw` | OpenClaw: GitHub release, SHA-256 (x86 only). Runs on this PC; `openclaw gateway install` |
+| Grok Bot | SpaceXAI | none | Grok Bot: the feed xAI's deployment guide names for scripted installs, AppImage (HTTPS only). Runs in xAI's cloud |
+| ZeroClaw | ZeroClaw Labs | `zeroclaw` (and `zerocode`, `zerorelay`): the release's tarball, checked against its `SHA256SUMS` | ZeroClaw: GitHub release, SHA-256 (x86 only). Runs on this PC; `zeroclaw service install` |
+| nanobot | HKU Data Intelligence Lab | `nanobot`: `uv tool install nanobot-ai` | none for Linux. Runs on this PC; `nanobot gateway install-service --manager systemd` |
+| Moltis | Moltis | `moltis`: its installer with `--method=binary` (SHA-256) | none. Runs on this PC; `moltis service install` |
+
+Coding agents, and models:
+
+| Row | Maker | Command line | Desktop app or code editor |
 |---|---|---|---|
 | Claude | Anthropic | `claude` | Claude Desktop: Anthropic's apt repository (signed, below) |
 | Codex | OpenAI | `codex` | ChatGPT: OpenAI's apt repository (signed) |
-| Antigravity | Google | `agy` | Antigravity: newest link on its download page (HTTPS only), tar |
-| Grok Build | SpaceXAI | `grok` | Grok Build (`cursor`): cursor.com's latest-download API (HTTPS only), AppImage |
+| Antigravity | Google | `agy` | Antigravity: newest link on its download page (HTTPS only), tar. Editor: Antigravity IDE, the feed its own updater reads, with the SHA-256, tar |
+| Grok Build | SpaceXAI | `grok` | Editor: Grok Build (`cursor`), cursor.com's latest-download API (HTTPS only), AppImage |
 | Copilot | GitHub | `copilot` | GitHub Copilot: `github/app` release, GitHub's SHA-256 for the file |
 | Amp | Amp | `amp` | Amp Desktop: Amp's apt repository (signed) |
 | OpenCode | Anomaly | `opencode` | OpenCode Desktop: its updater's `latest-linux.yml`, SHA-512 |
 | Droid | Factory | `droid` | Factory: Factory's own installer, which updates itself |
-| Hermes | Nous Research | `hermes` | Hermes Desktop: built on the PC by `hermes desktop --build-only` |
-| OpenClaw | OpenClaw | `openclaw` | OpenClaw: GitHub release, SHA-256 (x86 only) |
 | Goose | Agentic AI Foundation | `goose` | Goose: GitHub release .deb, SHA-256 |
 | Qwen Code | Alibaba | `qwen` | Qwen Code Desktop: its updater's `latest-linux.yml`, SHA-512 (x86 only) |
 | Kimi Code | Moonshot AI | `kimi` | none for Linux |
 | T3 Code | Ping | `t3` | T3 Code: `pingdotgg/t3code` release, SHA-256 |
 | Kilo | Kilo | `kilo` | none for Linux |
-| Devin | Cognition | `devin` | Devin Desktop (Windsurf until June 2026): Cognition's apt repository, still named for Windsurf (signed, x86 only) |
+| Devin | Cognition | `devin` | Editor: Devin Desktop (Windsurf until June 2026), Cognition's apt repository, still named for Windsurf (signed, x86 only) |
+| Kiro | Amazon | `kiro-cli`: its installer with `--no-modify-path` (SHA-256) | Editor: Kiro, the feed its updater reads (the release's `.tar.gz`; the certificate and signature beside it aren't checked), tar |
+| Zed | Zed Industries | none | Editor: Zed, GitHub release, SHA-256, tar with its own menu entry. Started with `ZED_UPDATE_EXPLANATION`, so it leaves updates to `ai-tools` instead of rewriting its own folder |
 | Muse Code | Meta | `muse` | none for Linux |
 | Crush | Charm | `crush` | none |
 | Aider | Aider | `aider` | none |
@@ -902,6 +943,15 @@ Not in the list, and why (2026-12-07):
 - **Ollama's desktop app.** None for Linux.
 - **Smaller agent tools** (Herdr, Oh My Pi, Ori, Freebuff, DeepSeek Harness, MiniMax
   Code): left out until one has an official Linux install that works as a normal user.
+- **Assistants looked at on 2026-12-09:** IronClaw (no work on it since September),
+  NanoClaw (its install needs sudo and Docker, and it sends usage data to PostHog),
+  Agent Zero (runs only in Docker), QwenPaw (always edits `.bashrc`, and `init
+  --defaults` accepts its telemetry for you), NemoClaw and PicoClaw (left out for now).
+  Manus, Perplexity, Kimi and Microsoft Copilot have no assistant app for Linux.
+- **Editors looked at on 2026-12-09:** Trae (no checksum for its downloads), Qoder
+  (.deb and .rpm only, at fixed addresses with no version feed), Kilo Desktop (new,
+  1.0.1, .deb and .rpm only). VS Code isn't an AI tool of its own: `ujust install-vscode`
+  layers Microsoft's signed package.
 
 Command lines:
 - Each installs with its maker's documented Linux command, as you, into your home folder:
@@ -911,7 +961,13 @@ Command lines:
 - Remove deletes only what the installer wrote (read from each script on 2026-12-07).
   Settings, sign-ins and chats stay (`~/.claude`, `~/.codex`, `~/.hermes` and so on), so
   a reinstall picks up where it was. Hermes and OpenClaw get `gateway uninstall` first,
-  in case their background service was set up.
+  ZeroClaw and Moltis `service uninstall`, in case their background service was set up.
+- ZeroClaw's own installer isn't used: when any download fails it builds ZeroClaw from
+  source instead, installing Rust first. `ai-tools` takes the release's tarball, checks it
+  against `SHA256SUMS`, and puts the programs in `~/.local/bin` and the web dashboard
+  where ZeroClaw looks (`~/.local/share/zeroclaw/web/dist`). `zeroclaw update` updates it
+  in place. nanobot comes from PyPI through uv, as its own installer does when uv is
+  there; Moltis's installer gets `--method=binary`, else it uses `sudo dnf`.
 - Shell files stay as they were. OpenCode, Qwen Code, Kimi Code, Kilo, Muse and LM
   Studio's `lms` get their no-modify-path option and a link in `~/.local/bin`, which bash
   and fish both have on PATH. Antigravity's `agy install` has no such option and always
@@ -967,8 +1023,12 @@ Desktop apps (`update_app` and friends in `ai-tools`):
   under a running app.
 - From the package: a .deb's files are unpacked (no maintainer scripts run). An AppImage
   stays one file, and only its .desktop file and icons are pulled out
-  (`--appimage-extract`, including what top-level links point at). A tar is unpacked, and
-  `ai-tools` writes its .desktop file; Antigravity's icon comes out of its `app.asar`.
+  (`--appimage-extract`, including what top-level links point at). A tar is unpacked; its
+  own menu entry and icons under `share/` are used (Zed's `dev.zed.Zed.desktop`, so the
+  dock matches its window), else `ai-tools` writes one. Antigravity's icon comes out of
+  its `app.asar`; Antigravity IDE's and Kiro's are `resources/app/resources/linux/code.png`.
+  An app's `env` (Zed's `ZED_UPDATE_EXPLANATION`) goes in front of its `Exec=` and its
+  launcher script as `env NAME=value`.
 - The menu entry goes to `~/.local/share/applications` with `Exec=` pointing at
   `current/...`, icons to `~/.local/share/icons` (an `Icon=` with a path into the package
   is copied there too), and a launcher script to `~/.local/bin/<command>` unless that name
@@ -990,9 +1050,12 @@ Desktop apps (`update_app` and friends in `ai-tools`):
   with `Release.gpg`, and the package's SHA-256 comes from the signed `Packages` list. On
   2026-12-07 Anthropic's repository had only `Release` and `Release.gpg`.
 - GitHub releases use the checksum GitHub keeps for each file (`digest`). The `yml` feeds
-  are the ones each app's own updater reads, with a SHA-512 per file. Antigravity, Grok
-  Build and LM Studio publish no checksum: their download is checked only by HTTPS from
-  the maker's own site, the same trust as the makers' own install scripts.
+  are the ones each app's own updater reads, with a SHA-512 per file. A `json` feed names
+  its fields, or finds them with a function (Kiro's lists three files per release), and
+  may name a SHA-256 (Antigravity IDE's `sha256hash`); its version may come from the
+  download's path (`path_version`). Antigravity, Grok Build, Grok Bot, Kiro and LM Studio
+  publish no checksum: their download is checked only by HTTPS from the maker's own
+  site, the same trust as the makers' own install scripts.
 - Factory and Hermes Desktop have their own installers (`own_app`), which `ai-tools` runs
   and checks by the file they leave. Factory's updates itself; Hermes Desktop is rebuilt
   by `hermes update`.
@@ -1698,7 +1761,9 @@ apps people installed just for themselves. `ujust clean-system` and `ujust artcr
 run `/usr/libexec/oni-blue/flatpak-unused` as the person instead. Run by you, Flatpak counts
 the system's apps and yours, still not another account's (`flatpak_dir_list_unused_refs` in
 Flatpak's `flatpak-dir.c`, checked 2026-12-09). So with a second account on the PC it cleans
-only your own runtimes and leaves the system's.
+only your own runtimes and leaves the system's. For those, `flatpak-tidy` (root, at every
+boot, from `flatpak-install`) reads every account's apps itself and removes only platforms
+nothing uses (Flatpak list, above).
 
 ### Accounts (owner, 2026-12-06)
 
@@ -2682,6 +2747,24 @@ apps; a removed one is remembered in `/var/lib/oni-blue/flatpaks-seen` and never
 back. If a person wants another browser, they install it from Bazaar (Flathub). The
 installer has no Browser screen.
 
+An app Oni Blue stops offering goes in `RETIRED` in `flatpak-install`: it's taken off
+once, only where Oni Blue put it. Warehouse went this way (owner, 2026-12-09): no release
+since January 2026 and still on the GNOME 49 runtime, which ended on 2026-10-18, so `ujust
+update` printed GNOME 49's end-of-life notice on every PC. Bazaar and Flatseal do the same
+jobs. Then, at every boot, `flatpak-tidy` removes platforms (`*.Platform`) no app uses,
+with their translations: a retired app's, or one an app left behind when it moved to a
+newer runtime, which would print its end-of-life notice at every update once it ends. Not
+`flatpak uninstall --unused`: as root it sees only the system's apps, and apps an account
+installed "just for me" run on the system's runtimes too, so `flatpak-tidy` reads every
+account's `~/.local/share/flatpak/app` (and stops if it can't). A platform with its SDK
+installed beside it, or pinned, stays. Flatpak also removes, in any transaction, an
+end-of-life runtime the transaction leaves unused, from the same root view: removing the
+system's Warehouse took GNOME 49 with it (VM, 2026-12-10). So root's removals and the
+daily update run through `flatpak-tidy keep CMD`, which pins the runtimes the accounts'
+own apps use for that one command. Before adding an app, check its runtime on Flathub
+(`https://flathub.org/api/v2/summary/<app id>`, `metadata.runtime`) against GNOME's and
+Freedesktop's supported branches.
+
 - **GNOME Web's privacy settings.** The Flatpak can't read dconf, so GSettings live in
   its own keyfile: `/etc/skel/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile`,
   seeded once per account, sets `use-search-suggestions=false` (suggestions send what
@@ -3455,7 +3538,16 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     8 GB). A test ISO of an image that wasn't repacked (`ONI_RECHUNK=0`) has a 2 GB layer
     and failed there with "no space left on device" (VM, 2026-12-08). The published
     image's biggest layer is 531 MB compressed, more unpacked, so a PC with 4 GB would
-    fail the same way. `oni-install` runs bootc with `TMPDIR=/tmp`, its own tmpfs of 50%.
+    fail the same way. `TMPDIR=/tmp` wasn't enough: the copier (containers/image, through
+    bootc's image proxy) ignores `TMPDIR` and always uses `/var/tmp` for its
+    `container_images_*` files. It failed for someone in UTM on a Mac (4 GB, UTM's default,
+    2026-12-09), and in a 4 GB VM with the 45.20261210.111 ISO. So for the copy
+    `oni-install` binds `/tmp/oni-copy` over `/var/tmp` (`/tmp` is its own tmpfs, 50% of
+    the RAM) and undoes it afterwards, also when the copy fails. It turns off only swap on
+    the target disk now, not the live system's zram, which backs `/tmp` when memory runs
+    short. The fixed installer finished in that 4 GB VM in 330 s, even with no swap at all.
+    Test: `VM_RAM=4G VM_ISO=<ISO> scripts/run-vm.sh --iso`; on its text console, `sudo
+    /usr/libexec/oni-blue/oni-install start /dev/vda` runs the disk and copy steps alone.
   - The builder's work folder must be on a real disk
     (`-v …/osbuild:/var/cache/image-builder/store`). Overlay-on-overlay fails when it
     copies the OS image into the ISO.

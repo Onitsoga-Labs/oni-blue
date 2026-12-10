@@ -1695,7 +1695,6 @@
     ] },
     { g: N('Get and manage apps'), apps: [
       { n: 'Bazaar', fh: 1, t: N('The app store. Search for an app, install it, and it updates by itself.') },
-      { n: 'Warehouse', fh: 1, t: N('Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source.') },
       { n: 'Flatseal', fh: 1, t: N('See and change what each app may use: your files, camera, microphone, the internet.') },
       { n: 'Gear Lever', fh: 1, t: N('For apps that come as an AppImage. It adds them to the launcher and keeps them updated.') }
     ] },
@@ -2691,7 +2690,7 @@
     'text editor': 'note-pencil', 'calculator': 'calculator', 'image viewer': 'image', 'camera': 'camera',
     'celluloid': 'film-slate', 'file roller': 'archive', 'akizip': 'file-zip', 'pdf viewer': 'file-pdf',
     'artcraft launcher': 'palette', 'ghostty': 'terminal-window', 'bazaar': 'storefront',
-    'gear lever': 'package', 'warehouse': 'warehouse', 'flatseal': 'shield-check', 'disks': 'hard-drives',
+    'gear lever': 'package', 'flatseal': 'shield-check', 'disks': 'hard-drives',
     'disk usage analyzer': 'chart-pie-slice', 'system monitor': 'activity', 'resources': 'activity',
     // Chapters (the map, the pieces)
     'oni blue': 'planet', 'hyprland': 'squares-four', 'dms': 'app-window', 'silverblue': 'shield-check',

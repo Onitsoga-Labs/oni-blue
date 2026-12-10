@@ -1,5 +1,6 @@
 // Oni Blue: AI Tools. One window to find an AI tool by typing, then install, open or
-// remove its command line and its desktop app with a click. The tools, and every change,
+// remove its command line, its desktop app or its code editor with a click. Three groups:
+// assistants, coding agents and models on this PC. The tools, and every change,
 // come from /usr/libexec/oni-blue/ai-tools: `list --json` for what's there, then
 // `install`, `remove`, `run` (an agent in the terminal) and `open` (a desktop app). Its
 // own lines show live under the tool while it works. One change at a time; more clicks
@@ -22,7 +23,9 @@ ShellRoot {
 
     // ---- the tools (ai-tools list --json) ---------------------------------------------------
     readonly property string tool: Quickshell.env("ONI_AI_TOOLS_CMD") || "/usr/libexec/oni-blue/ai-tools"
-    property var tools: []          // [{id, name, by, group, letters, color, cli: {...}, app: {...} | null}]
+    // [{id, name, by, group (assistants|coding|local), runs (pc|cloud|""), bg, also, letters, color,
+    //   logo, cli, app, editor}]: cli, app and editor are null when the tool has none
+    property var tools: []
     property bool loaded: false
     property bool listBad: false
     Process {
@@ -31,7 +34,7 @@ ShellRoot {
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
-                    root.tools = JSON.parse(text.trim().split("\n").pop()).filter(x => x.cli.ok)
+                    root.tools = JSON.parse(text.trim().split("\n").pop()).filter(x => root.forms(x).some(p => p.ok))
                     root.listBad = false
                 } catch (e) { root.listBad = true }
                 root.loaded = true
@@ -51,9 +54,16 @@ ShellRoot {
         return typeof s.normalize === "function" ? s.normalize("NFD").replace(/[̀-ͯ]/g, "") : s
     }
     function words() { return plain(query).trim().split(/\s+/).filter(w => w) }
-    function has(x) { return x.cli.installed || (!!x.app && x.app.installed) }
+    function forms(x) { return [x.cli, x.app, x.editor].filter(p => !!p) }
+    function has(x) { return forms(x).some(p => p.installed) }
+    function groupName(g) { return g === "assistants" ? t("Assistants") : g === "coding" ? t("Coding agents") : t("Run AI models on this PC") }
+    // What's searched: the names and commands, the group, the kinds of forms it has (in this
+    // language and in English: "ide", "bot"), and the names it had before (Cursor, Windsurf)
     function hay(x) {
-        return plain([x.name, x.by, x.cli.name, x.cli.cmd, x.cli.id, x.app ? x.app.name : "", x.app ? x.app.id : ""].join(" "))
+        const kinds = (x.cli ? t("Command line") + " terminal cli " : "") + (x.app ? t("Desktop app") + " app desktop " : "")
+                    + (x.editor ? t("Code editor") + " editor ide " : "")
+        const group = groupName(x.group) + (x.group === "assistants" ? " assistant bot" : x.group === "coding" ? " coding agent" : " model local")
+        return plain([x.name, x.by, x.also, group, kinds].concat(forms(x).map(p => [p.name, p.id, p.cmd || ""].join(" "))).join(" "))
     }
     readonly property var shown: {
         const w = words()
@@ -64,7 +74,7 @@ ShellRoot {
     function best() {
         const w = words()
         const first = w.length ? w[0] : ""
-        return shown.find(x => first && [x.name, x.cli.name, x.cli.cmd, x.app ? x.app.name : ""].some(n => plain(n).startsWith(first))) || shown[0]
+        return shown.find(x => first && [x.name].concat(forms(x).map(p => p.name), x.cli ? [x.cli.cmd] : []).some(n => plain(n).startsWith(first))) || shown[0]
     }
     onQueryChanged: { const b = best(); if (b) picked = b.id }
     onOnlyInstalledChanged: if (!shown.some(x => x.id === picked) && shown.length) picked = shown[0].id
@@ -129,9 +139,9 @@ ShellRoot {
             root.next()
         }
     }
-    function toButtons() { if (cur && !cliPart.focusFirst() && appPart.visible) appPart.focusFirst() }
+    function toButtons() { if (cur) [cliPart, appPart, editorPart].some(p => p.visible && p.focusFirst()) }
     function open(part, kind) {
-        Quickshell.execDetached([tool, kind === "app" ? "open" : "run", part.id])
+        Quickshell.execDetached([tool, kind === "cli" ? "run" : "open", part.id])
         say(t("Opening %1…").arg(part.name), false)
     }
 
@@ -273,7 +283,7 @@ ShellRoot {
                                             visible: modelData.head
                                             Layout.fillWidth: true; Layout.topMargin: 10; Layout.bottomMargin: 4; Layout.leftMargin: 10
                                             horizontalAlignment: Text.AlignLeft
-                                            text: modelData.tool.group === "agents" ? root.t("Agents") : root.t("Run AI models on this PC")
+                                            text: root.groupName(modelData.tool.group)
                                             font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: root.dim
                                         }
                                         ToolRow { tool: modelData.tool; Layout.fillWidth: true }
@@ -345,7 +355,7 @@ ShellRoot {
                         boundsBehavior: Flickable.StopAtBounds
                         ColumnLayout {
                             id: detail
-                            readonly property var x0: root.cur || ({ cli: {}, app: null })
+                            readonly property var x0: root.cur || ({ cli: null, app: null, editor: null })
                             readonly property var log: root.cur ? root.logs[root.cur.id] : undefined
                             readonly property bool working: !!root.cur && root.busy(root.cur.id)
                             x: (page.width - width) / 2
@@ -368,42 +378,83 @@ ShellRoot {
                                     }
                                     Text {
                                         Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
-                                        text: detail.x0.group === "agents" ? root.t("AI agent in the terminal, by %1").arg(detail.x0.by || "")
-                                                                           : root.t("AI models on this PC, by %1").arg(detail.x0.by || "")
+                                        text: (detail.x0.group === "assistants" ? root.t("AI assistant by %1")
+                                              : detail.x0.group === "coding" ? root.t("Coding agent by %1")
+                                              : root.t("AI models on this PC, by %1")).arg(detail.x0.by || "")
                                         font.family: root.font; font.pixelSize: 14; color: root.dim
                                     }
                                 }
                             }
 
-                            // Its command line
+                            // An assistant: where it does its work, and what runs in the background
+                            ColumnLayout {
+                                visible: (detail.x0.runs || "") !== "" || (detail.x0.bg || "") !== ""
+                                Layout.fillWidth: true
+                                Layout.topMargin: -6
+                                spacing: 8
+                                Fact {
+                                    visible: (detail.x0.runs || "") !== ""
+                                    icon: detail.x0.runs === "cloud" ? "cloud" : "computer"
+                                    text: detail.x0.runs === "cloud"
+                                          ? root.t("It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.")
+                                          : root.t("It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.")
+                                }
+                                Fact {
+                                    visible: (detail.x0.bg || "") !== ""
+                                    icon: "forum"
+                                    text: root.t("It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.").arg(detail.x0.bg || "")
+                                }
+                            }
+
+                            // Its command line, its desktop app and its code editor: the ones its maker makes.
+                            // Install is the main button on the first one that isn't installed
                             Part {
                                 id: cliPart
-                                part: detail.x0.cli
+                                readonly property var p: detail.x0.cli
+                                visible: !!p
+                                part: p || {}
                                 icon: "terminal"
                                 kind: root.t("Command line")
-                                command: detail.x0.cli.cmd || ""
-                                canOpen: !!detail.x0.cli.open
+                                about: root.t("Works in a terminal.")
+                                command: p ? p.cmd : ""
+                                canOpen: !!(p && p.open)
                                 lead: true
-                                hint: detail.x0.cli.installed && detail.x0.app && detail.x0.app.installed
+                                hint: p && p.installed && detail.x0.app && detail.x0.app.installed
                                       ? root.t("Removing it also removes the desktop app, %1.").arg(detail.x0.app.name) : ""
-                                onInstall: root.start(root.cur, "install", detail.x0.cli)
-                                onRemove: root.start(root.cur, "remove", detail.x0.cli)
-                                onOpenIt: root.open(detail.x0.cli, "cli")
+                                onInstall: root.start(root.cur, "install", p)
+                                onRemove: root.start(root.cur, "remove", p)
+                                onOpenIt: root.open(p, "cli")
                             }
-                            // Its desktop app, when its maker has one
                             Part {
                                 id: appPart
-                                visible: !!detail.x0.app
-                                part: detail.x0.app || {}
+                                readonly property var p: detail.x0.app
+                                visible: !!p
+                                part: p || {}
                                 icon: "desktop_windows"
                                 kind: root.t("Desktop app")
-                                canOpen: !!(detail.x0.app && detail.x0.app.open)
-                                lead: !!detail.x0.cli.installed
-                                hint: !detail.x0.app ? "" : !detail.x0.app.ok ? root.t("%1 isn't made for this kind of PC yet.").arg(detail.x0.app.name)
-                                      : !detail.x0.app.installed && !detail.x0.cli.installed ? root.t("Comes with its command line, %1.").arg(detail.x0.cli.name) : ""
-                                onInstall: root.start(root.cur, "install", detail.x0.app)
-                                onRemove: root.start(root.cur, "remove", detail.x0.app)
-                                onOpenIt: root.open(detail.x0.app, "app")
+                                about: root.t("Works in its own window.")
+                                canOpen: !!(p && p.open)
+                                lead: !detail.x0.cli || !!detail.x0.cli.installed
+                                hint: !p ? "" : !p.ok ? root.t("%1 isn't made for this kind of PC yet.").arg(p.name)
+                                      : !p.installed && detail.x0.cli && !detail.x0.cli.installed ? root.t("Comes with its command line, %1.").arg(detail.x0.cli.name) : ""
+                                onInstall: root.start(root.cur, "install", p)
+                                onRemove: root.start(root.cur, "remove", p)
+                                onOpenIt: root.open(p, "app")
+                            }
+                            Part {
+                                id: editorPart
+                                readonly property var p: detail.x0.editor
+                                visible: !!p
+                                part: p || {}
+                                icon: "code"
+                                kind: root.t("Code editor")
+                                about: root.t("A code editor with the AI built in.")
+                                canOpen: !!(p && p.open)
+                                lead: !detail.x0.cli && !detail.x0.app
+                                hint: p && !p.ok ? root.t("%1 isn't made for this kind of PC yet.").arg(p.name) : ""
+                                onInstall: root.start(root.cur, "install", p)
+                                onRemove: root.start(root.cur, "remove", p)
+                                onOpenIt: root.open(p, "editor")
                             }
 
                             // What it's doing, or what it did: its own lines
@@ -511,7 +562,7 @@ ShellRoot {
                                 Layout.fillWidth: true; Layout.topMargin: 4
                                 wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
                                 text: root.t("Each one installs into your home folder and updates the way its maker built it.") + " "
-                                    + root.t("A desktop app always comes with its command line. Removing one keeps its settings.") + " "
+                                    + root.t("Removing one keeps its settings.") + " "
                                     + root.t("In a terminal: ujust ai.")
                                 font.family: root.font; font.pixelSize: 13; color: root.dim
                             }
@@ -555,8 +606,8 @@ ShellRoot {
         const d = (Quickshell.env("ONI_AI_DO") || "").split(":")
         if (tested || d.length !== 2) return
         tested = true
-        const row = tools.find(x => x.cli.id === d[1] || (x.app && x.app.id === d[1]))
-        if (row) start(row, d[0], row.cli.id === d[1] ? row.cli : row.app)
+        const row = tools.find(x => forms(x).some(p => p.id === d[1]))
+        if (row) start(row, d[0], forms(row).find(p => p.id === d[1]))
     }
     Timer {
         running: (Quickshell.env("ONI_AI_SHOT") || "") !== ""
@@ -706,14 +757,31 @@ ShellRoot {
             }
             Text {
                 id: mark
-                visible: root.hasIcons && (tr0.working || root.has(tr0.tool))
-                text: tr0.working ? "progress_activity" : "check_circle"
+                visible: root.hasIcons && tr0.working
+                text: "progress_activity"
                 font.family: root.icons; font.pixelSize: 20
                 color: tr0.on ? root.inkOnPrimaryContainer : root.primary
                 RotationAnimation on rotation {
                     running: tr0.working
                     from: 0; to: 360; duration: 1100; loops: Animation.Infinite
                     onRunningChanged: if (!running) mark.rotation = 0
+                }
+            }
+            // Its forms, one small mark each: command line, desktop app, code editor. Filled in
+            // the accent color once installed, faint until then
+            Row {
+                visible: root.hasIcons && !tr0.working
+                spacing: 3
+                Repeater {
+                    model: [["terminal", tr0.tool.cli], ["desktop_windows", tr0.tool.app], ["code", tr0.tool.editor]].filter(f => !!f[1] && f[1].ok)
+                    Text {
+                        required property var modelData
+                        text: modelData[0]
+                        font.family: root.icons; font.pixelSize: 17
+                        font.variableAxes: { "FILL": modelData[1].installed ? 1 : 0 }
+                        color: modelData[1].installed ? (tr0.on ? root.inkOnPrimaryContainer : root.primary)
+                                                      : root.alpha(tr0.on ? root.inkOnPrimaryContainer : root.dim, 0.5)
+                    }
                 }
             }
         }
@@ -729,8 +797,10 @@ ShellRoot {
         property string kind: ""
         property string command: ""
         property string hint: ""
+        property string about: ""     // what this form is, shown until it's installed
         property bool canOpen: false
         property bool lead: false
+        readonly property string say: hint !== "" ? hint : !part.installed ? about : ""
         readonly property bool working: !!root.cur && root.busy(root.cur.id)
         signal install()
         signal remove()
@@ -817,12 +887,30 @@ ShellRoot {
                 }
             }
             Text {
-                visible: pt.hint !== ""
+                visible: pt.say !== ""
                 Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
                 Layout.leftMargin: root.hasIcons ? 54 : 0
-                text: pt.hint
+                text: pt.say
                 font.family: root.font; font.pixelSize: 13; color: root.dim
             }
+        }
+    }
+
+    // One line about a tool, with its icon (an assistant: where it works, what runs in the background)
+    component Fact: RowLayout {
+        property string icon: ""
+        property string text: ""
+        Layout.fillWidth: true
+        spacing: 12
+        Text {
+            visible: root.hasIcons
+            Layout.alignment: Qt.AlignTop
+            text: parent.icon; font.family: root.icons; font.pixelSize: 20; color: root.primary
+        }
+        Text {
+            Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+            text: parent.text
+            font.family: root.font; font.pixelSize: 14; color: root.ink
         }
     }
 

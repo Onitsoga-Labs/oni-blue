@@ -222,7 +222,9 @@ cmd_start() {
 
     step prepare "Getting the disk ready"
     detail "Erasing $disk ($(lsblk -dnbo SIZE "$disk" | awk '{printf "%d GB", $1/1e9}'))"
-    swapoff -a 2>/dev/null || true
+    # Only swap on this disk: the live system's compressed RAM swap (zram) stays on, and
+    # backs /tmp while the copy fills it (below)
+    for p in $(lsblk -lnpo NAME "$disk"); do swapoff "$p" 2>/dev/null || true; done
     # Let go of the disk: a try that failed after mounting left the new system mounted and
     # its encryption open, and the file manager may have a partition open. Else wipefs
     # and sfdisk find the disk in use, and "Try again" could never work.
@@ -312,9 +314,14 @@ EOF
           [ -n "$used" ] && [ "${total:-0}" -gt 0 ] && echo "PROGRESS $((used * 100 / total)) $used $total"
       done ) &
     local watch=$!
-    # The copy writes each layer to a temporary file first ($TMPDIR, else /var/tmp). Here
-    # /var/tmp is the live system's overlay in /run, a tmpfs of 20% of the RAM: a 2 GB
-    # layer didn't fit with 8 GB (VM, 2026-12-08). /tmp is its own tmpfs, 50%.
+    # The copy writes each layer to a temporary file first. Here /var/tmp is the live
+    # system's overlay in /run, a tmpfs of 20% of the RAM: a 2 GB layer didn't fit with 8 GB
+    # (VM, 2026-12-08). /tmp is its own tmpfs, 50%. TMPDIR=/tmp alone wasn't enough: bootc's
+    # copier still wrote to /var/tmp and ran out of room in a 4 GB VM ("write
+    # /var/tmp/container_images_…: no space left on device", UTM on a Mac, 2026-12-09). So
+    # for the copy /var/tmp is a folder in /tmp, whoever writes there.
+    if findmnt -n -o SOURCE /var/tmp 2>/dev/null | grep oni-copy >/dev/null; then umount /var/tmp || true; fi
+    mkdir -p /tmp/oni-copy && mount --bind /tmp/oni-copy /var/tmp
     TMPDIR=/tmp bootc install to-filesystem \
         --source-imgref "containers-storage:$IMAGE" \
         --target-imgref "$IMAGE" \
@@ -322,8 +329,11 @@ EOF
         --root-mount-spec "UUID=$(blkid -s UUID -o value "$rootdev")" \
         --boot-mount-spec "UUID=$(blkid -s UUID -o value "$boot")" \
         "${kargs[@]}" \
-        "$TARGET" > "$RUN/bootc.log" 2>&1 || { kill "$watch" 2>/dev/null; tail -5 "$RUN/bootc.log" | sed 's/^/ERROR /'; die "Copying ONI BLUE failed."; }
+        "$TARGET" > "$RUN/bootc.log" 2>&1 || { kill "$watch" 2>/dev/null; umount /var/tmp 2>/dev/null || true; rm -rf /tmp/oni-copy
+                                                tail -5 "$RUN/bootc.log" | sed 's/^/ERROR /'; die "Copying ONI BLUE failed."; }
     kill "$watch" 2>/dev/null || true
+    umount /var/tmp 2>/dev/null || true; rm -rf /tmp/oni-copy
+    echo "copy: temporary files in /tmp ($(df -h --output=size /tmp | tail -n 1 | tr -d ' ')), RAM $(free -h | awk '/^Mem:/ {print $2}')" >> "$LOG"
     echo "copy: $(df -B1 --output=used "$TARGET" | tail -n 1) bytes on disk, image $total" >> "$LOG"
     echo $((SECONDS - start)) > "$RUN/copy-seconds"
     boot_setup "$disk" "$esp"

@@ -17,9 +17,6 @@
   "Installed": {
     "Installed": "نصب‌شده"
   },
-  "Agents": {
-    "Agents": "عامل‌ها"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "اجرای مدل‌های هوش مصنوعی روی این رایانه"
   },
@@ -37,9 +34,6 @@
   },
   "Couldn't read the list of AI tools. Close this window and open it again.": {
     "Couldn't read the list of AI tools. Close this window and open it again.": "فهرست ابزارهای هوش مصنوعی خوانده نشد. این پنجره را ببندید و دوباره باز کنید."
-  },
-  "AI agent in the terminal, by %1": {
-    "AI agent in the terminal, by %1": "عامل هوش مصنوعی در ترمینال، از %1"
   },
   "AI models on this PC, by %1": {
     "AI models on this PC, by %1": "مدل‌های هوش مصنوعی روی این رایانه، از %1"
@@ -86,9 +80,6 @@
   "Each one installs into your home folder and updates the way its maker built it.": {
     "Each one installs into your home folder and updates the way its maker built it.": "هر کدام در پوشهٔ خانگی شما نصب می‌شود و همان‌طور که سازنده‌اش ساخته به‌روز می‌شود."
   },
-  "A desktop app always comes with its command line. Removing one keeps its settings.": {
-    "A desktop app always comes with its command line. Removing one keeps its settings.": "برنامهٔ دسکتاپ همیشه همراه خط فرمان خودش نصب می‌شود. حذف آن تنظیماتش را نگه می‌دارد."
-  },
   "In a terminal: ujust ai.": {
     "In a terminal: ujust ai.": "در ترمینال: ujust ai."
   },
@@ -118,5 +109,41 @@
   },
   "Close": {
     "Close": "بستن"
+  },
+  "Assistants": {
+    "Assistants": "دستیارها"
+  },
+  "Coding agents": {
+    "Coding agents": "عامل‌های برنامه‌نویسی"
+  },
+  "AI assistant by %1": {
+    "AI assistant by %1": "دستیار هوش مصنوعی از %1"
+  },
+  "Coding agent by %1": {
+    "Coding agent by %1": "عامل برنامه‌نویسی از %1"
+  },
+  "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": {
+    "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": "روی رایانه‌ای در فضای ابری کار می‌کند و وقتی این رایانه خاموش است هم ادامه می‌دهد. هر چه به آن بدهید به آن رایانه می‌رود."
+  },
+  "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": {
+    "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": "روی این رایانه اجرا می‌شود و از مدل هوش مصنوعی‌ای که انتخاب می‌کنید استفاده می‌کند: یک مدل آنلاین، یا مدلی که همین‌جا اجرا می‌شود."
+  },
+  "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": {
+    "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": "فقط وقتی از آن استفاده می‌کنید اجرا می‌شود. برای پیام دادن به آن از برنامه‌های گفتگو مثل Telegram، %1 را در ترمینال اجرا کنید. از آن پس با ورود شما شروع می‌شود."
+  },
+  "Works in a terminal.": {
+    "Works in a terminal.": "در ترمینال کار می‌کند."
+  },
+  "Works in its own window.": {
+    "Works in its own window.": "در پنجرهٔ خودش کار می‌کند."
+  },
+  "Code editor": {
+    "Code editor": "ویرایشگر کد"
+  },
+  "A code editor with the AI built in.": {
+    "A code editor with the AI built in.": "ویرایشگر کدی با هوش مصنوعی داخلی."
+  },
+  "Removing one keeps its settings.": {
+    "Removing one keeps its settings.": "با حذف هر کدام، تنظیماتش می‌ماند."
   }
 }

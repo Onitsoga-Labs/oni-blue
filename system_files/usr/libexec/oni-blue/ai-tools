@@ -1,16 +1,19 @@
 #!/usr/bin/python3 -I
-"""AI Tools: AI agents for the terminal, their desktop apps, and local models.
+"""AI Tools: assistants, coding agents (in the terminal, as desktop apps and code editors)
+and local models.
 
-Each tool has a command line, and many have a desktop app too. Installing a desktop app
-always installs its command line first, so the two work together. Command lines install
-with their maker's own installer, into your home folder, and update the way their maker
-built them. Desktop apps come from the maker's own download, are checked against the
+A tool comes in up to three forms: a command line, a desktop app and a code editor.
+Installing a desktop app installs its command line first, when the tool has one, so the
+two work together; a code editor stands on its own. Command lines install with their
+maker's own installer, into your home folder, and update the way their maker built them.
+Desktop apps and editors come from the maker's own download, are checked against the
 maker's signature or checksum where there is one, are unpacked into your home folder
 (no sudo, nothing layered onto the system), and are kept current by a daily timer
 (oni-ai-apps-update). docs/MAINTAINING.md -> AI tools. The AI Tools window
 (/usr/libexec/oni-blue/ai-tools-app) runs it, and so does `ujust ai`.
 
-  ai-tools                     the list: numbers install, + adds the desktop app, r removes
+  ai-tools                     the list: numbers install, + adds the desktop app, e the
+                               editor, r removes
   ai-tools list [--json]       what's installed (--json: every tool, for the window)
   ai-tools install NAME...     e.g. ai-tools install claude-code claude-desktop
   ai-tools remove NAME...      removing a command line removes its desktop app too
@@ -57,7 +60,7 @@ B, D, G, O = '\033[1m', '\033[2m', '\033[32m', '\033[0m'
 ARCH = os.uname().machine          # x86_64 or aarch64
 DEB_ARCH = {'x86_64': 'amd64', 'aarch64': 'arm64'}.get(ARCH, ARCH)
 BOTH = ('x86_64', 'aarch64')
-ROWS = []                          # one per tool: its command line and its desktop app
+ROWS = []                          # one per tool: its command line, desktop app and editor
 
 
 class Fail(Exception):
@@ -73,12 +76,18 @@ def why(e):
     return str(e) if isinstance(e, Fail) else f'{type(e).__name__}: {e}'
 
 
-def row(name, by, group, cli, app=None):
-    cli.setdefault('name', name)
-    r = dict(name=name, by=by, group=group, cli=cli, app=app)
-    cli['row'] = r
-    if app:
-        app['row'] = r
+def row(name, by, group, cli=None, app=None, editor=None, runs=None, bg=None, also='', logo=None):
+    """One tool. runs: where an assistant does its work, 'pc' or 'cloud'. bg: the command
+    that sets up its background service (nothing starts at login until then). also: other
+    names it's found by (what it used to be called). logo: another tool's logo file."""
+    if cli:
+        cli.setdefault('name', name)
+    r = dict(name=name, by=by, group=group, cli=cli, app=app, editor=editor, runs=runs, bg=bg,
+             also=also, logo=logo)
+    r['id'] = next(p['id'] for p in (cli, app, editor) if p)
+    for kind, p in (('cli', cli), ('app', app), ('editor', editor)):
+        if p:
+            p['row'], p['kind'] = r, kind
     ROWS.append(r)
 
 
@@ -93,13 +102,14 @@ def cli(id, cmd, install, remove, paths=(), done=None, says=(), name=None, arch=
                 says=says, arch=arch, then=then, missing=missing, **({'name': name} if name else {}))
 
 
-def app(id, name, cmd, src, fmt, bin=None, root=None, icon=None, arch=BOTH):
+def app(id, name, cmd, src, fmt, bin=None, root=None, icon=None, arch=BOTH, env=None):
     """A desktop app. src says where the newest version is found (see latest()); fmt is
     deb, appimage or tar; bin is the program inside the package; cmd names the launcher
     in ~/.local/bin; icon is where a tar's icon is, as (file inside the tree) or
-    ('asar', archive inside the tree, file inside the archive)."""
+    ('asar', archive inside the tree, file inside the archive); env, variables the program
+    starts with."""
     return dict(id=id, name=name, cmd=cmd, src=src, fmt=fmt, bin=bin, root=root, icon=icon,
-                arch=arch)
+                arch=arch, env=env or {})
 
 
 def env():
@@ -239,7 +249,9 @@ LOOKS = {   # letters, color
     'openclaw': ('OCl', '#C2372E'), 'goose': ('Go', '#1F2937'), 'qwen-code': ('Qw', '#5A54D9'),
     'kimi-code': ('Km', '#1D5FD6'), 't3': ('T3', '#7A3BD1'), 'kilo': ('Kl', '#8A6D00'),
     'devin': ('Dv', '#1E6091'), 'muse': ('Mu', '#0A5BD6'), 'crush': ('Cr', '#6B4FD8'),
-    'aider': ('Ai', '#0E8074'),
+    'aider': ('Ai', '#0E8074'), 'grok-bot': ('Gb', '#2B2B2B'), 'zeroclaw': ('ZC', '#0B6E69'),
+    'nanobot': ('nb', '#2F5FD0'), 'moltis': ('Mo', '#A8431F'), 'kiro-cli': ('Ki', '#7136D6'),
+    'zed': ('Zed', '#084CCF'),
     'ollama': ('Ol', '#3A3F4B'), 'lms': ('LM', '#4B3FC8'),
 }
 
@@ -265,7 +277,8 @@ def remove_old_entry(c):
 
 def remove_old_entries():
     for r in ROWS:
-        remove_old_entry(r['cli'])
+        if r['cli']:
+            remove_old_entry(r['cli'])
 
 
 def run_cli(c):
@@ -382,9 +395,12 @@ def latest(a, w):
                 return (rel['tag_name'].lstrip('v'), asset['browser_download_url'],
                         tuple(d) if len(d) == 2 else None)
         raise Fail(tr("%1 has no download for this kind of PC.", a['name']))
-    if s['kind'] == 'json':         # the maker's own "latest" address
+    if s['kind'] == 'json':         # the maker's own "latest" address: each field named, or found by a function
         j = json.loads(fetch(s['url'].format(arch=arch)))
-        return j[s['version']], j[s['download']], None
+        def get(k):
+            return s[k](j) if callable(s[k]) else j[s[k]]
+        sha = ('sha256', get('sha256')) if s.get('sha256') else None
+        return get('version'), get('download').replace(' ', '%20'), sha
     if s['kind'] == 'page':         # the maker's download page
         m = re.search(s['link'].format(arch=re.escape(arch)), fetch(s['url']).decode('utf-8', 'replace'))
         if not m:
@@ -551,8 +567,10 @@ def menu_entries(a, ver, files):
     vd = os.path.join(r, ver)
     start = os.path.join(cur, os.path.relpath(program(a, vd), vd))
     flag = ' ' + KEYRING_FLAG if chromium(vd) else ''
-    exec_line = exec_quote(start) + flag          # what Exec= starts
-    sh_line = shlex.quote(start) + flag           # and the launcher in ~/.local/bin
+    env_set = [f'{k}={v}' for k, v in sorted(a['env'].items())]
+    pre = ['env'] if env_set else []
+    exec_line = ' '.join(pre + [exec_quote(e) for e in env_set] + [exec_quote(start)]) + flag   # what Exec= starts
+    sh_line = ' '.join(pre + [shlex.quote(e) for e in env_set] + [shlex.quote(start)]) + flag   # and the launcher in ~/.local/bin
     icons = os.path.join(DATA, 'icons')
     if a['fmt'] == 'appimage':
         meta = os.path.join(vd, 'meta', 'squashfs-root')
@@ -565,9 +583,12 @@ def menu_entries(a, ver, files):
             if os.path.isdir(apps) else []
         icon_tree = os.path.join(vd, 'usr', 'share', 'icons')
         meta = os.path.join(vd, 'usr', 'share', 'pixmaps')
-    else:
-        entries, icon_tree, meta = [], None, None
-    if not entries:                 # a tar has none: write one
+    else:                           # a tar: its own entry and icons, when it has them (Zed)
+        apps = os.path.join(vd, 'share', 'applications')
+        entries = [os.path.join(apps, n) for n in sorted(os.listdir(apps)) if n.endswith('.desktop')] \
+            if os.path.isdir(apps) else []
+        icon_tree, meta = os.path.join(vd, 'share', 'icons'), None
+    if not entries:                 # none: write one
         icon = a['id']
         if a['icon']:
             data = asar_file(os.path.join(vd, a['icon'][1]), a['icon'][2]) if a['icon'][0] == 'asar' \
@@ -758,11 +779,11 @@ def remove_app(a):
 
 
 def install_app(a):
-    c = a['row']['cli']
+    c = a['row']['cli'] if a['kind'] == 'app' else None   # an editor stands on its own
     if ARCH not in a['arch']:
         print(tr("%1 isn't made for this kind of PC yet.", a['name']))
         return False
-    if not where(c) and not install_cli(c):      # the app always comes with its command line
+    if c and not where(c) and not install_cli(c):  # a desktop app comes with its command line
         return False
     print(f"\n{B}{tr('Installing %1…', a['name'])}{O}")
     if own(a):
@@ -806,25 +827,38 @@ def open_app(a):
     return True
 
 
+GROUPS = {}   # filled in below: the group's name here -> its key in the window
+
+
 def as_json():
-    """Every tool, for the AI Tools window: each row with its command line and its app."""
+    """Every tool, for the AI Tools window: each row with its command line, its desktop app
+    and its code editor (each null when the tool has none)."""
     out = []
     for r in ROWS:
         if r['group'] == PASSWORDS:          # the Security app has these
             continue
-        c, a = r['cli'], r['app']
-        letters, color = LOOKS.get(c['id'], (r['name'][:2], '#2F4A7A'))
-        app_ok = bool(a) and ARCH in a['arch']
-        app_on = app_ok and have_app(a)
+        c = r['cli']
+        letters, color = LOOKS.get(r['id'], (r['name'][:2], '#2F4A7A'))
+
+        def app_json(a):
+            ok = ARCH in a['arch']
+            on = ok and have_app(a)
+            return dict(id=a['id'], name=a['name'], ok=ok, installed=on, own=own(a),
+                        open=bool(on and app_start(a)))
         out.append(dict(
-            id=c['id'], name=r['name'], by=r['by'], group='agents' if r['group'] == AGENTS else 'local',
-            letters=letters, color=color,
-            logo=next((p for p in [os.path.join(LOGOS, c['id'] + '.svg')] if os.path.isfile(p)), ''),
+            id=r['id'], name=r['name'], by=r['by'], group=GROUPS[r['group']], runs=r['runs'] or '',
+            bg=r['bg'] or '', also=r['also'], letters=letters, color=color,
+            logo=next((p for p in [os.path.join(LOGOS, (r['logo'] or r['id']) + '.svg')] if os.path.isfile(p)), ''),
             cli=dict(id=c['id'], name=c['name'], cmd=c['cmd'], ok=ARCH in c['arch'],
-                     installed=bool(where(c)), open=r['group'] == AGENTS),
-            app=dict(id=a['id'], name=a['name'], ok=app_ok, installed=app_on, own=own(a),
-                     open=bool(app_on and app_start(a))) if a else None))
+                     installed=bool(where(c)), open=r['group'] != LOCAL) if c else None,
+            app=app_json(r['app']) if r['app'] else None,
+            editor=app_json(r['editor']) if r['editor'] else None))
     return out
+
+
+def apps():
+    """Every desktop app and code editor in the list."""
+    return [p for r in ROWS for p in (r['app'], r['editor']) if p]
 
 
 def update_apps(names):
@@ -832,7 +866,7 @@ def update_apps(names):
     installer update themselves."""
     ok = True
     remove_old_entries()
-    for a in [r['app'] for r in ROWS if r['app']]:
+    for a in apps():
         if (names and a['id'] not in names) or own(a) or not have_app(a):
             continue
         try:
@@ -855,29 +889,46 @@ def mark(on, text, width=0):
     return f"{G}✓ {text}{O}" + pad('', width - len(text) - 1) if on else pad(f"  {text}", width)
 
 
+def forms(r):
+    """The tool's command line, desktop app and editor that are made for this PC."""
+    return [p for p in (r['cli'], r['app'], r['editor']) if p and ARCH in p['arch']]
+
+
+def among(p, ps):
+    """p is one of ps (by identity: the parts point back at their row, so == would loop)."""
+    return p is not None and any(p is x for x in ps)
+
+
+def installed(p):
+    return have_app(p) if 'src' in p else bool(where(p))
+
+
 def menu():
     while True:
         print(f"\033[2J\033[H{B}{tr('AI Tools')}{O}")
         print(tr("Each one installs into your home folder and updates the way its maker built it."))
         print(tr("A desktop app always comes with its command line. Removing one keeps its settings."))
+        rows = [r for r in ROWS if r['group'] != PASSWORDS and forms(r)]
         shown, group = [], None
         col = max(16, len(pad(tr('Command line'), 0)) + 1)
-        for r in ROWS:
-            c, a = r['cli'], r['app']
-            if ARCH not in c['arch'] or r['group'] == PASSWORDS:
-                continue
+        app_col = max([len(pad(tr('Desktop app'), 0)) + 1] + [len(r['app']['name']) + 4 for r in rows if r['app']])
+        for r in rows:
             if r['group'] != group:
                 group = r['group']
-                print(f"\n{B}{pad(tr(group), 45)}{pad(tr('Command line'), col)}{tr('Desktop app')}{O}")
+                print(f"\n{B}{pad(tr(group), 45)}{pad(tr('Command line'), col)}{pad(tr('Desktop app'), app_col)}"
+                      f"{tr('Code editor')}{O}")
             shown.append(r)
-            app_col = mark(have_app(a), a['name']) if a and ARCH in a['arch'] else ''
-            print(f"  {B}{len(shown):>2}{O}  {r['name']:<16} {D}{r['by']:<22}{O}"
-                  f"{mark(where(c), c['cmd'], col)}{app_col}")
+            ok = forms(r)
+            cells = [mark(installed(p), p['cmd'] if k == 'cli' else p['name'], w) if among(p, ok) else pad('', w)
+                     for k, p, w in (('cli', r['cli'], col), ('app', r['app'], app_col), ('editor', r['editor'], 0))
+                     if p or k != 'editor']
+            print(f"  {B}{len(shown):>2}{O}  {r['name']:<16} {D}{r['by']:<22}{O}" + ''.join(cells).rstrip())
         print()
         print(f"  {B}1 4{O}   {tr('install the command lines of 1 and 4')}")
         print(f"  {B}2+{O}    {tr('install 2 with its desktop app')}")
+        print(f"  {B}2e{O}    {tr('install the code editor of 2')}")
         print(f"  {B}all{O}   {tr('install every command line (all+ adds every desktop app)')}")
-        print(f"  {B}r 3{O}   {tr('remove 3 (r 3+ removes only its desktop app)')}")
+        print(f"  {B}r 3{O}   {tr('remove 3 (r 3+ removes only its desktop app, r 3e only its code editor)')}")
         try:
             a = input('\n' + tr("Type your choice, or press Enter to close: ")).lower().split()
         except (EOFError, KeyboardInterrupt):
@@ -890,32 +941,33 @@ def menu():
             a[0] = a[0].lstrip('removeREMOVE-')
         jobs, picked = [], False
         for t in a:
-            m = re.fullmatch(r'(\d+|all)(\+?)', t)
+            m = re.fullmatch(r'(\d+|all)([+e]?)', t)
             if not m:
                 continue
-            plus = m.group(2) == '+'
             picked = True
             if m.group(1) == 'all':
                 if rm:
                     continue                     # removing everything takes numbers
-                for r in shown:
-                    has_app = r['app'] and ARCH in r['app']['arch']
-                    if plus and has_app and not have_app(r['app']):
-                        jobs.append(lambda r=r: install_app(r['app']))
-                    elif not where(r['cli']):
-                        jobs.append(lambda r=r: install_cli(r['cli']))
+                for r in shown:                  # editors are big downloads: one at a time, by number
+                    ok = forms(r)
+                    if m.group(2) == '+' and among(r['app'], ok) and not have_app(r['app']):
+                        jobs.append(lambda a=r['app']: install_app(a))
+                    elif among(r['cli'], ok) and not where(r['cli']):
+                        jobs.append(lambda c=r['cli']: install_cli(c))
                 continue
             n = int(m.group(1))
             if not 0 < n <= len(shown):
                 continue
             r = shown[n - 1]
+            ok = forms(r)
+            want = {'+': r['app'], 'e': r['editor']}.get(m.group(2))
+            p = want if among(want, ok) else ok[0]    # no such form: the tool's first one
             if rm:
-                jobs.append((lambda r=r: remove_app(r['app'])) if plus and r['app']
-                            else (lambda r=r: remove_cli(r['cli'])))
-            elif plus and r['app'] and ARCH in r['app']['arch']:
-                jobs.append(lambda r=r: install_app(r['app']))
+                jobs.append(lambda p=p: remove_app(p) if 'src' in p else remove_cli(p))
+            elif 'src' in p:
+                jobs.append(lambda p=p: install_app(p))
             else:
-                jobs.append(lambda r=r: install_cli(r['cli']))
+                jobs.append(lambda p=p: install_cli(p))
         if picked and not jobs:
             print(tr("Those are installed already."))
         try:
@@ -938,9 +990,16 @@ def menu():
 # ~/.local/bin instead, which is on PATH in every shell here (and first on PATH while they
 # run, so the ones without an opt-out leave .bashrc alone).
 # Desktop apps: see app(). Checked 2026-12-07. docs/MAINTAINING.md -> AI tools.
-AGENTS, LOCAL, PASSWORDS = "Agents", "Run AI models on this PC", "Password managers"
+ASSIST, CODING, LOCAL, PASSWORDS = "Assistants", "Coding agents", "Run AI models on this PC", "Password managers"
+GROUPS.update({ASSIST: 'assistants', CODING: 'coding', LOCAL: 'local', PASSWORDS: 'passwords'})
 L = '~/.local/bin'
 X64 = ('x86_64',)
+
+
+def path_version(url):
+    """The version in a download's path, as in …/stable/2.10.0-5643617398816768/…"""
+    m = re.search(r'/([0-9]+\.[0-9][0-9.]*(?:-[0-9]+)?)/', url)
+    return m.group(1) if m else None
 
 
 def own_app(id, name, install, remove, paths, arch=BOTH):
@@ -949,82 +1008,9 @@ def own_app(id, name, install, remove, paths, arch=BOTH):
                arch=arch)
 
 
-row('Claude', 'Anthropic', AGENTS,
-    cli('claude-code', 'claude', 'curl -fsSL https://claude.ai/install.sh | bash',
-        f'rm -f {L}/claude; rm -rf ~/.local/share/claude', name='Claude Code'),
-    # Anthropic's signed apt repository (supported on Debian and Ubuntu); the .deb is
-    # unpacked into the folder Oni Blue always kept it in
-    app('claude-desktop', 'Claude Desktop', 'claude-desktop',
-        dict(kind='apt', repo='https://downloads.claude.ai/claude-desktop/apt/stable',
-             key='https://downloads.claude.ai/claude-desktop/key.asc',
-             fpr='31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE', pkg='claude-desktop'),
-        'deb', bin='usr/bin/claude-desktop', root='~/.local/share/claude-desktop'))
-row('Codex', 'OpenAI', AGENTS,
-    cli('codex', 'codex', 'curl -fsSL https://chatgpt.com/codex/install.sh | sh',
-        f'rm -f {L}/codex {L}/codex-code-mode-host; rm -rf ~/.codex/packages'),
-    # The ChatGPT app holds the Codex app. OpenAI's signed apt repository
-    app('chatgpt', 'ChatGPT', 'chatgpt',
-        dict(kind='apt', repo='https://persistent.oaistatic.com/codex-app-prod/linux/deb',
-             key='https://persistent.oaistatic.com/codex-app-prod/linux/repository-signing-key.gpg',
-             fpr='3BFA0E4AE8B8CC16A2D9BA684A3B4A566C4660E4', pkg='chatgpt'),
-        'deb', bin='usr/bin/chatgpt'))
-# Google moved Gemini CLI's users to Antigravity CLI (June 2026): Gemini CLI now takes only
-# paid API keys, so it isn't in this list
-row('Antigravity', 'Google', AGENTS,
-    # Its installer ends with `agy install`, which adds PATH lines to .bashrc and .bash_profile
-    # with no way to say no: it runs with a throwaway home, and agy goes to ~/.local/bin
-    cli('antigravity-cli', 'agy', 'curl -fsSL https://antigravity.google/cli/install.sh'
-        ' | HOME="$PWD" bash -s -- --dir "$HOME/.local/bin"',
-        f'rm -f {L}/agy; rm -rf ~/.cache/antigravity', name='Antigravity CLI'),
-    # Only a .tar.gz for Linux, with no checksum; the download page names the newest
-    app('antigravity', 'Antigravity', 'antigravity',
-        dict(kind='page', url='https://antigravity.google/download/?os=linux',
-             link=r'https://storage\.googleapis\.com/antigravity-public/antigravity-hub/'
-                  r'([0-9][0-9.]*)-[0-9]+/linux-{arch}/Antigravity\.tar\.gz',
-             arch={'x86_64': 'x64', 'aarch64': 'arm'}),
-        'tar', bin='antigravity', icon=('asar', 'resources/app.asar', 'icon.png')))
-# Cursor is Grok Build since 2026-11-30: the Grok Build CLI took over the Cursor CLI (its
-# agent and cursor-agent commands too), and the Cursor app is the Grok Build desktop app
-row('Grok Build', 'SpaceXAI', AGENTS,
-    cli('grok', 'grok', 'curl -fsSL https://x.ai/cli/unified/install.sh | bash',
-        f'rm -f {L}/agent-host {L}/grok {L}/gork; '
-        f'for n in agent cursor-agent; do case "$(readlink {L}/$n)" in *.grok/bin/*|agent-host) '
-        f'rm -f {L}/$n ;; esac; done; rm -rf ~/.grok/downloads ~/.grok/bin', name='Grok Build CLI'),
-    app('grok-build-desktop', 'Grok Build', 'cursor',
-        dict(kind='json', url='https://cursor.com/api/download?platform=linux-{arch}&releaseTrack=stable',
-             version='version', download='downloadUrl', arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
-        'appimage'))
-row('Copilot', 'GitHub', AGENTS,
-    cli('copilot', 'copilot', 'curl -fsSL https://gh.io/copilot-install | bash',
-        f'rm -f {L}/copilot', name='Copilot CLI'),
-    app('github-copilot', 'GitHub Copilot', 'github-copilot',
-        dict(kind='github', repo='github/app', asset=r'GitHub-Copilot-linux-{arch}\.AppImage',
-             arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
-        'appimage'))
-row('Amp', 'Amp', AGENTS,
-    cli('amp', 'amp', 'curl -fsSL https://ampcode.com/install.sh | bash',
-        f'rm -f {L}/amp; rm -rf ~/.amp/bin'),
-    app('amp-desktop', 'Amp Desktop', 'amp-desktop',
-        dict(kind='apt', repo='https://static.ampcode.com/linux',
-             key='https://static.ampcode.com/linux/amp.asc',
-             fpr='26B08A8375D99B8A42DF4A1C4D51480EEEEC728B', pkg='amp-desktop'),
-        'deb', bin='opt/amp/amp-desktop'))
-row('OpenCode', 'Anomaly', AGENTS,          # OpenCode 2: /install only installs OpenCode 1
-    cli('opencode', 'opencode',
-        f'curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path'
-        f' && mkdir -p {L} && ln -sfn ~/.opencode/bin/opencode {L}/opencode',
-        f'rm -f {L}/opencode; rm -rf ~/.opencode/bin; rmdir ~/.opencode 2>/dev/null || :',
-        paths=('~/.opencode/bin/opencode',)),
-    app('opencode-desktop', 'OpenCode Desktop', 'opencode-desktop',
-        dict(kind='yml', url='https://opencode.ai/update/api/latest/desktop/opencode/latest-linux{arch}.yml',
-             arch={'x86_64': '', 'aarch64': '-arm64'}),
-        'appimage'))
-row('Droid', 'Factory', AGENTS,
-    cli('droid', 'droid', 'curl -fsSL https://app.factory.ai/cli | sh', f'rm -f {L}/droid'),
-    own_app('factory-desktop', 'Factory',
-            'curl -fsSL https://downloads.factory.ai/factory-desktop/install.sh | sh',
-            'curl -fsSL https://downloads.factory.ai/factory-desktop/install.sh | sh -s -- --uninstall',
-            ('~/.local/share/factory-desktop/current',)))
+# --- Assistants: agents that do everyday work for you (mail, calendar, research), and that
+# you can message from chat apps or a phone. Nothing of theirs starts at login unless you
+# turn on its background service (bg).
 # Hermes's voice (dictation, voice chat, spoken replies) needs a speech engine, and
 # without one it says "no STT provider available". This adds faster-whisper (speech to
 # text) and Piper (text to speech) through Hermes's own package manager, so `hermes
@@ -1070,7 +1056,7 @@ d = yaml.safe_load(open(sys.argv[1], encoding="utf-8")) or {}
 stt = d.get("stt") if isinstance(d.get("stt"), dict) else {}
 sys.exit(0 if stt.get("provider") in (None, "", "local") else 1)' "$cfg"
 '''
-row('Hermes', 'Nous Research', AGENTS,
+row('Hermes', 'Nous Research', ASSIST,
     cli('hermes', 'hermes',
         'curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --no-gateway-service',
         f'hermes gateway uninstall >/dev/null 2>&1; rm -f {L}/hermes {L}/hermes-agent {L}/hermes-acp;'
@@ -1084,8 +1070,8 @@ row('Hermes', 'Nous Research', AGENTS,
     own_app('hermes-desktop', 'Hermes Desktop', 'hermes desktop --build-only',
             'hermes uninstall --gui --yes; rm -f ~/.local/share/applications/com.nousresearch.hermes.desktop',
             ('~/.hermes/hermes-agent/apps/desktop/release/linux-unpacked/Hermes',
-             '~/.hermes/hermes-agent/apps/desktop/release/linux-arm64-unpacked/Hermes')))
-row('OpenClaw', 'OpenClaw', AGENTS,
+             '~/.hermes/hermes-agent/apps/desktop/release/linux-arm64-unpacked/Hermes')), runs='pc', bg='hermes gateway install')
+row('OpenClaw', 'OpenClaw', ASSIST,
     cli('openclaw', 'openclaw',
         'curl -fsSL https://openclaw.ai/install-cli.sh | bash'
         f' && mkdir -p {L} && ln -sfn ~/.openclaw/bin/openclaw {L}/openclaw',
@@ -1094,8 +1080,128 @@ row('OpenClaw', 'OpenClaw', AGENTS,
         paths=('~/.openclaw/bin/openclaw',)),
     app('openclaw-desktop', 'OpenClaw', 'openclaw-desktop',
         dict(kind='github', repo='openclaw/openclaw', asset=r'OpenClaw-[0-9.]+-amd64\.AppImage'),
-        'appimage', arch=X64))
-row('Goose', 'Agentic AI Foundation', AGENTS,
+        'appimage', arch=X64), runs='pc', bg='openclaw gateway install', also='clawdbot moltbot')
+# Grok Bot (xAI): Bots that work on a computer in xAI's cloud; the app is where you talk to
+# them. No command line. The feed is the one xAI's deployment guide names for scripted
+# installs (docs.grok.com/grok-bot/deployment, 2026-12-09); its AppImage, no checksum
+row('Grok Bot', 'SpaceXAI', ASSIST,
+    app=app('grok-bot', 'Grok Bot', 'grok-bot',
+            dict(kind='json', url='https://api2.cursor.sh/updates/api/download/stable/linux-{arch}/sand',
+                 version='version', download='downloadUrl', arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
+            'appimage'), runs='cloud', also='grokbot xai')
+# ZeroClaw: the release's own programs, checked against its SHA256SUMS. Its installer isn't
+# used: when a download fails it builds ZeroClaw from source instead, Rust toolchain and all.
+# `zeroclaw update` updates it where it is. Its desktop app is made for x86 PCs only
+ZC = 'https://github.com/zeroclaw-labs/zeroclaw/releases/latest/download'
+row('ZeroClaw', 'ZeroClaw Labs', ASSIST,
+    cli('zeroclaw', 'zeroclaw',
+        f'a=zeroclaw-$(uname -m)-unknown-linux-gnu.tar.gz && curl -fsSLO {ZC}/SHA256SUMS'
+        f' && curl -fL --progress-bar -O {ZC}/$a && grep "  $a$" SHA256SUMS | sha256sum -c --quiet'
+        f' && tar -xzf $a && install -Dm755 -t {L} zeroclaw zerocode zerorelay'
+        ' && rm -rf ~/.local/share/zeroclaw/web && mkdir -p ~/.local/share/zeroclaw/web'
+        ' && cp -r web/dist ~/.local/share/zeroclaw/web/',
+        f'zeroclaw service uninstall >/dev/null 2>&1; rm -f {L}/zeroclaw {L}/zerocode {L}/zerorelay;'
+        ' rm -rf ~/.local/share/zeroclaw/web'),
+    app('zeroclaw-desktop', 'ZeroClaw', 'zeroclaw-desktop',
+        dict(kind='github', repo='zeroclaw-labs/zeroclaw', asset=r'ZeroClaw-linux-x86_64\.AppImage'),
+        'appimage', arch=X64), runs='pc', bg='zeroclaw service install')
+# nanobot: from PyPI with uv, as its own installer does when uv is there (it is)
+row('nanobot', 'HKU Data Intelligence Lab', ASSIST,
+    cli('nanobot', 'nanobot', 'uv tool install --force nanobot-ai@latest', 'uv tool uninstall nanobot-ai'),
+    runs='pc', bg='nanobot gateway install-service --manager systemd')
+# Moltis: one program with its web app; --method=binary keeps its installer away from dnf
+# and sudo. It checks the download's SHA-256
+row('Moltis', 'Moltis', ASSIST,
+    cli('moltis', 'moltis', 'curl -fsSL https://www.moltis.org/install.sh | sh -s -- --method=binary',
+        f'moltis service uninstall >/dev/null 2>&1; rm -f {L}/moltis; rm -rf ~/.moltis/share'),
+    runs='pc', bg='moltis service install')
+
+# --- Coding agents: in the terminal, as desktop apps, and as code editors
+row('Claude', 'Anthropic', CODING,
+    cli('claude-code', 'claude', 'curl -fsSL https://claude.ai/install.sh | bash',
+        f'rm -f {L}/claude; rm -rf ~/.local/share/claude', name='Claude Code'),
+    # Anthropic's signed apt repository (supported on Debian and Ubuntu); the .deb is
+    # unpacked into the folder Oni Blue always kept it in
+    app('claude-desktop', 'Claude Desktop', 'claude-desktop',
+        dict(kind='apt', repo='https://downloads.claude.ai/claude-desktop/apt/stable',
+             key='https://downloads.claude.ai/claude-desktop/key.asc',
+             fpr='31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE', pkg='claude-desktop'),
+        'deb', bin='usr/bin/claude-desktop', root='~/.local/share/claude-desktop'), also='cowork')
+row('Codex', 'OpenAI', CODING,
+    cli('codex', 'codex', 'curl -fsSL https://chatgpt.com/codex/install.sh | sh',
+        f'rm -f {L}/codex {L}/codex-code-mode-host; rm -rf ~/.codex/packages'),
+    # The ChatGPT app holds the Codex app. OpenAI's signed apt repository
+    app('chatgpt', 'ChatGPT', 'chatgpt',
+        dict(kind='apt', repo='https://persistent.oaistatic.com/codex-app-prod/linux/deb',
+             key='https://persistent.oaistatic.com/codex-app-prod/linux/repository-signing-key.gpg',
+             fpr='3BFA0E4AE8B8CC16A2D9BA684A3B4A566C4660E4', pkg='chatgpt'),
+        'deb', bin='usr/bin/chatgpt'))
+# Google moved Gemini CLI's users to Antigravity CLI (June 2026): Gemini CLI now takes only
+# paid API keys, so it isn't in this list
+row('Antigravity', 'Google', CODING,
+    # Its installer ends with `agy install`, which adds PATH lines to .bashrc and .bash_profile
+    # with no way to say no: it runs with a throwaway home, and agy goes to ~/.local/bin
+    cli('antigravity-cli', 'agy', 'curl -fsSL https://antigravity.google/cli/install.sh'
+        ' | HOME="$PWD" bash -s -- --dir "$HOME/.local/bin"',
+        f'rm -f {L}/agy; rm -rf ~/.cache/antigravity', name='Antigravity CLI'),
+    # Only a .tar.gz for Linux, with no checksum; the download page names the newest
+    app('antigravity', 'Antigravity', 'antigravity',
+        dict(kind='page', url='https://antigravity.google/download/?os=linux',
+             link=r'https://storage\.googleapis\.com/antigravity-public/antigravity-hub/'
+                  r'([0-9][0-9.]*)-[0-9]+/linux-{arch}/Antigravity\.tar\.gz',
+             arch={'x86_64': 'x64', 'aarch64': 'arm'}),
+        'tar', bin='antigravity', icon=('asar', 'resources/app.asar', 'icon.png')),
+    # Antigravity IDE, the editor, split off from the app (2.x). The feed its own updater
+    # reads gives the download and its SHA-256; the version is in the download's path
+    editor=app('antigravity-ide', 'Antigravity IDE', 'antigravity-ide',
+        dict(kind='json', url='https://antigravity-ide-auto-updater-974169037036.us-central1.run.app'
+                              '/api/update/linux-{arch}/stable/latest',
+             version=lambda j: path_version(j['url']) or j['version'], download='url', sha256='sha256hash',
+             arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
+        'tar', bin='antigravity-ide', icon=('resources/app/resources/linux/code.png',)), also='gemini')
+# Cursor is Grok Build since 2026-11-30: the Grok Build CLI took over the Cursor CLI (its
+# agent and cursor-agent commands too), and the Cursor editor is the Grok Build editor
+row('Grok Build', 'SpaceXAI', CODING,
+    cli('grok', 'grok', 'curl -fsSL https://x.ai/cli/unified/install.sh | bash',
+        f'rm -f {L}/agent-host {L}/grok {L}/gork; '
+        f'for n in agent cursor-agent; do case "$(readlink {L}/$n)" in *.grok/bin/*|agent-host) '
+        f'rm -f {L}/$n ;; esac; done; rm -rf ~/.grok/downloads ~/.grok/bin', name='Grok Build CLI'),
+    editor=app('grok-build-desktop', 'Grok Build', 'cursor',
+        dict(kind='json', url='https://cursor.com/api/download?platform=linux-{arch}&releaseTrack=stable',
+             version='version', download='downloadUrl', arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
+        'appimage'), also='cursor xai')
+row('Copilot', 'GitHub', CODING,
+    cli('copilot', 'copilot', 'curl -fsSL https://gh.io/copilot-install | bash',
+        f'rm -f {L}/copilot', name='Copilot CLI'),
+    app('github-copilot', 'GitHub Copilot', 'github-copilot',
+        dict(kind='github', repo='github/app', asset=r'GitHub-Copilot-linux-{arch}\.AppImage',
+             arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
+        'appimage'), also='microsoft')
+row('Amp', 'Amp', CODING,
+    cli('amp', 'amp', 'curl -fsSL https://ampcode.com/install.sh | bash',
+        f'rm -f {L}/amp; rm -rf ~/.amp/bin'),
+    app('amp-desktop', 'Amp Desktop', 'amp-desktop',
+        dict(kind='apt', repo='https://static.ampcode.com/linux',
+             key='https://static.ampcode.com/linux/amp.asc',
+             fpr='26B08A8375D99B8A42DF4A1C4D51480EEEEC728B', pkg='amp-desktop'),
+        'deb', bin='opt/amp/amp-desktop'))
+row('OpenCode', 'Anomaly', CODING,          # OpenCode 2: /install only installs OpenCode 1
+    cli('opencode', 'opencode',
+        f'curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path'
+        f' && mkdir -p {L} && ln -sfn ~/.opencode/bin/opencode {L}/opencode',
+        f'rm -f {L}/opencode; rm -rf ~/.opencode/bin; rmdir ~/.opencode 2>/dev/null || :',
+        paths=('~/.opencode/bin/opencode',)),
+    app('opencode-desktop', 'OpenCode Desktop', 'opencode-desktop',
+        dict(kind='yml', url='https://opencode.ai/update/api/latest/desktop/opencode/latest-linux{arch}.yml',
+             arch={'x86_64': '', 'aarch64': '-arm64'}),
+        'appimage'))
+row('Droid', 'Factory', CODING,
+    cli('droid', 'droid', 'curl -fsSL https://app.factory.ai/cli | sh', f'rm -f {L}/droid'),
+    own_app('factory-desktop', 'Factory',
+            'curl -fsSL https://downloads.factory.ai/factory-desktop/install.sh | sh',
+            'curl -fsSL https://downloads.factory.ai/factory-desktop/install.sh | sh -s -- --uninstall',
+            ('~/.local/share/factory-desktop/current',)))
+row('Goose', 'Agentic AI Foundation', CODING,
     cli('goose', 'goose',
         'curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh'
         ' | CONFIGURE=false bash', f'rm -f {L}/goose'),
@@ -1103,7 +1209,7 @@ row('Goose', 'Agentic AI Foundation', AGENTS,
         dict(kind='github', repo='aaif-goose/goose', asset=r'goose_[0-9.]+_{arch}\.deb',
              arch={'x86_64': 'amd64', 'aarch64': 'arm64'}),
         'deb', bin='usr/bin/goose'))
-row('Qwen Code', 'Alibaba', AGENTS,
+row('Qwen Code', 'Alibaba', CODING,
     cli('qwen-code', 'qwen',
         'curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/'
         'install-qwen-standalone.sh | bash -s -- --no-modify-path',
@@ -1111,44 +1217,65 @@ row('Qwen Code', 'Alibaba', AGENTS,
     app('qwen-code-desktop', 'Qwen Code Desktop', 'qwen-code-desktop',
         dict(kind='yml', url='https://github.com/QwenLM/qwen-code/releases/download/desktop-latest/latest-linux.yml'),
         'appimage', arch=X64))
-row('Kimi Code', 'Moonshot AI', AGENTS,
+row('Kimi Code', 'Moonshot AI', CODING,
     cli('kimi-code', 'kimi',
         'curl -fsSL https://code.kimi.ai/kimi-code/install.sh | KIMI_NO_MODIFY_PATH=1 bash'
         f' && mkdir -p {L} && ln -sfn ~/.kimi-code/bin/kimi {L}/kimi',
         f'rm -f {L}/kimi ~/.kimi-code/bin/kimi ~/.kimi-code/bin/kimi.bak; rmdir ~/.kimi-code/bin 2>/dev/null || :',
         paths=('~/.kimi-code/bin/kimi',)))
-row('T3 Code', 'Ping', AGENTS,              # a desktop app for Claude Code and Codex
+row('T3 Code', 'Ping', CODING,              # a desktop app for Claude Code and Codex
     cli('t3', 't3', 'curl -fsSL https://t3.codes/install.sh | sh', f'rm -f {L}/t3; rm -rf ~/.t3/runtime'),
     app('t3-code', 'T3 Code', 't3-code',
         dict(kind='github', repo='pingdotgg/t3code', asset=r'T3-Code-{arch}\.AppImage',
              arch={'aarch64': 'arm64'}),
         'appimage'))
-row('Kilo', 'Kilo', AGENTS,
+row('Kilo', 'Kilo', CODING,
     cli('kilo', 'kilo',
         f'curl -fsSL https://kilo.ai/cli/install | bash -s -- --no-modify-path'
         f' && mkdir -p {L} && ln -sfn ~/.kilo/bin/kilo {L}/kilo',
         f'rm -f {L}/kilo; rm -rf ~/.kilo/bin; rmdir ~/.kilo 2>/dev/null || :', paths=('~/.kilo/bin/kilo',)))
-row('Devin', 'Cognition', AGENTS,
+row('Devin', 'Cognition', CODING,
     # The installer ends with `devin setup`, a sign-in wizard that would stop an `all` install
     # halfway. Run without a terminal, that step ends at once and the install stands; `devin
     # setup` signs in later. `devin uninstall` without --clean keeps settings
     cli('devin', 'devin',
         f'curl -fsSL https://cli.devin.ai/install.sh | setsid -w bash 2>&1 | grep -v "Login canceled"; [ -x {L}/devin ]',
         f'devin uninstall --force; rm -f {L}/devin'),
-    # Windsurf became Devin Desktop (June 2026). Its signed apt repository keeps Windsurf's name
-    app('devin-desktop', 'Devin Desktop', 'devin-desktop',
+    # Windsurf, the editor, became Devin Desktop (June 2026). Its signed apt repository keeps
+    # Windsurf's name
+    editor=app('devin-desktop', 'Devin Desktop', 'devin-desktop',
         dict(kind='apt', repo='https://windsurf-stable.codeiumdata.com/wVxQEIWkwPUEAGf3/apt',
              key='https://windsurf-stable.codeiumdata.com/wVxQEIWkwPUEAGf3/windsurf.gpg',
              fpr='EE2C46CC44E1578C23135B0E9E608A1B9FD62A3F', pkg='devin-desktop'),
-        'deb', bin='usr/share/devin-desktop/devin-desktop', arch=X64))
-row('Muse Code', 'Meta', AGENTS,
+        'deb', bin='usr/share/devin-desktop/devin-desktop', arch=X64), also='windsurf codeium')
+# Kiro (AWS): kiro-cli from its installer, which checks the SHA-256 and with
+# --no-modify-path leaves shell files alone; the Kiro IDE from the feed its updater reads
+row('Kiro', 'Amazon', CODING,
+    cli('kiro-cli', 'kiro-cli', 'curl -fsSL https://cli.kiro.dev/install | bash -s -- --no-modify-path',
+        f'rm -f {L}/kiro-cli {L}/kiro-cli-chat', name='Kiro CLI'),
+    editor=app('kiro', 'Kiro', 'kiro',
+        dict(kind='json', url='https://prod.download.desktop.kiro.dev/stable/metadata-linux-{arch}-stable.json',
+             version='currentRelease',
+             download=lambda j: next(r['updateTo']['url'] for r in j['releases']    # beside it: its
+                                     if r['version'] == j['currentRelease']                 # certificate and
+                                     and r['updateTo']['url'].endswith('.tar.gz')),         # signature
+             arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
+        'tar', bin='kiro', icon=('resources/app/resources/linux/code.png',)), also='aws')
+# Zed: GitHub's release, with GitHub's checksum. Zed would update itself inside this copy;
+# ZED_UPDATE_EXPLANATION tells it Oni Blue does that, and it shows that line instead
+row('Zed', 'Zed Industries', CODING,
+    editor=app('zed', 'Zed', 'zed',
+        dict(kind='github', repo='zed-industries/zed', asset=r'zed-linux-{arch}\.tar\.gz'),
+        'tar', bin='bin/zed', icon=('share/icons/hicolor/512x512/apps/zed.png',),
+        env={'ZED_UPDATE_EXPLANATION': 'ONI BLUE keeps Zed up to date (AI Tools).'}))
+row('Muse Code', 'Meta', CODING,
     cli('muse', 'muse', 'curl -fsSL https://dev.meta.ai/install.sh | MUSE_NO_MODIFY_PATH=1 bash',
         # its launcher keeps the real program and its version files next to itself
         f'rm -rf {L}/muse {L}/muse-bin-* {L}/.muse-version {L}/.muse-release-info.json {L}/.muse-updater',
-        name='Muse Code'))
-row('Crush', 'Charm', AGENTS,
+        name='Muse Code'), also='facebook')
+row('Crush', 'Charm', CODING,
     cli('crush', 'crush', 'npm install -g @charmland/crush', 'npm uninstall -g @charmland/crush'))
-row('Aider', 'Aider', AGENTS,
+row('Aider', 'Aider', CODING,
     cli('aider', 'aider', 'uv tool install --force --python python3.12 --with pip aider-chat@latest',
         'uv tool uninstall aider-chat'))
 # Ollama has no updater of its own on Linux, so Oni Blue keeps it current (ollama-update)
@@ -1183,9 +1310,9 @@ row('Proton Pass', 'Proton', PASSWORDS,
 
 def parts():
     for r in ROWS:
-        yield r['cli']
-        if r['app']:
-            yield r['app']
+        for p in (r['cli'], r['app'], r['editor']):
+            if p:
+                yield p
 
 
 def find(ids):

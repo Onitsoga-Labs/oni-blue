@@ -229,7 +229,7 @@ time an app needs it. If a notice says your saved passwords are locked, click **
 |---|---|
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
-| Command-line and developer tools | **Homebrew**, for tools that run as you: `brew install <name>`. For AI agents such as Claude Code, Codex, Hermes and OpenClaw, their desktop apps, and Ollama or LM Studio for models on your own PC, open **AI Tools**, type its name and click **Install** (a desktop app has its own Install button). An agent starts from a terminal by its name, such as `claude`; a desktop app shows in the launcher, and you can pin it to the dock. They also install with the command on their own website: Node.js, npm, uv and a C/C++ compiler are already here. Hermes installs with its voice, so dictation and voice chat work, and both run on your PC. To build and test with Fedora packages, open the **Toolbox** app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
+| Command-line and developer tools | **Homebrew**, for tools that run as you: `brew install <name>`. For AI agents such as Claude Code, Codex, Hermes and OpenClaw, their desktop apps and code editors, and Ollama or LM Studio for models on your own PC, open **AI Tools**, type its name and click **Install** (a desktop app or code editor has its own Install button). An agent starts from a terminal by its name, such as `claude`; a desktop app shows in the launcher, and you can pin it to the dock. They also install with the command on their own website: Node.js, npm, uv and a C/C++ compiler are already here. Hermes installs with its voice, so dictation and voice chat work, and both run on your PC. To build and test with Fedora packages, open the **Toolbox** app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
 | System services and drivers (VPNs like Tailscale, anything that runs as root) | **Part of the system**, not Homebrew. Look for a `ujust` command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower. **System Packages** lists what you and your apps added |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
@@ -285,7 +285,6 @@ and ready. If you remove one, it stays removed.
 | App | What it's for | |
 |---|---|---|
 | **Bazaar** | The app store. Search for an app, install it, and it updates by itself | Flathub |
-| **Warehouse** | Every app you have, with its size and data. Remove leftovers, go back to an older version, or add another app source | Flathub |
 | **Flatseal** | See and change what each app may use: your files, camera, microphone, the internet | Flathub |
 | **Gear Lever** | For apps that come as an AppImage. Adds them to the launcher and keeps them updated | Flathub |
 | **Files** | Your files and folders. Drives and USB sticks show up here too | Built in |

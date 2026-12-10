@@ -8,6 +8,7 @@
 #   "Send key" in the window's menu sends Ctrl+Alt+F3 and the like. Closing the window
 #   turns the VM off.
 # VM_GTK=1: QEMU's own window even when virt-viewer is installed.
+# VM_RAM=4G: the VM's memory (default 8G); 4G is UTM's default on a Mac.
 # VM_NOGL=1: plain display without GPU acceleration, so "screendump" works.
 # VM_HEADLESS=1: no window on this PC (drive it through the monitor socket).
 # VM_RES=2560x1600: the screen size the VM reports (default: QEMU's, 1280x800).
@@ -186,7 +187,7 @@ if [[ -n "${VM_TPM:-}" ]]; then
   TPM=(-chardev "socket,id=chrtpm,path=$SOCK_ABS/tpm/swtpm.sock" -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-tis,tpmdev=tpm0)
 fi
 mkdir -p output/vmshare   # shared folder: scripts/vm-check.sh gets screenshots back through it
-VM=("${QEMU[@]}" -smp 6 -m 8G
+VM=("${QEMU[@]}" -smp 6 -m "${VM_RAM:-8G}"
   "${FIRMWARE[@]}"
   -drive "file=$DISK,if=virtio" "${EXTRA[@]}" "${TPM[@]}"
   "${DISPLAY_DEV[@]}" "${DISPLAY_ARGS[@]}"

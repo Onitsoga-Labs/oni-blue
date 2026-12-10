@@ -14,12 +14,16 @@ if cmd == ['list', '--json']:
     on = set(filter(None, os.environ.get('FAKE_INSTALLED', '').split(',')))
     logos = os.path.join(here, '..', '..', '..', 'system_files', 'usr', 'share', 'oni-blue', 'ai-tools-app', 'logos')
     for r in rows:
-        f = os.path.abspath(os.path.join(logos, r['cli']['id'] + '.svg'))
-        r['logo'] = f if os.path.isfile(f) else ''      # the repo's logos, not the image's
-        r['cli']['installed'] = r['cli']['id'] in on
-        if r['app']:
-            r['app']['installed'] = r['app']['id'] in on
-            r['app']['open'] = r['app']['installed']
+        if r['logo']:                                    # the repo's logos, not the image's
+            r['logo'] = os.path.abspath(os.path.join(logos, os.path.basename(r['logo'])))
+        else:
+            f = os.path.abspath(os.path.join(logos, r['id'] + '.svg'))
+            r['logo'] = f if os.path.isfile(f) else ''
+        for k in ('cli', 'app', 'editor'):
+            if r[k]:
+                r[k]['installed'] = r[k]['id'] in on
+                if k != 'cli':
+                    r[k]['open'] = r[k]['installed']
     print(json.dumps(rows))
 elif cmd[:1] in (['install'], ['remove']):
     n = cmd[1]

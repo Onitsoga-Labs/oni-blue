@@ -17,9 +17,6 @@
   "Installed": {
     "Installed": "설치됨"
   },
-  "Agents": {
-    "Agents": "에이전트"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "이 PC에서 AI 모델 실행"
   },
@@ -37,9 +34,6 @@
   },
   "Couldn't read the list of AI tools. Close this window and open it again.": {
     "Couldn't read the list of AI tools. Close this window and open it again.": "AI 도구 목록을 읽을 수 없습니다. 이 창을 닫고 다시 여세요."
-  },
-  "AI agent in the terminal, by %1": {
-    "AI agent in the terminal, by %1": "터미널용 AI 에이전트, 만든 곳: %1"
   },
   "AI models on this PC, by %1": {
     "AI models on this PC, by %1": "이 PC에서 실행하는 AI 모델, %1"
@@ -86,9 +80,6 @@
   "Each one installs into your home folder and updates the way its maker built it.": {
     "Each one installs into your home folder and updates the way its maker built it.": "모두 홈 폴더에 설치되고, 만든 곳에서 정한 방식으로 업데이트됩니다."
   },
-  "A desktop app always comes with its command line. Removing one keeps its settings.": {
-    "A desktop app always comes with its command line. Removing one keeps its settings.": "데스크톱 앱은 항상 해당 명령줄 도구와 함께 설치됩니다. 제거해도 설정은 남습니다."
-  },
   "In a terminal: ujust ai.": {
     "In a terminal: ujust ai.": "터미널에서: ujust ai"
   },
@@ -118,5 +109,41 @@
   },
   "Close": {
     "Close": "닫기"
+  },
+  "Assistants": {
+    "Assistants": "어시스턴트"
+  },
+  "Coding agents": {
+    "Coding agents": "코딩 에이전트"
+  },
+  "AI assistant by %1": {
+    "AI assistant by %1": "AI 어시스턴트, 만든 곳: %1"
+  },
+  "Coding agent by %1": {
+    "Coding agent by %1": "코딩 에이전트, 만든 곳: %1"
+  },
+  "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": {
+    "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": "클라우드의 컴퓨터에서 일하므로 이 PC가 꺼져 있어도 계속 작업합니다. 맡긴 모든 것은 그 컴퓨터로 갑니다."
+  },
+  "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": {
+    "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": "이 PC에서 실행되며 직접 고른 AI 모델을 사용합니다. 온라인 모델이나 이 PC에서 함께 실행되는 모델을 쓸 수 있습니다."
+  },
+  "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": {
+    "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": "사용하는 동안에만 실행됩니다. Telegram 같은 채팅 앱에서 메시지를 보내려면 터미널에서 %1을(를) 실행하세요. 그 뒤로는 로그인할 때 시작됩니다."
+  },
+  "Works in a terminal.": {
+    "Works in a terminal.": "터미널에서 실행됩니다."
+  },
+  "Works in its own window.": {
+    "Works in its own window.": "자체 창에서 실행됩니다."
+  },
+  "Code editor": {
+    "Code editor": "코드 편집기"
+  },
+  "A code editor with the AI built in.": {
+    "A code editor with the AI built in.": "AI가 내장된 코드 편집기입니다."
+  },
+  "Removing one keeps its settings.": {
+    "Removing one keeps its settings.": "제거해도 설정은 남습니다."
   }
 }

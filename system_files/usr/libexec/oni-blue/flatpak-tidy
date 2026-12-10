@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Flatpak run as root counts only the system's apps (and root's own) as users of the
+# system's runtimes, not the apps an account installed "just for me", which run on them
+# too (flatpak_dir_list_unused_refs in Flatpak's flatpak-dir.c, checked 2026-12-10). So:
+#
+#   flatpak-tidy keep CMD…   runs CMD with the runtimes those apps use pinned. Every Flatpak
+#                            transaction removes an end-of-life runtime it leaves unused, so
+#                            without this a root update or removal could take one from under
+#                            them. The daily update and flatpak-install use it.
+#   flatpak-tidy             removes platforms no app uses any more (at boot, from
+#                            flatpak-install): one an app left behind when it moved on, which
+#                            prints an end-of-life notice at every update once it ends (GNOME
+#                            49 after Warehouse went, owner 2026-12-09). Only platforms
+#                            (org.gnome.Platform…) go, with their translations; one with its SDK
+#                            beside it (someone builds apps) or a pinned one stays.
+set -uo pipefail
+
+# Runtimes the accounts' own apps use; exits when an account's apps can't be read
+theirs() {
+  local apps mine
+  for apps in /home/*/.local/share/flatpak/app; do
+    [ -d "$apps" ] || continue
+    mine=$(cat "$apps"/*/*/*/active/metadata 2>/dev/null | sed -n 's/^runtime=//p')
+    if [ -z "$mine" ] && compgen -G "$apps/*" >/dev/null; then return 1; fi
+    [ -n "$mine" ] && echo "$mine"
+  done
+  return 0
+}
+
+if [ "${1-}" = keep ]; then
+  shift
+  installed=$(flatpak list --system --runtime --columns=ref)
+  pinned=$(flatpak pin --system 2>/dev/null)
+  held=()
+  for rt in $(theirs | sort -u); do
+    grep -qxF "$rt" <<<"$installed" || continue    # in the account's own installation
+    grep -qF "runtime/$rt" <<<"$pinned" && continue
+    flatpak pin --system "runtime/$rt" >/dev/null && held+=("runtime/$rt")
+  done
+  unpin() { for rt in "${held[@]}"; do flatpak pin --system --remove "$rt" >/dev/null || true; done; }
+  trap 'unpin; exit 143' TERM INT                # a shutdown mid-update leaves no pin behind
+  "$@" & wait $!; rc=$?
+  unpin
+  exit "$rc"
+fi
+
+used=$(flatpak list --system --app --columns=runtime) || exit 0
+mine=$(theirs) || exit 0
+used+=$'\n'"$mine"
+installed=$(flatpak list --system --runtime --columns=ref) || exit 0
+pinned=$(flatpak pin --system 2>/dev/null)
+
+for rt in $installed; do                         # org.gnome.Platform/x86_64/49
+  case "${rt%%/*}" in *.Platform) ;; *) continue ;; esac
+  grep -qxF "$rt" <<<"$used" && continue
+  grep -qxF "${rt%%.Platform/*}.Sdk/${rt#*/}" <<<"$installed" && continue
+  grep -qF "runtime/$rt" <<<"$pinned" && continue
+  echo "Removing $rt: no app uses it any more"
+  flatpak uninstall --system --noninteractive "runtime/$rt" || true
+done

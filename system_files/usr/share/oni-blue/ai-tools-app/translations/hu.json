@@ -17,9 +17,6 @@
   "Installed": {
     "Installed": "Telepítve"
   },
-  "Agents": {
-    "Agents": "Ügynökök"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "MI-modellek futtatása ezen a gépen"
   },
@@ -37,9 +34,6 @@
   },
   "Couldn't read the list of AI tools. Close this window and open it again.": {
     "Couldn't read the list of AI tools. Close this window and open it again.": "Nem sikerült beolvasni az MI-eszközök listáját. Zárd be ezt az ablakot, és nyisd meg újra."
-  },
-  "AI agent in the terminal, by %1": {
-    "AI agent in the terminal, by %1": "MI-ügynök a terminálban, készítette: %1"
   },
   "AI models on this PC, by %1": {
     "AI models on this PC, by %1": "MI-modellek ezen a gépen, készítő: %1"
@@ -86,9 +80,6 @@
   "Each one installs into your home folder and updates the way its maker built it.": {
     "Each one installs into your home folder and updates the way its maker built it.": "Mindegyik a saját mappádba települ, és úgy frissül, ahogy a készítője megoldotta."
   },
-  "A desktop app always comes with its command line. Removing one keeps its settings.": {
-    "A desktop app always comes with its command line. Removing one keeps its settings.": "Az asztali alkalmazás mindig a parancssorával együtt érkezik. Eltávolításkor a beállítások megmaradnak."
-  },
   "In a terminal: ujust ai.": {
     "In a terminal: ujust ai.": "Terminálban: ujust ai."
   },
@@ -118,5 +109,41 @@
   },
   "Close": {
     "Close": "Lezárás"
+  },
+  "Assistants": {
+    "Assistants": "Asszisztensek"
+  },
+  "Coding agents": {
+    "Coding agents": "Programozó ügynökök"
+  },
+  "AI assistant by %1": {
+    "AI assistant by %1": "MI-asszisztens, készítette: %1"
+  },
+  "Coding agent by %1": {
+    "Coding agent by %1": "Programozó ügynök, készítette: %1"
+  },
+  "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": {
+    "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": "Egy felhőbeli számítógépen dolgozik, és akkor is folytatja, amikor ez a gép ki van kapcsolva. Amit odaadsz neki, az arra a gépre kerül."
+  },
+  "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": {
+    "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": "Ezen a gépen fut, és a választott MI-modellt használja: egy online modellt, vagy egyet, amely szintén itt fut."
+  },
+  "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": {
+    "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": "Csak addig fut, amíg használod. Ha csevegőalkalmazásokból, például a Telegramból szeretnél üzenni neki, futtasd a(z) %1 parancsot egy terminálban. Ezután bejelentkezéskor elindul."
+  },
+  "Works in a terminal.": {
+    "Works in a terminal.": "Terminálban működik."
+  },
+  "Works in its own window.": {
+    "Works in its own window.": "Saját ablakban működik."
+  },
+  "Code editor": {
+    "Code editor": "Kódszerkesztő"
+  },
+  "A code editor with the AI built in.": {
+    "A code editor with the AI built in.": "Kódszerkesztő beépített MI-vel."
+  },
+  "Removing one keeps its settings.": {
+    "Removing one keeps its settings.": "Az eltávolítás megtartja a beállításokat."
   }
 }

@@ -17,9 +17,6 @@
   "Installed": {
     "Installed": "インストール済み"
   },
-  "Agents": {
-    "Agents": "エージェント"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "この PC で AI モデルを動かす"
   },
@@ -37,9 +34,6 @@
   },
   "Couldn't read the list of AI tools. Close this window and open it again.": {
     "Couldn't read the list of AI tools. Close this window and open it again.": "AI ツールの一覧を読み込めませんでした。このウィンドウを閉じて、もう一度開いてください。"
-  },
-  "AI agent in the terminal, by %1": {
-    "AI agent in the terminal, by %1": "ターミナルで動く AI エージェント（%1）"
   },
   "AI models on this PC, by %1": {
     "AI models on this PC, by %1": "この PC で動く AI モデル、%1"
@@ -86,9 +80,6 @@
   "Each one installs into your home folder and updates the way its maker built it.": {
     "Each one installs into your home folder and updates the way its maker built it.": "どれもホームフォルダーにインストールされ、作った会社の仕組みで更新されます。"
   },
-  "A desktop app always comes with its command line. Removing one keeps its settings.": {
-    "A desktop app always comes with its command line. Removing one keeps its settings.": "デスクトップアプリには必ずそのコマンドラインが付いてきます。削除しても設定は残ります。"
-  },
   "In a terminal: ujust ai.": {
     "In a terminal: ujust ai.": "ターミナルでは: ujust ai"
   },
@@ -118,5 +109,41 @@
   },
   "Close": {
     "Close": "閉じる"
+  },
+  "Assistants": {
+    "Assistants": "アシスタント"
+  },
+  "Coding agents": {
+    "Coding agents": "コーディングエージェント"
+  },
+  "AI assistant by %1": {
+    "AI assistant by %1": "AI アシスタント（%1）"
+  },
+  "Coding agent by %1": {
+    "Coding agent by %1": "コーディングエージェント（%1）"
+  },
+  "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": {
+    "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": "クラウド上のコンピューターで動くので、この PC の電源が切れていても作業を続けます。渡したものはすべてそのコンピューターに送られます。"
+  },
+  "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": {
+    "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": "この PC で動き、選んだ AI モデルを使います。オンラインのモデルでも、この PC で動くモデルでもかまいません。"
+  },
+  "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": {
+    "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": "使っている間だけ動きます。Telegram などのチャットアプリからメッセージを送るには、ターミナルで %1 を実行します。以後はサインイン時に起動します。"
+  },
+  "Works in a terminal.": {
+    "Works in a terminal.": "ターミナルで使います。"
+  },
+  "Works in its own window.": {
+    "Works in its own window.": "専用のウィンドウで使います。"
+  },
+  "Code editor": {
+    "Code editor": "コードエディター"
+  },
+  "A code editor with the AI built in.": {
+    "A code editor with the AI built in.": "AI を組み込んだコードエディターです。"
+  },
+  "Removing one keeps its settings.": {
+    "Removing one keeps its settings.": "削除しても設定は残ります。"
   }
 }

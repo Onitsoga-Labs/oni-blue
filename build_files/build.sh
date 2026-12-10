@@ -297,8 +297,9 @@ systemctl enable oni-flatpak-install.service  # desktop apps from Flathub (first
 systemctl enable oni-vendor-browsers.timer  # shortcut: kept only for installs made before 2026-12-02, delete when none are left (daily update of Chrome, Edge, Vivaldi from their makers)
 systemctl --global enable oni-vendor-browsers-notice.timer  # same shortcut: a notification when one of them stops getting updates
 systemctl --global enable oni-apps-status.service oni-apps-status.path  # a notice while they download
-chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/apps-status /usr/libexec/oni-blue/pdf-viewer /usr/libexec/oni-blue/flatpak-unused
+chmod 0755 /usr/libexec/oni-blue/flatpak-install /usr/libexec/oni-blue/flatpak-tidy /usr/libexec/oni-blue/apps-status /usr/libexec/oni-blue/pdf-viewer /usr/libexec/oni-blue/flatpak-unused
 sh -n /usr/libexec/oni-blue/flatpak-unused; ( ! grep -rn -e '--system.*--unused' -e '--unused.*--system' /usr/share/oni-blue/just )   # flatpak-unused keeps other accounts' runtimes
+bash -n /usr/libexec/oni-blue/flatpak-tidy; ( ! grep -h -e "--unused" /usr/libexec/oni-blue/flatpak-tidy /usr/libexec/oni-blue/flatpak-install | grep -v "^ *#" >/dev/null )   # root never runs --unused (other accounts' apps)
 systemctl --global enable dms.service       # DMS shell for every user (Hyprland session only, see its drop-in)
 systemctl --global enable oo7-daemon.service  # the password store; takes the login password from pam_oo7 (its drop-in skips the greeter)
 # Saved passwords (docs/MAINTAINING.md -> Saved passwords): passwd re-keys the keyring too
@@ -702,6 +703,7 @@ grep -q 'ANY_COLOR, ANY_BRIGHT = 65, (0.22, 0.58)' /usr/libexec/oni-blue/wallpap
 test -L /etc/systemd/system/timers.target.wants/oni-flatpak-update.timer
 ( ! grep -qx com.valvesoftware.Steam /usr/share/oni-blue/flatpaks.list )   # Steam is offered, not forced
 ( ! grep -qx org.mozilla.firefox /usr/share/oni-blue/flatpaks.list )   # No Firefox: GNOME Web is the browser; Firefox is one click in Bazaar
+( ! grep -qx io.github.flattool.Warehouse /usr/share/oni-blue/flatpaks.list )   # retired: unmaintained, on an end-of-life runtime (flatpak-install takes it off)
 # Vendors' own Flatpak sources are in Bazaar from the start (seeded once by Flatpak; a removed one stays removed), never installed
 grep -qx 'Url=oci+https://getartcraft.com' /usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo
 for r in /usr/share/flatpak/remotes.d/*.flatpakrepo; do grep -q '^GPGKey=' "$r"; done
@@ -881,7 +883,13 @@ test -x /usr/libexec/oni-blue/ai-tools-app
 bash -n /usr/libexec/oni-blue/ai-tools-app
 test -s /usr/share/oni-blue/ai-tools-app/shell.qml
 command -v qs jq stdbuf gio >/dev/null
-HOME=/tmp/aitools /usr/libexec/oni-blue/ai-tools list --json | jq -e 'length > 15 and all(.[]; .cli.id and .cli.cmd and (.group == "agents" or .group == "local")) and ([.[] | select(.logo != "")] | length > 15)' >/dev/null    # with their logos
+# Each tool: a group the window knows, and at least one form (command line, desktop app,
+# code editor); the three groups all there, with their logos
+HOME=/tmp/aitools /usr/libexec/oni-blue/ai-tools list --json | jq -e 'length > 20
+  and all(.[]; (.group | IN("assistants", "coding", "local")) and (.cli or .app or .editor)
+    and (.cli == null or (.cli.id and .cli.cmd)) and ([.app, .editor][] | . == null or .id))
+  and ([.[].group] | unique == ["assistants", "coding", "local"])
+  and ([.[] | select(.logo != "")] | length > 20)' >/dev/null
 rm -rf /tmp/aitools
 grep -qx 'Exec=/usr/libexec/oni-blue/ai-tools-app' /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop

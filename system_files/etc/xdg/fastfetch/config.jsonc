@@ -17,7 +17,10 @@
   "display": {
     "separator": "  ",
     "color": { "keys": "38;2;79;141;245", "title": "38;2;243;236;224" },
-    "key": { "width": 9 }
+    // The value starts at this column after the logo, drawn over the separator: the
+    // longest key (8 letters: Packages, Terminal, Shell UI) + 2 spaces + 1. At 9 those
+    // keys touched their values (owner, 2026-12-09)
+    "key": { "width": 11 }
   },
   "modules": [
     "break",

@@ -20,6 +20,22 @@ apps() {   # "remote app" per line
   done < "$LIST"
 }
 
+# Apps Oni Blue stopped offering come off the PCs it put them on, once: install one again
+# yourself and it stays. Warehouse (owner, 2026-12-09): no release since January 2026 and
+# still on the GNOME 49 runtime, which stopped getting fixes on 2026-10-18, so every update
+# printed its end-of-life notice. Bazaar and Flatseal do the same jobs.
+RETIRED=(io.github.flattool.Warehouse)
+for app in "${RETIRED[@]}"; do
+  grep -qxF "retired:$app" "$STATE" && continue
+  echo "retired:$app" >> "$STATE"
+  grep -qxF "$app" "$STATE" || continue           # never one of ours on this PC
+  flatpak info --system "$app" >/dev/null 2>&1 || continue
+  # keep: Flatpak drops the end-of-life runtime it leaves unused, even when an account's
+  # own apps still run on it
+  /usr/libexec/oni-blue/flatpak-tidy keep flatpak uninstall --system --noninteractive "$app" || true
+done
+# Then platforms no app uses any more (a retired app's, or left behind by an app's update)
+/usr/libexec/oni-blue/flatpak-tidy
 todo=()
 while read -r remote app; do
   grep -qxF "$app" "$STATE" && continue          # offered before: respect removals

@@ -17,9 +17,6 @@
   "Installed": {
     "Installed": "已安装"
   },
-  "Agents": {
-    "Agents": "智能体"
-  },
   "Run AI models on this PC": {
     "Run AI models on this PC": "在这台电脑上运行 AI 模型"
   },
@@ -37,9 +34,6 @@
   },
   "Couldn't read the list of AI tools. Close this window and open it again.": {
     "Couldn't read the list of AI tools. Close this window and open it again.": "无法读取 AI 工具列表。请关闭此窗口后重新打开。"
-  },
-  "AI agent in the terminal, by %1": {
-    "AI agent in the terminal, by %1": "终端里的 AI 智能体，来自 %1"
   },
   "AI models on this PC, by %1": {
     "AI models on this PC, by %1": "在这台电脑上运行 AI 模型，%1 出品"
@@ -86,9 +80,6 @@
   "Each one installs into your home folder and updates the way its maker built it.": {
     "Each one installs into your home folder and updates the way its maker built it.": "每一项都安装到你的主文件夹，并按开发者的方式更新。"
   },
-  "A desktop app always comes with its command line. Removing one keeps its settings.": {
-    "A desktop app always comes with its command line. Removing one keeps its settings.": "桌面应用总是连同它的命令行工具一起安装。移除后设置会保留。"
-  },
   "In a terminal: ujust ai.": {
     "In a terminal: ujust ai.": "在终端中：ujust ai"
   },
@@ -118,5 +109,41 @@
   },
   "Close": {
     "Close": "关闭"
+  },
+  "Assistants": {
+    "Assistants": "助手"
+  },
+  "Coding agents": {
+    "Coding agents": "编程智能体"
+  },
+  "AI assistant by %1": {
+    "AI assistant by %1": "AI 助手，来自 %1"
+  },
+  "Coding agent by %1": {
+    "Coding agent by %1": "编程智能体，来自 %1"
+  },
+  "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": {
+    "It works on a computer in the cloud and keeps going while this PC is off. Anything you give it goes to that computer.": "它在云端的一台电脑上工作，这台电脑关机时也会继续。你交给它的一切都会发送到那台电脑。"
+  },
+  "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": {
+    "It runs on this PC and uses the AI model you pick: an online one, or one that runs here too.": "它在这台电脑上运行，使用你选择的 AI 模型：在线模型，或同样在这台电脑上运行的模型。"
+  },
+  "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": {
+    "It runs only while you use it. To message it from chat apps such as Telegram, run %1 in a terminal. It then starts when you sign in.": "它只在你使用时运行。要从 Telegram 等聊天应用给它发消息，请在终端中运行 %1。之后它会在你登录时启动。"
+  },
+  "Works in a terminal.": {
+    "Works in a terminal.": "在终端中使用。"
+  },
+  "Works in its own window.": {
+    "Works in its own window.": "在独立窗口中使用。"
+  },
+  "Code editor": {
+    "Code editor": "代码编辑器"
+  },
+  "A code editor with the AI built in.": {
+    "A code editor with the AI built in.": "内置 AI 的代码编辑器。"
+  },
+  "Removing one keeps its settings.": {
+    "Removing one keeps its settings.": "移除后会保留其设置。"
   }
 }

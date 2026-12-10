@@ -33,6 +33,12 @@ shot 7-no-match       ONI_AI_SEARCH=zzz
 shot 8-local          ONI_AI_PICK=ollama
 shot 9-german         LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8 ONI_AI_PICK=claude-code FAKE_INSTALLED=claude-code
 shot 10-arabic        LANG=ar_EG.UTF-8 LC_ALL=ar_EG.UTF-8 ONI_AI_PICK=claude-code FAKE_INSTALLED=claude-code
+shot 11-assistant     ONI_AI_PICK=grok-bot
+shot 12-three-forms   ONI_AI_PICK=antigravity-cli FAKE_INSTALLED=antigravity-cli,antigravity-ide
+shot 13-search-ide    ONI_AI_SEARCH=ide FAKE_INSTALLED=antigravity-ide
+shot 14-old-name      ONI_AI_SEARCH=windsurf
+shot 15-runs-here     ONI_AI_PICK=zeroclaw FAKE_INSTALLED=zeroclaw
+shot 16-editor-only   ONI_AI_PICK=zed
 echo "Pictures: $out"
 echo "passed $pass, failed $fail"
 [ "$fail" -eq 0 ]

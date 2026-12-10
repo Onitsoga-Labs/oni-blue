@@ -21,7 +21,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..',
 LOBE = 'https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/'
 SIMPLE = 'https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/'
 LOBE_L = 'lobe-icons (MIT)'
-# Tool id (the command line's id in ai-tools) -> where its mark comes from, and its license.
+# Tool id (the row's id in ai-tools: its command line's, else its app's or editor's) -> where its mark comes from, and its license.
 # The license covers the file; the mark itself stays its maker's trademark, used here only
 # to show which tool is which.
 LOGOS = {
@@ -36,6 +36,13 @@ LOGOS = {
     'droid': ('https://factory.ai/favicon.svg', "Factory's site icon (no license stated)"),
     'hermes': (LOBE + 'hermesagent.svg', LOBE_L),
     'openclaw': (LOBE + 'openclaw-color.svg', LOBE_L),
+    'grok-bot': (LOBE + 'grokbot.svg', LOBE_L),
+    'zeroclaw': ('https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/master/apps/tauri/icons/icon.svg',
+                 'its own repository (Apache-2.0)'),
+    'nanobot': ('https://raw.githubusercontent.com/HKUDS/nanobot/main/images/nanobot_mark.svg',
+                'its own repository (MIT)'),
+    'moltis': ('https://raw.githubusercontent.com/moltis-org/moltis/main/crates/web/src/assets/icons/icon-base.svg',
+               'its own repository (MIT)'),
     'goose': ('https://raw.githubusercontent.com/aaif-goose/goose/main/ui/desktop/src/images/icon.svg',
               'its own repository (Apache-2.0)'),
     'qwen-code': ('https://raw.githubusercontent.com/QwenLM/qwen-code/main/packages/desktop/bootstrap/qwen-code-logo.svg',
@@ -45,6 +52,8 @@ LOGOS = {
            'its own repository (MIT)'),
     'kilo': (LOBE + 'kilocode.svg', LOBE_L),
     'devin': (LOBE + 'devin-color.svg', LOBE_L),
+    'kiro-cli': (LOBE + 'kiro-color.svg', LOBE_L),
+    'zed': (SIMPLE + 'zedindustries.svg', 'simple-icons (CC0)'),
     'muse': (LOBE + 'meta-color.svg', LOBE_L),
     'crush': ('https://raw.githubusercontent.com/charmbracelet/crush/main/internal/oauth/callback/heartbit.svg',
               'its own repository (FSL-1.1-MIT; marks only to name Charm)'),
