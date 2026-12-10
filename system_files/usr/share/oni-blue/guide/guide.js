@@ -1014,7 +1014,7 @@
     }
   };
   var LINUX = [
-    [N('No `sudo dnf install` on the system'), N('The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.')],
+    [N('`sudo dnf install` works, and the package stays'), N('The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.')],
     [N('Updates are whole images'), N('They\'re built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you\'re running.')],
     [N('It reports itself as ONI BLUE, built on Fedora'), N('`/etc/os-release` says `ID=oni-blue` and `ID_LIKE="fedora"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say "unsupported", so use its Fedora instructions or a toolbox.')],
     [N('Hyprland uses its Lua config'), N('`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.')],
@@ -1029,7 +1029,7 @@
     [/^help$/, [N('# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,'), N('# brew install htop, toolbox create, toolbox enter, ujust check-health,'), N('# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear')]],
     [/^rpm-ostree status/, [N('# Shows the system version you\'re running, the previous one kept'), N('# in the boot menu, and an update waiting for your next restart.')]],
     [/^(sudo )?rpm-ostree (install|update)/, [N('# rpm-ostree install layers an RPM onto the image. It works, but it'), N('# slows updates, so it\'s the last resort. Updates come on their own.')]],
-    [/^(sudo )?(dnf|yum)\b/, [N('# Not on the base system: it\'s a read-only image.'), N('# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,'), N('# where dnf works as usual.')]],
+    [/^(sudo )?(dnf|yum)\b/, [N('# dnf adds the package at once, and it stays after a restart.'), N('# System Packages lists it. Desktop apps are better from Bazaar,'), N('# and CLI tools from brew or a toolbox.')]],
     [/^sudo brew\b/, [N('# Homebrew runs as you, so leave out sudo.'), N('# Things that need root come from the system: ujust or rpm-ostree.')]],
     [/^brew\b/, [N('# Homebrew: the place for command-line tools. No restart needed.')]],
     [/^(node|npm|npx|uvx?|pip3?)\b/, [N('# Node.js, npm, uv, pip and a C/C++ compiler are built in.'), N('# npm install -g and uv tool install put commands in ~/.local/bin.')]],
@@ -1664,8 +1664,8 @@
     var A = [
       { k: 'desktop', icon: 'store', q: N('Desktop apps'), sub: N('Browsers, chat, office, games, creative apps'), a: 'Bazaar', t: N('The app store. Apps come from Flathub and update daily on their own.') },
       { k: 'appimage', icon: 'box', q: N('An AppImage'), sub: N('An app that\'s only offered as an AppImage'), a: 'Gear Lever', t: N('It installs and updates AppImages.') },
-      { k: 'cli', icon: 'term', q: N('Command-line and developer tools'), sub: N('brew, containers'), a: N('Homebrew or a toolbox'), t: N('Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.') },
-      { k: 'root', icon: 'sys', q: N('System services and drivers'), sub: N('VPNs like Tailscale, drivers, anything that runs as root'), a: N('Part of the system'), t: N('Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn\'t one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.') }
+      { k: 'cli', icon: 'term', q: N('Command-line and developer tools'), sub: N('brew, containers'), a: N('Homebrew or a toolbox'), t: N('Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.') },
+      { k: 'root', icon: 'sys', q: N('System services and drivers'), sub: N('VPNs like Tailscale, drivers, anything that runs as root'), a: N('Part of the system'), t: N('Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn\'t one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.') }
     ];
     var box = $('#want'), ans = $('#wantans');
     function pick(x) {

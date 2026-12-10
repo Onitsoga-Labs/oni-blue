@@ -1,0 +1,13 @@
+#!/bin/bash
+# Waits while rpm-ostree runs another change (dnf's keep step after an install, an update,
+# another ujust command), so a ujust command doesn't fail with "Transaction in progress".
+# Gives up after 20 minutes. Used by the recipes in /usr/share/oni-blue/just/oni-blue.just.
+busy() { rpm-ostree status --json 2>/dev/null | jq -e '.transaction != null' >/dev/null 2>&1; }
+busy || exit 0
+echo "Waiting for another software change to finish…"
+for _ in $(seq 400); do
+    sleep 3
+    busy || exit 0
+done
+echo "Another software change is still running. Try again in a few minutes." >&2
+exit 1

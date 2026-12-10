@@ -126,3 +126,6 @@ grep -qx 'ConditionPathExists=/proc/driver/nvidia/version' /usr/lib/systemd/syst
 # Checks for nvidia/system_files
 VARIANT="$VARIANT" bash /ctx/checks.sh
 echo "NVIDIA: $(rpm -q --qf '%{VERSION}' nvidia-driver) on $KVER, $IMG"
+# The image's own packages now include NVIDIA's: dnf may not remove them (dnf-door)
+/usr/libexec/oni-blue/base-packages
+grep -qx nvidia-driver /etc/dnf/protected.d/oni-blue.conf

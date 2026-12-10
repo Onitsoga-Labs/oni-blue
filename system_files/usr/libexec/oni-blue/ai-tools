@@ -17,7 +17,10 @@ maker's signature or checksum where there is one, are unpacked into your home fo
   ai-tools update [NAME...]    update the installed desktop apps (the daily timer runs this)
   ai-tools open NAME           start an installed desktop app
   ai-tools run NAME            open an installed agent in the terminal
-  ai-tools setup NAME          the extra setup an install does, again (Hermes: its voice)
+  ai-tools setup NAME          the extra setup an install does, again (Hermes: its voice);
+                               the daily timer also does it where it's missing (not on a
+                               metered connection, once a week at most). Its output goes to
+                               ~/.local/state/oni-blue/ai-tools/NAME-setup.log
 """
 import base64
 import fcntl
@@ -30,6 +33,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 import urllib.parse
 
@@ -78,12 +82,15 @@ def row(name, by, group, cli, app=None):
     ROWS.append(r)
 
 
-def cli(id, cmd, install, remove, paths=(), done=None, says=(), name=None, arch=BOTH, then=None):
+def cli(id, cmd, install, remove, paths=(), done=None, says=(), name=None, arch=BOTH, then=None,
+        missing=None):
     # says: 'install' and/or 'remove' when that command prints its own "is installed/removed"
     # then: (what it sets up, script, what it says when it worked), run after the install;
     # if it fails the install still counts. `ai-tools setup NAME` runs it again.
+    # missing: a script that exits 0 when that setup isn't there (installed another way, or
+    # before the setup existed): the daily timer runs it then
     return dict(id=id, cmd=cmd, install=install, remove=remove, paths=paths, done=done,
-                says=says, arch=arch, then=then, **({'name': name} if name else {}))
+                says=says, arch=arch, then=then, missing=missing, **({'name': name} if name else {}))
 
 
 def app(id, name, cmd, src, fmt, bin=None, root=None, icon=None, arch=BOTH):
@@ -131,12 +138,18 @@ def install_cli(c):
     return False
 
 
-def setup_cli(c):
-    """The extra setup after an install (c['then']). Its failure never fails the install."""
+SETUP_LOGS = os.path.join(os.environ.get('XDG_STATE_HOME') or os.path.join(HOME, '.local', 'state'),
+                          'oni-blue', 'ai-tools')
+
+
+def setup_cli(c, quiet=False):
+    """The extra setup after an install (c['then']). Its failure never fails the install.
+    Its output goes to SETUP_LOGS/NAME-setup.log, for when it didn't work."""
     if not c['then']:
         return True
     what, script, worked = c['then']
-    print(f"\n{B}{tr(what)}{O}")
+    if not quiet:
+        print(f"\n{B}{tr(what)}{O}")
     try:
         from oni_i18n import locale
         lang = locale()
@@ -144,14 +157,52 @@ def setup_cli(c):
         lang = os.environ.get('LANG', '')
     e = env()
     e['ONI_LANG'] = re.split(r'[_.@]', lang)[0]
-    with tempfile.TemporaryDirectory(prefix='ai-tools.') as w:
-        ok = subprocess.run(['bash', '-c', script], env=e, cwd=w,
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
-    if ok:
+    os.makedirs(SETUP_LOGS, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='ai-tools.') as w, \
+            open(os.path.join(SETUP_LOGS, f"{c['id']}-setup.log"), 'w') as log:
+        log.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {c['name']}: {what}\n")
+        log.flush()
+        ok = subprocess.run(['bash', '-xc', script], env=e, cwd=w, stdin=subprocess.DEVNULL,
+                            stdout=log, stderr=subprocess.STDOUT).returncode == 0
+        log.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {'done' if ok else 'failed'}\n")
+    if quiet:
+        if not ok:
+            print(f"{c['name']}: {what} failed, see {SETUP_LOGS}/{c['id']}-setup.log", file=sys.stderr)
+    elif ok:
         print(f"{G}{tr(worked)}{O}")
     else:
         print(tr("That didn't work. %1 works without it. To try again: ujust ai setup %2",
                  c['name'], c['id']))
+    return ok
+
+
+def metered():
+    """NetworkManager says the connection is metered (or guesses so: a phone's hotspot)."""
+    r = subprocess.run(['busctl', 'get-property', 'org.freedesktop.NetworkManager',
+                        '/org/freedesktop/NetworkManager', 'org.freedesktop.NetworkManager', 'Metered'],
+                       capture_output=True, text=True)
+    return r.stdout.split()[-1:] in (['1'], ['3'])
+
+
+def finish_setups():
+    """The daily timer: the extra setup of a command line installed without it (by its own
+    installer in a terminal, or before AI Tools had the setup). Once a week at most, and
+    never on a metered connection: Hermes's voice is a big download."""
+    ok = True
+    for c in [p for p in parts() if 'src' not in p and p.get('missing') and where(p)]:
+        tried = os.path.join(SETUP_LOGS, f"{c['id']}-setup.log")
+        try:
+            if time.time() - os.path.getmtime(tried) < 7 * 86400:
+                continue
+        except OSError:
+            pass
+        with tempfile.TemporaryDirectory(prefix='ai-tools.') as w:
+            if subprocess.run(['bash', '-c', c['missing']], env=env(), cwd=w, stdin=subprocess.DEVNULL,
+                              capture_output=True).returncode != 0:
+                continue
+        if metered():
+            continue
+        ok = setup_cli(c, quiet=True) and ok
     return ok
 
 
@@ -1006,6 +1057,19 @@ if unset_in tts.provider; then
   if unset_in tts.piper.voice; then "$h" config set tts.piper.voice "$v"; fi
 fi
 '''
+# Hermes without its voice packages, and speech to text left to Hermes or set to local (so
+# it would say "no STT provider available"): the daily timer runs HERMES_VOICE. Someone who
+# picked a cloud service for it doesn't get the download.
+HERMES_VOICE_MISSING = r'''
+h="$HOME/.local/bin/hermes"
+"$h" pm status 2>/dev/null | python3 -I -c 'import json, sys
+sys.exit(1 if "voice" in (json.load(sys.stdin).get("feature_list") or []) else 0)' || exit 1
+cfg=$("$h" config path 2>/dev/null) && [ -f "$cfg" ] || exit 1
+python3 -I -c 'import sys, yaml
+d = yaml.safe_load(open(sys.argv[1], encoding="utf-8")) or {}
+stt = d.get("stt") if isinstance(d.get("stt"), dict) else {}
+sys.exit(0 if stt.get("provider") in (None, "", "local") else 1)' "$cfg"
+'''
 row('Hermes', 'Nous Research', AGENTS,
     cli('hermes', 'hermes',
         'curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --no-gateway-service',
@@ -1013,7 +1077,8 @@ row('Hermes', 'Nous Research', AGENTS,
         ' rm -rf ~/.hermes/hermes-agent', name='Hermes Agent',
         then=("Setting up Hermes's voice: speech to text and spoken replies, both on this PC…",
               HERMES_VOICE,
-              'Hermes can listen and talk. The first time, it downloads its speech models (about 200 MB).')),
+              'Hermes can listen and talk. The first time, it downloads its speech models (about 200 MB).'),
+        missing=HERMES_VOICE_MISSING),
     # No download for Linux yet: Hermes builds its app on the PC (make and g++ are in the
     # image), and `hermes update` rebuilds it
     own_app('hermes-desktop', 'Hermes Desktop', 'hermes desktop --build-only',
@@ -1161,7 +1226,10 @@ def main(argv):
     elif cmd == 'remove' and rest:
         return 0 if all([remove_app(p) if 'src' in p else remove_cli(p) for p in find(rest)]) else 1
     elif cmd == 'update':
-        return 0 if update_apps(rest) else 1
+        ok = update_apps(rest)
+        if not rest:
+            ok = finish_setups() and ok
+        return 0 if ok else 1
     elif cmd == 'setup' and len(rest) == 1:
         c = find(rest)[0]
         if 'src' in c or not c['then']:

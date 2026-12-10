@@ -1,0 +1,8 @@
+# The nightly update failed (rpm-ostreed-automatic.service's OnFailure=): when software
+# added with dnf caused it, note which, so you hear about it (oni-packages notify).
+[Unit]
+Description=See whether added software held back the update
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/oni-packages update-check failed

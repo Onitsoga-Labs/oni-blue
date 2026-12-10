@@ -229,8 +229,8 @@ time an app needs it. If a notice says your saved passwords are locked, click **
 |---|---|
 | Desktop apps (browsers, chat, office, games, creative apps) | **Bazaar**, the app store. Apps come from Flathub and update daily on their own |
 | An app that's only offered as an AppImage | **Gear Lever**. It installs and updates AppImages |
-| Command-line and developer tools | **Homebrew**, for tools that run as you: `brew install <name>`. For AI agents such as Claude Code, Codex, Hermes and OpenClaw, their desktop apps, and Ollama or LM Studio for models on your own PC, open **AI Tools**, type its name and click **Install** (a desktop app has its own Install button). An agent starts from a terminal by its name, such as `claude`; a desktop app shows in the launcher, and you can pin it to the dock. They also install with the command on their own website: Node.js, npm, uv and a C/C++ compiler are already here. Hermes installs with its voice, so dictation and voice chat work, and both run on your PC. For Fedora packages and `dnf`, open the **Toolbox** app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
-| System services and drivers (VPNs like Tailscale, anything that runs as root) | **Part of the system**, not Homebrew. Look for a `ujust` command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower |
+| Command-line and developer tools | **Homebrew**, for tools that run as you: `brew install <name>`. For AI agents such as Claude Code, Codex, Hermes and OpenClaw, their desktop apps, and Ollama or LM Studio for models on your own PC, open **AI Tools**, type its name and click **Install** (a desktop app has its own Install button). An agent starts from a terminal by its name, such as `claude`; a desktop app shows in the launcher, and you can pin it to the dock. They also install with the command on their own website: Node.js, npm, uv and a C/C++ compiler are already here. Hermes installs with its voice, so dictation and voice chat work, and both run on your PC. To build and test with Fedora packages, open the **Toolbox** app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock |
+| System services and drivers (VPNs like Tailscale, anything that runs as root) | **Part of the system**, not Homebrew. Look for a `ujust` command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower. **System Packages** lists what you and your apps added |
 
 Apps update while you use them. They never need a full restart, only a restart of that app.
 
@@ -419,9 +419,12 @@ opening apps, moving windows and switching desktops.
 
 The parts that work differently from a classic distro:
 
-- **No `sudo dnf install` on the system.** The base is a read-only image. Get apps from Flathub.
-  Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with
-  `rpm-ostree install` works, but it slows updates and is the last resort.
+- **`sudo dnf install` works, and the package stays.** The base is a read-only image, and dnf
+  adds packages on top of it: a package works at once and is still there after a restart.
+  **System Packages** lists what you and your apps added. Each one makes updates a little
+  slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.
+  `dnf upgrade` has nothing to do (the system updates as a whole; `ujust update` checks now),
+  and `dnf remove` takes only what was added.
 - **Updates are whole images.** They're built nightly and come in the background. They apply on
   restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.
 - **It reports itself as Oni Blue, built on Fedora.** `/etc/os-release` says `ID=oni-blue` and
@@ -430,7 +433,7 @@ The parts that work differently from a classic distro:
   `toolbox create` makes a Fedora container matching this release; the **Toolbox** app opens it.
 - **Homebrew runs as you, never as root.** `sudo brew` stops and says so. When a formula's service
   needs root (`brew services start tailscale`), `brew` explains and offers the system way: a `ujust`
-  command, or `rpm-ostree install`. You can still start Homebrew's copy as yourself.
+  command, or `sudo dnf install`. You can still start Homebrew's copy as yourself.
 - **Hyprland uses its Lua config** (`~/.config/hypr/hyprland.lua`), not the old `.conf` format.
   DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit
   those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in

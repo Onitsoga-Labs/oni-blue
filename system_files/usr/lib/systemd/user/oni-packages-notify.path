@@ -1,0 +1,16 @@
+# Watches what dnf changes (dnf-door and oni-packages write the history, as root)
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Watch the software added with dnf
+
+[Path]
+# The folder, not history.jsonl: the door writes queue.json next to it first, and a
+# change systemd sees in a parent folder makes it re-arm its watch, which then missed
+# the history line written a moment later (VM test, 2026-12-10). In the folder, every
+# file written counts.
+PathChanged=/var/lib/oni-blue/packages
+Unit=oni-packages-notify.service
+
+[Install]
+WantedBy=graphical-session.target

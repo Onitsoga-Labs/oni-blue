@@ -5,8 +5,8 @@
   "# Checks updates, disks, space and services.": {
     "# Checks updates, disks, space and services.": "# 檢查更新、磁碟、空間和服務。"
   },
-  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
-    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# 桌面應用程式：Bazaar (Flathub)。命令列工具：brew，或是"
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# 系統套件會列出它。桌面應用程式最好從 Bazaar 取得，"
   },
   "# Frees up space safely.": {
     "# Frees up space safely.": "# 安全地釋放空間。"
@@ -32,8 +32,8 @@
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# 未安裝。終端機是 Ghostty：按 Super+T 開啟。"
   },
-  "# Not on the base system: it's a read-only image.": {
-    "# Not on the base system: it's a read-only image.": "# 不能裝在基礎系統上：它是唯讀映像檔。"
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# dnf 會立即加入套件，重新開機後也會保留。"
   },
   "# Nothing is shared unless you chose it.": {
     "# Nothing is shared unless you chose it.": "# 除非你選擇，否則什麼都不會分享。"
@@ -110,8 +110,8 @@
   "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
     "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
   },
-  "# where dnf works as usual.": {
-    "# where dnf works as usual.": "# 在裡面 dnf 照常可用的 toolbox。"
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# 命令列工具從 brew 或 toolbox 取得。"
   },
   "# zoxide: cd jumps to folders you use often.": {
     "# zoxide: cd jumps to folders you use often.": "# zoxide：cd 可以直接跳到你常用的資料夾。"
@@ -221,8 +221,8 @@
   "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
     "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>維持在 %1%。</b>已接上電源，但沒有充電。電池在休息。"
   },
-  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
-    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>它是</b> rpm-ostree：唯讀映像檔，整體更新。主機上沒有 <code>dnf install</code>；應用程式來自 Flathub，命令列工具來自 Homebrew 或 toolbox。"
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>它是</b> rpm-ostree：唯讀映像檔，整體更新。<code>dnf install</code> 會在上面加入套件並保留，但應用程式最好來自 Flathub，命令列工具來自 Homebrew 或 toolbox。"
   },
   "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
     "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>就像</b> Windows Update 和系統還原，內建且自動。它從不替你重新開機。"
@@ -1235,8 +1235,8 @@
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew 或 toolbox"
   },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew 用於以你的身分執行的工具：`brew install <name>`。Fedora 套件和 `dnf` 請開啟 Toolbox 應用程式。在 toolbox 中安裝的應用程式會出現在啟動器裡，也可以釘選到 Dock。"
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew 用於以你的身分執行的工具：`brew install <name>`。要用 Fedora 套件建置和測試，請開啟 Toolbox 應用程式。在 toolbox 中安裝的應用程式會出現在啟動器裡，也可以釘選到 Dock。"
   },
   "Homework is up:": {
     "Homework is up:": "作業出來了："
@@ -1655,8 +1655,8 @@
   "Nicely done. The rest will come with use.": {
     "Nicely done. The rest will come with use.": "做得好。其餘的用著用著就會了。"
   },
-  "No `sudo dnf install` on the system": {
-    "No `sudo dnf install` on the system": "系統上沒有 `sudo dnf install`"
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "`sudo dnf install` 可以用，套件會保留"
   },
   "No more desktops in use in that direction.": {
     "No more desktops in use in that direction.": "那個方向沒有更多正在使用的桌面了。"
@@ -2732,8 +2732,8 @@
   "The bar, launcher and settings around your windows": {
     "The bar, launcher and settings around your windows": "你視窗周圍的狀態列、啟動器和設定"
   },
-  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
-    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "基礎系統是唯讀映像檔。應用程式從 Flathub 取得。命令列工具放在 Homebrew (`brew`) 或 toolbox、distrobox 容器裡。用 `rpm-ostree install` 疊加 RPM 也行，但會拖慢更新，是最後手段。"
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "基礎系統是唯讀映像檔，dnf 會把套件加在它上面：套件立即可用，重新開機後也還在。**系統套件**會列出你和你的應用程式加入的套件。每個套件都會讓更新稍慢一點，所以應用程式從 Flathub 取得，命令列工具放在 Homebrew (`brew`) 或 toolbox 裡。"
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "放不下的標籤在<b>更多</b>裡。"
@@ -2891,8 +2891,8 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "它們亮了。點擊一個。"
   },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "以 root 身分執行的東西來自系統，而不是 Homebrew。先找找有沒有 ujust 指令，例如 `ujust install-tailscale`。如果沒有，`rpm-ostree install <name>` 可以加入 Fedora 套件。它在重新開機後生效，而且每加入一個套件，更新都會稍慢一點。"
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "以 root 身分執行的東西來自系統，而不是 Homebrew。先找找有沒有 ujust 指令，例如 `ujust install-tailscale`。如果沒有，`sudo dnf install <name>` 可以加入 Fedora 套件。它立即可用，重新開機後也會保留，而且每加入一個套件，更新都會稍慢一點。"
   },
   "Think of…": {
     "Think of…": "想像一下…"

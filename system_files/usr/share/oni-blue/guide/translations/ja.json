@@ -5,8 +5,8 @@
   "# Checks updates, disks, space and services.": {
     "# Checks updates, disks, space and services.": "# 更新、ディスク、空き容量、サービスを確認します。"
   },
-  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
-    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# デスクトップアプリ: Bazaar (Flathub)。CLI ツール: brew、または"
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# システムパッケージに表示されます。デスクトップアプリは Bazaar、"
   },
   "# Frees up space safely.": {
     "# Frees up space safely.": "# 安全に空き容量を増やします。"
@@ -32,8 +32,8 @@
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# インストールされていません。ターミナルは Ghostty です。Super+T で開きます。"
   },
-  "# Not on the base system: it's a read-only image.": {
-    "# Not on the base system: it's a read-only image.": "# ベースシステムには入れられません。読み取り専用のイメージだからです。"
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# dnf はパッケージをすぐ追加し、再起動後も残ります。"
   },
   "# Nothing is shared unless you chose it.": {
     "# Nothing is shared unless you chose it.": "# 選んだもの以外は何も共有されません。"
@@ -110,8 +110,8 @@
   "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
     "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
   },
-  "# where dnf works as usual.": {
-    "# where dnf works as usual.": "# dnf がいつもどおり使える toolbox。"
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# CLI ツールは brew か toolbox から入れるのがおすすめです。"
   },
   "# zoxide: cd jumps to folders you use often.": {
     "# zoxide: cd jumps to folders you use often.": "# zoxide: cd でよく使うフォルダーへジャンプできます。"
@@ -221,8 +221,8 @@
   "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
     "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>%1% で維持中。</b> 電源につながっていますが、充電はしていません。バッテリーは休んでいます。"
   },
-  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
-    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>正体は</b> rpm-ostree: 読み取り専用のイメージを丸ごと更新します。ホストで <code>dnf install</code> は使いません。アプリは Flathub から、CLI ツールは Homebrew か toolbox から入れます。"
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>正体は</b> rpm-ostree: 読み取り専用のイメージを丸ごと更新します。<code>dnf install</code> はその上にパッケージを追加して残しますが、アプリは Flathub から、CLI ツールは Homebrew か toolbox から入れるのがおすすめです。"
   },
   "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
     "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>例えるなら</b> Windows Update とシステムの復元が、最初から自動で入っている感じです。勝手にコンピューターを再起動することはありません。"
@@ -1235,8 +1235,8 @@
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew か toolbox"
   },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew は自分のアカウントで動くツール向けです: `brew install <name>`。Fedora のパッケージや `dnf` には Toolbox アプリを開きます。toolbox にインストールしたアプリはランチャーに表示され、ドックにピン留めできます。"
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew は自分のアカウントで動くツール向けです: `brew install <name>`。Fedora のパッケージでビルドやテストをするには Toolbox アプリを開きます。toolbox にインストールしたアプリはランチャーに表示され、ドックにピン留めできます。"
   },
   "Homework is up:": {
     "Homework is up:": "宿題が出たよ:"
@@ -1655,8 +1655,8 @@
   "Nicely done. The rest will come with use.": {
     "Nicely done. The rest will come with use.": "お見事です。残りは使ううちに身につきます。"
   },
-  "No `sudo dnf install` on the system": {
-    "No `sudo dnf install` on the system": "システムでは `sudo dnf install` は使えません"
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "`sudo dnf install` が使え、パッケージは残ります"
   },
   "No more desktops in use in that direction.": {
     "No more desktops in use in that direction.": "その方向には使っているデスクトップがもうありません。"
@@ -2732,8 +2732,8 @@
   "The bar, launcher and settings around your windows": {
     "The bar, launcher and settings around your windows": "ウィンドウのまわりのバー、ランチャー、設定"
   },
-  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
-    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "ベースは読み取り専用のイメージです。アプリは Flathub から入れてください。CLI ツールは Homebrew (`brew`) か、toolbox や distrobox のコンテナに入れます。`rpm-ostree install` で RPM を重ねることもできますが、更新が遅くなるので最後の手段です。"
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "ベースは読み取り専用のイメージで、dnf はその上にパッケージを追加します。パッケージはすぐに使え、再起動後も残ります。自分やアプリが追加したものは **システムパッケージ**に一覧表示されます。パッケージを追加するたびに更新が少し遅くなるので、アプリは Flathub から入れ、CLI ツールは Homebrew (`brew`) か toolbox に入れてください。"
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "入りきらないチップは <b>その他</b> の中にあります。"
@@ -2891,8 +2891,8 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "光っています。1 つクリックしてください。"
   },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "root で動くものは Homebrew ではなくシステムから入れます。まず `ujust install-tailscale` のような ujust コマンドを探してください。なければ `rpm-ostree install <name>` で Fedora のパッケージを追加できます。再起動後に使えるようになり、追加したパッケージごとに更新が少し遅くなります。"
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "root で動くものは Homebrew ではなくシステムから入れます。まず `ujust install-tailscale` のような ujust コマンドを探してください。なければ `sudo dnf install <name>` で Fedora のパッケージを追加できます。すぐに使えて再起動後も残りますが、追加したパッケージごとに更新が少し遅くなります。"
   },
   "Think of…": {
     "Think of…": "例えるなら…"

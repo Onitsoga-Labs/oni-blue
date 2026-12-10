@@ -640,9 +640,9 @@ system, and the system explains the better way at the moment it matters.
 
 1. Desktop apps: Bazaar (Flatpak). AppImages: Gear Lever.
 2. Command-line tools and services that run as you: Homebrew.
-3. Fedora packages and `dnf`: the Toolbox app (a toolbox container).
+3. Building and testing with Fedora packages: the Toolbox app (a toolbox container).
 4. Anything that runs as root (VPNs, drivers, system services): the system. A `ujust`
-   command when there is one, otherwise `rpm-ostree install`.
+   command when there is one, otherwise `sudo dnf install` (dnf on ONI BLUE, below).
 
 Where it's written: the guide's "What do you want to install?" (four answers), its app
 list and demo terminal (`guide.js`: `initApps`, `HAVE`, `CMDS`), docs/GUIDE.md, README
@@ -676,6 +676,104 @@ unaffected. Bazaar runs in the background, so a changed list counts from the nex
 Add an id when Security or AI Tools starts installing something Flathub also has; the
 build checks the list and that Bitwarden isn't in it.
 
+### dnf on ONI BLUE (owner, 2026-12-09)
+
+The owner: AI tools must be able to install things and work, and "the less modification
+that has to happen through a user or through an app would be the best". Hermes Agent's
+screen (`hermes computer-use`, its Bot Desktop) runs `sudo dnf install` for Xvnc and Xfce
+parts, and plain dnf5 can't change this system: /usr is read-only, and dnf5's own
+`--transient` stops working once rpm-ostree has layered a package (it asks `bootc status`,
+whose `.spec.image` is null on a layered system). So `/usr/bin/dnf` and `yum` point at
+`/usr/libexec/oni-blue/dnf`, a front door; `dnf5` stays Fedora's.
+
+- **The shim** (`/usr/libexec/oni-blue/dnf`, bash) runs `dnf5` as is in a container
+  (toolbox, distrobox, the image build), with no `/run/ostree-booted`, without python3, or
+  with `ONI_DNF_DOOR=0`. Otherwise `dnf-door`.
+- **Install** (`dnf-door`, Python): `ostree admin unlock --transient` (a layer over /usr,
+  kept under /var until the next boot), then dnf5 with /usr remounted read-write in a
+  private mount namespace (`unshare -m`), the way dnf5's own transient mode does it. So
+  the program works at once, and dnf5's output, questions and exit code are what the
+  caller sees. What was asked for (dnf5's reason User or Group in
+  `/usr/lib/sysimage/libdnf5/packages.toml`, not the dependencies) goes into
+  `/var/lib/oni-blue/packages/queue.json`, and `oni-packages-keep.service` layers it with
+  `rpm-ostree install --idempotent --allow-inactive` once dnf has been quiet for 10 s, in
+  one transaction for a burst. `.rpm` files and URLs are copied to `packages/local/` so
+  rpm-ostree has the same file. `--transient` keeps the old meaning: until the next boot.
+- **Remove** takes only what was added: `build.sh` writes every package in the image to
+  `/etc/dnf/protected.d/oni-blue.conf` (`base-packages`, last step, also in
+  `nvidia/build.sh`), and dnf-door refuses those by name before dnf5 would. It runs with
+  `clean_requirements_on_remove=False`: some of the image's own packages have nothing
+  that needs them, and they're protected. rpm-ostree drops the request at the next boot.
+- **Nothing to do / refused:** upgrade, autoremove and mark print "Nothing to do." (the
+  image updates as a whole; a note names `ujust update`). Downgrade, swap, distro-sync,
+  offline and system upgrades and `history undo/redo/rollback` explain why and exit 1.
+  copr, config-manager and versionlock only change /etc: dnf5 as root.
+  `dnf copr enable` failed before (`ID=oni-blue` made it look for `oni-blue-45`):
+  `/usr/share/dnf/plugins/copr.vendor.conf` says `distribution = fedora`.
+- **Not root:** the admin password through polkit (`com.onitsoga.oniblue.packages.policy`,
+  `auth_admin_keep`, so DMS's prompt asks once for a burst), then dnf-door again as root.
+  No desktop and no terminal to ask in, or the window was closed in the last 2 minutes:
+  dnf5's own "requires superuser privileges", exit 1, so a tool that loops doesn't stack
+  password windows.
+- **sudo without a terminal** (`etc/pam.d/sudo`): an app passing the password to `sudo -S`
+  has no TTY, and the security key and fingerprint lines could wait for a touch nobody
+  sees. `pam_succeed_if tty !~ /dev/*` skips both then.
+- **Who asked:** the nearest known program up the process tree (`AGENTS` in dnf-door:
+  Hermes Agent, Claude Code, Codex and 20 more), "you" when a terminal comes first,
+  else the program's name. Each change is a line in `packages/history.jsonl` (trimmed past
+  2 MB).
+- **Tips** for a person in a terminal, before dnf asks: a `ujust install-NAME`, the same
+  app on Flathub (`flatpak search`, local catalog, 4 s at most), a Homebrew formula
+  (Homebrew's cached name list), NVIDIA's driver → `ujust graphics`. Three lines at most,
+  none with `-y`.
+- **A restart before keeping** (`oni-packages-boot.service`, only with a queue): what's
+  missing goes back into the layer, then keep runs. A package rpm-ostree couldn't keep is
+  marked failed; after an image update it's tried again by itself (a newer base often
+  has what it needed). **Try again** in System Packages starts
+  `oni-packages-retry.service` (a polkit rule lets the active session start it).
+- **Updates held back:** a drop-in on `rpm-ostreed-automatic.service` runs
+  `oni-packages update-check` after each nightly update. On failure it looks for an added
+  package's name in the error and writes `packages/update-blocked.json`; a good update
+  removes it.
+- **Notifications** (`oni-packages notify`, a user service started by a path unit on the
+  `packages/` folder): one per app per action, updated in place (`notify-send -r`) while a burst
+  goes on, so 1,000 packages are one notification. Nothing for what you typed (the
+  terminal said it), nothing for a quiet restore at boot. Couldn't keep: one notice with
+  **Try again**. Updates held back: once per cause, again after a week. It runs only when
+  there's history, looks for a few seconds at login, and stays 10 minutes after showing
+  something so its buttons work. The path unit watches the folder, not `history.jsonl`:
+  dnf-door writes `queue.json` next to it first, systemd re-arms its watch on that
+  change in the parent folder, and the history line written a moment later was missed
+  (the VM test caught every agent install after the first going unnoticed).
+- **ujust and the keep step:** rpm-ostree runs one change at a time and the next one
+  fails at once with "Transaction in progress". `/usr/libexec/oni-blue/rpm-ostree-idle`
+  waits (20 minutes at most) and every rpm-ostree change in `oni-blue.just` calls it
+  first. `--apply-live` works on a system dnf has unlocked; both kinds stay after a
+  restart.
+- **System Packages** (`/usr/libexec/oni-blue/packages-app`, Quickshell, like AI Tools):
+  `oni-packages status` (JSON) every 5 s while open, redrawn only when it changed (focus
+  and hover stay); Remove runs dnf-door through pkexec.
+  Testing: `scripts/test-packages-app/run.sh [OUT]` in the dev image (as for AI Tools):
+  seven states with a stand-in `oni-packages`, German and Arabic too.
+
+Tested 2026-12-09 in the VM: install (works at once, rpm-ostree kept it in about a
+minute), remove, a restart before keeping (restored and kept), refusing `bash`,
+`upgrade`, `history undo`.
+
+Tested 2026-12-10 on the built image (45.20261210.dev0006): `sudo -S` with no terminal
+in 0.08 s; a stand-in agent named `hermes` installing one package at a time (credited to
+Hermes Agent, one notice that grows); Hermes's real `hermes computer-use screen install
+-y` (30 packages in 19 s, then "Bot Desktop: ready", still installed after a restart);
+Remove from a desktop session through DMS's password dialog; `dnf copr enable`; a
+blocked update (notice and the window's banner); nothing shown at login. Hermes's Xfce
+brings Thunar, which also offers `org.freedesktop.FileManager1`: dbus-broker keeps the
+first service file by name and logs "Ignoring duplicate name" for Thunar's, so DMS's
+file manager (`dev.duxlabs.files…`) still opens folders, after a restart too. In a VM
+where `scripts/vm-push.sh` had run (it uses `rpm-ostree usroverlay`), the next deployment
+failed to finalize at shutdown ("Remounting /boot read-write: Invalid argument") and the
+restart came back on the old one; test anything that must survive a restart on a VM
+with no push since it started.
+
 ### AI tools (owner, 2026-12-07)
 
 The owner asked that every current AI coding tool installs with its own official command,
@@ -706,6 +804,12 @@ with nothing missing. DX ships what they need (`build_files/packages.txt`):
   whisper.cpp and pip source builds), libffi, OpenSSL and zlib headers (cffi,
   cryptography and Pillow from source), strace, tesseract (OCR), sox (`rec` and `play`)
   and vulkaninfo (does Ollama see the GPU).
+- **A screen for agents** (owner, 2026-12-09: include what agents install, if it adds no
+  RAM at startup), about 10 MiB, none of it starts by itself: Xvfb (a virtual screen, as in
+  Anthropic's computer-use container), xdotool, wmctrl, xwininfo and xrandr (how agents
+  drive X11), scrot (screenshots), python3-tkinter (pyautogui), xsel (Hermes's clipboard
+  fallback) and clinfo. Hermes's Bot Desktop still adds its Xvnc and Xfce parts with
+  `sudo dnf install` (dnf on ONI BLUE): they're bigger, and only Hermes uses them.
 - **git, set up system-wide** in `build.sh`: `git lfs install --system`, so large files
   check out without a step per account, and `credential.helper libsecret`, so HTTPS
   tokens go into the keyring, as macOS and Windows keep them in theirs. Once someone runs
@@ -834,7 +938,17 @@ Command lines:
   file because `hermes config get` prints built-in defaults. Size: about 640 MB, then
   Whisper's base model (142 MB) and the voice (61 MB) on first use, from Hugging Face.
   A failure doesn't fail the install, and `ujust ai setup hermes` (`ai-tools setup
-  hermes`) runs it again, also for a Hermes installed before this. Tested with Hermes
+  hermes`) runs it again, also for a Hermes installed before this. Its output (with `bash
+  -x`) goes to `~/.local/state/oni-blue/ai-tools/hermes-setup.log`.
+  **A Hermes that came without it** (installed with its own command in a terminal, or
+  before AI Tools had this; the owner still saw "no STT provider" on 2026-12-09): the
+  daily `oni-ai-apps-update` timer runs `finish_setups()`. `HERMES_VOICE_MISSING` says
+  whether it's needed: `hermes pm status` lists no `voice` feature, and `stt.provider`
+  is unset or `local` (someone who picked a cloud service doesn't get the download). Not
+  on a metered connection (NetworkManager's `Metered`), and once a week at most (the
+  log's age). Hermes's own fallback doesn't cover this: its lazy install is off unless
+  `security.allow_lazy_installs` is on, and a new dependency set only counts after
+  Hermes restarts. Tested with Hermes
   0.23.6 in the dev image: a new account, a second run (nothing changes), a person's
   `tts.provider: edge` kept, `hermes update`, and an offline round trip (Piper speaking,
   Whisper hearing it back). Better recognition: `hermes config set stt.local.model small`

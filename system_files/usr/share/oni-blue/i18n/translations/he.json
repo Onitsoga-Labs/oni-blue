@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "כדי להוסיף אותו למערכת, התקינו את חבילת ה-Fedora שלו (השם עשוי להיות שונה):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "זה עובד אחרי הפעלה מחדש, וכל חבילה שנוספת מאטה מעט את העדכונים."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "זה עובד מיד ונשאר אחרי הפעלה מחדש. כל חבילה שנוספת מאטה מעט את העדכונים."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "מאיפה מגיע כל סוג של תוכנה: ברוכים הבאים ל-ONI BLUE, השגת אפליקציות."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "חיבור האינטרנט הזה הגיע למגבלה השעתית של GitHub. נסו שוב בעוד שעה."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 הוסיף תוכנה למערכת"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 ועוד %2"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 לא מתאים לעדכון הבא של ONI BLUE. הסירו אותו או המתינו לתיקון כדי לקבל שוב עדכונים."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 הוא חלק מ-ONI BLUE, ולכן אי אפשר להסיר אותו. אפשר להסיר רק את מה שאתם או היישומים שלכם הוספתם."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 הסיר תוכנה מהמערכת"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 עובד בינתיים, אבל ONI BLUE לא הצליח לשמור אותו."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. עובד עכשיו ונשאר אחרי הפעלה מחדש."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. ייעלם לתמיד אחרי ההפעלה מחדש הבאה."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "תוכנה שנוספה מעכבת עדכונים"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE לא יכול לבצע כאן את „%1”: המערכת היא תמונה אחת שמתעדכנת כמכלול. dnf install ו-dnf remove עובדים; כדי לחזור למערכת קודמת, בחרו בה בתפריט האתחול או הריצו: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE מעדכן את כל המערכת בבת אחת, כתמונה אחת, מעצמו. כדי לעדכן עכשיו: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: מוכן עכשיו, ונשאר אחרי הפעלה מחדש. „חבילות מערכת” מציג את מה שהוספתם."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: מוכן עכשיו, עד ההפעלה מחדש הבאה."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: הוסר עכשיו, ולתמיד אחרי ההפעלה מחדש הבאה."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: הוסר עד ההפעלה מחדש הבאה."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "חלק מהתוכנות שנוספו לא יישארו אחרי הפעלה מחדש"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "טיפ: %1 זמין גם כיישום ב-Bazaar (%2). יישומים משם מתעדכנים מעצמם ומשאירים את המערכת כמו שהיא."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "טיפ: %1 נמצא גם ב-Homebrew: %2. הוא לא צריך סיסמה ומשאיר את המערכת כמו שהיא."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "טיפ: מנהל ההתקן של NVIDIA מגיע עם תמונת ה-NVIDIA של ONI BLUE: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "טיפ: ל-ONI BLUE יש דרך משלו להוסיף את %1: %2"
+  },
+  "Try again": {
+    "Try again": "ניסיון חוזר"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "ממתין לסיום של dnf אחר…"
   }
 }

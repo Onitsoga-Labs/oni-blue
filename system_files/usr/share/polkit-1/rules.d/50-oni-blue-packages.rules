@@ -1,0 +1,10 @@
+// ONI BLUE: "Try again" (System Packages, or its notification) starts
+// oni-packages-retry.service without a password for the person at the computer. It only
+// keeps what an admin already added with dnf. docs/MAINTAINING.md -> dnf on ONI BLUE.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        action.lookup("unit") == "oni-packages-retry.service" &&
+        action.lookup("verb") == "start" && subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});

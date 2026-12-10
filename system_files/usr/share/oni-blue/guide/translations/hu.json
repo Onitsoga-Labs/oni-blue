@@ -5,8 +5,8 @@
   "# Checks updates, disks, space and services.": {
     "# Checks updates, disks, space and services.": "# Ellenőrzi a frissítéseket, lemezeket, helyet és szolgáltatásokat."
   },
-  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
-    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Asztali alkalmazások: Bazaar (Flathub). CLI-eszközök: brew vagy egy toolbox,"
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# A Rendszercsomagok mutatja. Asztali alkalmazások inkább Bazaarból,"
   },
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Biztonságosan helyet szabadít fel."
@@ -32,8 +32,8 @@
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Nincs telepítve. A terminál a Ghostty: a Super+T nyitja meg."
   },
-  "# Not on the base system: it's a read-only image.": {
-    "# Not on the base system: it's a read-only image.": "# Az alaprendszeren nem: az egy csak olvasható image."
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# A dnf azonnal hozzáadja a csomagot, és újraindítás után is marad."
   },
   "# Nothing is shared unless you chose it.": {
     "# Nothing is shared unless you chose it.": "# Semmi sincs megosztva, hacsak te nem választottad."
@@ -110,8 +110,8 @@
   "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
     "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
   },
-  "# where dnf works as usual.": {
-    "# where dnf works as usual.": "# ahol a dnf a szokásos módon működik."
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# CLI-eszközök pedig brew-ból vagy egy toolboxból."
   },
   "# zoxide: cd jumps to folders you use often.": {
     "# zoxide: cd jumps to folders you use often.": "# zoxide: a cd a gyakran használt mappákba ugrik."
@@ -221,8 +221,8 @@
   "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
     "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>%1%-on tartja.</b> Csatlakoztatva, nem tölt. Az akkumulátor pihen."
   },
-  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
-    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Ez</b> rpm-ostree: csak olvasható image, egyben frissül. Nincs <code>dnf install</code> a gazdagépen; az alkalmazások a Flathubról, a CLI-eszközök a Homebrew-ból vagy egy toolboxból jönnek."
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>Ez</b> rpm-ostree: csak olvasható image, egyben frissül. A <code>dnf install</code> csomagokat tesz rá és megtartja őket, de az alkalmazásokat jobb a Flathubról, a CLI-eszközöket a Homebrew-ból vagy egy toolboxból beszerezni."
   },
   "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
     "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Mint</b> a Windows Update és a Rendszer-visszaállítás, beépítve és automatikusan. Soha nem indítja újra helyetted a gépet."
@@ -1235,8 +1235,8 @@
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew vagy toolbox"
   },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, a saját fiókoddal futó eszközökhöz: `brew install <name>`. Fedora-csomagokhoz és a `dnf`-hez nyisd meg a Toolbox alkalmazást. A toolbox-konténerbe telepített alkalmazások megjelennek az indítóban, és a dokkra is kitűzhetők."
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, a saját fiókoddal futó eszközökhöz: `brew install <name>`. Fedora-csomagokkal való fordításhoz és teszteléshez nyisd meg a Toolbox alkalmazást. A toolbox-konténerbe telepített alkalmazások megjelennek az indítóban, és a dokkra is kitűzhetők."
   },
   "Homework is up:": {
     "Homework is up:": "Kint van a házi feladat:"
@@ -1655,8 +1655,8 @@
   "Nicely done. The rest will come with use.": {
     "Nicely done. The rest will come with use.": "Szép munka. A többi jön a használattal."
   },
-  "No `sudo dnf install` on the system": {
-    "No `sudo dnf install` on the system": "Nincs `sudo dnf install` a rendszeren"
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "A `sudo dnf install` működik, és a csomag megmarad"
   },
   "No more desktops in use in that direction.": {
     "No more desktops in use in that direction.": "Abban az irányban nincs több használt asztal."
@@ -2732,8 +2732,8 @@
   "The bar, launcher and settings around your windows": {
     "The bar, launcher and settings around your windows": "A sáv, az indító és a beállítások az ablakaid körül"
   },
-  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
-    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Az alap egy csak olvasható image. Az alkalmazásokat a Flathubról szerezd be. A CLI-eszközöket tedd Homebrew-ba (`brew`) vagy egy toolbox- vagy distrobox-konténerbe. RPM-ek rétegezése az `rpm-ostree install` paranccsal működik, de lassítja a frissítéseket, és ez a végső megoldás."
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "Az alap egy csak olvasható image, a dnf pedig erre tesz csomagokat: a csomag azonnal működik, és újraindítás után is megmarad. A **Rendszercsomagok** megmutatja, mit adtál hozzá te és az alkalmazásaid. Mindegyik kicsit lassítja a frissítéseket, ezért az alkalmazásokat a Flathubról szerezd be, a CLI-eszközöket pedig tedd Homebrew-ba (`brew`) vagy egy toolboxba."
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "A ki nem férő címkék a <b>Több</b> alatt várnak."
@@ -2891,8 +2891,8 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "Világítanak. Kattints egyre."
   },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Ami rootként fut, az a rendszerből jön, nem a Homebrew-ból. Először keress egy ujust parancsot, például `ujust install-tailscale`. Ha nincs ilyen, az `rpm-ostree install <name>` hozzáad egy Fedora-csomagot. Újraindítás után működik, és minden hozzáadott csomag kicsit lassítja a frissítéseket."
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "Ami rootként fut, az a rendszerből jön, nem a Homebrew-ból. Először keress egy ujust parancsot, például `ujust install-tailscale`. Ha nincs ilyen, a `sudo dnf install <name>` hozzáad egy Fedora-csomagot. Azonnal működik, újraindítás után is megmarad, és minden hozzáadott csomag kicsit lassítja a frissítéseket."
   },
   "Think of…": {
     "Think of…": "Gondolj erre…"

@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "برای افزودن آن به سیستم، بستهٔ Fedora آن را نصب کنید (نامش ممکن است فرق کند):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "بعد از راه‌اندازی دوباره کار می‌کند، و هر بستهٔ افزوده به‌روزرسانی‌ها را کمی کندتر می‌کند."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "بی‌درنگ کار می‌کند و بعد از راه‌اندازی دوباره می‌ماند. هر بستهٔ افزوده به‌روزرسانی‌ها را کمی کندتر می‌کند."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "هر نوع نرم‌افزار از کجا می‌آید: به ONI BLUE خوش آمدید، گرفتن برنامه‌ها."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "این اتصال اینترنت به سقف ساعتی GitHub رسیده است. یک ساعت دیگر دوباره تلاش کنید."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 نرم‌افزاری به سیستم افزود"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 و %2 مورد دیگر"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 با به‌روزرسانی بعدی ONI BLUE جور نیست. برای دریافت دوبارهٔ به‌روزرسانی‌ها، آن را حذف کنید یا منتظر رفع مشکل بمانید."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 بخشی از ONI BLUE است، پس نمی‌توان آن را حذف کرد. فقط آنچه شما یا برنامه‌هایتان افزوده‌اید قابل حذف است."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 نرم‌افزاری را از سیستم حذف کرد"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 فعلاً کار می‌کند، اما ONI BLUE نتوانست آن را نگه دارد."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. اکنون کار می‌کند و بعد از راه‌اندازی دوباره می‌ماند."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. بعد از راه‌اندازی دوبارهٔ بعدی برای همیشه می‌رود."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "نرم‌افزار افزوده جلوی به‌روزرسانی‌ها را گرفته"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE اینجا نمی‌تواند «%1» را انجام دهد: سیستم یک ایمیج است که یکجا به‌روز می‌شود. dnf install و dnf remove کار می‌کنند؛ برای برگشت به سیستم قبلی، آن را در منوی بوت انتخاب کنید یا این را اجرا کنید: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE کل سیستم را یکجا، به‌صورت یک ایمیج، خودش به‌روز می‌کند. برای به‌روزرسانی همین حالا: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: اکنون آماده است و بعد از راه‌اندازی دوباره می‌ماند. «بسته‌های سیستم» آنچه افزوده‌اید را نشان می‌دهد."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: اکنون آماده است، تا راه‌اندازی دوبارهٔ بعدی."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: اکنون حذف شد، و بعد از راه‌اندازی دوبارهٔ بعدی برای همیشه."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: تا راه‌اندازی دوبارهٔ بعدی حذف شد."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "برخی نرم‌افزارهای افزوده بعد از راه‌اندازی دوباره نمی‌مانند"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "نکته: %1 در Bazaar هم به‌صورت برنامه هست (%2). برنامه‌های آنجا خودشان به‌روز می‌شوند و سیستم را همان‌طور که هست می‌گذارند."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "نکته: %1 در Homebrew هم هست: %2. گذرواژه نمی‌خواهد و سیستم را همان‌طور که هست نگه می‌دارد."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "نکته: درایور NVIDIA در ایمیج NVIDIA مخصوص ONI BLUE هست: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "نکته: ONI BLUE راه خودش را برای افزودن %1 دارد: %2"
+  },
+  "Try again": {
+    "Try again": "تلاش دوباره"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "در انتظار پایان یک dnf دیگر…"
   }
 }

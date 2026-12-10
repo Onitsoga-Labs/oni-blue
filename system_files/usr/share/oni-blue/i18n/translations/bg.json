@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "За да го добавите към системата, инсталирайте пакета му за Fedora (името може да е различно):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "Работи след рестарт и всеки добавен пакет прави обновленията малко по-бавни."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "Работи веднага и остава след рестарт. Всеки добавен пакет прави обновленията малко по-бавни."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Откъде идва всеки вид софтуер: Добре дошли в ONI BLUE, Вземане на приложения."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "Тази интернет връзка достигна часовия лимит на GitHub. Опитайте отново след час."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 добави софтуер към системата"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 и още %2"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 не е съвместим със следващото обновление на ONI BLUE. Премахнете го или изчакайте поправка, за да получавате отново обновления."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 е част от ONI BLUE и не може да бъде премахнат. Може да се премахне само това, което сте добавили вие или приложенията ви."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 премахна софтуер от системата"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 работи засега, но ONI BLUE не успя да го запази."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. Работи веднага и остава след рестарт."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. Изчезва окончателно след следващия рестарт."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "Добавен софтуер спира обновленията"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE не може да изпълни „%1“ тук: системата е един образ, който се обновява изцяло. dnf install и dnf remove работят; за да се върнете към по-ранна система, изберете я в менюто за зареждане или изпълнете: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE обновява цялата система наведнъж, като един образ, сам. За обновяване сега: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: готово и остава след рестарт. В „Системни пакети“ ще видите какво сте добавили."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: готово, до следващия рестарт."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: премахнато сега и окончателно след следващия рестарт."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: премахнато до следващия рестарт."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "Част от добавения софтуер няма да остане след рестарт"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "Съвет: %1 е и приложение в Bazaar (%2). Приложенията оттам се обновяват сами и оставят системата непроменена."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "Съвет: %1 има и в Homebrew: %2. Не иска парола и оставя системата непроменена."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "Съвет: драйверът на NVIDIA идва с NVIDIA образа на ONI BLUE: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "Съвет: ONI BLUE има собствен начин да добави %1: %2"
+  },
+  "Try again": {
+    "Try again": "Нов опит"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "Изчаква се друг dnf да приключи…"
   }
 }

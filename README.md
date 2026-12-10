@@ -364,7 +364,8 @@ already work. So we kept one plain `Containerfile` with small scripts in
 |---|---|---|---|
 | **Bazaar** | Flatpak apps | ✅ | Light, modern store. Bluefin's choice. |
 | **Homebrew** | CLI and AI tools that run as you | ✅ | Runs Claude Code, Codex etc. on the host |
-| **Toolbox** app | Fedora packages and `dnf` | ✅ (DX) | A Fedora container that shares your home; apps in it show in the launcher |
+| **Toolbox** app | Building and testing with Fedora packages | ✅ (DX) | A Fedora container that shares your home; apps in it show in the launcher |
+| **System Packages** | What you and your apps added with `dnf` | ✅ | `sudo dnf install` works at once and stays after a restart; this lists who added what |
 | **Gear Lever** | `.AppImage` files | ✅ | Double-click AppImage downloads to install them |
 | GNOME Software | Everything, incl. `.rpm` | ❌ | Heavy, and installing `.rpm` files on an atomic system is discouraged |
 
@@ -374,7 +375,7 @@ the riskiest on this kind of system, so we avoid them.
 
 **What needs root comes from the system.** VPNs, drivers and other system services
 run as root, so they come from a `ujust` command (`ujust install-tailscale`) or, if
-there isn't one, `rpm-ostree install`. Homebrew runs as you: when a formula's service
+there isn't one, `sudo dnf install`. Homebrew runs as you: when a formula's service
 needs root, `brew` says so and offers the system way, and `sudo brew` explains why it
 stops. You can still do it your way; Oni Blue just tells you the safer one first.
 
@@ -716,7 +717,7 @@ the desktop and defaults, and Fedora and Universal Blue do the heavy lifting.
 **Can I install normal Linux apps?** Yes. Flatpaks through Bazaar, AppImages through
 Gear Lever, CLI tools through Homebrew, and Fedora packages in a toolbox container (the
 Toolbox app). Things that need root, like a VPN, come from a `ujust` command or
-`rpm-ostree install`.
+`sudo dnf install`.
 
 **What if an update breaks something?** Reboot, hold Shift to see the boot menu, and
 pick the previous version. Then tell us in Issues.

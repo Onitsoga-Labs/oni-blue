@@ -1,0 +1,10 @@
+#!/bin/bash
+# The image's own packages, as dnf5's protected packages: dnf (dnf-door) can't remove one,
+# only what was added. Run at the end of each image build (build_files/build.sh,
+# nvidia/build.sh). docs/MAINTAINING.md -> dnf on ONI BLUE.
+set -euo pipefail
+mkdir -p /etc/dnf/protected.d
+{
+  echo "# ONI BLUE's own packages: dnf won't remove these (written at build time)."
+  rpm -qa --qf '%{NAME}\n' | sort -u
+} > /etc/dnf/protected.d/oni-blue.conf

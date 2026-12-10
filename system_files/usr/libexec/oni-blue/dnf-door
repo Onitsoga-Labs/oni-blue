@@ -1,0 +1,628 @@
+#!/usr/bin/python3 -I
+"""dnf on ONI BLUE: an install works at once and stays after a restart.
+
+/usr/libexec/oni-blue/dnf (= /usr/bin/dnf and /usr/bin/yum) sends commands here on the
+installed system. Plain dnf5 refuses to change it: /usr is read-only, and dnf5's own
+`--transient` stops working once rpm-ostree has layered a package. This keeps dnf's own
+output, questions and exit codes, and only changes what dnf5 can't do here:
+
+  install, reinstall, group install, builddep, debuginfo-install
+      dnf5 installs into ostree's temporary layer over /usr (`ostree admin unlock
+      --transient`, then /usr made writable in a private mount namespace), so the program
+      works at once. What was asked for (dnf5's reason User or Group, not the dependencies)
+      waits in /var/lib/oni-blue/packages/queue.json, and oni-packages-keep.service layers
+      it with rpm-ostree in the background, so it's still there after a restart.
+  remove, group remove
+      Only what was added: dnf5 removes it from the layer at once, and rpm-ostree drops it
+      at the next restart. The image's own packages are dnf5's protected packages
+      (/etc/dnf/protected.d/oni-blue.conf, written by build.sh), so dnf refuses to take one.
+  upgrade or update, autoremove, mark
+      "Nothing to do.": the system updates as one image, by itself (ujust update now).
+  downgrade, swap, distro-sync, history undo/redo/rollback, offline and system upgrades
+      Refused with an explanation, exit 1.
+  Everything else (search, info, list, repoquery, makecache, copr, config-manager...)
+      is dnf5, untouched. --assumeno, --downloadonly and --installroot are dnf5 too.
+
+Not root: the admin password through polkit (pkexec), as sudo would ask; no desktop and no
+terminal to ask in, or the window was closed in the last 2 minutes: dnf5's own "requires
+superuser privileges", exit 1.
+
+Who asked: the nearest known app up the process tree (an AI agent such as Hermes Agent or
+Claude Code), else "you" when a terminal started it, else the program's name. Every change
+is a line in /var/lib/oni-blue/packages/history.jsonl. Apps' changes get one notification
+per app, updated in place (oni-packages notify); yours get one line in the terminal, and
+tips for a better way (Bazaar, Homebrew, a ujust command) before dnf asks.
+docs/MAINTAINING.md -> dnf on ONI BLUE.
+"""
+import fcntl
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import urllib.parse
+
+DNF5 = '/usr/bin/dnf5'
+DOOR = '/usr/libexec/oni-blue/dnf-door'
+STATE = '/var/lib/oni-blue/packages'
+QUEUE = f'{STATE}/queue.json'
+HISTORY = f'{STATE}/history.jsonl'
+LOCAL = f'{STATE}/local'           # .rpm files given by path or URL, kept for rpm-ostree
+LOCK = '/run/oni-blue/dnf-door.lock'
+DNF_STATE = '/usr/lib/sysimage/libdnf5/packages.toml'
+JUSTFILE = '/usr/share/oni-blue/just/oni-blue.just'
+KEEP_UNIT = 'oni-packages-keep.service'
+COOLDOWN = 120                     # s without asking again after the password window was closed
+
+sys.path.insert(0, '/usr/share/oni-blue/i18n')
+try:
+    from oni_i18n import load_tr
+    tr = load_tr()
+except Exception:  # English, if the helper is missing
+    def tr(text, *args):
+        return re.sub(r'%(\d+)', lambda m: str(args[int(m.group(1)) - 1]), text)
+
+# dnf5's commands, by what they do to the system (aliases from `dnf5 --help`)
+INSTALL = {'install', 'in', 'localinstall', 'reinstall', 'rei', 'builddep', 'build-dep',
+           'debuginfo-install', 'do'}
+REMOVE = {'remove', 'rm', 'erase'}
+UPGRADE = {'upgrade', 'update', 'up', 'upgrade-minimal', 'up-min', 'update-minimal'}
+NOTHING = {'autoremove', 'mark'}
+REFUSE = {'downgrade', 'dg', 'swap', 'distro-sync', 'dsync', 'distrosync', 'offline',
+          'offline-upgrade', 'offline-distrosync', 'system-upgrade'}
+GROUPS = {'group', 'grp', 'groups', 'environment', 'env'}
+# They change only /etc, which is writable: dnf5 as root
+ETC_ONLY = {'copr': {'enable', 'disable', 'remove'},
+            'config-manager': {'addrepo', 'setopt', 'unsetopt', 'setvar', 'unsetvar'},
+            'versionlock': {'add', 'delete', 'clear', 'exclude'}}
+# Options that take the next word as their value
+VALUE_OPTS = {'-c', '--config', '--setopt', '--setvar', '--installroot', '--releasever',
+              '--releasever-major', '--releasever-minor', '--repofrompath', '--repo',
+              '--repoid', '--enable-repo', '--disable-repo', '--enablerepo', '--disablerepo',
+              '-x', '--exclude', '--forcearch', '--color', '--comment', '-d', '--debuglevel',
+              '-e', '--errorlevel', '--enable-plugin', '--disable-plugin', '--from-repo',
+              '--advisories', '--advisory-severities', '--bzs', '--cves', '--action',
+              '--persistence', '--destdir', '--arch', '--spec', '--srpm'}
+PASS_FLAGS = {'--assumeno', '--downloadonly', '-h', '--help', '--version', '--dump-main-config',
+              '--dump-repo-config', '--dump-variables'}
+SUPERUSER = ('The requested operation requires superuser privileges. Please log in as a user '
+             'with elevated rights, or use the "--assumeno" or "--downloadonly" options to run '
+             'the command without modifying the system state.')
+
+# Who asked: a program's name (argv[0] or one of its first words, for `node .../claude`)
+AGENTS = {'claude': 'Claude Code', 'codex': 'Codex', 'gemini': 'Gemini CLI',
+          'agy': 'Antigravity CLI', 'antigravity': 'Antigravity', 'grok': 'Grok Build CLI',
+          'copilot': 'Copilot CLI', 'amp': 'Amp', 'opencode': 'OpenCode', 'droid': 'Droid',
+          'hermes': 'Hermes Agent', 'hermes-agent': 'Hermes Agent', 'hermes-desktop': 'Hermes Agent',
+          'openclaw': 'OpenClaw', 'goose': 'Goose', 'goosed': 'Goose', 'qwen': 'Qwen Code',
+          'kimi': 'Kimi Code', 't3': 'T3 Code', 'kilo': 'Kilo Code', 'devin': 'Devin',
+          'muse': 'Muse Code', 'crush': 'Crush', 'aider': 'Aider', 'interpreter': 'Open Interpreter',
+          'openhands': 'OpenHands', 'cursor-agent': 'Cursor', 'cursor': 'Cursor',
+          'windsurf': 'Windsurf', 'cline': 'Cline', 'ai-tools': 'AI Tools'}
+TERMINALS = {'ghostty', 'kitty', 'foot', 'footclient', 'alacritty', 'wezterm', 'wezterm-gui',
+             'konsole', 'gnome-terminal-', 'gnome-terminal-server', 'ptyxis', 'ptyxis-agent',
+             'xterm', 'urxvt', 'st', 'tilix', 'terminator', 'xfce4-terminal', 'blackbox', 'kgx',
+             'cosmic-term', 'qterminal', 'lxterminal', 'terminology', 'rio', 'waveterm',
+             'tmux', 'tmux: server', 'screen', 'zellij', 'sshd', 'sshd-session', 'login',
+             'agetty', 'code', 'code-oss', 'codium', 'zed', 'zed-editor', 'zeditor'}
+# Passed over on the way up: shells, sudo and friends, and interpreters running no known app
+SKIP = {'sudo', 'sudo-rs', 'pkexec', 'su', 'run0', 'doas', 'env', 'timeout', 'nohup', 'setsid',
+        'xargs', 'script', 'stdbuf', 'nice', 'ionice', 'chrt', 'flock', 'time', 'unbuffer',
+        'bash', 'sh', 'dash', 'zsh', 'fish', 'ksh', 'mksh', 'tcsh', 'csh', 'nu', 'xonsh',
+        'elvish', 'busybox', 'dnf', 'yum', 'dnf5', 'dnf-door', 'just', 'ujust', 'make',
+        'node', 'bun', 'deno', 'uv', 'uvx', 'npx', 'npm', 'pnpm', 'ruby', 'perl', 'java'}
+INTERP = re.compile(r'^(python[0-9.]*|node[0-9]*|ruby[0-9.]*|perl[0-9.]*)$')
+
+
+def say(text):
+    print(text, file=sys.stderr)
+
+
+def dim(text):
+    return f'\033[2m{text}\033[0m' if sys.stderr.isatty() else text
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+# --- Reading the command line ---------------------------------------------------------
+
+def split(args):
+    """(command, its sub-command or '', the package words, flags seen)."""
+    words, flags, skip = [], set(), False
+    for a in args:
+        if skip:
+            skip = False
+            continue
+        if a == '--':
+            continue
+        if a.startswith('--'):
+            name = a.split('=', 1)[0]
+            flags.add(name)
+            skip = name in VALUE_OPTS and '=' not in a
+            continue
+        if a.startswith('-') and len(a) > 1:
+            # -y, -yq (flags together), -x NAME or -xNAME (the value attached)
+            for i, c in enumerate(a[1:]):
+                flags.add('-' + c)
+                if '-' + c in VALUE_OPTS:
+                    skip = i == len(a) - 2
+                    break
+            continue
+        words.append(a)
+    cmd = words[0] if words else ''
+    sub = ''
+    rest = words[1:]
+    if (cmd in GROUPS or cmd in ETC_ONLY or cmd == 'history') and rest:
+        sub, rest = rest[0], rest[1:]
+    return cmd, sub, rest, flags
+
+
+# --- Who asked -------------------------------------------------------------------------
+
+def proc(pid):
+    try:
+        with open(f'/proc/{pid}/stat') as f:
+            s = f.read()
+        comm = s[s.index('(') + 1:s.rindex(')')]
+        ppid = int(s[s.rindex(')') + 2:].split()[1])
+        with open(f'/proc/{pid}/cmdline', 'rb') as f:
+            argv = [a.decode(errors='replace') for a in f.read().split(b'\0') if a]
+    except (OSError, ValueError, IndexError):
+        return None
+    try:
+        exe = os.readlink(f'/proc/{pid}/exe')
+    except OSError:
+        exe = ''
+    return comm, ppid, argv, exe
+
+
+def home_dirs(*paths):
+    """An agent's own folder in a program's path: Hermes runs as python3 from
+    ~/.hermes/tools/, its desktop app from ~/.hermes/hermes-agent/apps/."""
+    for path in paths:
+        for part in path.split('/'):
+            if part.startswith('.') and len(part) > 1:
+                yield part[1:]
+
+
+def caller():
+    """(name, kind): kind is 'app' (a program asked), 'you' (typed in a terminal) or
+    'system' (a service, or nothing but shells up to systemd)."""
+    pid, first = os.getppid(), None
+    for _ in range(64):
+        if pid <= 1:
+            break
+        p = proc(pid)
+        if not p:
+            break
+        comm, ppid, argv, exe = p
+        base = os.path.basename(argv[0]) if argv else comm
+        words = [base, comm] + [os.path.basename(a) for a in argv[1:4] if not a.startswith('-') and len(a) < 256]
+        for w in words + list(home_dirs(exe, argv[0] if argv else '')):
+            name = AGENTS.get(w.lower()) or AGENTS.get(re.sub(r'\.(js|mjs|cjs|py)$', '', w.lower()))
+            if name:
+                return name, 'app'
+        if comm in TERMINALS or base in TERMINALS or comm.startswith('tmux'):
+            return 'You', 'you'
+        if comm == 'systemd':
+            break
+        if first is None and comm not in SKIP and base not in SKIP and not INTERP.match(comm):
+            first = base or comm
+        pid = ppid
+    if first:
+        return first, 'app'
+    return 'ONI BLUE', 'system'
+
+
+# --- The system ------------------------------------------------------------------------
+
+def installed():
+    out = run(['rpm', '-qa', '--qf', '%{NAME}\n']).stdout
+    return set(out.split())
+
+
+def base_names():
+    try:
+        with open('/etc/dnf/protected.d/oni-blue.conf') as f:
+            return {line.strip() for line in f if line.strip() and not line.startswith('#')}
+    except OSError:
+        return set()
+
+
+def reasons():
+    """dnf5's reason for each package name: User, Group, Dependency..."""
+    try:
+        import tomllib
+        with open(DNF_STATE, 'rb') as f:
+            data = tomllib.load(f).get('packages', {})
+    except Exception:
+        return {}
+    out = {}
+    for key, v in data.items():
+        name = key.rsplit('.', 1)[0]
+        r = v.get('reason', '') if isinstance(v, dict) else ''
+        if out.get(name) not in ('User', 'Group'):
+            out[name] = r
+    return out
+
+
+def next_deployment():
+    """The deployment the next boot starts: rpm-ostree lists it first."""
+    try:
+        d = json.loads(run(['rpm-ostree', 'status', '--json'], timeout=60).stdout)['deployments']
+        return d[0] if d else {}
+    except Exception:
+        return {}
+
+
+def requested_by_name():
+    """{package name: [the rpm-ostree requests it answers]} for the next boot."""
+    dep = next_deployment()
+    out = {}
+    for spec in dep.get('requested-packages', []):
+        names = [spec]
+        if re.search(r'[()/*?\[]', spec):
+            r = run(['rpm', '-q', '--whatprovides', spec, '--qf', '%{NAME}\n'])
+            names = r.stdout.split() if r.returncode == 0 else []
+        for n in names:
+            out.setdefault(n, []).append(spec)
+    for nevra in dep.get('requested-local-packages', []):
+        n = re.sub(r'-[^-]+-[^-]+$', '', nevra)
+        out.setdefault(n, []).append(n)
+    return out
+
+
+def unlock():
+    """ostree's temporary layer over /usr: kept on disk under /var, gone at the next boot.
+    Already there: ostree says so, and that's fine."""
+    run(['ostree', 'admin', 'unlock', '--transient'])
+
+
+def dnf_rw(args):
+    """dnf5 with /usr writable in a private mount namespace: it writes into the layer,
+    which every program sees at once. Its questions, output and exit code are dnf5's."""
+    unlock()
+    old = signal.signal(signal.SIGINT, signal.SIG_IGN)   # Ctrl+C is for dnf5
+    try:
+        return subprocess.call(['unshare', '-m', '--', 'sh', '-c',
+                                'mount --options-source=disable -o remount,rw /usr && exec "$0" "$@"',
+                                DNF5, *args])
+    finally:
+        signal.signal(signal.SIGINT, old)
+
+
+class Lock:
+    """One dnf at a time through the door, so each one sees what it changed."""
+    def __enter__(self):
+        os.makedirs(os.path.dirname(LOCK), exist_ok=True)
+        self.f = open(LOCK, 'w')
+        try:
+            fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            if sys.stderr.isatty():
+                say(dim(tr('Waiting for another dnf to finish…')))
+            fcntl.flock(self.f, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *a):
+        self.f.close()
+
+
+# --- The queue and the history -----------------------------------------------------------
+
+def load_queue():
+    try:
+        with open(QUEUE) as f:
+            q = json.load(f)
+    except (OSError, ValueError):
+        q = {}
+    for k in ('add', 'remove', 'failed'):
+        q.setdefault(k, {})
+    return q
+
+
+def save_queue(q):
+    os.makedirs(STATE, exist_ok=True)
+    if not any(q.get(k) for k in ('add', 'remove', 'failed')):
+        try:
+            os.remove(QUEUE)          # no queue: oni-packages-boot.service has nothing to do
+        except FileNotFoundError:
+            pass
+        return
+    tmp = QUEUE + '.new'
+    with open(tmp, 'w') as f:
+        json.dump(q, f, indent=1, sort_keys=True)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, QUEUE)
+
+
+def log(event):
+    """One line in the history. Over 2 MB, the older half goes."""
+    os.makedirs(STATE, exist_ok=True)
+    event = {'t': int(time.time()), **event}
+    with open(HISTORY, 'a') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.write(json.dumps(event, ensure_ascii=False) + '\n')
+        if f.tell() > 2 << 20:
+            with open(HISTORY) as r:
+                lines = r.readlines()
+            with open(HISTORY + '.new', 'w') as w:
+                w.writelines(lines[len(lines) // 2:])
+            os.chmod(HISTORY + '.new', 0o644)
+            os.replace(HISTORY + '.new', HISTORY)
+    os.chmod(HISTORY, 0o644)
+
+
+def keep_soon():
+    run(['systemctl', 'start', '--no-block', KEEP_UNIT])
+
+
+# --- Tips for a person in a terminal ------------------------------------------------------
+
+def tips(specs):
+    """A better way for what someone typed, before dnf asks: a ujust command, an app in
+    Bazaar (Flathub), or Homebrew. At most three lines, only for plain names."""
+    lines = []
+    try:
+        with open(JUSTFILE, encoding='utf-8') as f:
+            just = f.read()
+    except OSError:
+        just = ''
+    uid = int(os.environ.get('PKEXEC_UID') or os.environ.get('SUDO_UID') or os.getuid())
+    try:
+        import pwd
+        home = pwd.getpwuid(uid).pw_dir
+    except (KeyError, ImportError):
+        home = ''
+    formulas = set()
+    for p in (f'{home}/.cache/Homebrew/api/formula_names.txt',):
+        try:
+            with open(p) as f:
+                formulas = set(f.read().split())
+        except OSError:
+            pass
+    for name in specs:
+        if len(lines) >= 3:
+            break
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+-]*', name) or name.endswith('.rpm'):
+            continue
+        low = name.lower()
+        if re.match(r'^(akmod-nvidia|kmod-nvidia|xorg-x11-drv-nvidia|nvidia-driver)', low):
+            lines.append(tr('Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1', 'ujust graphics'))
+            continue
+        if re.search(rf'^install-{re.escape(low)}[ :]', just, re.M):
+            lines.append(tr('Tip: ONI BLUE has its own way to add %1: %2', name, f'ujust install-{low}'))
+            continue
+        app = flathub(low)
+        if app:
+            lines.append(tr('Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.', name, app))
+            continue
+        if low in formulas and not re.search(r'(-devel|-libs)$|^(lib|python3-|perl-|golang-|rust-|ghc-|texlive-)', low):
+            lines.append(tr('Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.', name, f'brew install {low}'))
+    if lines:
+        say('')
+        for line in lines:
+            say(dim(line))
+        say('')
+
+
+def flathub(name):
+    """The Flathub app whose id ends in NAME or whose name is NAME, from the local
+    catalog (no network), or ''."""
+    if not shutil.which('flatpak'):
+        return ''
+    try:
+        out = run(['flatpak', 'search', '--columns=application,name', name], timeout=4).stdout
+    except subprocess.TimeoutExpired:
+        return ''
+    for line in out.splitlines():
+        cols = line.split('\t')
+        if len(cols) < 2:
+            continue
+        app, title = cols[0].strip(), cols[1].strip()
+        if app.rsplit('.', 1)[-1].lower() == name or title.lower() == name:
+            return app
+    return ''
+
+
+# --- What each kind of command does -----------------------------------------------------
+
+def fetch_urls(args):
+    """An .rpm given by URL: downloaded into LOCAL first, so rpm-ostree can keep the same
+    file. dnf gets the downloaded path instead."""
+    out = []
+    for a in args:
+        if re.match(r'^https?://', a) and urllib.parse.urlparse(a).path.endswith('.rpm'):
+            os.makedirs(LOCAL, exist_ok=True)
+            dest = os.path.join(LOCAL, os.path.basename(urllib.parse.urlparse(a).path))
+            if run(['curl', '-fsSL', '--max-time', '600', '-o', dest, a]).returncode == 0:
+                out.append(dest)
+                continue
+        out.append(a)
+    return out
+
+
+def local_rpms(specs):
+    """{package name: path} for .rpm files on disk among the words."""
+    out = {}
+    for s in specs:
+        if s.endswith('.rpm') and os.path.isfile(s):
+            r = run(['rpm', '-qp', '--qf', '%{NAME}', s])
+            if r.returncode == 0 and r.stdout:
+                out[r.stdout] = os.path.abspath(s)
+    return out
+
+
+def install(args, specs, who, kind, keep, flags):
+    if kind == 'you' and sys.stdin.isatty() and sys.stderr.isatty() and not flags & {'-y', '--assumeyes'}:
+        tips(specs)
+    if keep:
+        args = fetch_urls(args)
+        specs = fetch_urls(specs)
+    with Lock():
+        before = installed()
+        rc = dnf_rw(args)
+        if rc != 0:
+            return rc
+        added = sorted(installed() - before)
+        if not added:
+            return 0
+        why = reasons()
+        wanted = [n for n in added if why.get(n) in ('User', 'Group')] or \
+                 [n for n in added if n in specs] or added
+        files = local_rpms(specs)
+        if keep:
+            q = load_queue()
+            for n in wanted:
+                item = {'by': who, 'kind': kind, 't': int(time.time())}
+                if n in files:
+                    os.makedirs(LOCAL, exist_ok=True)
+                    dest = os.path.join(LOCAL, os.path.basename(files[n]))
+                    if os.path.abspath(files[n]) != dest:
+                        shutil.copy2(files[n], dest)
+                    item['file'] = dest
+                q['add'][n] = item
+                q['remove'].pop(n, None)
+                q['failed'].pop(n, None)
+            save_queue(q)
+        log({'who': who, 'kind': kind, 'action': 'add', 'pkgs': wanted,
+             'deps': len(added) - len(wanted), 'keep': keep})
+    if keep:
+        keep_soon()
+    if kind == 'you' and sys.stderr.isatty():
+        say(dim(tr('ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.')
+                if keep else tr('ONI BLUE: ready now, until the next restart.')))
+    return 0
+
+
+def remove(args, specs, who, kind, keep):
+    base = base_names()
+    mine = [s for s in specs if s in base]
+    if mine:
+        say(tr('%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.',
+               ', '.join(mine)))
+        return 1
+    with Lock():
+        asked = requested_by_name() if keep else {}
+        before = installed()
+        # Not the dependencies nothing needs any more: some of the image's own are like that
+        # (what needed them was taken out at build time), and they're protected
+        rc = dnf_rw(['--setopt=clean_requirements_on_remove=False', *args])
+        if rc != 0:
+            return rc
+        gone = sorted(before - installed())
+        if not gone:
+            return 0
+        if keep:
+            q = load_queue()
+            for n in gone:
+                # Not kept yet, or kept already, or being kept right now: oni-packages-keep
+                # drops whichever of these requests the next boot still has
+                q['add'].pop(n, None)
+                q['failed'].pop(n, None)
+                q['remove'][n] = {'by': who, 'kind': kind, 't': int(time.time()),
+                                  'specs': asked.get(n, [n])}
+            save_queue(q)
+        log({'who': who, 'kind': kind, 'action': 'remove', 'pkgs': gone, 'keep': keep})
+    if keep:
+        keep_soon()
+    if kind == 'you' and sys.stderr.isatty():
+        say(dim(tr('ONI BLUE: removed now, and for good after the next restart.')
+                if keep else tr('ONI BLUE: removed until the next restart.')))
+    return 0
+
+
+def elevate(args, who, kind):
+    """Not root: ask for the admin password with polkit, like sudo would."""
+    uid = os.getuid()
+    mark = f'/run/user/{uid}/oni-blue/dnf-password-closed'
+    gui = os.environ.get('WAYLAND_DISPLAY') or os.environ.get('DISPLAY')
+    try:
+        recent = time.time() - os.path.getmtime(mark) < COOLDOWN
+    except OSError:
+        recent = False
+    if recent or not (gui or sys.stdin.isatty()) or not shutil.which('pkexec'):
+        say(SUPERUSER)
+        return 1
+    old = signal.signal(signal.SIGINT, signal.SIG_IGN)
+    try:
+        rc = subprocess.call(['pkexec', DOOR, f'--oni-caller={who}', f'--oni-kind={kind}', *args])
+    finally:
+        signal.signal(signal.SIGINT, old)
+    if rc in (126, 127):    # the window was closed, or the password wasn't given
+        try:
+            os.makedirs(os.path.dirname(mark), exist_ok=True)
+            open(mark, 'w').close()
+        except OSError:
+            pass
+        say(SUPERUSER)
+        return 1
+    return rc
+
+
+def main(argv):
+    who = kind = None
+    args = []
+    for a in argv:
+        if a.startswith('--oni-caller='):
+            who = a.split('=', 1)[1]
+        elif a.startswith('--oni-kind='):
+            kind = a.split('=', 1)[1]
+        else:
+            args.append(a)
+    if not os.environ.get('PKEXEC_UID'):     # only the door itself, through pkexec, says who
+        who = kind = None
+
+    cmd, sub, specs, flags = split(args)
+    plain = lambda: os.execv(DNF5, ['dnf5', *args])   # noqa: E731
+    if not cmd or flags & PASS_FLAGS or ('--installroot' in flags):
+        plain()
+    keep = '--transient' not in flags
+    if not keep:
+        args = [a for a in args if a != '--transient']
+
+    if cmd in GROUPS:
+        kind_of = {'install': 'install', 'remove': 'remove', 'upgrade': 'upgrade', 'update': 'upgrade'}.get(sub)
+    elif cmd == 'history':
+        kind_of = 'refuse' if sub in ('undo', 'redo', 'rollback', 'replay', 'store') else None
+    elif cmd in ETC_ONLY:
+        kind_of = 'etc' if sub in ETC_ONLY[cmd] else None
+    else:
+        kind_of = ('install' if cmd in INSTALL else 'remove' if cmd in REMOVE else
+                   'upgrade' if cmd in UPGRADE else 'nothing' if cmd in NOTHING else
+                   'refuse' if cmd in REFUSE else None)
+    if kind_of is None:
+        plain()
+
+    if kind_of == 'upgrade':
+        print('Nothing to do.')
+        say(dim(tr('ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1',
+                   'ujust update')))
+        return 0
+    if kind_of == 'nothing':
+        print('Nothing to do.')
+        return 0
+    if kind_of == 'refuse':
+        say(tr('ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. '
+               'dnf install and dnf remove work; to go back to an earlier system, pick it in the '
+               'boot menu or run: %2', ' '.join(w for w in (cmd, sub) if w), 'rpm-ostree rollback'))
+        return 1
+
+    if who is None:
+        who, kind = caller()
+    if os.geteuid() != 0:
+        return elevate(args, who, kind)
+    if kind_of == 'etc':
+        plain()
+    if kind_of == 'install':
+        return install(args, specs, who, kind, keep, flags)
+    return remove(args, specs, who, kind, keep)
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

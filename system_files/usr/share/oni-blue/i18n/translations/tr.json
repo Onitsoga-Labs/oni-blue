@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "Sisteme eklemek için Fedora paketini kurun (adı farklı olabilir):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "Yeniden başlattıktan sonra çalışır ve eklenen her paket güncellemeleri biraz yavaşlatır."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "Hemen çalışır ve yeniden başlattıktan sonra da kalır. Eklenen her paket güncellemeleri biraz yavaşlatır."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Her tür yazılımın nereden geldiği: ONI BLUE'ya hoş geldiniz, Uygulama edinme."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "Bu internet bağlantısı GitHub'ın saatlik sınırına ulaştı. Bir saat sonra yeniden deneyin."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 sisteme yazılım ekledi"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 ve %2 tane daha"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 bir sonraki ONI BLUE güncellemesiyle uyumlu değil. Yeniden güncelleme almak için kaldırın ya da bir düzeltme bekleyin."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1, ONI BLUE’nun bir parçası, bu yüzden kaldırılamaz. Yalnızca sizin ya da uygulamalarınızın eklediği şeyler kaldırılabilir."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 sistemden yazılım kaldırdı"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 şimdilik çalışıyor ama ONI BLUE onu kalıcı yapamadı."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. Şimdi çalışıyor ve yeniden başlatmadan sonra da kalır."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. Bir sonraki yeniden başlatmadan sonra kalıcı olarak gider."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "Eklenen yazılım güncellemeleri bekletiyor"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE burada “%1” yapamaz: sistem, bütün olarak güncellenen tek bir imajdır. dnf install ve dnf remove çalışır; önceki bir sisteme dönmek için önyükleme menüsünden seçin ya da şunu çalıştırın: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE tüm sistemi tek bir imaj olarak, bir kerede ve kendiliğinden günceller. Şimdi güncellemek için: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: şimdi hazır ve yeniden başlatmadan sonra da kalır. Eklediklerinizi Sistem Paketleri’nde görebilirsiniz."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: bir sonraki yeniden başlatmaya kadar hazır."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: şimdi kaldırıldı, bir sonraki yeniden başlatmadan sonra da kalıcı olarak."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: bir sonraki yeniden başlatmaya kadar kaldırıldı."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "Eklenen bazı yazılımlar yeniden başlatmadan sonra kalmayacak"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "İpucu: %1, Bazaar’da da bir uygulama olarak var (%2). Oradaki uygulamalar kendiliğinden güncellenir ve sistemi olduğu gibi bırakır."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "İpucu: %1 Homebrew’da da var: %2. Parola gerektirmez ve sistemi olduğu gibi bırakır."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "İpucu: NVIDIA sürücüsü, ONI BLUE’nun NVIDIA imajıyla gelir: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "İpucu: ONI BLUE’nun %1 eklemek için kendi yolu var: %2"
+  },
+  "Try again": {
+    "Try again": "Yeniden dene"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "Başka bir dnf işleminin bitmesi bekleniyor…"
   }
 }

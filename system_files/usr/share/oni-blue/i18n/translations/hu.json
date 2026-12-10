@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "Ha a rendszerhez akarod adni, telepítsd a Fedora-csomagját (a neve eltérhet):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "Újraindítás után működik, és minden hozzáadott csomag kicsit lassítja a frissítéseket."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "Azonnal működik, és újraindítás után is megmarad. Minden hozzáadott csomag kicsit lassítja a frissítéseket."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Melyik szoftver honnan jön: Üdv az ONI BLUE-ban, Alkalmazások beszerzése."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "Ez az internetkapcsolat elérte a GitHub óránkénti korlátját. Próbáld újra egy óra múlva."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 szoftvert adott a rendszerhez"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 és még %2"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "A(z) %1 nem fér össze az ONI BLUE következő frissítésével. Távolítsd el, vagy várj a javításra, hogy újra kapj frissítéseket."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "A(z) %1 az ONI BLUE része, ezért nem távolítható el. Csak az távolítható el, amit te vagy az alkalmazásaid adtatok hozzá."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 szoftvert távolított el a rendszerből"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "A(z) %1 egyelőre működik, de az ONI BLUE nem tudta megtartani."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. Most működik, és újraindítás után is megmarad."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. A következő újraindítás után végleg eltűnik."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "Hozzáadott szoftver visszatartja a frissítéseket"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "Az ONI BLUE itt nem tudja végrehajtani ezt: „%1”. A rendszer egyetlen image, amely egészében frissül. A dnf install és a dnf remove működik; ha egy korábbi rendszerre szeretnél visszaállni, válaszd ki a rendszerindító menüben, vagy futtasd: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "Az ONI BLUE magától frissíti az egész rendszert, egyszerre, egyetlen image-ként. Azonnali frissítés: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: most kész, és újraindítás után is megmarad. A Rendszercsomagok mutatja, mit adtál hozzá."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: most kész, a következő újraindításig."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: most eltávolítva, a következő újraindítás után pedig végleg."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: eltávolítva a következő újraindításig."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "Néhány hozzáadott szoftver nem marad meg újraindítás után"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "Tipp: a(z) %1 alkalmazásként a Bazaarban is megvan (%2). Az onnan származó alkalmazások maguktól frissülnek, és változatlanul hagyják a rendszert."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "Tipp: a(z) %1 a Homebrew-ban is megvan: %2. Nem kell hozzá jelszó, és változatlanul hagyja a rendszert."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "Tipp: az NVIDIA illesztőprogramja az ONI BLUE NVIDIA-image-ével érkezik: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "Tipp: az ONI BLUE-nak saját módja van a(z) %1 hozzáadására: %2"
+  },
+  "Try again": {
+    "Try again": "Újrapróbálás"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "Várakozás egy másik dnf befejezésére…"
   }
 }

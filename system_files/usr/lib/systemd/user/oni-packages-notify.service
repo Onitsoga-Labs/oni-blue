@@ -1,0 +1,23 @@
+# Tells you when an app added or removed system software (one notification per app,
+# updated in place while it goes on), when something couldn't be kept, and when added
+# software holds back updates. Quiet for what you typed yourself, and on a normal login
+# (a few seconds to look, then it ends). Stays up to 10 minutes after the last thing it
+# showed, so the notification's buttons work.
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Tell you about software added with dnf
+PartOf=graphical-session.target
+After=graphical-session.target dms.service
+# Nothing ever changed with dnf: nothing to run at login
+ConditionPathExists=|/var/lib/oni-blue/packages/history.jsonl
+ConditionPathExists=|/var/lib/oni-blue/packages/update-blocked.json
+ConditionPathExists=!/usr/libexec/oni-blue/oni-install
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/oni-blue/oni-packages notify
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical-session.target

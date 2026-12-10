@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "若要把它加入系統，請安裝它的 Fedora 套件（名稱可能不同）："
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "它在重新開機後生效，而且每加入一個套件，更新都會稍慢一點。"
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "它會立即生效，重新開機後仍會保留。每加入一個套件，更新都會稍慢一點。"
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "各類軟體從哪裡來：歡迎使用 ONI BLUE，取得應用程式。"
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "此網路連線已達到 GitHub 每小時的請求上限。請一小時後再試。"
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 在系統中加入了軟體"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 及另外 %2 個"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 與下一次 ONI BLUE 更新不相容。請移除它，或等待修正，才能再次取得更新。"
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 是 ONI BLUE 的一部分，所以無法移除。只能移除你或你的應用程式加入的內容。"
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 從系統中移除了軟體"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 目前可以用，但 ONI BLUE 無法保留它。"
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1。現在即可使用，並在重新開機後保留。"
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1。下次重新開機後就會徹底消失。"
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "加入的軟體正在阻擋更新"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE 無法在這裡執行「%1」：系統是一個整體更新的映像檔。dnf install 和 dnf remove 可以使用；若要回到先前的系統，請在開機選單中選擇它，或執行：%2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE 會自動將整個系統作為一個映像檔一次更新。若要立即更新：%1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE：現在即可使用，並在重新開機後保留。系統套件會列出你加入的內容。"
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE：現在即可使用，但只到下次重新開機為止。"
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE：已移除，下次重新開機後就會徹底消失。"
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE：已移除，但只到下次重新開機為止。"
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "部分加入的軟體在重新開機後不會保留"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "提示：%1 在 Bazaar 中也有應用程式版本（%2）。那裡的應用程式會自動更新，並讓系統保持原樣。"
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "提示：Homebrew 中也有 %1：%2。它不需要密碼，並讓系統保持原樣。"
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "提示：ONI BLUE 的 NVIDIA 映像檔已附帶 NVIDIA 驅動程式：%1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "提示：ONI BLUE 有自己的方式來加入 %1：%2"
+  },
+  "Try again": {
+    "Try again": "重試"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "正在等待另一個 dnf 完成…"
   }
 }

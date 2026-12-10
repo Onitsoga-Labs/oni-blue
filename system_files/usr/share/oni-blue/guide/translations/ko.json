@@ -5,8 +5,8 @@
   "# Checks updates, disks, space and services.": {
     "# Checks updates, disks, space and services.": "# 업데이트, 디스크, 공간, 서비스를 점검합니다."
   },
-  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
-    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# 데스크톱 앱: Bazaar (Flathub). CLI 도구: brew, 또는"
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# 시스템 패키지에 표시됩니다. 데스크톱 앱은 Bazaar에서,"
   },
   "# Frees up space safely.": {
     "# Frees up space safely.": "# 공간을 안전하게 확보합니다."
@@ -32,8 +32,8 @@
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# 설치되어 있지 않습니다. 터미널은 Ghostty입니다. Super+T로 엽니다."
   },
-  "# Not on the base system: it's a read-only image.": {
-    "# Not on the base system: it's a read-only image.": "# 기본 시스템에는 없습니다. 읽기 전용 이미지이기 때문입니다."
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# dnf는 패키지를 바로 추가하고, 다시 시작해도 유지됩니다."
   },
   "# Nothing is shared unless you chose it.": {
     "# Nothing is shared unless you chose it.": "# 직접 고른 것 말고는 아무것도 공유되지 않습니다."
@@ -110,8 +110,8 @@
   "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
     "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
   },
-  "# where dnf works as usual.": {
-    "# where dnf works as usual.": "# dnf를 평소처럼 쓸 수 있는 toolbox."
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# CLI 도구는 brew나 toolbox에서 받는 것이 좋습니다."
   },
   "# zoxide: cd jumps to folders you use often.": {
     "# zoxide: cd jumps to folders you use often.": "# zoxide: cd로 자주 쓰는 폴더로 바로 이동합니다."
@@ -221,8 +221,8 @@
   "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
     "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>%1%에서 유지 중.</b> 전원이 연결되어 있지만 충전하지 않습니다. 배터리가 쉬고 있습니다."
   },
-  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
-    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>정체는</b> rpm-ostree: 읽기 전용 이미지를 통째로 업데이트합니다. 호스트에서는 <code>dnf install</code>을 쓰지 않습니다. 앱은 Flathub에서, CLI 도구는 Homebrew나 toolbox에서 받습니다."
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>정체는</b> rpm-ostree: 읽기 전용 이미지를 통째로 업데이트합니다. <code>dnf install</code>은 그 위에 패키지를 추가하고 유지하지만, 앱은 Flathub에서, CLI 도구는 Homebrew나 toolbox에서 받는 것이 좋습니다."
   },
   "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
     "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>비유하자면</b> Windows 업데이트와 시스템 복원이 처음부터 자동으로 들어 있는 셈입니다. 컴퓨터를 마음대로 다시 시작하지 않습니다."
@@ -1235,8 +1235,8 @@
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew 또는 toolbox"
   },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew는 내 계정으로 실행되는 도구용입니다: `brew install <name>`. Fedora 패키지와 `dnf`는 Toolbox 앱을 여세요. toolbox에 설치한 앱은 런처에 나타나고 독에 고정할 수 있습니다."
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew는 내 계정으로 실행되는 도구용입니다: `brew install <name>`. Fedora 패키지로 빌드하고 테스트하려면 Toolbox 앱을 여세요. toolbox에 설치한 앱은 런처에 나타나고 독에 고정할 수 있습니다."
   },
   "Homework is up:": {
     "Homework is up:": "숙제 나왔어:"
@@ -1655,8 +1655,8 @@
   "Nicely done. The rest will come with use.": {
     "Nicely done. The rest will come with use.": "잘하셨습니다. 나머지는 쓰다 보면 익숙해집니다."
   },
-  "No `sudo dnf install` on the system": {
-    "No `sudo dnf install` on the system": "시스템에서는 `sudo dnf install`을 쓰지 않습니다"
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "`sudo dnf install`이 작동하고 패키지는 유지됩니다"
   },
   "No more desktops in use in that direction.": {
     "No more desktops in use in that direction.": "그 방향에는 사용 중인 데스크톱이 더 없습니다."
@@ -2732,8 +2732,8 @@
   "The bar, launcher and settings around your windows": {
     "The bar, launcher and settings around your windows": "창 주변의 표시줄, 런처, 설정"
   },
-  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
-    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "기본은 읽기 전용 이미지입니다. 앱은 Flathub에서 받으세요. CLI 도구는 Homebrew(`brew`)나 toolbox, distrobox 컨테이너에 두세요. `rpm-ostree install`로 RPM을 얹을 수도 있지만, 업데이트가 느려지므로 최후의 수단입니다."
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "기본은 읽기 전용 이미지이고, dnf는 그 위에 패키지를 추가합니다. 패키지는 바로 작동하고 다시 시작해도 남아 있습니다. 직접 또는 앱이 추가한 패키지는 **시스템 패키지**에 표시됩니다. 패키지마다 업데이트가 조금 느려지므로, 앱은 Flathub에서 받고 CLI 도구는 Homebrew(`brew`)나 toolbox에 두세요."
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "들어가지 않는 칩은 <b>더 보기</b> 안에 있습니다."
@@ -2891,8 +2891,8 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "불이 들어와 있습니다. 하나를 클릭하세요."
   },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "root로 실행되는 것은 Homebrew가 아니라 시스템에서 옵니다. 먼저 `ujust install-tailscale` 같은 ujust 명령을 찾아보세요. 없으면 `rpm-ostree install <name>`으로 Fedora 패키지를 추가합니다. 다시 시작한 뒤에 작동하며, 패키지를 추가할 때마다 업데이트가 조금 느려집니다."
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "root로 실행되는 것은 Homebrew가 아니라 시스템에서 옵니다. 먼저 `ujust install-tailscale` 같은 ujust 명령을 찾아보세요. 없으면 `sudo dnf install <name>`으로 Fedora 패키지를 추가합니다. 바로 작동하고 다시 시작해도 유지되며, 패키지를 추가할 때마다 업데이트가 조금 느려집니다."
   },
   "Think of…": {
     "Think of…": "비유하자면…"

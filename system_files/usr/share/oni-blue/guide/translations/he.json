@@ -5,8 +5,8 @@
   "# Checks updates, disks, space and services.": {
     "# Checks updates, disks, space and services.": "# בודק עדכונים, כוננים, מקום פנוי ושירותים."
   },
-  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
-    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# אפליקציות שולחן עבודה: Bazaar (Flathub). כלי CLI: brew, או toolbox,"
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# חבילות מערכת מציג אותה. אפליקציות עדיף מ-Bazaar,"
   },
   "# Frees up space safely.": {
     "# Frees up space safely.": "# מפנה מקום בבטחה."
@@ -32,8 +32,8 @@
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# לא מותקן. המסוף כאן הוא Ghostty: ‏Super+T פותח אותו."
   },
-  "# Not on the base system: it's a read-only image.": {
-    "# Not on the base system: it's a read-only image.": "# לא במערכת הבסיס: זו תמונה לקריאה בלבד."
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# dnf מוסיף את החבילה מיד, והיא נשארת אחרי הפעלה מחדש."
   },
   "# Nothing is shared unless you chose it.": {
     "# Nothing is shared unless you chose it.": "# שום דבר לא משותף אלא אם בחרת בכך."
@@ -110,8 +110,8 @@
   "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
     "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
   },
-  "# where dnf works as usual.": {
-    "# where dnf works as usual.": "# שבו dnf עובד כרגיל."
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# וכלי CLI מ-brew או מ-toolbox."
   },
   "# zoxide: cd jumps to folders you use often.": {
     "# zoxide: cd jumps to folders you use often.": "# zoxide: הפקודה cd קופצת לתיקיות שבהן משתמשים לעיתים קרובות."
@@ -221,8 +221,8 @@
   "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
     "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>נשמרת על %1%.</b> מחוברת לחשמל, לא נטענת. הסוללה נחה."
   },
-  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
-    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>זה</b> rpm-ostree: תמונה לקריאה בלבד, שמתעדכנת בשלמותה. אין <code>dnf install</code> במארח; אפליקציות מגיעות מ-Flathub, כלי CLI מ-Homebrew או מ-toolbox."
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>זה</b> rpm-ostree: תמונה לקריאה בלבד, שמתעדכנת בשלמותה. <code>dnf install</code> מוסיף חבילות מעליה ושומר אותן, אבל אפליקציות עדיף לקבל מ-Flathub, וכלי CLI מ-Homebrew או מ-toolbox."
   },
   "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
     "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>כמו</b> Windows Update ו-System Restore, מובנה ואוטומטי. הוא אף פעם לא מפעיל מחדש את המחשב בשבילך."
@@ -1235,8 +1235,8 @@
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew או toolbox"
   },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, לכלים שרצים תחת המשתמש שלך: `brew install <name>`. לחבילות Fedora ול-`dnf`, פותחים את האפליקציה Toolbox. אפליקציות שמתקינים ב-toolbox מופיעות במשגר, ואפשר להצמיד אותן ל-Dock."
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, לכלים שרצים תחת המשתמש שלך: `brew install <name>`. כדי לבנות ולבדוק עם חבילות Fedora, פותחים את האפליקציה Toolbox. אפליקציות שמתקינים ב-toolbox מופיעות במשגר, ואפשר להצמיד אותן ל-Dock."
   },
   "Homework is up:": {
     "Homework is up:": "שיעורי הבית עלו:"
@@ -1655,8 +1655,8 @@
   "Nicely done. The rest will come with use.": {
     "Nicely done. The rest will come with use.": "יפה מאוד. השאר יגיע עם השימוש."
   },
-  "No `sudo dnf install` on the system": {
-    "No `sudo dnf install` on the system": "אין `sudo dnf install` במערכת"
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "`sudo dnf install` עובד, והחבילה נשארת"
   },
   "No more desktops in use in that direction.": {
     "No more desktops in use in that direction.": "אין עוד שולחנות עבודה בשימוש בכיוון הזה."
@@ -2732,8 +2732,8 @@
   "The bar, launcher and settings around your windows": {
     "The bar, launcher and settings around your windows": "הסרגל, המשגר וההגדרות סביב החלונות"
   },
-  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
-    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "הבסיס הוא תמונה לקריאה בלבד. אפליקציות מקבלים מ-Flathub. כלי CLI שמים ב-Homebrew ‏(`brew`) או בקונטיינר toolbox או distrobox. הוספת RPM כשכבה עם `rpm-ostree install` עובדת, אבל מאטה עדכונים והיא הברירה האחרונה."
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "הבסיס הוא תמונה לקריאה בלבד, ו-dnf מוסיף חבילות מעליה: חבילה עובדת מיד ונשארת גם אחרי הפעלה מחדש. **חבילות מערכת** מציג את מה שנוסף, ידנית או על ידי אפליקציות. כל חבילה מאטה מעט את העדכונים, ולכן אפליקציות מקבלים מ-Flathub, וכלי CLI שמים ב-Homebrew ‏(`brew`) או ב-toolbox."
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "התגים שלא נכנסים מחכים תחת <b>עוד</b>."
@@ -2891,8 +2891,8 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "הם מוארים. לוחצים על אחד."
   },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "דברים שרצים כ-root מגיעים מהמערכת, לא מ-Homebrew. קודם מחפשים פקודת ujust, כמו `ujust install-tailscale`. אם אין, `rpm-ostree install <name>` מוסיף חבילת Fedora. היא עובדת אחרי הפעלה מחדש, וכל חבילה שמוסיפים מאטה מעט את העדכונים."
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "דברים שרצים כ-root מגיעים מהמערכת, לא מ-Homebrew. קודם מחפשים פקודת ujust, כמו `ujust install-tailscale`. אם אין, `sudo dnf install <name>` מוסיף חבילת Fedora. היא עובדת מיד ונשארת אחרי הפעלה מחדש, וכל חבילה שמוסיפים מאטה מעט את העדכונים."
   },
   "Think of…": {
     "Think of…": "כמו…"

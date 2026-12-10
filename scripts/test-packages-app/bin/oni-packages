@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Stand-in for oni-packages status: FAKE_STATE=empty|some|problems."""
+import json, os, sys, time
+now = int(time.time())
+state = os.environ.get('FAKE_STATE', 'some')
+added, history, blocked = [], [], None
+if state != 'empty':
+    hermes = ['tigervnc-server', 'xfwm4', 'xfce4-panel', 'xfdesktop', 'xfce4-settings', 'xorg-x11-xauth',
+              'xdpyinfo', 'setxkbmap', 'xprop', 'xset', 'xsetroot', 'dejavu-sans-fonts', 'xfce4-terminal']
+    added = [
+        {'name': 'tigervnc-server', 'summary': 'A TigerVNC server', 'by': 'Hermes Agent', 'kind': 'app', 't': now - 600, 'state': 'keeping'},
+        {'name': 'xfwm4', 'summary': 'Next generation window manager for Xfce', 'by': 'Hermes Agent', 'kind': 'app', 't': now - 600, 'state': 'kept'},
+        {'name': 'htop', 'summary': 'Interactive process viewer', 'by': 'You', 'kind': 'you', 't': now - 90000, 'state': 'kept'},
+        {'name': '1password', 'summary': 'Password manager and secure wallet', 'by': '', 'kind': '', 't': 0, 'state': 'kept'},
+        {'name': 'cowsay', 'summary': 'Configurable speaking/thinking cow', 'by': 'You', 'kind': 'you', 't': now - 400000, 'state': 'removing'},
+    ]
+    history = [
+        {'who': 'Hermes Agent', 'kind': 'app', 'action': 'add', 'pkgs': hermes, 'count': len(hermes), 't': now - 600},
+        {'who': 'You', 'kind': 'you', 'action': 'remove', 'pkgs': ['cowsay'], 'count': 1, 't': now - 3000},
+        {'who': 'You', 'kind': 'you', 'action': 'add', 'pkgs': ['htop'], 'count': 1, 't': now - 90000},
+        {'who': 'ONI BLUE', 'kind': 'system', 'action': 'restore', 'pkgs': ['htop'], 'count': 1, 't': now - 86000},
+    ]
+    if state == 'problems':
+        added[1]['state'] = 'blocked'
+        added[2]['state'] = 'failed'
+        blocked = {'pkgs': ['xfwm4'], 'error': 'Problem: package xfwm4 requires libxfce4ui', 't': now}
+        history.insert(0, {'who': 'ONI BLUE', 'kind': 'system', 'action': 'keep-failed', 'pkgs': ['htop'], 'count': 1, 't': now - 60})
+print(json.dumps({'added': added, 'history': history, 'blocked': blocked, 'live': True}))

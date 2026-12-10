@@ -1,0 +1,498 @@
+#!/usr/bin/python3 -I
+"""What was added to ONI BLUE with dnf: keeping it, telling you about it, listing it.
+
+dnf-door installs into a temporary layer and queues what was asked for; this does the rest.
+  oni-packages keep [--retry]   root (oni-packages-keep.service, -retry.service): layers the
+                                queue with rpm-ostree, in one transaction, once dnf has been
+                                quiet for 10 s. Waits while rpm-ostree is busy; a package it
+                                can't keep is marked failed (System Packages offers Try again).
+  oni-packages boot             root, at boot (oni-packages-boot.service, only with a queue):
+                                a restart came before keep was done, so what's missing goes
+                                back into the temporary layer, then keep runs.
+  oni-packages update-check ok|failed
+                                root, after the nightly update (rpm-ostreed-automatic.service
+                                drop-in): when the update failed over an added package, notes
+                                which in update-blocked.json; a good update clears it.
+  oni-packages notify           you (oni-packages-notify.path, and at login): one notification
+                                per app for what it added or removed, updated in place while
+                                it goes on, and one for problems. Nothing for what you typed
+                                yourself (the terminal said it), nothing on a normal boot.
+  oni-packages status           anyone: JSON for the System Packages window.
+docs/MAINTAINING.md -> dnf on ONI BLUE.
+"""
+import fcntl
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+from importlib.machinery import SourceFileLoader
+
+STATE = '/var/lib/oni-blue/packages'
+QUEUE = f'{STATE}/queue.json'
+HISTORY = f'{STATE}/history.jsonl'
+BLOCKED = f'{STATE}/update-blocked.json'
+APP = '/usr/libexec/oni-blue/packages-app'
+ICON = 'system-software-install'
+
+
+def door():
+    """dnf-door's helpers (the queue, the lock, the layer), loaded once."""
+    global _door
+    if _door is None:
+        loader = SourceFileLoader('dnf_door', os.environ.get('ONI_DOOR_PATH') or '/usr/libexec/oni-blue/dnf-door')   # tests: another copy
+        _door = importlib.util.module_from_spec(importlib.util.spec_from_loader('dnf_door', loader))
+        loader.exec_module(_door)
+    return _door
+
+
+_door = None
+
+
+sys.path.insert(0, '/usr/share/oni-blue/i18n')
+try:
+    from oni_i18n import load_tr
+    tr = load_tr()
+except Exception:
+    def tr(text, *args):
+        return re.sub(r'%(\d+)', lambda m: str(args[int(m.group(1)) - 1]), text)
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+def read_json(path, default=None):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path, data, mode=0o644):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + '.new', 'w') as f:
+        json.dump(data, f, indent=1)
+    os.chmod(path + '.new', mode)
+    os.replace(path + '.new', path)
+
+
+def tail(text, lines=8):
+    out = [line for line in text.strip().splitlines() if line.strip()][-lines:]
+    return '\n'.join(out)[-800:]
+
+
+def deployments():
+    try:
+        return json.loads(run(['rpm-ostree', 'status', '--json'], timeout=60).stdout).get('deployments', [])
+    except Exception:
+        return []
+
+
+def requests(dep):
+    """Everything a deployment layers: package requests, and local packages by name."""
+    out = set(dep.get('requested-packages', []))
+    out |= {re.sub(r'-[^-]+-[^-]+$', '', n) for n in dep.get('requested-local-packages', [])}
+    return out
+
+
+# --- keep ----------------------------------------------------------------------------
+
+def wait_idle(limit=1800):
+    """Until rpm-ostree has no other transaction (an update, a ujust install)."""
+    end = time.time() + limit
+    while time.time() < end:
+        try:
+            if json.loads(run(['rpm-ostree', 'status', '--json'], timeout=60).stdout).get('transaction') is None:
+                return
+        except Exception:
+            pass
+        time.sleep(10)
+
+
+def keep(retry=False):
+    d = door()
+    if retry:
+        with d.Lock():
+            q = d.load_queue()
+            q['failed'] = {}
+            d.save_queue(q)
+    # An app adding packages one by one: wait until dnf has been quiet for 10 s (2 min at most)
+    end = time.time() + 120
+    while time.time() < end:
+        try:
+            age = time.time() - os.path.getmtime(QUEUE)
+        except OSError:
+            return 0
+        if age >= 10:
+            break
+        time.sleep(min(10 - age, 5) + 0.5)
+    for _ in range(30):
+        q = d.load_queue()
+        adds = {n: v for n, v in q['add'].items() if n not in q['failed']}
+        deps = deployments()
+        asked = requests(deps[0]) if deps else set()
+        rems = sorted({s for n, v in q['remove'].items() for s in v.get('specs') or [n] if s in asked})
+        if not adds and not rems:
+            if q['remove']:     # nothing the next boot still has: done
+                with d.Lock():
+                    q2 = d.load_queue()
+                    for n, v in q['remove'].items():
+                        if q2['remove'].get(n, {}).get('t') == v.get('t'):
+                            del q2['remove'][n]
+                    d.save_queue(q2)
+            return 0
+        wait_idle()
+        files = [v.get('file') or n for n, v in sorted(adds.items())]
+        if files:
+            cmd = ['rpm-ostree', 'install', '--idempotent', '--allow-inactive', *files] + \
+                  [f'--uninstall={s}' for s in rems]
+        else:
+            cmd = ['rpm-ostree', 'uninstall', *rems]
+        r = run(cmd)
+        text = r.stdout + r.stderr
+        if r.returncode != 0 and 'ransaction in progress' in text:
+            time.sleep(20)
+            continue
+        with d.Lock():
+            q2 = d.load_queue()
+            if r.returncode == 0:
+                for n, v in adds.items():
+                    if q2['add'].get(n, {}).get('t') == v.get('t'):
+                        del q2['add'][n]
+                for n, v in q['remove'].items():
+                    if q2['remove'].get(n, {}).get('t') == v.get('t'):
+                        del q2['remove'][n]
+                d.save_queue(q2)
+                d.log({'who': 'ONI BLUE', 'kind': 'system', 'action': 'keep',
+                       'pkgs': sorted(adds), 'removed': rems})
+                continue
+            # Which ones rpm-ostree complained about; none named: all of them
+            bad = [n for n in adds if re.search(rf'(?<![\w.+-]){re.escape(n)}(?![\w+])', text)] or list(adds)
+            if not adds:   # only removals failed: drop them, the next boot keeps the package
+                for n in q['remove']:
+                    q2['remove'].pop(n, None)
+            base = next((x.get('checksum', '') for x in deps if x.get('booted')), '')
+            for n in bad:
+                if n in q2['add']:
+                    q2['failed'][n] = {'error': tail(text), 't': int(time.time()), 'base': base}
+            d.save_queue(q2)
+            d.log({'who': 'ONI BLUE', 'kind': 'system', 'action': 'keep-failed',
+                   'pkgs': bad or rems, 'error': tail(text)})
+            if not adds or set(bad) == set(adds):
+                return 1
+    return 0
+
+
+def boot():
+    d = door()
+    q = d.load_queue()
+    # Often what couldn't be kept needed newer parts than the image had: after an update,
+    # try those again
+    booted = next((x.get('checksum', '') for x in deployments() if x.get('booted')), '')
+    if booted and any(v.get('base') != booted for v in q['failed'].values()):
+        with d.Lock():
+            q = d.load_queue()
+            q['failed'] = {n: v for n, v in q['failed'].items() if v.get('base') == booted}
+            d.save_queue(q)
+    have = d.installed()
+    missing = [n for n, v in q['add'].items() if n not in have]
+    extra = [n for n in q['remove'] if n in have]
+    if missing or extra:
+        run(['nm-online', '-q', '-t', '90'])
+    if missing:
+        with d.Lock():
+            rc = d.dnf_rw(['install', '-y', *(q['add'][n].get('file') or n for n in missing)])
+            d.log({'who': 'ONI BLUE', 'kind': 'system', 'action': 'restore' if rc == 0 else 'restore-failed',
+                   'pkgs': missing})
+    if extra:
+        with d.Lock():
+            d.dnf_rw(['--setopt=clean_requirements_on_remove=False', 'remove', '-y', *extra])
+    if q['add'] or q['remove']:
+        return keep()
+    return 0
+
+
+def update_check(result):
+    if result == 'ok':
+        try:
+            os.remove(BLOCKED)
+        except FileNotFoundError:
+            pass
+        return 0
+    text = run(['journalctl', '-q', '-o', 'cat', '--since', '-3h', '-n', '200',
+                '-u', 'rpm-ostreed-automatic.service', '-u', 'rpm-ostreed.service']).stdout
+    lines = [ln for ln in text.splitlines()
+             if re.search(r'error|[Pp]roblem|requires|conflict|nothing provides|cannot install', ln)]
+    deps = deployments()
+    booted = next((x for x in deps if x.get('booted')), {})
+    names = {}
+    for spec in requests(booted):
+        names[spec] = spec
+        r = run(['rpm', '-q', '--whatprovides', spec, '--qf', '%{NAME}\n'])
+        for n in r.stdout.split() if r.returncode == 0 else []:
+            names[n] = n
+    hit = sorted(n for n in names
+                 if any(re.search(rf'(?<![\w.+-]){re.escape(n)}(?![\w+])', ln) for ln in lines))
+    if not hit:
+        return 0
+    write_json(BLOCKED, {'pkgs': hit, 'error': tail('\n'.join(lines)), 't': int(time.time()),
+                         'id': '+'.join(hit)})
+    return 0
+
+
+# --- notify (you) ----------------------------------------------------------------------
+
+def listing(pkgs):
+    pkgs = list(dict.fromkeys(pkgs))
+    if len(pkgs) <= 3:
+        return ', '.join(pkgs)
+    return tr('%1 and %2 more', ', '.join(pkgs[:2]), len(pkgs) - 2)
+
+
+class Notice:
+    """One notification, updated in place (its id), with its buttons answered."""
+    def __init__(self, actions):
+        self.actions = actions
+        self.id = None
+        self.proc = None
+
+    def show(self, summary, body, urgency='low', buttons=()):
+        if self.proc and self.proc.poll() is None:
+            self.proc.terminate()       # its replacement answers the buttons now
+        cmd = ['notify-send', '--app-name=ONI BLUE', '-i', ICON, '-u', urgency, '-p']
+        if self.id:
+            cmd += ['-r', self.id]
+        for name, label in buttons:
+            cmd += ['-A', f'{name}={label}']
+        try:
+            self.proc = subprocess.Popen(cmd + [summary, body], stdout=subprocess.PIPE, text=True)
+        except OSError:
+            return
+        first = self.proc.stdout.readline().strip()
+        if first.isdigit():
+            self.id = first
+        proc = self.proc
+        threading.Thread(target=self.answer, args=(proc,), daemon=True).start()
+
+    def answer(self, proc):
+        try:
+            choice = proc.stdout.readline().strip()
+        except (OSError, ValueError):
+            return
+        if choice in self.actions:
+            self.actions[choice]()
+
+
+def open_app():
+    subprocess.Popen(['/usr/libexec/oni-blue/launch', APP])
+
+
+def try_again():
+    subprocess.Popen(['systemctl', 'start', '--no-block', 'oni-packages-retry.service'])
+
+
+def notify():
+    state_dir = os.path.join(os.environ.get('XDG_STATE_HOME') or os.path.expanduser('~/.local/state'), 'oni-blue')
+    seen_path = os.path.join(state_dir, 'packages-notify.json')
+    seen = read_json(seen_path, {})
+    if not seen:
+        # Never ran for this account: the last 10 minutes count (the change that started
+        # it), older history doesn't (a second account, or history from before)
+        seen = {'t': int(time.time()) - 600}
+    notices, batch, last_show = {}, {}, {}
+    actions = {'details': open_app, 'retry': try_again}
+    idle_until = time.time() + 6      # at login: a look, then gone; showing something keeps it 10 min
+    seen_blocked_mtime = [0]
+
+    def save():
+        write_json(seen_path, seen, 0o600)
+
+    while True:
+        try:
+            st = os.stat(HISTORY)
+        except OSError:
+            st = None
+        events = []
+        if st:
+            fresh = False
+            if seen.get('ino') != st.st_ino or seen.get('offset', 0) > st.st_size:
+                seen['offset'] = 0          # new or trimmed: from the top; seen['t'] skips what was shown
+                seen['ino'] = st.st_ino
+                fresh = True
+            if st.st_size > seen['offset']:
+                with open(HISTORY, 'rb') as f:
+                    f.seek(seen['offset'])
+                    chunk = f.read()
+                end = chunk.rfind(b'\n') + 1           # whole lines only
+                seen['offset'] += end
+                for line in chunk[:end].decode(errors='replace').splitlines():
+                    try:
+                        e = json.loads(line)
+                    except ValueError:
+                        continue
+                    if not fresh or e.get('t', 0) > seen.get('t', 0):
+                        events.append(e)
+                if events:
+                    seen['t'] = max([seen.get('t', 0)] + [e.get('t', 0) for e in events])
+        for e in events:
+            act = e.get('action')
+            if e.get('kind') == 'app' and act in ('add', 'remove') and e.get('pkgs'):
+                batch.setdefault((e.get('who', ''), act), []).extend(e['pkgs'])
+            elif act in ('keep-failed', 'restore-failed'):
+                batch.setdefault(('', 'failed'), []).extend(e.get('pkgs') or [])
+        if events:
+            idle_until = max(idle_until, time.time() + 30)
+            time.sleep(3)      # a burst: one notification for all of it
+            continue
+        now = time.time()
+        for key, pkgs in list(batch.items()):
+            if now - last_show.get(key, 0) < 4:
+                continue
+            who, act = key
+            n = notices.setdefault(key, Notice(actions))
+            n.pkgs = getattr(n, 'pkgs', []) + pkgs
+            if act == 'add':
+                n.show(tr('%1 added software to the system', who),
+                       tr('%1. It works now and stays after a restart.', listing(n.pkgs)),
+                       buttons=[('details', tr('Details'))])
+            elif act == 'remove':
+                n.show(tr('%1 removed software from the system', who),
+                       tr('%1. It’s gone for good after the next restart.', listing(n.pkgs)),
+                       buttons=[('details', tr('Details'))])
+            else:
+                n.show(tr('Some added software won’t stay after a restart'),
+                       tr('%1 works for now, but ONI BLUE couldn’t keep it.', listing(n.pkgs)),
+                       urgency='normal', buttons=[('retry', tr('Try again')), ('details', tr('Details'))])
+            last_show[key] = now
+            idle_until = now + 600
+            del batch[key]
+        # Updates held back by an added package: once per cause, again a week later.
+        # Looked at when the file changes, not every 2 s (rpm-ostree status is slow)
+        try:
+            bm = os.path.getmtime(BLOCKED)
+        except OSError:
+            bm = None
+        b = read_json(BLOCKED) if bm and bm != seen_blocked_mtime[0] else None
+        seen_blocked_mtime[0] = bm
+        if b and b.get('pkgs'):
+            deps = deployments()
+            still = [p for p in b['pkgs'] if deps and p in requests(deps[0])]
+            if still and (seen.get('blocked') != b.get('id') or now - seen.get('blocked_t', 0) > 7 * 86400):
+                seen['blocked'], seen['blocked_t'] = b.get('id'), int(now)
+                idle_until = now + 600
+                notices.setdefault('blocked', Notice(actions)).show(
+                    tr('Added software is holding back updates'),
+                    tr('%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.',
+                       listing(still)), urgency='normal', buttons=[('details', tr('Details'))])
+        save()
+        if not batch and time.time() > idle_until:
+            return 0
+        time.sleep(2)
+
+
+# --- status (the window) -----------------------------------------------------------------
+
+def status():
+    d = door()
+    q = d.load_queue()
+    deps = deployments()
+    booted = next((x for x in deps if x.get('booted')), {})
+    nxt = deps[0] if deps else {}
+    now_req, next_req = requests(booted), requests(nxt)
+    history = []
+    try:
+        with open(HISTORY, encoding='utf-8', errors='replace') as f:
+            for line in f.readlines()[-2000:]:
+                try:
+                    history.append(json.loads(line))
+                except ValueError:
+                    pass
+    except OSError:
+        pass
+    by = {}
+    for e in history:
+        if e.get('action') == 'add':
+            for p in e.get('pkgs') or []:
+                by[p] = {'by': e.get('who', ''), 'kind': e.get('kind', ''), 't': e.get('t', 0)}
+
+    def name_of(spec):
+        if re.search(r'[()/*?\[]', spec):
+            r = run(['rpm', '-q', '--whatprovides', spec, '--qf', '%{NAME}\n'])
+            if r.returncode == 0 and r.stdout.split():
+                return r.stdout.split()[0]
+        return spec
+
+    items = {}
+    for spec in next_req:
+        items[name_of(spec)] = 'kept'
+    for spec in now_req - next_req:
+        items[name_of(spec)] = 'removing'
+    for n in q['add']:
+        items[n] = 'failed' if n in q['failed'] else 'keeping'
+    for n, v in q['remove'].items():
+        if n in items or any(s in next_req for s in v.get('specs') or [n]):
+            items[n] = 'removing'
+    blocked = read_json(BLOCKED)
+    if blocked:
+        blocked['pkgs'] = [p for p in blocked.get('pkgs', []) if p in next_req or p in items]
+        for p in blocked['pkgs']:
+            if items.get(p) == 'kept':
+                items[p] = 'blocked'
+        if not blocked['pkgs']:
+            blocked = None
+    summary = {}
+    if items:
+        r = run(['rpm', '-q', '--qf', '%{NAME}\t%{SUMMARY}\n', *sorted(items)])
+        for line in r.stdout.splitlines():
+            if '\t' in line:
+                n, s = line.split('\t', 1)
+                summary[n] = s
+    added = [{'name': n, 'state': s, 'summary': summary.get(n, ''), 'installed': n in summary,
+              'error': (q['failed'].get(n) or {}).get('error', ''), **by.get(n, {'by': '', 'kind': '', 't': 0})}
+             for n, s in items.items()]
+    added.sort(key=lambda a: (-a['t'], a['name']))
+    # The history, with a burst from one app as one entry: same who and what, 15 minutes apart at most
+    shown = []
+    for e in history:
+        act = e.get('action')
+        if act not in ('add', 'remove', 'keep-failed', 'restore', 'restore-failed') or not e.get('pkgs'):
+            continue
+        last = shown[-1] if shown else None
+        if last and last['who'] == e.get('who') and last['action'] == act and e.get('t', 0) - last['t'] <= 900:
+            last['pkgs'] = list(dict.fromkeys(last['pkgs'] + e['pkgs']))
+            last['t'] = e.get('t', 0)
+            continue
+        shown.append({'who': e.get('who', ''), 'kind': e.get('kind', ''), 'action': act,
+                      'pkgs': list(e['pkgs']), 't': e.get('t', 0), 'error': e.get('error', '')})
+    shown = shown[::-1][:40]
+    for s in shown:
+        s['count'] = len(s['pkgs'])
+        s['pkgs'] = s['pkgs'][:200]
+    print(json.dumps({'added': added, 'history': shown, 'blocked': blocked,
+                      'live': booted.get('unlocked') == 'transient'}, ensure_ascii=False))
+    return 0
+
+
+def main(argv):
+    cmd = argv[0] if argv else ''
+    if cmd == 'keep':
+        return keep('--retry' in argv)
+    if cmd == 'boot':
+        return boot()
+    if cmd == 'update-check':
+        return update_check(argv[1] if len(argv) > 1 else 'failed')
+    if cmd == 'notify':
+        return notify()
+    if cmd == 'status':
+        return status()
+    print(__doc__.strip(), file=sys.stderr)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

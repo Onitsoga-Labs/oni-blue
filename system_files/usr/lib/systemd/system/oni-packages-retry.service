@@ -1,0 +1,12 @@
+# System Packages' and the notification's "Try again": keep what failed before.
+# Anyone at the computer may start it without a password (polkit rule
+# 50-oni-blue-packages.rules): it only keeps what an admin already added.
+[Unit]
+Description=Try again to keep the software added with dnf
+After=rpm-ostreed.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/oni-packages keep --retry
+TimeoutStartSec=2h
+Nice=10

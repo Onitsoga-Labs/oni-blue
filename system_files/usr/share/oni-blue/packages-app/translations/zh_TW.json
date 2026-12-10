@@ -1,0 +1,167 @@
+{
+  "%1 added %2": {
+    "%1 added %2": "%1 加入了 %2"
+  },
+  "%1 couldn’t be removed.": {
+    "%1 couldn’t be removed.": "無法移除 %1。"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix: updates go on by themselves once it fits.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix: updates go on by themselves once it fits.": "%1 與下一次 ONI BLUE 更新不相容。請移除它，或等待修正：一旦相容，更新會自動繼續。"
+  },
+  "%1 is removed now, and gone for good after the next restart.": {
+    "%1 is removed now, and gone for good after the next restart.": "%1 已移除，下次重新開機後就會徹底消失。"
+  },
+  "%1 packages": {
+    "%1 packages": "%1 個套件"
+  },
+  "%1 packages won’t stay after a restart": {
+    "%1 packages won’t stay after a restart": "%1 個套件在重新開機後不會保留"
+  },
+  "%1 removed %2": {
+    "%1 removed %2": "%1 移除了 %2"
+  },
+  "%1 won’t stay after a restart": {
+    "%1 won’t stay after a restart": "%1 在重新開機後不會保留"
+  },
+  "A Fedora, Ubuntu or Arch box with your home folder in it. Install anything there; the system stays as it is.": {
+    "A Fedora, Ubuntu or Arch box with your home folder in it. Install anything there; the system stays as it is.": "一個放有你個人資料夾的 Fedora、Ubuntu 或 Arch 環境。在裡面可以安裝任何東西，而系統保持原樣。"
+  },
+  "A place to build and test: Toolbox": {
+    "A place to build and test: Toolbox": "建置和測試的地方：Toolbox"
+  },
+  "Activity": {
+    "Activity": "記錄"
+  },
+  "Added": {
+    "Added": "已加入"
+  },
+  "Added (%1)": {
+    "Added (%1)": "已加入 (%1)"
+  },
+  "Added by %1": {
+    "Added by %1": "由 %1 加入"
+  },
+  "Added by you": {
+    "Added by you": "由你加入"
+  },
+  "Added with rpm-ostree": {
+    "Added with rpm-ostree": "透過 rpm-ostree 加入"
+  },
+  "Apps: Bazaar": {
+    "Apps: Bazaar": "應用程式：Bazaar"
+  },
+  "Close": {
+    "Close": "關閉"
+  },
+  "Command-line tools: Homebrew": {
+    "Command-line tools: Homebrew": "命令列工具：Homebrew"
+  },
+  "Couldn’t read the list. Close this window and open it again.": {
+    "Couldn’t read the list. Close this window and open it again.": "無法讀取清單。請關閉此視窗後重新開啟。"
+  },
+  "Desktop apps from Flathub. They update by themselves and never change the system.": {
+    "Desktop apps from Flathub. They update by themselves and never change the system.": "來自 Flathub 的桌面應用程式。它們會自動更新，從不更動系統。"
+  },
+  "Drivers, libraries and what an app needs from the system. Apps such as Hermes Agent install this way, and what they add shows here. In a terminal, dnf suggests a better way when there is one.": {
+    "Drivers, libraries and what an app needs from the system. Apps such as Hermes Agent install this way, and what they add shows here. In a terminal, dnf suggests a better way when there is one.": "驅動程式、函式庫，以及應用程式需要從系統取得的東西。Hermes Agent 等應用程式透過這種方式安裝，它們加入的內容會顯示在這裡。在終端機中，如果有更好的方式，dnf 會提示你。"
+  },
+  "Each change made with dnf shows here: who made it, what changed and when.": {
+    "Each change made with dnf shows here: who made it, what changed and when.": "透過 dnf 做的每次變更都會顯示在這裡：誰做的、改了什麼、什麼時候。"
+  },
+  "Goes at the next restart": {
+    "Goes at the next restart": "下次重新開機時移除"
+  },
+  "Holding back updates": {
+    "Holding back updates": "正在阻擋更新"
+  },
+  "How to install": {
+    "How to install": "安裝方式"
+  },
+  "In a terminal: brew install, then the tool’s name. No password, and brew upgrade updates them.": {
+    "In a terminal: brew install, then the tool’s name. No password, and brew upgrade updates them.": "在終端機中輸入 brew install 加上工具名稱。不需要密碼，brew upgrade 可以更新它們。"
+  },
+  "It works now, but ONI BLUE couldn’t keep it. Usually it needs a newer part of the system, and trying again after the next update works.": {
+    "It works now, but ONI BLUE couldn’t keep it. Usually it needs a newer part of the system, and trying again after the next update works.": "它現在可以用，但 ONI BLUE 無法保留它。通常是它需要系統中較新的元件，等下次更新後再試一次就行。"
+  },
+  "Maximize": {
+    "Maximize": "最大化"
+  },
+  "No changes yet": {
+    "No changes yet": "還沒有變更"
+  },
+  "Nothing added": {
+    "Nothing added": "沒有加入任何內容"
+  },
+  "ONI BLUE brought back %1 after a restart": {
+    "ONI BLUE brought back %1 after a restart": "ONI BLUE 在重新開機後還原了 %1"
+  },
+  "ONI BLUE couldn’t bring back %1 after a restart": {
+    "ONI BLUE couldn’t bring back %1 after a restart": "ONI BLUE 在重新開機後無法還原 %1"
+  },
+  "ONI BLUE couldn’t keep %1 after a restart": {
+    "ONI BLUE couldn’t keep %1 after a restart": "ONI BLUE 無法在重新開機後保留 %1"
+  },
+  "ONI BLUE is just as it was installed. When an app or you add something with dnf, it shows up here.": {
+    "ONI BLUE is just as it was installed. When an app or you add something with dnf, it shows up here.": "ONI BLUE 和剛安裝時一樣。當應用程式或你用 dnf 加入內容時，會顯示在這裡。"
+  },
+  "Open Bazaar": {
+    "Open Bazaar": "開啟 Bazaar"
+  },
+  "Open Toolbox": {
+    "Open Toolbox": "開啟 Toolbox"
+  },
+  "Opening %1…": {
+    "Opening %1…": "正在開啟 %1…"
+  },
+  "Parts of the system: dnf": {
+    "Parts of the system: dnf": "系統元件：dnf"
+  },
+  "Remove": {
+    "Remove": "移除"
+  },
+  "Removing…": {
+    "Removing…": "正在移除…"
+  },
+  "Restore": {
+    "Restore": "還原"
+  },
+  "Saving so it stays…": {
+    "Saving so it stays…": "正在儲存以便保留…"
+  },
+  "System Packages": {
+    "System Packages": "系統套件"
+  },
+  "Today at %1": {
+    "Today at %1": "今天 %1"
+  },
+  "Try again": {
+    "Try again": "重試"
+  },
+  "Trying again in the background. This window shows how it went.": {
+    "Trying again in the background. This window shows how it went.": "正在背景重試。此視窗會顯示結果。"
+  },
+  "Updates are on hold": {
+    "Updates are on hold": "更新已暫停"
+  },
+  "What apps and you added to the system with dnf. Each one works right away and stays after a restart.": {
+    "What apps and you added to the system with dnf. Each one works right away and stays after a restart.": "應用程式和你用 dnf 加入系統的內容。每一項都立即可用，並在重新開機後保留。"
+  },
+  "When an app changes the system, ONI BLUE tells you once per app, so nothing changes without you knowing. What you type yourself shows in the terminal instead.": {
+    "When an app changes the system, ONI BLUE tells you once per app, so nothing changes without you knowing. What you type yourself shows in the terminal instead.": "當應用程式變更系統時，ONI BLUE 會針對每個應用程式提醒你一次，所以不會有任何東西在你不知情時改變。你自己輸入的指令則會顯示在終端機裡。"
+  },
+  "Won’t stay after a restart": {
+    "Won’t stay after a restart": "重新開機後不會保留"
+  },
+  "Yesterday at %1": {
+    "Yesterday at %1": "昨天 %1"
+  },
+  "You added %1": {
+    "You added %1": "你加入了 %1"
+  },
+  "You removed %1": {
+    "You removed %1": "你移除了 %1"
+  },
+  "dnf works for everything. The first three ways keep the system just as it is.": {
+    "dnf works for everything. The first three ways keep the system just as it is.": "dnf 適用於一切。前三種方式會讓系統保持原樣。"
+  }
+}

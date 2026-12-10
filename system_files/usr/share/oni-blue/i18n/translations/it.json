@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "Per aggiungerlo al sistema, installa il suo pacchetto Fedora (il nome può essere diverso):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "Funziona dopo un riavvio, e ogni pacchetto aggiunto rende gli aggiornamenti un po' più lenti."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "Funziona subito e resta dopo un riavvio. Ogni pacchetto aggiunto rende gli aggiornamenti un po' più lenti."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Da dove arriva ogni tipo di software: Benvenuto in ONI BLUE, Installare app."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "Questa connessione a internet ha raggiunto il limite orario di GitHub. Riprova tra un'ora."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 ha aggiunto software al sistema"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 e altri %2"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 non è compatibile con il prossimo aggiornamento di ONI BLUE. Rimuovilo o attendi una correzione per ricevere di nuovo gli aggiornamenti."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 fa parte di ONI BLUE, quindi non si può rimuovere. Si può rimuovere solo ciò che hai aggiunto tu o le tue app."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 ha rimosso software dal sistema"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 per ora funziona, ma ONI BLUE non è riuscito a mantenerlo."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. Ora funziona e resta dopo un riavvio."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. Sparirà del tutto dopo il prossimo riavvio."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "Software aggiunto blocca gli aggiornamenti"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE non può eseguire «%1» qui: il sistema è un’unica immagine che si aggiorna tutta insieme. dnf install e dnf remove funzionano; per tornare a un sistema precedente, sceglilo nel menu di avvio o esegui: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE aggiorna da solo tutto il sistema in una volta, come un’unica immagine. Per aggiornare ora: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: pronto ora, e resta dopo un riavvio. Pacchetti di sistema elenca ciò che hai aggiunto."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: pronto ora, fino al prossimo riavvio."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: rimosso ora, e del tutto dopo il prossimo riavvio."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: rimosso fino al prossimo riavvio."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "Parte del software aggiunto non resterà dopo un riavvio"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "Suggerimento: %1 è anche un’app in Bazaar (%2). Le app da lì si aggiornano da sole e lasciano il sistema com’è."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "Suggerimento: %1 c’è anche in Homebrew: %2. Non serve la password e il sistema resta com’è."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "Suggerimento: il driver NVIDIA è incluso nell’immagine NVIDIA di ONI BLUE: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "Suggerimento: ONI BLUE ha un suo modo per aggiungere %1: %2"
+  },
+  "Try again": {
+    "Try again": "Riprova"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "In attesa che finisca un altro dnf…"
   }
 }

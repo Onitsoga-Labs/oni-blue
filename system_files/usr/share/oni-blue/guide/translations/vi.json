@@ -5,8 +5,8 @@
   "# Checks updates, disks, space and services.": {
     "# Checks updates, disks, space and services.": "# Kiểm tra bản cập nhật, ổ đĩa, dung lượng và dịch vụ."
   },
-  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
-    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Ứng dụng desktop: Bazaar (Flathub). Công cụ CLI: brew, hoặc một toolbox,"
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# Gói hệ thống liệt kê nó. Ứng dụng desktop nên lấy từ Bazaar,"
   },
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Giải phóng dung lượng an toàn."
@@ -32,8 +32,8 @@
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Chưa cài. Terminal ở đây là Ghostty: Super+T mở nó."
   },
-  "# Not on the base system: it's a read-only image.": {
-    "# Not on the base system: it's a read-only image.": "# Không có trên hệ thống gốc: đó là một image chỉ đọc."
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# dnf thêm gói ngay, và gói vẫn còn sau khi khởi động lại."
   },
   "# Nothing is shared unless you chose it.": {
     "# Nothing is shared unless you chose it.": "# Không gì được chia sẻ trừ khi bạn chọn."
@@ -110,8 +110,8 @@
   "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
     "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
   },
-  "# where dnf works as usual.": {
-    "# where dnf works as usual.": "# nơi dnf hoạt động như bình thường."
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# còn công cụ CLI thì từ brew hoặc một toolbox."
   },
   "# zoxide: cd jumps to folders you use often.": {
     "# zoxide: cd jumps to folders you use often.": "# zoxide: cd nhảy tới các thư mục bạn hay dùng."
@@ -221,8 +221,8 @@
   "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
     "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Giữ ở %1%.</b> Đang cắm điện, không sạc. Pin được nghỉ."
   },
-  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
-    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Đó là</b> rpm-ostree: một image chỉ đọc, được cập nhật nguyên khối. Không có <code>dnf install</code> trên máy chủ; ứng dụng lấy từ Flathub, công cụ CLI từ Homebrew hoặc toolbox."
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>Đó là</b> rpm-ostree: một image chỉ đọc, được cập nhật nguyên khối. <code>dnf install</code> thêm gói lên trên và giữ lại chúng, nhưng ứng dụng nên lấy từ Flathub, công cụ CLI từ Homebrew hoặc toolbox."
   },
   "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
     "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Giống</b> Windows Update và System Restore, có sẵn và tự động. Nó không bao giờ tự khởi động lại máy của bạn."
@@ -1235,8 +1235,8 @@
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew hoặc toolbox"
   },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, cho các công cụ chạy dưới tài khoản của bạn: `brew install <name>`. Với gói Fedora và `dnf`, hãy mở ứng dụng Toolbox. Ứng dụng bạn cài trong toolbox hiện trong trình khởi chạy và bạn có thể ghim chúng vào Dock."
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, cho các công cụ chạy dưới tài khoản của bạn: `brew install <name>`. Để build và kiểm thử với gói Fedora, hãy mở ứng dụng Toolbox. Ứng dụng bạn cài trong toolbox hiện trong trình khởi chạy và bạn có thể ghim chúng vào Dock."
   },
   "Homework is up:": {
     "Homework is up:": "Bài tập về nhà đây:"
@@ -1655,8 +1655,8 @@
   "Nicely done. The rest will come with use.": {
     "Nicely done. The rest will come with use.": "Làm tốt lắm. Phần còn lại sẽ đến khi bạn dùng."
   },
-  "No `sudo dnf install` on the system": {
-    "No `sudo dnf install` on the system": "Không có `sudo dnf install` trên hệ thống"
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "`sudo dnf install` dùng được, và gói được giữ lại"
   },
   "No more desktops in use in that direction.": {
     "No more desktops in use in that direction.": "Không còn desktop nào đang dùng theo hướng đó."
@@ -2732,8 +2732,8 @@
   "The bar, launcher and settings around your windows": {
     "The bar, launcher and settings around your windows": "Thanh, trình khởi chạy và cài đặt quanh cửa sổ của bạn"
   },
-  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
-    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Nền tảng là một image chỉ đọc. Lấy ứng dụng từ Flathub. Đặt công cụ CLI trong Homebrew (`brew`) hoặc một container toolbox hay distrobox. Thêm lớp RPM bằng `rpm-ostree install` vẫn được, nhưng làm chậm cập nhật và là cách cuối cùng."
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "Nền tảng là một image chỉ đọc, và dnf thêm gói lên trên nó: gói hoạt động ngay và vẫn còn sau khi khởi động lại. **Gói hệ thống** liệt kê những gì bạn và ứng dụng của bạn đã thêm. Mỗi gói làm cập nhật chậm hơn một chút, nên hãy lấy ứng dụng từ Flathub và đặt công cụ CLI trong Homebrew (`brew`) hoặc một toolbox."
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "Các thẻ không vừa sẽ nằm trong <b>Thêm</b>."
@@ -2891,8 +2891,8 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "Chúng đang sáng. Nhấp một phím."
   },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Những thứ chạy với quyền root đến từ hệ thống, không phải Homebrew. Trước hết hãy tìm một lệnh ujust, như `ujust install-tailscale`. Nếu không có, `rpm-ostree install <name>` sẽ thêm một gói Fedora. Gói hoạt động sau khi khởi động lại, và mỗi gói bạn thêm làm cập nhật chậm hơn một chút."
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "Những thứ chạy với quyền root đến từ hệ thống, không phải Homebrew. Trước hết hãy tìm một lệnh ujust, như `ujust install-tailscale`. Nếu không có, `sudo dnf install <name>` sẽ thêm một gói Fedora. Gói hoạt động ngay và vẫn còn sau khi khởi động lại, và mỗi gói bạn thêm làm cập nhật chậm hơn một chút."
   },
   "Think of…": {
     "Think of…": "Hãy nghĩ tới…"

@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "Pour l'ajouter au système, installez son paquet Fedora (le nom peut différer) :"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "Il fonctionne après un redémarrage, et chaque paquet ajouté ralentit un peu les mises à jour."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "Il fonctionne tout de suite et reste après un redémarrage. Chaque paquet ajouté ralentit un peu les mises à jour."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "D'où vient chaque type de logiciel : Bienvenue sur ONI BLUE, Obtenir des applis."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "Cette connexion internet a atteint la limite horaire de GitHub. Réessayez dans une heure."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 a ajouté des logiciels au système"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 et %2 autres"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 n’est pas compatible avec la prochaine mise à jour d’ONI BLUE. Supprimez-le ou attendez un correctif pour recevoir à nouveau les mises à jour."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 fait partie d’ONI BLUE et ne peut donc pas être supprimé. Seul ce que vous ou vos applications avez ajouté peut l’être."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 a supprimé des logiciels du système"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 fonctionne pour l’instant, mais ONI BLUE n’a pas pu le conserver."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. Il fonctionne maintenant et reste après un redémarrage."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. Il disparaîtra définitivement après le prochain redémarrage."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "Des logiciels ajoutés bloquent les mises à jour"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE ne peut pas faire « %1 » ici : le système est une image qui se met à jour d’un seul bloc. dnf install et dnf remove fonctionnent ; pour revenir à un système antérieur, choisissez-le dans le menu de démarrage ou lancez : %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE met à jour tout le système d’un coup, comme une seule image, de lui-même. Pour mettre à jour maintenant : %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE : prêt maintenant, et ça reste après un redémarrage. Paquets système liste ce que vous avez ajouté."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE : prêt maintenant, jusqu’au prochain redémarrage."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE : supprimé maintenant, et définitivement après le prochain redémarrage."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE : supprimé jusqu’au prochain redémarrage."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "Certains logiciels ajoutés ne resteront pas après un redémarrage"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "Astuce : %1 existe aussi comme application dans Bazaar (%2). Les applications de Bazaar se mettent à jour d’elles-mêmes et laissent le système tel quel."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "Astuce : %1 est aussi dans Homebrew : %2. Pas besoin de mot de passe, et le système reste tel quel."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "Astuce : le pilote NVIDIA est fourni avec l’image NVIDIA d’ONI BLUE : %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "Astuce : ONI BLUE a sa propre façon d’ajouter %1 : %2"
+  },
+  "Try again": {
+    "Try again": "Réessayer"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "En attente de la fin d’un autre dnf…"
   }
 }

@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "Để thêm vào hệ thống, hãy cài gói Fedora của nó (tên có thể khác):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "Gói hoạt động sau khi khởi động lại, và mỗi gói thêm vào làm cập nhật chậm hơn một chút."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "Gói hoạt động ngay và vẫn còn sau khi khởi động lại. Mỗi gói thêm vào làm cập nhật chậm hơn một chút."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Mỗi loại phần mềm đến từ đâu: Chào mừng tới ONI BLUE, Lấy ứng dụng."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "Kết nối internet này đã chạm giới hạn mỗi giờ của GitHub. Hãy thử lại sau một giờ."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 đã thêm phần mềm vào hệ thống"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 và %2 gói khác"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 không tương thích với bản cập nhật ONI BLUE tiếp theo. Hãy gỡ nó, hoặc chờ bản sửa, để nhận lại cập nhật."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 là một phần của ONI BLUE nên không gỡ được. Chỉ gỡ được những gì bạn hoặc ứng dụng của bạn đã thêm."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 đã gỡ phần mềm khỏi hệ thống"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 tạm thời vẫn chạy, nhưng ONI BLUE không giữ lại được."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. Đã chạy được và vẫn còn sau khi khởi động lại."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. Sẽ mất hẳn sau lần khởi động lại tiếp theo."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "Phần mềm đã thêm đang giữ lại bản cập nhật"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE không thể làm “%1” ở đây: hệ thống là một image duy nhất được cập nhật toàn bộ. dnf install và dnf remove vẫn dùng được; để quay về hệ thống trước đó, hãy chọn nó trong menu khởi động hoặc chạy: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE tự cập nhật toàn bộ hệ thống cùng lúc, dưới dạng một image. Để cập nhật ngay: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: đã sẵn sàng, và vẫn còn sau khi khởi động lại. Gói hệ thống liệt kê những gì bạn đã thêm."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: đã sẵn sàng, cho đến lần khởi động lại tiếp theo."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: đã gỡ, và sẽ mất hẳn sau lần khởi động lại tiếp theo."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: đã gỡ cho đến lần khởi động lại tiếp theo."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "Một số phần mềm đã thêm sẽ không còn sau khi khởi động lại"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "Mẹo: %1 cũng có dạng ứng dụng trong Bazaar (%2). Ứng dụng từ đó tự cập nhật và giữ nguyên hệ thống."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "Mẹo: %1 cũng có trong Homebrew: %2. Không cần mật khẩu và hệ thống vẫn giữ nguyên."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "Mẹo: trình điều khiển NVIDIA có sẵn trong image NVIDIA của ONI BLUE: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "Mẹo: ONI BLUE có cách riêng để thêm %1: %2"
+  },
+  "Try again": {
+    "Try again": "Thử lại"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "Đang chờ một dnf khác chạy xong…"
   }
 }

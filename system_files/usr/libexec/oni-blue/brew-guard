@@ -11,7 +11,7 @@ Why: Homebrew lives in /home/linuxbrew and belongs to the first account. A root 
 can't run from there. sudo doesn't look in Homebrew's folder, Homebrew would write the
 unit into /usr (read-only here) and hand some of its own files to root, and root would
 run files that any program in your account can change. So root things come from the
-system: a ujust command, or a Fedora package (`rpm-ostree install`).
+system: a ujust command, or a Fedora package (`sudo dnf install`, dnf-door).
 
 The user always has the last word: "anyway" starts Homebrew's copy as they asked.
 With no terminal to ask in, it prints the advice and lets Homebrew carry on.
@@ -128,8 +128,8 @@ def system_way(name):
         say(tr("ONI BLUE sets %1 up as part of the system:", short(name)), command("ujust " + r))
     else:
         say(tr("To add it to the system, install its Fedora package (the name can differ):"),
-            command("rpm-ostree install " + short(name)),
-            tr("It works after a restart, and each added package makes updates a little slower."))
+            command("sudo dnf install " + short(name)),
+            tr("It works at once and stays after a restart. Each added package makes updates a little slower."))
     say(f"{DIM}{tr('Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.')}{OFF}")
     return r
 

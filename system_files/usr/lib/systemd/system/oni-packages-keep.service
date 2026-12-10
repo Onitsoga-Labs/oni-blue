@@ -1,0 +1,12 @@
+# Keeps what dnf added (dnf-door queues it in /var/lib/oni-blue/packages/queue.json):
+# layers it with rpm-ostree in the background, so it's still there after a restart.
+# dnf-door starts it after each install or remove. docs/MAINTAINING.md -> dnf on ONI BLUE.
+[Unit]
+Description=Keep the software added with dnf after a restart
+After=rpm-ostreed.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/oni-packages keep
+TimeoutStartSec=2h
+Nice=10

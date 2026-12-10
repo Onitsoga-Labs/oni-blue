@@ -5,6 +5,10 @@
 # system-auth and must never wait for a finger. Never `nouserok` on pam_u2f: with it, an
 # account without a key would pass with no password. Your own edits to this file win
 # over updates (/etc). docs/MAINTAINING.md -> Fingerprint and security keys.
+# With no terminal (an app passing your password to sudo -S, an askpass window) sudo goes
+# straight to the password: a "touch your key" or a finger reader the app can't show
+# would leave it waiting. success=2 skips the two lines below.
+auth       [success=2 default=ignore]  pam_succeed_if.so quiet tty !~ /dev/*
 -auth      sufficient   pam_u2f.so cue
 -auth      sufficient   pam_fprintd.so max-tries=1 timeout=10
 auth       include      system-auth

@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "システムに追加するには、Fedora のパッケージをインストールします (名前が異なることがあります):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "再起動後に使えるようになり、追加したパッケージごとに更新が少し遅くなります。"
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "すぐに使えて、再起動後も残ります。追加したパッケージごとに更新が少し遅くなります。"
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "ソフトウェアの種類ごとの入手先: ONI BLUE へようこそ、アプリの入手。"
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "このインターネット接続は GitHub の 1 時間あたりの上限に達しました。1 時間後にもう一度お試しください。"
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 がシステムにソフトウェアを追加しました"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 ほか %2 個"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 は ONI BLUE の次の更新に対応していません。更新を再開するには、削除するか修正を待ってください。"
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 は ONI BLUE の一部なので削除できません。削除できるのは、あなたやアプリが追加したものだけです。"
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 がシステムからソフトウェアを削除しました"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 は今は使えますが、ONI BLUE で残すことができませんでした。"
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1。すぐに使え、再起動後も残ります。"
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1。次の再起動後に完全になくなります。"
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "追加したソフトウェアが更新を止めています"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE ではここで「%1」はできません: システムは丸ごと更新される 1 つのイメージです。dnf install と dnf remove は使えます。前のシステムに戻すには、ブートメニューで選ぶか、次を実行してください: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE はシステム全体を 1 つのイメージとして、自動でまとめて更新します。今すぐ更新するには: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: すぐに使え、再起動後も残ります。追加したものはシステムパッケージに表示されます。"
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: すぐに使えますが、次の再起動までです。"
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: 削除しました。次の再起動後に完全になくなります。"
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: 次の再起動までの間だけ削除されています。"
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "追加したソフトウェアの一部が再起動後に残りません"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "ヒント: %1 は Bazaar のアプリとしても入手できます（%2）。そこから入れたアプリは自動で更新され、システムはそのまま変わりません。"
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "ヒント: %1 は Homebrew にもあります: %2。パスワードは不要で、システムはそのまま変わりません。"
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "ヒント: NVIDIA のドライバーは ONI BLUE の NVIDIA イメージに入っています: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "ヒント: ONI BLUE には %1 を追加する独自の方法があります: %2"
+  },
+  "Try again": {
+    "Try again": "もう一度試す"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "ほかの dnf が終わるのを待っています…"
   }
 }

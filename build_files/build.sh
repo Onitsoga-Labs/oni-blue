@@ -230,12 +230,13 @@ test ! -e /usr/libexec/oni-blue/firewall-app   # merged into Security (2026-12-0
 command -v ss ip qs >/dev/null
 # Wallpapers and Security draw their own maximize and close (shared OniWindowButtons.qml),
 # so our title bar stays off them
-for t in Wallpapers Security "AI Tools"; do grep -qP "^org\\\\.quickshell\tnobar\t$t\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
-for a in wallpapers-app security-app ai-tools-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
+for t in Wallpapers Security "AI Tools" "System Packages"; do grep -qP "^org\\\\.quickshell\tnobar\t$t\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
+for a in wallpapers-app security-app ai-tools-app packages-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
 # Both float in the middle, like DMS's settings windows
 grep -q 'name = "oni-wallpapers-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
 grep -q 'name = "oni-security-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
 grep -q 'name = "oni-ai-tools-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
+grep -q 'name = "oni-packages-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
 grep -qx 'Exec=/usr/libexec/oni-blue/security-app' /usr/share/applications/com.onitsoga.OniBlue.Security.desktop
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Security.desktop
 test ! -e /usr/share/applications/com.onitsoga.OniBlue.Firewall.desktop
@@ -1127,7 +1128,7 @@ test -s /usr/share/oni-blue/startup/shell.qml; test -s /usr/share/oni-blue/mark/
 chmod 0755 /usr/share/oni-blue/i18n/oni_i18n.py
 test -s /usr/share/oni-blue/i18n/OniI18n.qml
 test -x /usr/share/oni-blue/i18n/oni-tr
-for a in startup wallpapers-app browser-picker security-app ai-tools-app; do
+for a in startup wallpapers-app browser-picker security-app ai-tools-app packages-app; do
     test -f "/usr/share/oni-blue/$a/OniI18n.qml"
     test -s "/usr/share/oni-blue/$a/translations/de.json"
 done
@@ -1389,6 +1390,26 @@ python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/o
 grep -q 'export PATH="${PATH}:${HOMEBREW_PREFIX}/bin' /etc/profile.d/brew.sh
 grep -q 'fish_add_path --move --append' /usr/share/fish/vendor_conf.d/ublue-brew.fish
 grep -q '^install-tailscale ' /usr/share/oni-blue/just/oni-blue.just   # what brew-guard offers for tailscale
+# dnf on ONI BLUE (docs/MAINTAINING.md): /usr/bin/dnf and yum go through the front door, so
+# an install works at once and stays after a restart. dnf5 itself stays Fedora's.
+[ "$(readlink /usr/bin/dnf)" = dnf5 ]; [ "$(readlink /usr/bin/yum)" = dnf5 ]   # what we replace
+ln -sf /usr/libexec/oni-blue/dnf /usr/bin/dnf
+ln -sf /usr/libexec/oni-blue/dnf /usr/bin/yum
+systemctl enable oni-packages-boot.service       # only runs when a restart came before keeping
+systemctl --global enable oni-packages-notify.path oni-packages-notify.service
+bash -n /usr/libexec/oni-blue/dnf
+for f in dnf-door oni-packages; do python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/oni-blue/$f; done
+grep -q 'exec.path">/usr/libexec/oni-blue/dnf-door<' /usr/share/polkit-1/actions/com.onitsoga.oniblue.packages.policy
+# System Packages: the window that lists them (Quickshell, runs only while open)
+test -x /usr/libexec/oni-blue/packages-app; bash -n /usr/libexec/oni-blue/packages-app
+test -s /usr/share/oni-blue/packages-app/shell.qml
+grep -qx 'Exec=/usr/libexec/oni-blue/packages-app' /usr/share/applications/com.onitsoga.OniBlue.Packages.desktop
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Packages.desktop
+grep -qx 'distribution = fedora' /usr/share/dnf/plugins/copr.vendor.conf   # dnf copr enable: fedora-45, not oni-blue-45
+/usr/bin/dnf --version >/dev/null   # a container: straight to dnf5
+# ujust waits for dnf's keep step (or an update) instead of failing "Transaction in progress"
+test -x /usr/libexec/oni-blue/rpm-ostree-idle; bash -n /usr/libexec/oni-blue/rpm-ostree-idle; command -v jq >/dev/null
+grep -q 'PathChanged=/var/lib/oni-blue/packages$' /usr/lib/systemd/user/oni-packages-notify.path   # the folder: see the unit
 # DMS reads its shell from the dms package's own folder on disk (48 MB less RAM per user
 # than unpacking it into /run/user, see dms.service.d/10-oni-blue.conf). Only that one
 # folder, owned by the package, unchanged (rpm -V above), same version as the program,
@@ -1408,3 +1429,7 @@ desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.TitleBars.des
 # Emoji picker reads its list on the first search (DMS doesn't refresh on late loads)
 grep -q 'ensureLoaded()' /etc/xdg/quickshell/dms-plugins/oniEmoji/OniEmoji.qml
 test -s /usr/share/unicode/cldr/common/annotations/en.xml   # emoji keywords (cldr-emoji-annotation)
+# Last, once nothing installs or removes a package any more: the image's own packages, which
+# dnf may not remove (dnf-door, docs/MAINTAINING.md -> dnf on ONI BLUE)
+/usr/libexec/oni-blue/base-packages
+grep -qx bash /etc/dnf/protected.d/oni-blue.conf

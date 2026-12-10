@@ -179,6 +179,20 @@ tesseract
 sox
 vulkan-tools
 git-credential-libsecret
+# Computer use for AI agents (2026-12-09, docs/MAINTAINING.md -> AI tools): a private X
+# screen (Xvfb) as in Anthropic's computer-use container, the X11 tools agents drive it
+# with (xdotool, wmctrl, xwininfo, xrandr), screenshots (scrot), pyautogui's Tk, the X
+# clipboard fallback Hermes tries (xsel), and clinfo (GPU checks). About 10 MiB, and none
+# of it starts by itself.
+xorg-x11-server-Xvfb
+xdotool
+wmctrl
+xwininfo
+xrandr
+scrot
+python3-tkinter
+xsel
+clinfo
 # Password managers' command lines, so apps and AI agents can read secrets from them
 # (owner, 2026-12-07): rbw (Bitwarden, unofficial, works without the app), pass and gopass
 # (the Unix password store), lastpass-cli. 1Password's op comes with ujust

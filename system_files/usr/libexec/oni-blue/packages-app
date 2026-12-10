@@ -1,0 +1,8 @@
+#!/bin/bash
+# Oni Blue: open the System Packages window (one window). Already open: bring it to the
+# front. A Quickshell app (/usr/share/oni-blue/packages-app/shell.qml) that runs only
+# while it's open. docs/MAINTAINING.md → dnf on ONI BLUE.
+addr=$(hyprctl clients -j 2>/dev/null |
+    jq -r 'first(.[] | select(.title == "System Packages" and (.class | ascii_downcase | contains("quickshell"))) | .address) // empty' 2>/dev/null)
+[ -n "$addr" ] && exec hyprctl eval "hl.dispatch(hl.dsp.focus({ window = \"address:$addr\" }))" >/dev/null
+exec qs -n -p /usr/share/oni-blue/packages-app/shell.qml

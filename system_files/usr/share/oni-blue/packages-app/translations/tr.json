@@ -1,0 +1,167 @@
+{
+  "%1 added %2": {
+    "%1 added %2": "%1 ekledi: %2"
+  },
+  "%1 couldn’t be removed.": {
+    "%1 couldn’t be removed.": "%1 kaldırılamadı."
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix: updates go on by themselves once it fits.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix: updates go on by themselves once it fits.": "%1 bir sonraki ONI BLUE güncellemesiyle uyumlu değil. Kaldırın ya da bir düzeltme bekleyin: uyumlu olunca güncellemeler kendiliğinden devam eder."
+  },
+  "%1 is removed now, and gone for good after the next restart.": {
+    "%1 is removed now, and gone for good after the next restart.": "%1 şimdi kaldırıldı ve bir sonraki yeniden başlatmadan sonra kalıcı olarak gider."
+  },
+  "%1 packages": {
+    "%1 packages": "%1 paket"
+  },
+  "%1 packages won’t stay after a restart": {
+    "%1 packages won’t stay after a restart": "%1 paket yeniden başlatmadan sonra kalmayacak"
+  },
+  "%1 removed %2": {
+    "%1 removed %2": "%1 kaldırdı: %2"
+  },
+  "%1 won’t stay after a restart": {
+    "%1 won’t stay after a restart": "%1 yeniden başlatmadan sonra kalmayacak"
+  },
+  "A Fedora, Ubuntu or Arch box with your home folder in it. Install anything there; the system stays as it is.": {
+    "A Fedora, Ubuntu or Arch box with your home folder in it. Install anything there; the system stays as it is.": "Ana klasörünüzün de içinde olduğu bir Fedora, Ubuntu ya da Arch ortamı. Oraya her şeyi kurabilirsiniz; sistem olduğu gibi kalır."
+  },
+  "A place to build and test: Toolbox": {
+    "A place to build and test: Toolbox": "Geliştirip denemek için bir yer: Toolbox"
+  },
+  "Activity": {
+    "Activity": "Etkinlik"
+  },
+  "Added": {
+    "Added": "Eklenenler"
+  },
+  "Added (%1)": {
+    "Added (%1)": "Eklenenler (%1)"
+  },
+  "Added by %1": {
+    "Added by %1": "%1 ekledi"
+  },
+  "Added by you": {
+    "Added by you": "Siz eklediniz"
+  },
+  "Added with rpm-ostree": {
+    "Added with rpm-ostree": "rpm-ostree ile eklendi"
+  },
+  "Apps: Bazaar": {
+    "Apps: Bazaar": "Uygulamalar: Bazaar"
+  },
+  "Close": {
+    "Close": "Kapat"
+  },
+  "Command-line tools: Homebrew": {
+    "Command-line tools: Homebrew": "Komut satırı araçları: Homebrew"
+  },
+  "Couldn’t read the list. Close this window and open it again.": {
+    "Couldn’t read the list. Close this window and open it again.": "Liste okunamadı. Bu pencereyi kapatıp yeniden açın."
+  },
+  "Desktop apps from Flathub. They update by themselves and never change the system.": {
+    "Desktop apps from Flathub. They update by themselves and never change the system.": "Flathub’dan masaüstü uygulamaları. Kendiliğinden güncellenir ve sistemi hiç değiştirmez."
+  },
+  "Drivers, libraries and what an app needs from the system. Apps such as Hermes Agent install this way, and what they add shows here. In a terminal, dnf suggests a better way when there is one.": {
+    "Drivers, libraries and what an app needs from the system. Apps such as Hermes Agent install this way, and what they add shows here. In a terminal, dnf suggests a better way when there is one.": "Sürücüler, kütüphaneler ve bir uygulamanın sistemden ihtiyaç duyduğu şeyler. Hermes Agent gibi uygulamalar bu yolla kurulur ve ekledikleri burada görünür. Terminalde dnf, daha iyi bir yol varsa onu önerir."
+  },
+  "Each change made with dnf shows here: who made it, what changed and when.": {
+    "Each change made with dnf shows here: who made it, what changed and when.": "dnf ile yapılan her değişiklik burada görünür: kimin yaptığı, neyin değiştiği ve ne zaman."
+  },
+  "Goes at the next restart": {
+    "Goes at the next restart": "Bir sonraki yeniden başlatmada gider"
+  },
+  "Holding back updates": {
+    "Holding back updates": "Güncellemeleri bekletiyor"
+  },
+  "How to install": {
+    "How to install": "Nasıl kurulur"
+  },
+  "In a terminal: brew install, then the tool’s name. No password, and brew upgrade updates them.": {
+    "In a terminal: brew install, then the tool’s name. No password, and brew upgrade updates them.": "Terminalde: brew install, ardından aracın adı. Parola gerekmez; brew upgrade onları günceller."
+  },
+  "It works now, but ONI BLUE couldn’t keep it. Usually it needs a newer part of the system, and trying again after the next update works.": {
+    "It works now, but ONI BLUE couldn’t keep it. Usually it needs a newer part of the system, and trying again after the next update works.": "Şu an çalışıyor ama ONI BLUE onu kalıcı yapamadı. Genellikle sistemin daha yeni bir parçası gerekir; bir sonraki güncellemeden sonra yeniden denemek işe yarar."
+  },
+  "Maximize": {
+    "Maximize": "Büyüt"
+  },
+  "No changes yet": {
+    "No changes yet": "Henüz değişiklik yok"
+  },
+  "Nothing added": {
+    "Nothing added": "Eklenen bir şey yok"
+  },
+  "ONI BLUE brought back %1 after a restart": {
+    "ONI BLUE brought back %1 after a restart": "ONI BLUE yeniden başlatmadan sonra geri getirdi: %1"
+  },
+  "ONI BLUE couldn’t bring back %1 after a restart": {
+    "ONI BLUE couldn’t bring back %1 after a restart": "ONI BLUE yeniden başlatmadan sonra geri getiremedi: %1"
+  },
+  "ONI BLUE couldn’t keep %1 after a restart": {
+    "ONI BLUE couldn’t keep %1 after a restart": "ONI BLUE yeniden başlatmadan sonra kalıcı yapamadı: %1"
+  },
+  "ONI BLUE is just as it was installed. When an app or you add something with dnf, it shows up here.": {
+    "ONI BLUE is just as it was installed. When an app or you add something with dnf, it shows up here.": "ONI BLUE kurulduğu gibi duruyor. Bir uygulama ya da siz dnf ile bir şey eklediğinizde burada görünür."
+  },
+  "Open Bazaar": {
+    "Open Bazaar": "Bazaar’ı aç"
+  },
+  "Open Toolbox": {
+    "Open Toolbox": "Toolbox’ı aç"
+  },
+  "Opening %1…": {
+    "Opening %1…": "%1 açılıyor…"
+  },
+  "Parts of the system: dnf": {
+    "Parts of the system: dnf": "Sistemin parçaları: dnf"
+  },
+  "Remove": {
+    "Remove": "Kaldır"
+  },
+  "Removing…": {
+    "Removing…": "Kaldırılıyor…"
+  },
+  "Restore": {
+    "Restore": "Önceki boyut"
+  },
+  "Saving so it stays…": {
+    "Saving so it stays…": "Kalıcı olması için kaydediliyor…"
+  },
+  "System Packages": {
+    "System Packages": "Sistem Paketleri"
+  },
+  "Today at %1": {
+    "Today at %1": "Bugün %1"
+  },
+  "Try again": {
+    "Try again": "Yeniden dene"
+  },
+  "Trying again in the background. This window shows how it went.": {
+    "Trying again in the background. This window shows how it went.": "Arka planda yeniden deneniyor. Sonucu bu pencerede görürsünüz."
+  },
+  "Updates are on hold": {
+    "Updates are on hold": "Güncellemeler beklemede"
+  },
+  "What apps and you added to the system with dnf. Each one works right away and stays after a restart.": {
+    "What apps and you added to the system with dnf. Each one works right away and stays after a restart.": "Uygulamaların ve sizin dnf ile sisteme eklediğiniz şeyler. Her biri hemen çalışır ve yeniden başlatmadan sonra da kalır."
+  },
+  "When an app changes the system, ONI BLUE tells you once per app, so nothing changes without you knowing. What you type yourself shows in the terminal instead.": {
+    "When an app changes the system, ONI BLUE tells you once per app, so nothing changes without you knowing. What you type yourself shows in the terminal instead.": "Bir uygulama sistemi değiştirdiğinde ONI BLUE bunu her uygulama için bir kez size bildirir; böylece hiçbir şey sizden habersiz değişmez. Kendi yazdıklarınız ise terminalde görünür."
+  },
+  "Won’t stay after a restart": {
+    "Won’t stay after a restart": "Yeniden başlatmadan sonra kalmayacak"
+  },
+  "Yesterday at %1": {
+    "Yesterday at %1": "Dün %1"
+  },
+  "You added %1": {
+    "You added %1": "Siz eklediniz: %1"
+  },
+  "You removed %1": {
+    "You removed %1": "Siz kaldırdınız: %1"
+  },
+  "dnf works for everything. The first three ways keep the system just as it is.": {
+    "dnf works for everything. The first three ways keep the system just as it is.": "dnf her şey için çalışır. İlk üç yol sistemi olduğu gibi bırakır."
+  }
+}

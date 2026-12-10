@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Oni Blue: dnf run without sudo (an app, or System Packages' Remove) asks through pkexec
+     for an administrator's password, as sudo would, with DMS's own prompt (or pkexec's own
+     in a terminal). Kept for a few minutes, so an app adding several things asks once.
+     docs/MAINTAINING.md -> dnf on ONI BLUE. -->
+<policyconfig>
+  <vendor>ONI BLUE</vendor>
+  <vendor_url>https://github.com/Onitsoga-Labs/oni-blue</vendor_url>
+  <action id="com.onitsoga.oniblue.packages">
+    <description>Add or remove system software</description>
+    <description xml:lang="ar">إضافة برامج النظام أو إزالتها</description>
+    <description xml:lang="bg">Добавяне или премахване на системен софтуер</description>
+    <description xml:lang="de">Systemsoftware hinzufügen oder entfernen</description>
+    <description xml:lang="eo">Aldoni aŭ forigi sisteman programaron</description>
+    <description xml:lang="es">Añadir o quitar software del sistema</description>
+    <description xml:lang="fa">افزودن یا حذف نرم‌افزار سیستم</description>
+    <description xml:lang="fr">Ajouter ou supprimer des logiciels système</description>
+    <description xml:lang="he">הוספה או הסרה של תוכנת מערכת</description>
+    <description xml:lang="hu">Rendszerszoftver hozzáadása vagy eltávolítása</description>
+    <description xml:lang="it">Aggiungere o rimuovere software di sistema</description>
+    <description xml:lang="ja">システムソフトウェアの追加または削除</description>
+    <description xml:lang="ko">시스템 소프트웨어 추가 또는 제거</description>
+    <description xml:lang="nl">Systeemsoftware toevoegen of verwijderen</description>
+    <description xml:lang="pl">Dodawanie lub usuwanie oprogramowania systemowego</description>
+    <description xml:lang="pt">Adicionar ou remover software do sistema</description>
+    <description xml:lang="ru">Добавление или удаление системных программ</description>
+    <description xml:lang="sv">Lägg till eller ta bort systemprogram</description>
+    <description xml:lang="tr">Sistem yazılımı ekle veya kaldır</description>
+    <description xml:lang="uk">Додавання або вилучення системних програм</description>
+    <description xml:lang="vi">Thêm hoặc gỡ phần mềm hệ thống</description>
+    <description xml:lang="zh_CN">添加或移除系统软件</description>
+    <description xml:lang="zh_TW">新增或移除系統軟體</description>
+    <message>Your password is needed to add or remove system software.</message>
+    <message xml:lang="ar">يلزم إدخال كلمة المرور لإضافة برامج النظام أو إزالتها.</message>
+    <message xml:lang="bg">Нужна е паролата ви, за да добавите или премахнете системен софтуер.</message>
+    <message xml:lang="de">Ihr Passwort wird benötigt, um Systemsoftware hinzuzufügen oder zu entfernen.</message>
+    <message xml:lang="eo">Via pasvorto necesas por aldoni aŭ forigi sisteman programaron.</message>
+    <message xml:lang="es">Se necesita tu contraseña para añadir o quitar software del sistema.</message>
+    <message xml:lang="fa">برای افزودن یا حذف نرم‌افزار سیستم، گذرواژه شما لازم است.</message>
+    <message xml:lang="fr">Votre mot de passe est nécessaire pour ajouter ou supprimer des logiciels système.</message>
+    <message xml:lang="he">נדרשת הסיסמה שלכם כדי להוסיף או להסיר תוכנת מערכת.</message>
+    <message xml:lang="hu">Rendszerszoftver hozzáadásához vagy eltávolításához meg kell adnod a jelszavad.</message>
+    <message xml:lang="it">Serve la tua password per aggiungere o rimuovere software di sistema.</message>
+    <message xml:lang="ja">システムソフトウェアを追加または削除するにはパスワードが必要です。</message>
+    <message xml:lang="ko">시스템 소프트웨어를 추가하거나 제거하려면 비밀번호가 필요합니다.</message>
+    <message xml:lang="nl">Je wachtwoord is nodig om systeemsoftware toe te voegen of te verwijderen.</message>
+    <message xml:lang="pl">Aby dodać lub usunąć oprogramowanie systemowe, potrzebne jest twoje hasło.</message>
+    <message xml:lang="pt">Sua senha é necessária para adicionar ou remover software do sistema.</message>
+    <message xml:lang="ru">Чтобы добавить или удалить системные программы, нужен ваш пароль.</message>
+    <message xml:lang="sv">Ditt lösenord behövs för att lägga till eller ta bort systemprogram.</message>
+    <message xml:lang="tr">Sistem yazılımı eklemek veya kaldırmak için parolanız gerekiyor.</message>
+    <message xml:lang="uk">Щоб додати або вилучити системні програми, потрібен ваш пароль.</message>
+    <message xml:lang="vi">Cần mật khẩu của bạn để thêm hoặc gỡ phần mềm hệ thống.</message>
+    <message xml:lang="zh_CN">需要你的密码才能添加或移除系统软件。</message>
+    <message xml:lang="zh_TW">需要您的密碼才能新增或移除系統軟體。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-blue/dnf-door</annotate>
+  </action>
+</policyconfig>

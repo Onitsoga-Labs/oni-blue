@@ -9,7 +9,7 @@ default:
 update:
     #!/bin/bash
     set -u
-    echo "System…";   rpm-ostree upgrade || true
+    echo "System…";   { /usr/libexec/oni-blue/rpm-ostree-idle && rpm-ostree upgrade; } || true
     echo "Apps…";     flatpak update -y --noninteractive || true
     if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
         if [ -O /home/linuxbrew/.linuxbrew ]; then echo "Homebrew…"; /home/linuxbrew/.linuxbrew/bin/brew upgrade || true
@@ -541,7 +541,7 @@ install-tailscale *args:
       --remove)
         flatpak uninstall -y --noninteractive dev.deedles.Trayscale 2>/dev/null || true
         # The repo file goes only once the package is gone: without it, a layered tailscale stops updates
-        pkexec sh -c 'rpm-ostree uninstall tailscale && { systemctl disable --now tailscaled.service 2>/dev/null; rm -f /etc/yum.repos.d/tailscale.repo; }' \
+        pkexec sh -c '/usr/libexec/oni-blue/rpm-ostree-idle && rpm-ostree uninstall tailscale && { systemctl disable --now tailscaled.service 2>/dev/null; rm -f /etc/yum.repos.d/tailscale.repo; }' \
             || { echo "Tailscale wasn't removed (not added with this command, or another update is running: try again later)."; exit 1; }
         echo "Tailscale is removed after you restart. Your login stays in /var/lib/tailscale."
         exit 0 ;;
@@ -555,6 +555,7 @@ install-tailscale *args:
     rc=0
     pkexec sh -c 'if ! command -v tailscale >/dev/null; then
             curl -fsSL https://pkgs.tailscale.com/stable/fedora/tailscale.repo -o /etc/yum.repos.d/tailscale.repo || exit 1
+            /usr/libexec/oni-blue/rpm-ostree-idle || exit 1
             rpm-ostree install --idempotent --apply-live -y tailscale || rpm-ostree install --idempotent -y tailscale || exit 1
             command -v tailscale >/dev/null || exit 3
         fi
@@ -587,7 +588,7 @@ install-1password *args:
     case "{{args}}" in
       --remove)
         # The repo file goes only once the package is gone: without it, a layered 1password stops updates
-        pkexec sh -c 'rpm-ostree uninstall 1password 1password-cli && rm -f /etc/yum.repos.d/1password.repo /etc/polkit-1/actions/com.1password.1Password.policy' \
+        pkexec sh -c '/usr/libexec/oni-blue/rpm-ostree-idle && rpm-ostree uninstall 1password 1password-cli && rm -f /etc/yum.repos.d/1password.repo /etc/polkit-1/actions/com.1password.1Password.policy' \
             || { echo "1Password wasn't removed (not added with this command, or another update is running: try again later)."; exit 1; }
         echo "1Password is removed after you restart. Your vaults stay in your 1Password account."
         exit 0 ;;
@@ -612,6 +613,7 @@ install-1password *args:
         fi
         # Asks the next boot, not rpm -q: after --remove, the running system still has it until a restart
         if ! rpm-ostree status --json | jq -e ".deployments[0][\"requested-packages\"] | index(\"1password\")" >/dev/null; then
+            /usr/libexec/oni-blue/rpm-ostree-idle || { [ -z "$new" ] || rm -f "$repo"; exit 1; }
             if ! rpm-ostree install --idempotent --apply-live -y 1password 1password-cli; then
                 rpm-ostree install --idempotent -y 1password 1password-cli || { [ -z "$new" ] || rm -f "$repo"; exit 1; }
             fi
@@ -699,7 +701,7 @@ install-docker *args:
     pkgs="moby-engine docker-compose docker-buildx"
     case "{{args}}" in
       --remove)
-        pkexec sh -c 'systemctl disable --now docker.socket docker.service 2>/dev/null; rpm-ostree uninstall $1' sh "$pkgs" \
+        pkexec sh -c '/usr/libexec/oni-blue/rpm-ostree-idle || exit 1; systemctl disable --now docker.socket docker.service 2>/dev/null; rpm-ostree uninstall $1' sh "$pkgs" \
             || { echo "Docker wasn't removed (not added with this command, or another update is running: try again later)."; exit 1; }
         echo "Docker is removed after you restart. Its containers and images stay in /var/lib/docker."
         exit 0 ;;
@@ -710,6 +712,7 @@ install-docker *args:
     # Exit 3: added, but it couldn't go live (say an update is waiting): it works after a restart.
     rc=0
     pkexec sh -c 'if ! command -v dockerd >/dev/null; then
+            /usr/libexec/oni-blue/rpm-ostree-idle || exit 1
             rpm-ostree install --idempotent --apply-live -y $2 || rpm-ostree install --idempotent -y $2 || exit 1
             command -v dockerd >/dev/null || exit 3
         fi
@@ -736,7 +739,7 @@ install-vscode *args:
     set -euo pipefail
     case "{{args}}" in
       --remove)
-        pkexec sh -c 'rpm-ostree uninstall code && rm -f /etc/yum.repos.d/vscode.repo' \
+        pkexec sh -c '/usr/libexec/oni-blue/rpm-ostree-idle && rpm-ostree uninstall code && rm -f /etc/yum.repos.d/vscode.repo' \
             || { echo "VS Code wasn't removed (not added with this command, or another update is running: try again later)."; exit 1; }
         echo "VS Code is removed after you restart. Your settings stay in ~/.config/Code."
         exit 0 ;;
@@ -749,6 +752,7 @@ install-vscode *args:
             [ -f /etc/yum.repos.d/vscode.repo ] || printf "%s\n" "[code]" "name=Visual Studio Code" \
                 "baseurl=https://packages.microsoft.com/yumrepos/vscode" "enabled=1" "gpgcheck=1" \
                 "gpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/vscode.repo || exit 1
+            /usr/libexec/oni-blue/rpm-ostree-idle || { rpm-ostree status --json | grep "\"code\"" >/dev/null || rm -f /etc/yum.repos.d/vscode.repo; exit 1; }
             rpm-ostree install --idempotent --apply-live -y code || rpm-ostree install --idempotent -y code \
                 || { rpm-ostree status --json | grep "\"code\"" >/dev/null || rm -f /etc/yum.repos.d/vscode.repo; exit 1; }
             command -v code >/dev/null || exit 3
@@ -788,6 +792,7 @@ channel which="":
     esac
     echo "Switching to {{which}} (you'll be asked for an admin's password)…"
     rc=0
+    /usr/libexec/oni-blue/rpm-ostree-idle || exit 1
     pkexec rpm-ostree rebase "${next%:*}:{{which}}" || rc=$?
     case $rc in
       0) echo "Done. Restart to switch to {{which}}." ;;

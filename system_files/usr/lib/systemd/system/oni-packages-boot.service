@@ -1,0 +1,15 @@
+# Only when the PC restarted before dnf's additions were kept (the queue still has them):
+# puts what's missing back for this boot, then keeps it. Nothing to do: it doesn't start.
+[Unit]
+Description=Bring back software added with dnf before the restart
+ConditionPathExists=/var/lib/oni-blue/packages/queue.json
+After=network-online.target rpm-ostreed.service
+
+[Service]
+# exec, not oneshot: boot doesn't wait for a download
+Type=exec
+ExecStart=/usr/libexec/oni-blue/oni-packages boot
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

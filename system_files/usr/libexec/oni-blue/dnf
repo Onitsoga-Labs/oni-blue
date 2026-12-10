@@ -1,0 +1,10 @@
+#!/bin/bash
+# ONI BLUE's front door to dnf: /usr/bin/dnf and /usr/bin/yum link here (build.sh), and
+# dnf5 itself stays as Fedora ships it. Inside a container, while the image builds, or with
+# ONI_DNF_DOOR=0 this is plain dnf5. On the installed system dnf-door makes `dnf install`
+# work at once and keeps it after a restart. docs/MAINTAINING.md -> dnf on ONI BLUE.
+if [ ! -e /run/ostree-booted ] || [ -e /run/.containerenv ] || [ -e /.dockerenv ] ||
+   [ "${ONI_DNF_DOOR-}" = 0 ] || [ ! -x /usr/bin/python3 ]; then
+    exec /usr/bin/dnf5 "$@"
+fi
+exec /usr/bin/python3 -I /usr/libexec/oni-blue/dnf-door "$@"

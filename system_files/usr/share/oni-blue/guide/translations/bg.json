@@ -5,8 +5,8 @@
   "# Checks updates, disks, space and services.": {
     "# Checks updates, disks, space and services.": "# Проверява обновления, дискове, място и услуги."
   },
-  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
-    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Приложения: Bazaar (Flathub). CLI инструменти: brew или toolbox,"
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# Системни пакети го показва. Приложения – по-добре от Bazaar,"
   },
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Освобождава място безопасно."
@@ -32,8 +32,8 @@
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Не е инсталиран. Терминалът е Ghostty: Super+T го отваря."
   },
-  "# Not on the base system: it's a read-only image.": {
-    "# Not on the base system: it's a read-only image.": "# Не е в базовата система: тя е образ само за четене."
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# dnf добавя пакета веднага и той остава след рестарт."
   },
   "# Nothing is shared unless you chose it.": {
     "# Nothing is shared unless you chose it.": "# Нищо не се споделя, освен ако не сте го избрали."
@@ -110,8 +110,8 @@
   "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
     "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
   },
-  "# where dnf works as usual.": {
-    "# where dnf works as usual.": "# където dnf работи както обикновено."
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# а CLI инструменти – от brew или toolbox."
   },
   "# zoxide: cd jumps to folders you use often.": {
     "# zoxide: cd jumps to folders you use often.": "# zoxide: cd скача до папки, които ползвате често."
@@ -221,8 +221,8 @@
   "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
     "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Задържа се на %1%.</b> Включено, не се зарежда. Батерията почива."
   },
-  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
-    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Това е</b> rpm-ostree: образ само за четене, който се обновява изцяло. Без <code>dnf install</code> на хоста; приложенията идват от Flathub, CLI инструментите от Homebrew или toolbox."
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>Това е</b> rpm-ostree: образ само за четене, който се обновява изцяло. <code>dnf install</code> добавя пакети отгоре и ги запазва, но приложенията е по-добре да идват от Flathub, а CLI инструментите от Homebrew или toolbox."
   },
   "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
     "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Като</b> Windows Update и възстановяването на системата, вградени и автоматични. Никога не рестартира компютъра вместо вас."
@@ -1235,8 +1235,8 @@
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew или toolbox"
   },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, за инструменти, които работят от ваше име: `brew install <name>`. За пакети на Fedora и `dnf` отворете приложението Toolbox. Приложенията, които инсталирате в toolbox, се появяват в стартера и можете да ги закачите на дока."
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, за инструменти, които работят от ваше име: `brew install <name>`. За да компилирате и тествате с пакети на Fedora, отворете приложението Toolbox. Приложенията, които инсталирате в toolbox, се появяват в стартера и можете да ги закачите на дока."
   },
   "Homework is up:": {
     "Homework is up:": "Домашното е качено:"
@@ -1655,8 +1655,8 @@
   "Nicely done. The rest will come with use.": {
     "Nicely done. The rest will come with use.": "Браво. Останалото идва с ползването."
   },
-  "No `sudo dnf install` on the system": {
-    "No `sudo dnf install` on the system": "Без `sudo dnf install` в системата"
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "`sudo dnf install` работи и пакетът остава"
   },
   "No more desktops in use in that direction.": {
     "No more desktops in use in that direction.": "В тази посока няма повече използвани работни плотове."
@@ -2732,8 +2732,8 @@
   "The bar, launcher and settings around your windows": {
     "The bar, launcher and settings around your windows": "Лентата, стартерът и настройките около прозорците ви"
   },
-  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
-    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Основата е образ само за четене. Вземайте приложения от Flathub. Слагайте CLI инструменти в Homebrew (`brew`) или в toolbox или distrobox контейнер. Наслагването на RPM с `rpm-ostree install` работи, но забавя обновленията и е крайна мярка."
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "Основата е образ само за четене, а dnf добавя пакети върху него: пакетът работи веднага и остава след рестарт. **Системни пакети** показва какво сте добавили вие и вашите приложения. Всеки пакет прави обновленията малко по-бавни, затова вземайте приложения от Flathub и слагайте CLI инструменти в Homebrew (`brew`) или в toolbox."
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "Етикетите, които не се побират, чакат под <b>Още</b>."
@@ -2891,8 +2891,8 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "Светят. Щракнете върху един."
   },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Нещата, които работят като root, идват от системата, не от Homebrew. Първо потърсете команда на ujust, например `ujust install-tailscale`. Ако няма такава, `rpm-ostree install <name>` добавя пакет на Fedora. Той работи след рестарт и всеки добавен пакет прави обновленията малко по-бавни."
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "Нещата, които работят като root, идват от системата, не от Homebrew. Първо потърсете команда на ujust, например `ujust install-tailscale`. Ако няма такава, `sudo dnf install <name>` добавя пакет на Fedora. Той работи веднага и остава след рестарт, а всеки добавен пакет прави обновленията малко по-бавни."
   },
   "Think of…": {
     "Think of…": "Представете си…"

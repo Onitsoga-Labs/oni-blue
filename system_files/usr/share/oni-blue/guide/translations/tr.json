@@ -5,8 +5,8 @@
   "# Checks updates, disks, space and services.": {
     "# Checks updates, disks, space and services.": "# Güncellemeleri, diskleri, alanı ve servisleri kontrol eder."
   },
-  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
-    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Masaüstü uygulamaları: Bazaar (Flathub). CLI araçları: brew ya da bir toolbox,"
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# Sistem Paketleri onu listeler. Masaüstü uygulamalarını Bazaar'dan,"
   },
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Güvenle yer açar."
@@ -32,8 +32,8 @@
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Kurulu değil. Terminal Ghostty: Super+T onu açar."
   },
-  "# Not on the base system: it's a read-only image.": {
-    "# Not on the base system: it's a read-only image.": "# Temel sistemde değil: o salt okunur bir imaj."
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# dnf paketi hemen ekler; paket yeniden başlatınca da kalır."
   },
   "# Nothing is shared unless you chose it.": {
     "# Nothing is shared unless you chose it.": "# Siz seçmedikçe hiçbir şey paylaşılmaz."
@@ -110,8 +110,8 @@
   "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
     "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
   },
-  "# where dnf works as usual.": {
-    "# where dnf works as usual.": "# orada dnf her zamanki gibi çalışır."
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# CLI araçlarını brew'dan ya da bir toolbox'tan almak daha iyi."
   },
   "# zoxide: cd jumps to folders you use often.": {
     "# zoxide: cd jumps to folders you use often.": "# zoxide: cd sık kullandığınız klasörlere atlar."
@@ -221,8 +221,8 @@
   "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
     "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>%%1 seviyesinde tutuluyor.</b> Prize takılı, şarj olmuyor. Pil dinleniyor."
   },
-  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
-    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Bu</b> rpm-ostree: bütün olarak güncellenen salt okunur bir imaj. Ana sistemde <code>dnf install</code> yok; uygulamalar Flathub'dan, CLI araçları Homebrew'dan ya da bir toolbox'tan gelir."
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>Bu</b> rpm-ostree: bütün olarak güncellenen salt okunur bir imaj. <code>dnf install</code> paketleri üstüne ekler ve saklar, ama uygulamaları Flathub'dan, CLI araçlarını Homebrew'dan ya da bir toolbox'tan almak daha iyidir."
   },
   "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
     "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "Windows Update ve Sistem Geri Yükleme <b>gibi</b>, yerleşik ve otomatik. Bilgisayarınızı asla sizin yerinize yeniden başlatmaz."
@@ -1235,8 +1235,8 @@
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew ya da bir toolbox"
   },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, kendi hesabınızla çalışan araçlar için: `brew install <name>`. Fedora paketleri ve `dnf` için Toolbox uygulamasını açın. Bir toolbox konteynerine kurduğunuz uygulamalar başlatıcıda görünür ve onları dock'a sabitleyebilirsiniz."
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, kendi hesabınızla çalışan araçlar için: `brew install <name>`. Fedora paketleriyle derleyip test etmek için Toolbox uygulamasını açın. Bir toolbox konteynerine kurduğunuz uygulamalar başlatıcıda görünür ve onları dock'a sabitleyebilirsiniz."
   },
   "Homework is up:": {
     "Homework is up:": "Ödev yayında:"
@@ -1655,8 +1655,8 @@
   "Nicely done. The rest will come with use.": {
     "Nicely done. The rest will come with use.": "Güzel iş. Gerisi kullandıkça gelir."
   },
-  "No `sudo dnf install` on the system": {
-    "No `sudo dnf install` on the system": "Sistemde `sudo dnf install` yok"
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "`sudo dnf install` çalışır ve paket kalır"
   },
   "No more desktops in use in that direction.": {
     "No more desktops in use in that direction.": "O yönde kullanılan başka masaüstü yok."
@@ -2732,8 +2732,8 @@
   "The bar, launcher and settings around your windows": {
     "The bar, launcher and settings around your windows": "Pencerelerinizin etrafındaki bar, başlatıcı ve ayarlar"
   },
-  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
-    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "Temel, salt okunur bir imajdır. Uygulamaları Flathub'dan alın. CLI araçlarını Homebrew'a (`brew`) ya da bir toolbox veya distrobox konteynerine koyun. `rpm-ostree install` ile RPM katmanlamak çalışır, ama güncellemeleri yavaşlatır ve son çaredir."
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "Temel, salt okunur bir imajdır ve dnf paketleri onun üstüne ekler: paket hemen çalışır ve yeniden başlattıktan sonra da kalır. **Sistem Paketleri**, sizin ve uygulamalarınızın eklediklerini listeler. Her paket güncellemeleri biraz yavaşlatır; bu yüzden uygulamaları Flathub'dan alın, CLI araçlarını Homebrew'a (`brew`) ya da bir toolbox'a koyun."
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "Sığmayan çipler <b>Daha fazla</b> altında bekler."
@@ -2891,8 +2891,8 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "Yanıyorlar. Birine tıklayın."
   },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Root olarak çalışan şeyler Homebrew'dan değil, sistemden gelir. Önce `ujust install-tailscale` gibi bir ujust komutu arayın. Yoksa `rpm-ostree install <name>` bir Fedora paketi ekler. Yeniden başlattıktan sonra çalışır ve eklediğiniz her paket güncellemeleri biraz yavaşlatır."
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "Root olarak çalışan şeyler Homebrew'dan değil, sistemden gelir. Önce `ujust install-tailscale` gibi bir ujust komutu arayın. Yoksa `sudo dnf install <name>` bir Fedora paketi ekler. Paket hemen çalışır ve yeniden başlattıktan sonra da kalır; eklediğiniz her paket güncellemeleri biraz yavaşlatır."
   },
   "Think of…": {
     "Think of…": "Şunu düşünün…"

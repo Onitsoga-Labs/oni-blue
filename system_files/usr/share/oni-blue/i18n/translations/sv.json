@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "Installera dess Fedora-paket för att lägga till det i systemet (namnet kan skilja sig):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "Det fungerar efter en omstart, och varje tillagt paket gör uppdateringar lite långsammare."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "Det fungerar direkt och finns kvar efter en omstart. Varje tillagt paket gör uppdateringar lite långsammare."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Var varje sorts programvara kommer ifrån: Välkommen till ONI BLUE, Hämta appar."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "Den här internetanslutningen har nått GitHubs timgräns. Försök igen om en timme."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 lade till programvara i systemet"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 och %2 till"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 passar inte med nästa uppdatering av ONI BLUE. Ta bort det, eller vänta på en lösning, för att få uppdateringar igen."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 är en del av ONI BLUE, så det kan inte tas bort. Bara det som du eller dina appar har lagt till kan tas bort."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 tog bort programvara från systemet"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 fungerar för tillfället, men ONI BLUE kunde inte behålla det."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. Det fungerar nu och finns kvar efter en omstart."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. Det försvinner för gott efter nästa omstart."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "Tillagd programvara håller tillbaka uppdateringar"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE kan inte göra ”%1” här: systemet är en enda avbild som uppdateras som en helhet. dnf install och dnf remove fungerar; för att gå tillbaka till ett tidigare system väljer du det i startmenyn eller kör: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE uppdaterar hela systemet på en gång, som en avbild, av sig själv. För att uppdatera nu: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: klart nu, och det finns kvar efter en omstart. Systempaket visar det du har lagt till."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: klart nu, fram till nästa omstart."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: borttaget nu, och för gott efter nästa omstart."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: borttaget fram till nästa omstart."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "Viss tillagd programvara finns inte kvar efter en omstart"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "Tips: %1 finns också som app i Bazaar (%2). Appar därifrån uppdateras av sig själva och lämnar systemet som det är."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "Tips: %1 finns i Homebrew också: %2. Det behöver inget lösenord och låter systemet vara som det är."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "Tips: NVIDIAs drivrutin följer med ONI BLUE:s NVIDIA-avbild: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "Tips: ONI BLUE har ett eget sätt att lägga till %1: %2"
+  },
+  "Try again": {
+    "Try again": "Försök igen"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "Väntar på att en annan dnf ska bli klar…"
   }
 }

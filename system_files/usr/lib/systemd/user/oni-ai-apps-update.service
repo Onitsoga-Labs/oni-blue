@@ -1,9 +1,11 @@
 # Desktop app updates (only for accounts that added one in AI Tools). Claude Desktop's
-# folder is where Oni Blue kept it before AI Tools; the others are in oni-blue/apps.
+# folder is where Oni Blue kept it before AI Tools; the others are in oni-blue/apps. Also
+# the extra setup a command line missed (Hermes's voice, when Hermes came without it).
 [Unit]
 Description=Update the desktop apps added in AI Tools
 ConditionPathExists=|%h/.local/share/oni-blue/apps
 ConditionPathExists=|%h/.local/share/claude-desktop/current
+ConditionPathExists=|%h/.local/bin/hermes
 
 [Service]
 Type=oneshot

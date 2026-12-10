@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "Por aldoni ĝin al la sistemo, instalu ĝian Fedora-pakaĵon (la nomo povas malsami):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "Ĝi funkcias post restartigo, kaj ĉiu aldonita pakaĵo iom malrapidigas ĝisdatigojn."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "Ĝi funkcias tuj kaj restas post restartigo. Ĉiu aldonita pakaĵo iom malrapidigas ĝisdatigojn."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "De kie venas ĉiu speco de programaro: Bonvenon al ONI BLUE, Akiri aplikaĵojn."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "Ĉi tiu retkonekto atingis la horan limon de GitHub. Reprovu post unu horo."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 aldonis programaron al la sistemo"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 kaj %2 pliaj"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 ne taŭgas por la venonta ĝisdatigo de ONI BLUE. Forigu ĝin aŭ atendu riparon por denove ricevi ĝisdatigojn."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 estas parto de ONI BLUE, do ĝi ne forigeblas. Nur tio, kion vi aŭ viaj aplikaĵoj aldonis, forigeblas."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 forigis programaron el la sistemo"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 funkcias nuntempe, sed ONI BLUE ne povis konservi ĝin."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. Ĝi funkcias nun kaj restas post restartigo."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. Ĝi malaperos porĉiame post la venonta restartigo."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "Aldonita programaro haltigas ĝisdatigojn"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE ne povas fari “%1” ĉi tie: la sistemo estas unu bildo, kiu ĝisdatiĝas kiel tuto. dnf install kaj dnf remove funkcias; por reiri al pli frua sistemo, elektu ĝin en la startmenuo aŭ rulu: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE ĝisdatigas la tutan sistemon samtempe, kiel unu bildon, per si mem. Por ĝisdatigi nun: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: preta nun, kaj ĝi restas post restartigo. Sistemaj pakaĵoj listigas tion, kion vi aldonis."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: preta nun, ĝis la venonta restartigo."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: forigita nun, kaj porĉiame post la venonta restartigo."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: forigita ĝis la venonta restartigo."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "Iu aldonita programaro ne restos post restartigo"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "Konsilo: %1 ankaŭ estas aplikaĵo en Bazaar (%2). Aplikaĵoj de tie ĝisdatiĝas per si mem kaj lasas la sistemon kia ĝi estas."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "Konsilo: %1 ankaŭ estas en Homebrew: %2. Ĝi bezonas neniun pasvorton kaj lasas la sistemon kia ĝi estas."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "Konsilo: la pelilo de NVIDIA venas kun la NVIDIA-bildo de ONI BLUE: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "Konsilo: ONI BLUE havas propran manieron aldoni %1: %2"
+  },
+  "Try again": {
+    "Try again": "Reprovi"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "Atendante, ke alia dnf finiĝu…"
   }
 }

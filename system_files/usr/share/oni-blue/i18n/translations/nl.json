@@ -167,8 +167,8 @@
   "To add it to the system, install its Fedora package (the name can differ):": {
     "To add it to the system, install its Fedora package (the name can differ):": "Om het aan het systeem toe te voegen, installeer je het Fedora-pakket (de naam kan anders zijn):"
   },
-  "It works after a restart, and each added package makes updates a little slower.": {
-    "It works after a restart, and each added package makes updates a little slower.": "Het werkt na een herstart, en elk toegevoegd pakket maakt updates iets trager."
+  "It works at once and stays after a restart. Each added package makes updates a little slower.": {
+    "It works at once and stays after a restart. Each added package makes updates a little slower.": "Het werkt meteen en blijft na een herstart. Elk toegevoegd pakket maakt updates iets trager."
   },
   "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": {
     "Where each kind of software comes from: Welcome to ONI BLUE, Getting apps.": "Waar elke soort software vandaan komt: Welkom bij ONI BLUE, Apps ophalen."
@@ -505,5 +505,71 @@
   },
   "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": {
     "GitHub's hourly limit for this internet connection was reached. Try again in an hour.": "Deze internetverbinding heeft de uurlimiet van GitHub bereikt. Probeer het over een uur opnieuw."
+  },
+  "%1 added software to the system": {
+    "%1 added software to the system": "%1 heeft software aan het systeem toegevoegd"
+  },
+  "%1 and %2 more": {
+    "%1 and %2 more": "%1 en nog %2"
+  },
+  "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": {
+    "%1 doesn’t fit the next ONI BLUE update. Remove it, or wait for a fix, to get updates again.": "%1 past niet bij de volgende update van ONI BLUE. Verwijder het, of wacht op een oplossing, om weer updates te krijgen."
+  },
+  "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": {
+    "%1 is part of ONI BLUE, so it can’t be removed. Only what you or your apps added can be.": "%1 hoort bij ONI BLUE en kan dus niet worden verwijderd. Alleen wat jij of je apps hebben toegevoegd, kan dat."
+  },
+  "%1 removed software from the system": {
+    "%1 removed software from the system": "%1 heeft software van het systeem verwijderd"
+  },
+  "%1 works for now, but ONI BLUE couldn’t keep it.": {
+    "%1 works for now, but ONI BLUE couldn’t keep it.": "%1 werkt voorlopig, maar ONI BLUE kon het niet bewaren."
+  },
+  "%1. It works now and stays after a restart.": {
+    "%1. It works now and stays after a restart.": "%1. Het werkt nu en blijft na een herstart."
+  },
+  "%1. It’s gone for good after the next restart.": {
+    "%1. It’s gone for good after the next restart.": "%1. Het is na de volgende herstart voorgoed weg."
+  },
+  "Added software is holding back updates": {
+    "Added software is holding back updates": "Toegevoegde software houdt updates tegen"
+  },
+  "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": {
+    "ONI BLUE can’t do “%1” here: the system is one image that updates as a whole. dnf install and dnf remove work; to go back to an earlier system, pick it in the boot menu or run: %2": "ONI BLUE kan ‘%1’ hier niet doen: het systeem is één image die als geheel wordt bijgewerkt. dnf install en dnf remove werken; om terug te gaan naar een eerder systeem, kies je het in het opstartmenu of voer je uit: %2"
+  },
+  "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": {
+    "ONI BLUE updates the whole system at once, as one image, by itself. To update now: %1": "ONI BLUE werkt het hele systeem vanzelf in één keer bij, als één image. Om nu bij te werken: %1"
+  },
+  "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": {
+    "ONI BLUE: ready now, and it stays after a restart. System Packages lists what you added.": "ONI BLUE: nu klaar, en het blijft na een herstart. Systeempakketten toont wat je hebt toegevoegd."
+  },
+  "ONI BLUE: ready now, until the next restart.": {
+    "ONI BLUE: ready now, until the next restart.": "ONI BLUE: nu klaar, tot de volgende herstart."
+  },
+  "ONI BLUE: removed now, and for good after the next restart.": {
+    "ONI BLUE: removed now, and for good after the next restart.": "ONI BLUE: nu verwijderd, en na de volgende herstart voorgoed."
+  },
+  "ONI BLUE: removed until the next restart.": {
+    "ONI BLUE: removed until the next restart.": "ONI BLUE: verwijderd tot de volgende herstart."
+  },
+  "Some added software won’t stay after a restart": {
+    "Some added software won’t stay after a restart": "Sommige toegevoegde software blijft niet na een herstart"
+  },
+  "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": {
+    "Tip: %1 is also an app in Bazaar (%2). Apps from there update by themselves and leave the system as it is.": "Tip: %1 is ook een app in Bazaar (%2). Apps daarvandaan werken zichzelf bij en laten het systeem zoals het is."
+  },
+  "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": {
+    "Tip: %1 is in Homebrew too: %2. It needs no password and keeps the system as it is.": "Tip: %1 zit ook in Homebrew: %2. Daarvoor is geen wachtwoord nodig en het systeem blijft zoals het is."
+  },
+  "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": {
+    "Tip: NVIDIA’s driver comes with ONI BLUE’s NVIDIA image: %1": "Tip: de driver van NVIDIA zit in de NVIDIA-image van ONI BLUE: %1"
+  },
+  "Tip: ONI BLUE has its own way to add %1: %2": {
+    "Tip: ONI BLUE has its own way to add %1: %2": "Tip: ONI BLUE heeft een eigen manier om %1 toe te voegen: %2"
+  },
+  "Try again": {
+    "Try again": "Opnieuw proberen"
+  },
+  "Waiting for another dnf to finish…": {
+    "Waiting for another dnf to finish…": "Wachten tot een andere dnf klaar is…"
   }
 }

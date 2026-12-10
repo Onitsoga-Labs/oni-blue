@@ -5,8 +5,8 @@
   "# Checks updates, disks, space and services.": {
     "# Checks updates, disks, space and services.": "# Controleert updates, schijven, ruimte en services."
   },
-  "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": {
-    "# Desktop apps: Bazaar (Flathub). CLI tools: brew, or a toolbox,": "# Desktop-apps: Bazaar (Flathub). CLI-tools: brew, of een toolbox,"
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# Systeempakketten toont het. Desktop-apps liever uit Bazaar,"
   },
   "# Frees up space safely.": {
     "# Frees up space safely.": "# Maakt veilig ruimte vrij."
@@ -32,8 +32,8 @@
   "# Not installed. Ghostty is the terminal: Super+T opens it.": {
     "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Niet geïnstalleerd. Ghostty is de terminal: Super+T opent hem."
   },
-  "# Not on the base system: it's a read-only image.": {
-    "# Not on the base system: it's a read-only image.": "# Niet op het basissysteem: dat is een alleen-lezen image."
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# dnf voegt het pakket meteen toe, en het blijft na een herstart."
   },
   "# Nothing is shared unless you chose it.": {
     "# Nothing is shared unless you chose it.": "# Er wordt niets gedeeld, tenzij je dat zelf koos."
@@ -110,8 +110,8 @@
   "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
     "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
   },
-  "# where dnf works as usual.": {
-    "# where dnf works as usual.": "# waar dnf gewoon werkt."
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# en CLI-tools uit brew of een toolbox."
   },
   "# zoxide: cd jumps to folders you use often.": {
     "# zoxide: cd jumps to folders you use often.": "# zoxide: cd springt naar mappen die je vaak gebruikt."
@@ -221,8 +221,8 @@
   "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
     "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Blijft op %1%.</b> Aangesloten, laadt niet. De batterij rust."
   },
-  "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": {
-    "<b>It's</b> rpm-ostree: a read-only image, updated whole. No <code>dnf install</code> on the host; apps come from Flathub, CLI tools from Homebrew or a toolbox.": "<b>Het is</b> rpm-ostree: een alleen-lezen image, in zijn geheel bijgewerkt. Geen <code>dnf install</code> op de host; apps komen van Flathub, CLI-tools van Homebrew of een toolbox."
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>Het is</b> rpm-ostree: een alleen-lezen image, in zijn geheel bijgewerkt. <code>dnf install</code> legt pakketten eroverheen en houdt ze, maar apps haal je beter van Flathub en CLI-tools van Homebrew of een toolbox."
   },
   "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
     "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Zoals</b> Windows Update en Systeemherstel, ingebouwd en automatisch. Het herstart je computer nooit zelf."
@@ -1235,8 +1235,8 @@
   "Homebrew or a toolbox": {
     "Homebrew or a toolbox": "Homebrew of een toolbox"
   },
-  "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
-    "Homebrew, for tools that run as you: `brew install <name>`. For Fedora packages and `dnf`, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, voor tools die onder je eigen account draaien: `brew install <name>`. Voor Fedora-pakketten en `dnf` open je de app Toolbox. Apps die je in een toolbox installeert, verschijnen in de starter en je kunt ze aan het dock vastzetten."
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, voor tools die onder je eigen account draaien: `brew install <name>`. Om te bouwen en te testen met Fedora-pakketten open je de app Toolbox. Apps die je in een toolbox installeert, verschijnen in de starter en je kunt ze aan het dock vastzetten."
   },
   "Homework is up:": {
     "Homework is up:": "Het huiswerk staat online:"
@@ -1655,8 +1655,8 @@
   "Nicely done. The rest will come with use.": {
     "Nicely done. The rest will come with use.": "Goed gedaan. De rest komt met het gebruik."
   },
-  "No `sudo dnf install` on the system": {
-    "No `sudo dnf install` on the system": "Geen `sudo dnf install` op het systeem"
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "`sudo dnf install` werkt, en het pakket blijft"
   },
   "No more desktops in use in that direction.": {
     "No more desktops in use in that direction.": "Geen bureaubladen meer in gebruik in die richting."
@@ -2732,8 +2732,8 @@
   "The bar, launcher and settings around your windows": {
     "The bar, launcher and settings around your windows": "De balk, starter en instellingen rond je vensters"
   },
-  "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": {
-    "The base is a read-only image. Get apps from Flathub. Put CLI tools in Homebrew (`brew`) or a toolbox or distrobox container. Layering RPMs with `rpm-ostree install` works, but it slows updates and is the last resort.": "De basis is een alleen-lezen image. Haal apps van Flathub. Zet CLI-tools in Homebrew (`brew`) of een toolbox- of distrobox-container. RPM's eroverheen leggen met `rpm-ostree install` werkt, maar het vertraagt updates en is het laatste redmiddel."
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "De basis is een alleen-lezen image, en dnf legt pakketten eroverheen: een pakket werkt meteen en is er na een herstart nog. **Systeempakketten** toont wat jij en je apps hebben toegevoegd. Elk pakket maakt updates iets trager, dus haal apps van Flathub en zet CLI-tools in Homebrew (`brew`) of een toolbox."
   },
   "The chips that don't fit wait under <b>More</b>.": {
     "The chips that don't fit wait under <b>More</b>.": "De chips die niet passen wachten onder <b>Meer</b>."
@@ -2891,8 +2891,8 @@
   "They're lit. Click one.": {
     "They're lit. Click one.": "Ze zijn verlicht. Klik er een aan."
   },
-  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": {
-    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `rpm-ostree install <name>` adds a Fedora package. It works after a restart, and each package you add makes updates a little slower.": "Wat als root draait, komt van het systeem, niet van Homebrew. Zoek eerst een ujust-opdracht, zoals `ujust install-tailscale`. Is die er niet, dan voegt `rpm-ostree install <name>` een Fedora-pakket toe. Het werkt na een herstart, en elk pakket dat je toevoegt maakt updates iets trager."
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "Wat als root draait, komt van het systeem, niet van Homebrew. Zoek eerst een ujust-opdracht, zoals `ujust install-tailscale`. Is die er niet, dan voegt `sudo dnf install <name>` een Fedora-pakket toe. Het werkt meteen en blijft na een herstart, en elk pakket dat je toevoegt maakt updates iets trager."
   },
   "Think of…": {
     "Think of…": "Denk aan…"

@@ -5,5 +5,5 @@
 # docs/MAINTAINING.md → AI tools.
 addr=$(hyprctl clients -j 2>/dev/null |
     jq -r 'first(.[] | select(.title == "AI Tools" and (.class | ascii_downcase | contains("quickshell"))) | .address) // empty' 2>/dev/null)
-[ -n "$addr" ] && exec hyprctl dispatch focuswindow "address:$addr" >/dev/null
+[ -n "$addr" ] && exec hyprctl eval "hl.dispatch(hl.dsp.focus({ window = \"address:$addr\" }))" >/dev/null
 exec qs -n -p /usr/share/oni-blue/ai-tools-app/shell.qml
