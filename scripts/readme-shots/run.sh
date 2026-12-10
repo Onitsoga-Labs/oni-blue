@@ -47,7 +47,8 @@ else
 fi
 
 U="oni-shots-$$"
-scripts/vm-exec.sh "echo oni | sudo -S -p '' -v && sudo systemd-run --quiet --collect --unit $U bash /mnt/oniout/shots/scenes.sh /mnt/oniout/shots $* && echo STARTED" 20 | grep -q STARTED \
+# The shared folder isn't mounted after a fresh boot: without it the scenes never start
+scripts/vm-exec.sh "echo oni | sudo -S -p '' -v && sudo mkdir -p /mnt/oniout && { mountpoint -q /mnt/oniout || sudo mount -t 9p -o trans=virtio,version=9p2000.L,msize=1048576 oniout /mnt/oniout; } && sudo systemd-run --quiet --collect --unit $U bash /mnt/oniout/shots/scenes.sh /mnt/oniout/shots $* && echo STARTED" 20 | grep -q STARTED \
     || { echo "Could not start the scenes in the VM." >&2; exit 1; }
 echo "Scenes running in the VM (log: $S/scenes.log)"
 end=$(( SECONDS + 3600 ))   # Steam's first start downloads its own update
