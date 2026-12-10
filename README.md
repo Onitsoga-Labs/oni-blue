@@ -804,7 +804,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Outfit](https://github.com/Outfitio/Outfit-Fonts) by the Outfit Project Authors and [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) by the Plus Jakarta Sans Project Authors | The wordmark: Outfit for the name, Plus Jakarta Sans for the tag (OFL) |
 | [Atkinson Hyperlegible Next and Mono](https://www.brailleinstitute.org/freefont/) by the Braille Institute of America | The desktop's text, code and terminal fonts, and the welcome guide's, made for easy reading (OFL) |
 | [IBM Plex Sans](https://github.com/IBM/plex) by IBM | Display text such as the clock and the welcome guide's headings, in its Light weight (OFL) |
-| [Astro](https://astro.build) and [marked](https://github.com/markedjs/marked) | The website is built with them (MIT) |
+| [Astro](https://astro.build), [marked](https://github.com/markedjs/marked) and [opentype.js](https://github.com/opentypejs/opentype.js) | The website is built with them; opentype.js draws the text on its link preview pictures (MIT) |
 | [Inter](https://rsms.me/inter/), [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [Fira Code](https://github.com/tonsky/FiraCode) | Title bar glyphs and the boot menu (Inter), more code fonts |
 | [Google Sans Flex and DM Serif Display](https://github.com/google/fonts) | DMS's own default fonts, from Google Fonts (one pick away in DMS Settings) |
 | [Bibata cursors](https://github.com/ful1e5/Bibata_Cursor) | The mouse cursor, by Abdulkaiz Khatri |

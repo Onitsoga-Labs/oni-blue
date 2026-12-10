@@ -9,13 +9,14 @@ import Mark from '../components/Mark.astro';
 import Icon from '../components/Icon.astro';
 import IconSprite from '../components/IconSprite.astro';
 import Command from '../components/Command.astro';
-import iconSvg from '../../../branding/logo/oni-blue-app-icon-small.svg?raw';
-import social from '../../../branding/wordmark/oni-blue-social-preview.png?url';
 import { GITHUB, REBASE, organization } from '../lib/site.js';
 import { WINDOW_OPACITY } from '../lib/os.js';
 import { wallsFor } from '../lib/walls.js';
+import { ogFor, OG_WIDTH, OG_HEIGHT } from '../lib/og.js';
 
 interface Props {
+  /** The page's name for search results and link previews. Pages without the name in it get
+   *  " | Oni Blue" in the tab and in search; previews show the site's name on their own. */
   title: string; description: string; schema?: object[]; type?: string; noindex?: boolean;
   /** Sections of this page, [id, label]: the bar names the one you're in, and lists them all */
   spaces?: [string, string][];
@@ -24,15 +25,13 @@ interface Props {
 }
 const { title, description, schema = [], type = 'website', noindex = false, spaces = [], app } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const image = new URL(social, Astro.site).href;
+const fullTitle = /oni blue/i.test(title) ? title : `${title} | Oni Blue`;
+const og = ogFor(Astro.url.pathname);
+const image = new URL(og.src, Astro.site).href;
 const graph = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Oni Blue', url: Astro.site.href, publisher: organization },
   ...schema,
 ];
-// The tab icon: the app icon's tile and comets without the ring, a little bigger (owner, 2026-12-05)
-const ringless = iconSvg.replace(/<path class="ring"[^>]*\/>/g, '').replace('scale(0.86)', 'scale(1.1)');
-if (ringless === iconSvg || /class="ring"/.test(ringless)) throw new Error('branding/logo/oni-blue-app-icon-small.svg changed shape; update the favicon in Base.astro');
-const favicon = `data:image/svg+xml,${encodeURIComponent(ringless)}`;
 const path = Astro.url.pathname;
 // The site's pages, the same everywhere and in the same order: the bar's workspaces and
 // the dock's icons (DESIGN.md → Navigation). Download is the bar's button and the dock's last.
@@ -53,7 +52,7 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <script is:inline src="/boot.js"></script>
     <ClientRouter />
     <meta name="description" content={description} />
@@ -65,7 +64,8 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
     <link rel="preload" href="/os-fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/os-fonts/OutfitName.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/os-fonts/fonts.css" />
-    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content="Oni Blue" />
@@ -73,11 +73,14 @@ const here = (href) => (href === '/' ? path === '/' : path.startsWith(href.repla
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={image} />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="Oni Blue logo and wordmark on a night sky" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={OG_WIDTH} />
+    <meta property="og:image:height" content={OG_HEIGHT} />
+    <meta property="og:image:alt" content={og.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={og.alt} />
     {graph.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </head>
   <body>

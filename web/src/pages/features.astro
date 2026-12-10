@@ -23,7 +23,7 @@ import blenderShot from '../../../docs/images/showcase/blender.webp';
 const shot = { widths: [480, 720, 1080, 1440], sizes: '(max-width: 980px) 100vw, 720px', formats: ['avif'], fallbackFormat: 'webp' };
 const stage = { ...shot, sizes: '(max-width: 980px) 100vw, 860px' };
 const full = async (img) => (await getImage({ src: img, width: 2560, format: 'webp' })).src;
-const description = 'What comes with Oni Blue: a Hyprland and DMS desktop, dictation on your PC, a browser picker, a firewall you can read, updates that can be undone, Steam with AMD, Intel or NVIDIA graphics, 3D modeling, developer tools and AI tools.';
+const description = 'What comes with Oni Blue: Hyprland and DMS, dictation on your PC, a firewall you can read, updates you can undo, Steam on AMD, Intel or NVIDIA, and AI tools.';
 
 // Oni Blue's own apps and tools, one at a time beside a sidebar (like DMS Settings). Each
 // picture is the real system in the test VM (scripts/readme-shots).
@@ -155,7 +155,7 @@ const cli = [
 ---
 
 <Base
-  title="Features: Hyprland desktop on an atomic Fedora base | Oni Blue"
+  title="Features: Hyprland desktop on atomic Fedora"
   description={description}
   schema={[breadcrumbs(Astro.site, [['Features', '/features/']])]}
   spaces={[['made', 'Built in'], ['desktop', 'Desktop'], ['safety', 'Safety'], ['security', 'Security'], ['apps', 'Apps'], ['gaming', 'Gaming'], ['making', '3D'], ['developers', 'DX'], ['editions', 'Editions']]}

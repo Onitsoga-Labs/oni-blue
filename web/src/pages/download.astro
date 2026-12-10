@@ -9,7 +9,7 @@ import { EDITIONS, GRAPHICS, MACHINES, imageFor } from '../lib/editions.js';
 import { SPRITE } from '../../worker/builds.js';
 import installerDisk from '../../../docs/images/showcase/installer-disk.webp';
 
-const description = 'Download Oni Blue: pick your computer and graphics, and get the right installer ISO for PCs with AMD, Intel or NVIDIA graphics, or for ARM. The newest build of each, with its SHA-256 checksum.';
+const description = 'Pick your computer and graphics, and get the right Oni Blue installer ISO for PCs with AMD, Intel or NVIDIA graphics, or ARM, with its SHA-256 checksum.';
 // The installers the page offers today, each with a link that always points at its newest
 const [dx] = EDITIONS;
 const pc = MACHINES.find((m) => m.id === 'pc');
@@ -55,7 +55,7 @@ const diskFull = (await getImage({ src: installerDisk, width: 2560, format: 'web
 ---
 
 <Base
-  title="Download Oni Blue: Linux installer ISO for your PC | Oni Blue"
+  title="Download Oni Blue: Linux installer ISO for your PC"
   description={description}
   schema={schema}
   spaces={[['pick', 'Download'], ['switch', 'Switch'], ['updates', 'After you install']]}

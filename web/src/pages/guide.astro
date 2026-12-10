@@ -6,15 +6,15 @@ import { fullGuide } from '../lib/guide.js';
 import { breadcrumbs, organization } from '../lib/site.js';
 
 const { html, sections } = fullGuide();
-const title = 'Welcome guide: Hyprland for Windows and Mac switchers';
-const description = 'A plain-language guide to Oni Blue: what Hyprland and DMS are, how tiling and updates work, where everything is if you come from Windows, a Mac or another Linux.';
+const title = 'Welcome guide: Hyprland for Windows and Mac users';
+const description = 'A plain-language guide to Oni Blue: what Hyprland and DMS are, how tiling and updates work, where everything is if you come from Windows, a Mac or Linux.';
 const schema = [
   breadcrumbs(Astro.site, [['Welcome guide', '/guide/']]),
   { '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description, author: organization, publisher: organization },
 ];
 ---
 
-<Base title={`${title} | Oni Blue`} description={description} schema={schema} type="article" app="Guide">
+<Base title={title} description={description} schema={schema} type="article" app="Guide">
   <header class="page-head">
     <h1>Welcome to <em class="name">Oni Blue</em></h1>
     <p class="lead desk-only">

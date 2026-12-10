@@ -254,10 +254,30 @@ there. `/download/latest` points at the newest Oni Blue DX for x86_64;
 
 ## Search engines
 
-Each page has its own title, description, canonical address, social card and structured
+Each page has its own title, description, canonical address, link preview and structured
 data; there's a sitemap, `robots.txt` and `llms.txt`. The site sets no cookies and runs
 no analytics. To see how it ranks, add the domain in Google Search Console and submit
 `https://oniblue.onitsoga.com/sitemap-index.xml`.
+
+**Titles and descriptions.** A page passes its title without the name, such as
+`title="Contact"`, and `Base.astro` adds " | Oni Blue" in the tab and in search results.
+A title with the name in it stays as it is. Link previews show the title without the
+suffix, because `og:site_name` already carries the name. Search results cut titles past
+about 60 characters and descriptions past about 160, so the build fails when a page goes
+over (`test/og.test.js`).
+
+**Link previews.** Every page shares its own picture, `/og/<page>.jpg`, drawn at build time
+by `src/lib/og.js`. It shows one of the page's wallpapers, a frosted window with the logo,
+the bar's Download button, and the page's own h1 and lead. Each picture is 1200 × 630, the
+size Facebook, LinkedIn, X, Slack, Discord and WhatsApp show without cropping. The text is
+drawn as outlines from IBM Plex Sans and the name's own font with opentype.js, so the
+picture comes out the same on any build machine. A new page needs an entry in `CARDS`,
+and the build fails without one. The card's title must also match the page's h1. Leads
+longer than two lines fail the build as well. Check a live page with
+[opengraph.xyz](https://www.opengraph.xyz), [Hey Meta](https://www.heymeta.com) or
+[Iframely's debugger](https://debug.iframely.com); none of them needs an account.
+Platforms keep a preview for days. Facebook's Sharing Debugger and LinkedIn's Post
+Inspector can fetch it again, but both need a sign-in.
 
 ## Changing the address
 

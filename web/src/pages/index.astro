@@ -31,7 +31,7 @@ const small = { widths: [360, 540, 820], sizes: '(max-width: 560px) 100vw, (max-
 // The big picture a lightbox opens: the real screenshot, re-encoded once
 const full = async (img) => (await getImage({ src: img, width: 2560, format: 'webp' })).src;
 
-const description = 'Oni Blue is a free atomic Linux desktop: Fedora Silverblue with Hyprland and Dux Modular Shell. Updates apply on restart, and the last version is always there to go back to.';
+const description = 'Oni Blue is a free atomic Linux desktop: Fedora Silverblue with Hyprland and Dux Modular Shell. Updates apply on restart, and every one can be undone.';
 
 const principles = [
   ['Easy to use', 'Things work out of the box, without a terminal or a wiki. Photos, videos, PDFs and documents show previews where you expect them.'],
@@ -121,7 +121,7 @@ const schema = [
 const spaces = [['top', 'Start'], ['now', 'Desktop'], ['next', 'Updates'], ['before', 'Way back'], ['faq', 'Questions']];
 ---
 
-<Base title="Oni Blue: a calm, beautiful atomic Linux desktop with Hyprland" description={description} schema={schema} spaces={spaces}>
+<Base title="Oni Blue: calm, beautiful atomic Linux with Hyprland" description={description} schema={schema} spaces={spaces}>
   <section class="hero" id="top" aria-labelledby="hero-title">
     <MarkMap scenario="boot" class="hero-map" />
     <h1 id="hero-title">A calm, beautiful Linux that <em>just works.</em></h1>
