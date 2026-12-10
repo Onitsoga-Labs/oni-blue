@@ -145,5 +145,383 @@
   },
   "Removing one keeps its settings.": {
     "Removing one keeps its settings.": "הסרה שומרת את ההגדרות."
+  },
+  "Agent managers": {
+    "Agent managers": "מנהלי סוכנים"
+  },
+  "%1's installer": {
+    "%1's installer": "תוכנית ההתקנה של %1"
+  },
+  "From PyPI": {
+    "From PyPI": "מ־PyPI"
+  },
+  "From npm": {
+    "From npm": "מ־npm"
+  },
+  "Oni Blue's installer": {
+    "Oni Blue's installer": "תוכנית ההתקנה של Oni Blue"
+  },
+  "%1's GitHub release": {
+    "%1's GitHub release": "הגרסה של %1 ב־GitHub"
+  },
+  "%1's signed package": {
+    "%1's signed package": "החבילה החתומה של %1"
+  },
+  "%1's download": {
+    "%1's download": "ההורדה של %1"
+  },
+  "Built on this PC": {
+    "Built on this PC": "נבנה במחשב הזה"
+  },
+  "updates itself": {
+    "updates itself": "מתעדכן מעצמו"
+  },
+  "updated daily": {
+    "updated daily": "מתעדכן מדי יום"
+  },
+  "no updates of its own": {
+    "no updates of its own": "בלי עדכונים משלו"
+  },
+  "updates from its web page": {
+    "updates from its web page": "מתעדכן מדף האינטרנט שלו"
+  },
+  "updates with %1": {
+    "updates with %1": "מתעדכן באמצעות %1"
+  },
+  "into your home folder": {
+    "into your home folder": "לתיקיית הבית שלכם"
+  },
+  "The install command %1 gives for Linux.": {
+    "The install command %1 gives for Linux.": "פקודת ההתקנה של %1 ל־Linux."
+  },
+  "%1's package on PyPI, Python's package index, installed with uv.": {
+    "%1's package on PyPI, Python's package index, installed with uv.": "החבילה של %1 ב־PyPI, אינדקס החבילות של Python, מותקנת עם uv."
+  },
+  "%1's package on npm, installed with npm.": {
+    "%1's package on npm, installed with npm.": "החבילה של %1 ב־npm, מותקנת עם npm."
+  },
+  "%1's own release, installed by Oni Blue.": {
+    "%1's own release, installed by Oni Blue.": "הגרסה הרשמית של %1, ו־Oni Blue מתקין אותה."
+  },
+  "The ready-made programs from %1's release.": {
+    "The ready-made programs from %1's release.": "התוכניות המוכנות מהגרסה של %1."
+  },
+  "%1's Debian package, from its signed repository, unpacked into your home folder.": {
+    "%1's Debian package, from its signed repository, unpacked into your home folder.": "חבילת ה־Debian של %1, מהמאגר החתום שלה, נפרסת לתיקיית הבית שלכם."
+  },
+  "%1's release on GitHub.": {
+    "%1's release on GitHub.": "הגרסה של %1 ב־GitHub."
+  },
+  "%1's own download.": {
+    "%1's own download.": "ההורדה הרשמית של %1."
+  },
+  "%1's own installer.": {
+    "%1's own installer.": "תוכנית ההתקנה הרשמית של %1."
+  },
+  "%1 has no download for Linux yet, so its own command builds the app on this PC.": {
+    "%1 has no download for Linux yet, so its own command builds the app on this PC.": "ל־%1 אין עדיין הורדה ל־Linux, ולכן הפקודה הרשמית בונה את היישום במחשב הזה."
+  },
+  "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": {
+    "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": "לא נבדק: אין סכום ביקורת שמתפרסם מטעם %1. הוא מגיע בחיבור מאובטח (HTTPS)."
+  },
+  "Oni Blue checks %1's signature before anything is installed.": {
+    "Oni Blue checks %1's signature before anything is installed.": "Oni Blue בודק את החתימה של %1 לפני שמשהו מותקן."
+  },
+  "npm compares the download with the checksum the npm registry keeps.": {
+    "npm compares the download with the checksum the npm registry keeps.": "npm משווה את ההורדה לסכום הביקורת שנשמר במרשם של npm."
+  },
+  "uv compares the download with the checksum PyPI keeps.": {
+    "uv compares the download with the checksum PyPI keeps.": "uv משווה את ההורדה לסכום הביקורת שנשמר ב־PyPI."
+  },
+  "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": {
+    "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": "Oni Blue משווה את ההורדה לסכום הביקורת שמתפרסם מטעם %1, ועוצר אם הם שונים."
+  },
+  "Its installer compares the download with %1's checksum, and stops if they differ.": {
+    "Its installer compares the download with %1's checksum, and stops if they differ.": "תוכנית ההתקנה שלו משווה את ההורדה לסכום הביקורת של %1, ועוצרת אם הם שונים."
+  },
+  "It updates itself.": {
+    "It updates itself.": "הוא מתעדכן מעצמו."
+  },
+  "Oni Blue looks for a new version every day and installs it.": {
+    "Oni Blue looks for a new version every day and installs it.": "Oni Blue מחפש גרסה חדשה כל יום ומתקין אותה."
+  },
+  "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": {
+    "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": "הוא לא מתעדכן מעצמו. לגרסה חדשה יותר, הסירו אותו והתקינו שוב: ההגדרות שלכם נשמרות."
+  },
+  "With the Update now button on its web page.": {
+    "With the Update now button on its web page.": "בכפתור „עדכון עכשיו” בדף האינטרנט שלו."
+  },
+  "Run this in a terminal:": {
+    "Run this in a terminal:": "הריצו את זה במסוף:"
+  },
+  "You get the same version and updates as on any other Linux PC, and the system stays as it is.": {
+    "You get the same version and updates as on any other Linux PC, and the system stays as it is.": "אתם מקבלים את אותה גרסה ואת אותם עדכונים כמו בכל מחשב Linux אחר, והמערכת נשארת כמו שהיא."
+  },
+  "That's where %1 publishes it. It stays in your home folder, apart from the system.": {
+    "That's where %1 publishes it. It stays in your home folder, apart from the system.": "שם הוא מתפרסם מטעם %1. הוא נשאר בתיקיית הבית שלכם, בנפרד מהמערכת."
+  },
+  "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": {
+    "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": "תוכנית ההתקנה הרשמית של %1 דורשת סיסמת מנהל ומשנה את המערכת. כאן אותה גרסה נכנסת לתיקיית הבית שלכם."
+  },
+  "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": {
+    "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": "תוכנית ההתקנה של %1 בונה אותו מקוד המקור כשהורדה נכשלת, וזה עלול לקחת זמן רב. אלה אותן תוכניות, מוכנות מראש."
+  },
+  "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": {
+    "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": "הוא נבנה מטעם %1 ל־Debian ול־Ubuntu. אם היה נוסף למערכת במקום זאת, היה צריך להוסיף אותו מחדש בכל עדכון מערכת."
+  },
+  "It's %1's own build for Linux. In your home folder it leaves the system alone.": {
+    "It's %1's own build for Linux. In your home folder it leaves the system alone.": "זו הבנייה הרשמית של %1 ל־Linux. בתיקיית הבית שלכם היא לא נוגעת במערכת."
+  },
+  "That's how %1 makes its app for Linux today, and how it updates it.": {
+    "That's how %1 makes its app for Linux today, and how it updates it.": "כך נבנה היום היישום של %1 ל־Linux, וכך הוא מתעדכן."
+  },
+  "Open source · %1": {
+    "Open source · %1": "קוד פתוח · %1"
+  },
+  "Source available · %1": {
+    "Source available · %1": "קוד מקור זמין · %1"
+  },
+  "Command line open source (%1), app closed source": {
+    "Command line open source (%1), app closed source": "שורת הפקודה בקוד פתוח (%1), היישום בקוד סגור"
+  },
+  "Closed source": {
+    "Closed source": "קוד סגור"
+  },
+  "Agent manager by %1": {
+    "Agent manager by %1": "מנהל סוכנים מאת %1"
+  },
+  "Website": {
+    "Website": "אתר"
+  },
+  "Source code": {
+    "Source code": "קוד מקור"
+  },
+  "Docs": {
+    "Docs": "תיעוד"
+  },
+  "To use it: %1": {
+    "To use it: %1": "כדי להשתמש בו: %1"
+  },
+  "What installing does to your PC": {
+    "What installing does to your PC": "מה ההתקנה עושה למחשב שלכם"
+  },
+  "No admin password: each one goes into your home folder.": {
+    "No admin password: each one goes into your home folder.": "בלי סיסמת מנהל: כל אחד מותקן בתיקיית הבית שלכם."
+  },
+  "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": {
+    "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": "עדכוני המערכת נשארים כמו שהם. שום דבר לא נוסף למערכת, כך שהעדכונים לא מתארכים ואף כלי לא יכול לעכב אותם."
+  },
+  "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": {
+    "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": "הסרה מוחקת את התוכנית. ההגדרות וההתחברויות שלה נשארות, כך שהתקנה מחדש ממשיכה מהמקום שבו עצרתם."
+  },
+  "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": {
+    "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": "כל אחד פועל בשמכם: הוא יכול לפתוח את הקבצים שלכם, וסוכנים יכולים להריץ פקודות. התקינו את אלה שאתם סומכים עליהם."
+  },
+  "How it installs": {
+    "How it installs": "אופן ההתקנה"
+  },
+  "Less": {
+    "Less": "פחות"
+  },
+  "Details": {
+    "Details": "פרטים"
+  },
+  "Comes from": {
+    "Comes from": "מקור"
+  },
+  "Checked": {
+    "Checked": "בדיקה"
+  },
+  "Goes to": {
+    "Goes to": "יעד"
+  },
+  "Updates": {
+    "Updates": "עדכונים"
+  },
+  "Good to know": {
+    "Good to know": "כדאי לדעת"
+  },
+  "Why this way": {
+    "Why this way": "למה כך"
+  },
+  "An agent that learns skills as it works and remembers you between chats.": {
+    "An agent that learns skills as it works and remembers you between chats.": "סוכן שלומד מיומנויות תוך כדי עבודה וזוכר אתכם בין שיחות."
+  },
+  "An assistant on your own PC that you message from chat apps such as Telegram.": {
+    "An assistant on your own PC that you message from chat apps such as Telegram.": "עוזר במחשב שלכם שאפשר לשלוח לו הודעות מאפליקציות צ'אט כמו Telegram."
+  },
+  "Bots that work on their own computer in the cloud, with a browser and a terminal.": {
+    "Bots that work on their own computer in the cloud, with a browser and a terminal.": "בוטים שעובדים על מחשב משלהם בענן, עם דפדפן ומסוף."
+  },
+  "One small program that connects AI models to your chat apps and tools, with approvals.": {
+    "One small program that connects AI models to your chat apps and tools, with approvals.": "תוכנית קטנה אחת שמחברת מודלים של בינה מלאכותית לאפליקציות הצ'אט ולכלים שלכם, עם אישורים."
+  },
+  "A small assistant you chat with in a browser, a terminal or chat apps.": {
+    "A small assistant you chat with in a browser, a terminal or chat apps.": "עוזר קטן שמשוחחים איתו בדפדפן, במסוף או באפליקציות צ'אט."
+  },
+  "A personal assistant server: one program that you use through its web page.": {
+    "A personal assistant server: one program that you use through its web page.": "שרת עוזר אישי: תוכנית אחת שמשתמשים בה דרך דף האינטרנט שלה."
+  },
+  "Reads your project, edits files and runs commands, and asks you first.": {
+    "Reads your project, edits files and runs commands, and asks you first.": "קורא את הפרויקט שלכם, עורך קבצים ומריץ פקודות, ושואל אתכם קודם."
+  },
+  "OpenAI's agent that reads, edits and runs the code in your project.": {
+    "OpenAI's agent that reads, edits and runs the code in your project.": "הסוכן של OpenAI שקורא, עורך ומריץ את הקוד בפרויקט שלכם."
+  },
+  "Google's coding agent: a command (agy), a desktop app and a code editor.": {
+    "Google's coding agent: a command (agy), a desktop app and a code editor.": "סוכן התכנות של Google: פקודה (agy), יישום שולחן עבודה ועורך קוד."
+  },
+  "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": {
+    "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": "סוכן התכנות של xAI למסוף, ועורך Grok Build שהיה Cursor."
+  },
+  "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": {
+    "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": "סוכן התכנות של GitHub. היישום שלו מריץ סוכנים על המאגרים שלכם, כאן או בענן."
+  },
+  "A coding agent for the terminal and its own app that uses several AI models.": {
+    "A coding agent for the terminal and its own app that uses several AI models.": "סוכן תכנות למסוף ויישום משלו שמשתמש בכמה מודלים של בינה מלאכותית."
+  },
+  "A coding agent for the terminal and the desktop that works with many AI services.": {
+    "A coding agent for the terminal and the desktop that works with many AI services.": "סוכן תכנות למסוף ולשולחן העבודה שעובד עם שירותי בינה מלאכותית רבים."
+  },
+  "Factory's coding agent, Droid, for the terminal, with a desktop app.": {
+    "Factory's coding agent, Droid, for the terminal, with a desktop app.": "סוכן התכנות של Factory, Droid, למסוף, עם יישום שולחן עבודה."
+  },
+  "An agent for the terminal and the desktop that works with many AI services.": {
+    "An agent for the terminal and the desktop that works with many AI services.": "סוכן למסוף ולשולחן העבודה שעובד עם שירותי בינה מלאכותית רבים."
+  },
+  "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": {
+    "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": "סוכן התכנות של Alibaba: עורך קבצים, מריץ פקודות ועונה על שאלות על הקוד שלכם."
+  },
+  "Moonshot AI's coding agent. Start it with kimi in a project folder.": {
+    "Moonshot AI's coding agent. Start it with kimi in a project folder.": "סוכן התכנות של Moonshot AI. הפעילו אותו עם kimi בתיקיית פרויקט."
+  },
+  "A desktop app that drives Claude Code and Codex for you.": {
+    "A desktop app that drives Claude Code and Codex for you.": "יישום שולחן עבודה שמפעיל את Claude Code ואת Codex בשבילכם."
+  },
+  "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": {
+    "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": "סוכן התכנות של Kilo למסוף, מבוסס על OpenCode, לשירותי בינה מלאכותית רבים."
+  },
+  "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": {
+    "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": "סוכן התכנות של Cognition למסוף, ו־Devin Desktop, העורך שהיה Windsurf."
+  },
+  "Amazon's coding agent for the terminal, and the Kiro code editor.": {
+    "Amazon's coding agent for the terminal, and the Kiro code editor.": "סוכן התכנות של Amazon למסוף, ועורך הקוד Kiro."
+  },
+  "A fast code editor with AI built in.": {
+    "A fast code editor with AI built in.": "עורך קוד מהיר עם בינה מלאכותית מובנית."
+  },
+  "Meta's coding agent for the terminal, built on its Muse models.": {
+    "Meta's coding agent for the terminal, built on its Muse models.": "סוכן התכנות של Meta למסוף, מבוסס על מודלי Muse שלה."
+  },
+  "Charm's coding agent for the terminal that works with many AI services.": {
+    "Charm's coding agent for the terminal that works with many AI services.": "סוכן התכנות של Charm למסוף, שעובד עם שירותי בינה מלאכותית רבים."
+  },
+  "Pair programming in the terminal: it edits the files in your git project.": {
+    "Pair programming in the terminal: it edits the files in your git project.": "תכנות בזוגות במסוף: הוא עורך את הקבצים בפרויקט ה־git שלכם."
+  },
+  "Keeps many coding agents running in one terminal and shows which ones need you.": {
+    "Keeps many coding agents running in one terminal and shows which ones need you.": "מריץ סוכני תכנות רבים במסוף אחד ומראה אילו מהם צריכים אתכם."
+  },
+  "A terminal dashboard to see and switch between all your agent sessions.": {
+    "A terminal dashboard to see and switch between all your agent sessions.": "לוח בקרה במסוף לצפייה בכל סשני הסוכנים שלכם ולמעבר ביניהם."
+  },
+  "Runs agents side by side, each in its own terminal and git worktree.": {
+    "Runs agents side by side, each in its own terminal and git worktree.": "מריץ סוכנים זה לצד זה, כל אחד במסוף וב־git worktree משלו."
+  },
+  "A terminal menu for agent sessions across your git worktrees, without tmux.": {
+    "A terminal menu for agent sessions across your git worktrees, without tmux.": "תפריט במסוף לסשני סוכנים בכל ה־git worktrees שלכם, בלי tmux."
+  },
+  "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": {
+    "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": "יישום שולחן עבודה שמריץ סוכנים ב־git worktrees נפרדים, במחשב הזה או דרך SSH."
+  },
+  "Runs open AI models on this PC and serves them to your other apps.": {
+    "Runs open AI models on this PC and serves them to your other apps.": "מריץ מודלים פתוחים של בינה מלאכותית במחשב הזה ומגיש אותם ליישומים האחרים שלכם."
+  },
+  "Finds, downloads and runs AI models on this PC, with a local server.": {
+    "Finds, downloads and runs AI models on this PC, with a local server.": "מוצא, מוריד ומריץ מודלים של בינה מלאכותית במחשב הזה, עם שרת מקומי."
+  },
+  "Proton Pass for the terminal: your vaults, passwords and SSH keys.": {
+    "Proton Pass for the terminal: your vaults, passwords and SSH keys.": "Proton Pass למסוף: הכספות, הסיסמאות ומפתחות ה־SSH שלכם."
+  },
+  "Free. Bring a model: an online service's key, or one on this PC.": {
+    "Free. Bring a model: an online service's key, or one on this PC.": "חינם. הביאו מודל: מפתח של שירות מקוון, או מודל במחשב הזה."
+  },
+  "An X Premium, Super or Ultra plan.": {
+    "An X Premium, Super or Ultra plan.": "מינוי X Premium, Super או Ultra."
+  },
+  "A paid Claude plan (Pro or higher) or an Anthropic API account.": {
+    "A paid Claude plan (Pro or higher) or an Anthropic API account.": "מינוי Claude בתשלום (Pro ומעלה) או חשבון Anthropic API."
+  },
+  "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": {
+    "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": "מינוי ChatGPT בתשלום (Plus ומעלה) או מפתח OpenAI API."
+  },
+  "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": {
+    "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": "חשבון Google (מינוי חינמי, Pro או Ultra) או מפתח Gemini API."
+  },
+  "An xAI account or API key.": {
+    "An xAI account or API key.": "חשבון xAI או מפתח API."
+  },
+  "A GitHub Copilot plan. The Free plan includes it.": {
+    "A GitHub Copilot plan. The Free plan includes it.": "מינוי GitHub Copilot. המינוי החינמי כולל אותו."
+  },
+  "An Amp account. There's a free plan.": {
+    "An Amp account. There's a free plan.": "חשבון Amp. יש מינוי חינמי."
+  },
+  "Free, with a few free models. Or connect an AI service you use.": {
+    "Free, with a few free models. Or connect an AI service you use.": "חינם, עם כמה מודלים חינמיים. או חברו שירות בינה מלאכותית שאתם משתמשים בו."
+  },
+  "A Factory account.": {
+    "A Factory account.": "חשבון Factory."
+  },
+  "Free. Bring an AI service's API key.": {
+    "Free. Bring an AI service's API key.": "חינם. הביאו מפתח API של שירות בינה מלאכותית."
+  },
+  "A Qwen plan, an API key, or a model on this PC.": {
+    "A Qwen plan, an API key, or a model on this PC.": "מינוי Qwen, מפתח API, או מודל במחשב הזה."
+  },
+  "A Kimi Code account or a Kimi API key.": {
+    "A Kimi Code account or a Kimi API key.": "חשבון Kimi Code או מפתח Kimi API."
+  },
+  "Claude Code or Codex, signed in with your own plan.": {
+    "Claude Code or Codex, signed in with your own plan.": "Claude Code או Codex, מחוברים עם המינוי שלכם."
+  },
+  "An AI service's API key, or Kilo's own gateway.": {
+    "An AI service's API key, or Kilo's own gateway.": "מפתח API של שירות בינה מלאכותית, או השער הרשמי של Kilo."
+  },
+  "A Devin account.": {
+    "A Devin account.": "חשבון Devin."
+  },
+  "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": {
+    "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": "התחברות עם Google, GitHub או AWS. Kiro Free נותן 50 קרדיטים בחודש."
+  },
+  "Nothing for the editor itself.": {
+    "Nothing for the editor itself.": "שום דבר לעורך עצמו."
+  },
+  "A Meta sign-in or an API key.": {
+    "A Meta sign-in or an API key.": "התחברות עם Meta או מפתח API."
+  },
+  "An AI service's API key, or Charm's Hyper plan.": {
+    "An AI service's API key, or Charm's Hyper plan.": "מפתח API של שירות בינה מלאכותית, או מינוי Hyper של Charm."
+  },
+  "Free. It works with the agents you have.": {
+    "Free. It works with the agents you have.": "חינם. עובד עם הסוכנים שכבר יש לכם."
+  },
+  "Free. Big models need a lot of memory.": {
+    "Free. Big models need a lot of memory.": "חינם. מודלים גדולים צריכים הרבה זיכרון."
+  },
+  "Free, also for work.": {
+    "Free, also for work.": "חינם, גם לעבודה."
+  },
+  "A paid Proton Pass plan for the command line.": {
+    "A paid Proton Pass plan for the command line.": "מינוי Proton Pass בתשלום לשורת הפקודה."
+  },
+  "Zed's own updater is off, so two updaters never fight over it.": {
+    "Zed's own updater is off, so two updaters never fight over it.": "המעדכן המובנה של Zed כבוי, כך ששני מעדכנים לעולם לא יתנגשו עליו."
+  },
+  "It starts with its usage reports off. Emdash would send them otherwise.": {
+    "It starts with its usage reports off. Emdash would send them otherwise.": "הוא מתחיל כשדוחות השימוש כבויים. אחרת Emdash היה שולח אותם."
+  },
+  "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": {
+    "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": "כשאתם מפעילים את המסך שלו כדי שיוכל להשתמש במחשב, Hermes מוסיף למערכת רכיבים של Xvnc ו־Xfce בעזרת dnf. Oni Blue שומר אותם, וכל עדכון מערכת מתקין אותם מחדש."
   }
 }

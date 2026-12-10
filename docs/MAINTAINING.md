@@ -649,6 +649,23 @@ list and demo terminal (`guide.js`: `initApps`, `HAVE`, `CMDS`), docs/GUIDE.md, 
 (Getting apps, FAQ), docs/FEATURES.md, and the website (`web/src/lib/faq.js`,
 `web/src/pages/features.astro`). Change them together.
 
+**Say how it installs** (owner, 2026-12-10: "Why are we installing it this way? Let's be
+clear... This is something we should always do, not just for this one app"). Everything
+that installs software says so before it does, in plain words:
+- where it comes from (the maker's repository, download or installer, Flathub, Fedora);
+- what's checked (a signature, a checksum, or nothing, and whose);
+- where it goes: your home folder, or added to the system;
+- how it updates, and what it does to system updates. Home-folder and Flatpak installs
+  leave them alone. A package added with rpm-ostree is installed again at every update,
+  so updates take a little longer, and when its repository can't be reached that night's
+  update stops (`oni-packages` says so when a package holds updates back);
+- why this way and not another.
+
+Where it's done: AI Tools (each form's "How it installs" and Details, and `ujust ai info
+NAME`; below), the `ujust install-*` commands (a How it installs, Why and System updates
+line before the password), and Security → Saved passwords (each manager's line). A new
+install screen or command does the same, in the same words.
+
 **Bazaar hides duplicates** (owner, 2026-12-08: "we could block all the tools from Bazaar
 that are in there... Not everything should be blocked in Bazaar"). Where the Security app
 or AI Tools installs a better copy, Bazaar doesn't list Flathub's, so nobody installs the
@@ -723,9 +740,11 @@ whose `.spec.image` is null on a layered system). So `/usr/bin/dnf` and `yum` po
   the owner typed it and got "install cancelled: no sudo password provided". That's
   Hermes: its gateway dropped the card's answer, waited 300 s and read an empty
   password, before running sudo at all (hermes-agent #161877, fixed on main 2026-12-10 in
-  a174da77, not yet in a stable release or canary that day). Until `hermes update`
-  brings it: `hermes computer-use screen install -y` in a terminal asks through sudo
-  there and works (tested below); the app's screen is ready after it.
+  a174da77; in canary from canary.20261210T065530Z, not yet in a stable release that day).
+  AI Tools installs Hermes with no channel, so people get stable. Until stable has it:
+  `hermes computer-use screen install -y` in a terminal asks through sudo there and works
+  (tested below); the app's screen is ready after it. To try canary once:
+  `hermes update --channel canary` (`--set-channel` would keep it there).
 - **Who asked:** the nearest known program up the process tree (`AGENTS` in dnf-door:
   Hermes Agent, Claude Code, Codex and 20 more), "you" when a terminal comes first,
   else the program's name. Each change is a line in `packages/history.jsonl` (trimmed past
@@ -848,8 +867,10 @@ and update. Two ways in:
   Owner (2026-12-07): no numbers to pick from; type names to filter, and click. Below.
 - **`ujust ai`**: the numbered list in the terminal you're in. `ujust ai install codex
   chatgpt`, `ujust ai remove codex` and `ujust ai list` skip the list. `ujust ai setup
-  hermes` runs a tool's extra setup again (only Hermes has one: its voice). `ai-tools`
-  with no arguments and no terminal opens the window.
+  hermes` runs a tool's extra setup again (only Hermes has one: its voice). `ujust ai
+  info NAME` prints what the window says about a tool (links, license, what you need, and
+  how each form installs), in the window's words and translations. `ai-tools` with no
+  arguments and no terminal opens the window.
 
 Each row is one maker's tool, in up to three forms, the ones its maker makes for Linux:
 a **command line**, a **desktop app** (its own window: Claude Desktop, ChatGPT, Grok Bot)
@@ -858,15 +879,34 @@ Kiro, Zed). The owner asked (2026-12-07) for the choice of command lines alone o
 apps, and that a desktop app always comes with its command line; and (2026-12-09) that
 bots like Hermes sit apart from the coding tools, that Antigravity offers its app and its
 IDE, and that the tools be easy to find under their old names:
-- Three groups, in this order: **Assistants** (agents that do everyday work and that you
+- Four groups, in this order: **Assistants** (agents that do everyday work and that you
   can message from chat apps: Hermes, OpenClaw, Grok Bot, ZeroClaw, nanobot, Moltis),
-  **Coding agents**, and **Run AI models on this PC** (Ollama, LM Studio). Password
-  managers are rows too, but only the Security app shows them.
+  **Coding agents**, **Agent managers** (2026-12-10, below) and **Run AI models on this
+  PC** (Ollama, LM Studio). Password managers are rows too, but only the Security app
+  shows them.
 - In the window, each form has its own card with Install, Open and Remove, and a line
   saying what it is ("Works in a terminal.", "Works in its own window.", "A code editor
-  with the AI built in."). The app's card says it comes with its command line; the
-  command line's says removing it removes the app. Install is the main button on the
-  first form that isn't installed.
+  with the AI built in."). The desktop app's card comes first (owner, 2026-12-10: "the
+  desktop client should be the one on top"), then the command line's, then the editor's,
+  and Install is the main button on the first that isn't installed, so on the desktop
+  app when there's one for this PC. The app's card says it comes with its command line;
+  the command line's says removing it removes the app. The list's small icons follow the
+  same order.
+- **What each page tells** (owner, 2026-12-10: "a lot more information... official
+  links, GitHub links... how it installs... how it affects the system"). Under the name:
+  one line on what it does, Website, Source code and Docs buttons (`xdg-open`), the
+  license (open source with its name, source available, partly open, or closed), and
+  "To use it:" what you need (an account, a plan, a key, or nothing). These come from
+  `ai-tools-app/facts.json`, one entry per row id, from each maker's own pages (checked
+  2026-12-10; every link answered 200 that day). Each form's card ends with "How it
+  installs", one line (from whom, into your home folder, how it updates), and Details:
+  Comes from (the address), Checked (signature, whose checksum, or not checked and why),
+  Goes to (the folders), Updates (the command, or daily by Oni Blue, or itself), Good to
+  know (the form's `note`) and Why this way. The facts come from `how()` in `ai-tools`
+  (`method`, `src`, `check`, `by`, `where`, `updates`, `note`), worked out from each form's
+  install and remove commands and its `updates`, `checks`, `origin` and `more` fields.
+  Below the cards, "What installing does to your PC": no admin password, system updates
+  stay the same, removing keeps settings and sign-ins, and each tool runs as you.
 - An assistant's page says where it runs (`runs`): on this PC with the model you pick, or
   (Grok Bot) on a computer in the cloud that keeps going while the PC is off and gets
   what you give it. When it has a background service (`bg`), the page names the command
@@ -887,12 +927,12 @@ The window (2026-12-07), our own Quickshell app like Security; it runs only whil
 |---|---|
 | The window | `system_files/usr/share/oni-blue/ai-tools-app/shell.qml` (`FloatingWindow`, title `AI Tools`, never translated, class `org.quickshell`). The search and the list on the left, the picked tool on the right. Floats in the middle (`oni-ai-tools-app` in `hypr/rules.lua`), no title bar (`hypr/hyprbars-defaults.txt`), its own maximize and close (`OniWindowButtons.qml`). Colors and font from DMS's cache, icons from DMS's Material Symbols font, as in Security. Words in `translations/<lang>.json` through `OniI18n.qml`; tool names and makers stay as they are |
 | Launcher | `/usr/libexec/oni-blue/ai-tools-app`: focuses the open window (`hyprctl clients -j`, title and class), else `exec qs -n -p …/shell.qml` |
-| The list | `ai-tools list --json` (after `remove_old_entries`, like the terminal list): one object per row with `id` (its first form's: the command line's, else the app's or editor's), `name`, `by`, `group` (`assistants`, `coding` or `local`), `runs` (`pc`, `cloud` or null), `bg` (the command that starts its background service, or null), `also` (old and other names for search), `logo` (its file in `ai-tools-app/logos`, or empty), `letters` and `color` (the tile for a tool with no logo, from `LOOKS`), `cli` {`id`, `name`, `cmd`, `ok` (made for this PC), `installed`, `open` (Open starts it in the terminal)} or null, and `app` and `editor`, each {`id`, `name`, `ok`, `installed`, `own`, `open`} or null. A row with no form made for this PC is hidden |
-| A tool's page | Its tile, name and "AI assistant / Coding agent / AI models on this PC, by" its maker; for an assistant the `runs` and `bg` lines; then one card per form. In the list each row shows one small icon per form (terminal, window, code), filled and in the accent color once installed |
+| The list | `ai-tools list --json` (after `remove_old_entries`, like the terminal list): one object per row with `id` (its first form's: the command line's, else the app's or editor's), `name`, `by`, `group` (`assistants`, `coding`, `managers` or `local`), `site`, `code`, `docs`, `license`, `kind` (`open`, `source`, `mixed`, `closed`), `about` and `needs` (from `facts.json`, `ONI_AI_FACTS` for another copy; `about` and `needs` are translated, `scripts/check-translations.py` checks them), `runs` (`pc`, `cloud` or null), `bg` (the command that starts its background service, or null), `also` (old and other names for search), `logo` (its file in `ai-tools-app/logos`, or empty), `letters` and `color` (the tile for a tool with no logo, from `LOOKS`), `cli` {`id`, `name`, `cmd`, `ok` (made for this PC), `installed`, `open` (Open starts it in the terminal), `how`} or null, and `app` and `editor`, each {`id`, `name`, `ok`, `installed`, `own`, `open`, `how`} or null. A row with no form made for this PC is hidden |
+| A tool's page | Its tile, name and "AI assistant / Coding agent / Agent manager / AI models on this PC, by" its maker; what it does, its links and license; "To use it"; for an assistant the `runs` and `bg` lines; then one card per form (app, command line, editor), each with How it installs; then "What installing does to your PC". In the list each row shows one small icon per form (window, terminal, code), filled and in the accent color once installed |
 | Search | Every word typed must be in the name, maker, command, a form's name, the old names in `also` (Cursor, Windsurf, Gemini, Clawdbot, Cowork…), the group's name, or a kind word: "terminal", "cli", "app", "desktop", "editor", "ide", "bot", "assistant", "agent", in English and in the person's language (accents ignored), so "chatgpt" finds Codex and "ide" the editors. The pick follows the typing: a name or command that starts with the first word, else the first match. Arrows move through the list, Enter goes to the tool's first button, Escape clears the search, then closes. Typing anywhere goes to the search. All, or Installed only |
 | Changes | One at a time: `bash -c 'ai-tools install\|remove ID 2>&1 \| stdbuf -oL tr "\r" "\n"'`, so a progress bar's redraws arrive as lines. A line that's only a bar and a percentage moves the bar (`line()`); the others show under the tool, the last 300, selectable, without color codes. More clicks wait in line (`queue`). The exit code says done or not, then the list is read again. Closing while one runs asks once more, Super+Q too: the window comes straight back with the warning (VM test: `scripts/vm-checks/run.sh closeback`) |
 | Open | An agent's command line: `ai-tools run ID`, in the default terminal. A desktop app: `ai-tools open ID` starts its menu entry with `gio launch` (found in the app's `files` list), else our launcher script in `~/.local/bin`, else (Hermes Desktop) the program itself. Factory gets no Open button: its own installer writes its entry, which the launcher shows |
-| Testing | `scripts/test-aitools-app/run.sh [OUT]`, in the dev image (it needs python3, and DMS's icon font for the real look): `podman run --rm -v "$PWD:/repo:z" -w /repo -e HOME=/tmp/h -e XDG_RUNTIME_DIR=/tmp/xdg localhost/oni-blue-dx:dev bash -c 'mkdir -p /tmp/h /tmp/xdg && chmod 700 /tmp/xdg && scripts/test-aitools-app/run.sh output/aitools-shots'`. Sixteen states with a stand-in `ai-tools` (`bin/`): start, a search, Installed only, installing with its bar, a failure, done, no match, models, German, Arabic, an assistant in the cloud (Grok Bot), three forms (Antigravity), a search for "ide", an old name ("windsurf"), an assistant on this PC (ZeroClaw), an editor only (Zed). `ONI_AI_TOOLS_CMD`, `ONI_AI_SEARCH`, `ONI_AI_FILTER`, `ONI_AI_PICK`, `ONI_AI_DO`, `ONI_AI_SHOT` |
+| Testing | `scripts/test-aitools-app/run.sh [OUT]`, in the dev image (it needs python3, and DMS's icon font for the real look): `podman run --rm -v "$PWD:/repo:z" -w /repo -e HOME=/tmp/h -e XDG_RUNTIME_DIR=/tmp/xdg localhost/oni-blue-dx:dev bash -c 'mkdir -p /tmp/h /tmp/xdg && chmod 700 /tmp/xdg && scripts/test-aitools-app/run.sh output/aitools-shots'`. Twenty-one states with a stand-in `ai-tools` (`bin/`, with the repo's `facts.json`): start, a search, Installed only, installing with its bar, a failure, done, no match, models, German, Arabic, an assistant in the cloud (Grok Bot), three forms (Antigravity), a search for "ide", an old name ("windsurf"), an assistant on this PC (ZeroClaw), an editor only (Zed), the desktop app first (Hermes), Details open (Claude), a search for "herder", Emdash's Details, German Details (Ollama). `ONI_AI_TOOLS_CMD`, `ONI_AI_SEARCH`, `ONI_AI_FILTER`, `ONI_AI_PICK`, `ONI_AI_DO`, `ONI_AI_HOW` (Details open), `ONI_AI_SHOT` |
 
 The list (2026-12-07, groups and editors 2026-12-09): command line, then desktop app or code
 editor (where from, how it's checked).
@@ -934,6 +974,27 @@ Coding agents, and models:
 | Ollama | Ollama | `ollama` | none (its server runs as a user service, below) |
 | LM Studio | Element Labs | `lms` | LM Studio: lmstudio.ai's latest link (HTTPS only), AppImage |
 
+Agent managers (owner, 2026-12-10: "include other tools that people are using... like
+Herder... to manage their AI"): run several coding agents side by side, each in its own
+terminal or git worktree, and show which one is working, waiting or done. They work with
+the agents you have.
+
+| Row | Maker | Command line | Desktop app |
+|---|---|---|---|
+| Herdr | herdr.dev | `herdr`: `herdr.dev/install.sh` (SHA-256 from its manifest, only `~/.local/bin/herdr`); `herdr update` | none |
+| Agent Deck | Ashesh Goplani | `agent-deck`: its install.sh with `--non-interactive --skip-tmux-config` (asks nothing, leaves `~/.tmux.conf` alone; SHA-256 from `checksums.txt`); updates itself | none |
+| Claude Squad | smtg-ai | `cs`: its install.sh with `BIN_DIR` and `SHELL=/bin/bash` (no checksum; tmux and gh are in the image, so it installs nothing with sudo). It stops for a shell it doesn't know and adds a PATH line to `.bashrc` unless `~/.local/bin` is on PATH, which `run()` puts first: it writes no shell file (tested 2026-12-10). No updater: install again | none |
+| CCManager | kbwo | `ccmanager`: npm (no tmux needed) | none |
+| Emdash | General Action | none | Emdash: GitHub release `.deb`, SHA-256. Not its AppImage: that one's old launcher doesn't start with Fedora 45's glibc ("ELF file ABI version invalid", 1.2.19). Started with `TELEMETRY_ENABLED=false`: its usage reports are on by default otherwise (privacy is never on by default) |
+
+Agent managers looked at on 2026-12-10 and left out: Paradev, formerly Superset (usage
+reports on by default with no switch, and they include your user name), Sidecar (its
+setup installs more tools and may write to /usr/local/bin), Vibe Kanban (being shut
+down), Crystal (deprecated), Opcode, Container Use, Uzi and Toad (no recent work),
+Conductor and cmux (Mac only), Omnara and Happy (through their own cloud or relay),
+Sculptor (no Linux download confirmed), Orchestrator (its usage reports may carry your GitHub
+name; not confirmed, so left out). Jean may come later (a tar.gz that needs WebKitGTK, which the image has).
+
 Not in the list, and why (2026-12-07):
 - **Gemini CLI.** Google retired it for personal accounts on 2026-06-18; Antigravity CLI
   (`agy`) replaced it.
@@ -941,8 +1002,9 @@ Not in the list, and why (2026-12-07):
   The desktop app is still Cursor's AppImage, so its launcher command stays `cursor` and
   its menu entry `cursor.desktop`.
 - **Ollama's desktop app.** None for Linux.
-- **Smaller agent tools** (Herdr, Oh My Pi, Ori, Freebuff, DeepSeek Harness, MiniMax
-  Code): left out until one has an official Linux install that works as a normal user.
+- **Smaller agent tools** (Oh My Pi, Ori, Freebuff, DeepSeek Harness, MiniMax Code): left
+  out until one has an official Linux install that works as a normal user. Herdr has one
+  now and is in Agent managers (2026-12-10).
 - **Assistants looked at on 2026-12-09:** IronClaw (no work on it since September),
   NanoClaw (its install needs sudo and Docker, and it sends usage data to PostHog),
   Agent Zero (runs only in Docker), QwenPaw (always edits `.bashrc`, and `init

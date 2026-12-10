@@ -145,5 +145,383 @@
   },
   "Removing one keeps its settings.": {
     "Removing one keeps its settings.": "إزالة أي أداة تُبقي إعداداتها."
+  },
+  "Agent managers": {
+    "Agent managers": "مديرو الوكلاء"
+  },
+  "%1's installer": {
+    "%1's installer": "مثبّت %1"
+  },
+  "From PyPI": {
+    "From PyPI": "من PyPI"
+  },
+  "From npm": {
+    "From npm": "من npm"
+  },
+  "Oni Blue's installer": {
+    "Oni Blue's installer": "مثبّت Oni Blue"
+  },
+  "%1's GitHub release": {
+    "%1's GitHub release": "إصدار %1 على GitHub"
+  },
+  "%1's signed package": {
+    "%1's signed package": "حزمة %1 الموقّعة"
+  },
+  "%1's download": {
+    "%1's download": "تنزيل من %1"
+  },
+  "Built on this PC": {
+    "Built on this PC": "مبني على هذا الحاسوب"
+  },
+  "updates itself": {
+    "updates itself": "يحدّث نفسه"
+  },
+  "updated daily": {
+    "updated daily": "يُحدَّث يوميًا"
+  },
+  "no updates of its own": {
+    "no updates of its own": "بلا تحديثات خاصة به"
+  },
+  "updates from its web page": {
+    "updates from its web page": "يُحدَّث من صفحة الويب الخاصة به"
+  },
+  "updates with %1": {
+    "updates with %1": "يُحدَّث عبر %1"
+  },
+  "into your home folder": {
+    "into your home folder": "في مجلدك الشخصي"
+  },
+  "The install command %1 gives for Linux.": {
+    "The install command %1 gives for Linux.": "أمر التثبيت الذي يقدّمه %1 لنظام Linux."
+  },
+  "%1's package on PyPI, Python's package index, installed with uv.": {
+    "%1's package on PyPI, Python's package index, installed with uv.": "حزمة %1 على PyPI، فهرس حزم Python، وتُثبَّت باستخدام uv."
+  },
+  "%1's package on npm, installed with npm.": {
+    "%1's package on npm, installed with npm.": "حزمة %1 على npm، وتُثبَّت باستخدام npm."
+  },
+  "%1's own release, installed by Oni Blue.": {
+    "%1's own release, installed by Oni Blue.": "إصدار %1 نفسه، ويثبّته Oni Blue."
+  },
+  "The ready-made programs from %1's release.": {
+    "The ready-made programs from %1's release.": "البرامج الجاهزة من إصدار %1."
+  },
+  "%1's Debian package, from its signed repository, unpacked into your home folder.": {
+    "%1's Debian package, from its signed repository, unpacked into your home folder.": "حزمة Debian من %1، من مستودعها الموقّع، تُفكّ في مجلدك الشخصي."
+  },
+  "%1's release on GitHub.": {
+    "%1's release on GitHub.": "إصدار %1 على GitHub."
+  },
+  "%1's own download.": {
+    "%1's own download.": "التنزيل الذي يقدّمه %1 نفسه."
+  },
+  "%1's own installer.": {
+    "%1's own installer.": "مثبّت %1 نفسه."
+  },
+  "%1 has no download for Linux yet, so its own command builds the app on this PC.": {
+    "%1 has no download for Linux yet, so its own command builds the app on this PC.": "ليس لدى %1 تنزيل لنظام Linux بعد، لذا يبني أمرُه الخاص التطبيقَ على هذا الحاسوب."
+  },
+  "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": {
+    "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": "بلا تحقق: لا ينشر %1 مجموع تحقق له. يصل عبر اتصال آمن (HTTPS)."
+  },
+  "Oni Blue checks %1's signature before anything is installed.": {
+    "Oni Blue checks %1's signature before anything is installed.": "يتحقق Oni Blue من توقيع %1 قبل تثبيت أي شيء."
+  },
+  "npm compares the download with the checksum the npm registry keeps.": {
+    "npm compares the download with the checksum the npm registry keeps.": "يقارن npm الملف المنزَّل بمجموع التحقق الذي يحفظه سجل npm."
+  },
+  "uv compares the download with the checksum PyPI keeps.": {
+    "uv compares the download with the checksum PyPI keeps.": "يقارن uv الملف المنزَّل بمجموع التحقق الذي يحفظه PyPI."
+  },
+  "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": {
+    "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": "يقارن Oni Blue الملف المنزَّل بمجموع التحقق الذي ينشره %1، ويتوقف إن اختلفا."
+  },
+  "Its installer compares the download with %1's checksum, and stops if they differ.": {
+    "Its installer compares the download with %1's checksum, and stops if they differ.": "يقارن مثبّته الملف المنزَّل بمجموع التحقق من %1، ويتوقف إن اختلفا."
+  },
+  "It updates itself.": {
+    "It updates itself.": "يحدّث نفسه."
+  },
+  "Oni Blue looks for a new version every day and installs it.": {
+    "Oni Blue looks for a new version every day and installs it.": "يبحث Oni Blue عن إصدار جديد كل يوم ويثبّته."
+  },
+  "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": {
+    "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": "لا يحدّث نفسه. للحصول على إصدار أحدث، أزله وثبّته من جديد: إعداداتك تبقى."
+  },
+  "With the Update now button on its web page.": {
+    "With the Update now button on its web page.": "بزر «تحديث الآن» في صفحة الويب الخاصة به."
+  },
+  "Run this in a terminal:": {
+    "Run this in a terminal:": "شغّل هذا في الطرفية:"
+  },
+  "You get the same version and updates as on any other Linux PC, and the system stays as it is.": {
+    "You get the same version and updates as on any other Linux PC, and the system stays as it is.": "تحصل على الإصدار والتحديثات نفسها كما على أي حاسوب Linux آخر، ويبقى النظام كما هو."
+  },
+  "That's where %1 publishes it. It stays in your home folder, apart from the system.": {
+    "That's where %1 publishes it. It stays in your home folder, apart from the system.": "هناك ينشره %1. يبقى في مجلدك الشخصي، بعيدًا عن النظام."
+  },
+  "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": {
+    "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": "مثبّت %1 نفسه يحتاج إلى كلمة مرور المسؤول ويغيّر النظام. هذه الطريقة تضع الإصدار نفسه في مجلدك الشخصي."
+  },
+  "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": {
+    "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": "مثبّت %1 يبنيه من الشيفرة المصدرية حين يفشل التنزيل، وقد يستغرق ذلك وقتًا طويلًا. هذه هي البرامج نفسها، جاهزة."
+  },
+  "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": {
+    "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": "يصنعه %1 لـ Debian وUbuntu. لو أُضيف إلى النظام بدلًا من ذلك، لوجبت إضافته من جديد مع كل تحديث للنظام."
+  },
+  "It's %1's own build for Linux. In your home folder it leaves the system alone.": {
+    "It's %1's own build for Linux. In your home folder it leaves the system alone.": "إنه إصدار %1 الخاص لنظام Linux. في مجلدك الشخصي لا يمسّ النظام."
+  },
+  "That's how %1 makes its app for Linux today, and how it updates it.": {
+    "That's how %1 makes its app for Linux today, and how it updates it.": "هكذا يصنع %1 تطبيقه لنظام Linux اليوم، وهكذا يحدّثه."
+  },
+  "Open source · %1": {
+    "Open source · %1": "مفتوح المصدر · %1"
+  },
+  "Source available · %1": {
+    "Source available · %1": "مصدره متاح · %1"
+  },
+  "Command line open source (%1), app closed source": {
+    "Command line open source (%1), app closed source": "سطر الأوامر مفتوح المصدر (%1)، والتطبيق مغلق المصدر"
+  },
+  "Closed source": {
+    "Closed source": "مغلق المصدر"
+  },
+  "Agent manager by %1": {
+    "Agent manager by %1": "مدير وكلاء من %1"
+  },
+  "Website": {
+    "Website": "الموقع"
+  },
+  "Source code": {
+    "Source code": "الشيفرة المصدرية"
+  },
+  "Docs": {
+    "Docs": "التوثيق"
+  },
+  "To use it: %1": {
+    "To use it: %1": "لاستخدامه: %1"
+  },
+  "What installing does to your PC": {
+    "What installing does to your PC": "ما يفعله التثبيت بحاسوبك"
+  },
+  "No admin password: each one goes into your home folder.": {
+    "No admin password: each one goes into your home folder.": "دون كلمة مرور المسؤول: كل أداة تُثبَّت في مجلدك الشخصي."
+  },
+  "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": {
+    "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": "تحديثات النظام تبقى كما هي. لا يُضاف شيء إلى النظام، فلا تطول التحديثات ولا تستطيع أي أداة تعطيلها."
+  },
+  "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": {
+    "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": "إزالة أي أداة تحذف البرنامج. تبقى إعداداتها وتسجيلات دخولها، فإذا ثبّتها من جديد تكمل من حيث توقفت."
+  },
+  "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": {
+    "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": "كل أداة تعمل بصلاحياتك: يمكنها فتح ملفاتك، ويمكن للوكلاء تشغيل الأوامر. ثبّت ما تثق به."
+  },
+  "How it installs": {
+    "How it installs": "طريقة التثبيت"
+  },
+  "Less": {
+    "Less": "أقل"
+  },
+  "Details": {
+    "Details": "التفاصيل"
+  },
+  "Comes from": {
+    "Comes from": "المصدر"
+  },
+  "Checked": {
+    "Checked": "التحقق"
+  },
+  "Goes to": {
+    "Goes to": "الوجهة"
+  },
+  "Updates": {
+    "Updates": "التحديثات"
+  },
+  "Good to know": {
+    "Good to know": "معلومة مفيدة"
+  },
+  "Why this way": {
+    "Why this way": "لماذا بهذه الطريقة"
+  },
+  "An agent that learns skills as it works and remembers you between chats.": {
+    "An agent that learns skills as it works and remembers you between chats.": "وكيل يتعلم مهارات أثناء عمله ويتذكرك بين المحادثات."
+  },
+  "An assistant on your own PC that you message from chat apps such as Telegram.": {
+    "An assistant on your own PC that you message from chat apps such as Telegram.": "مساعد على حاسوبك تراسله من تطبيقات الدردشة مثل Telegram."
+  },
+  "Bots that work on their own computer in the cloud, with a browser and a terminal.": {
+    "Bots that work on their own computer in the cloud, with a browser and a terminal.": "روبوتات تعمل على حاسوبها الخاص في السحابة، مع متصفح وطرفية."
+  },
+  "One small program that connects AI models to your chat apps and tools, with approvals.": {
+    "One small program that connects AI models to your chat apps and tools, with approvals.": "برنامج صغير واحد يربط نماذج الذكاء الاصطناعي بتطبيقات الدردشة والأدوات لديك، مع موافقات."
+  },
+  "A small assistant you chat with in a browser, a terminal or chat apps.": {
+    "A small assistant you chat with in a browser, a terminal or chat apps.": "مساعد صغير تتحدث معه في المتصفح أو الطرفية أو تطبيقات الدردشة."
+  },
+  "A personal assistant server: one program that you use through its web page.": {
+    "A personal assistant server: one program that you use through its web page.": "خادم مساعد شخصي: برنامج واحد تستخدمه عبر صفحة الويب الخاصة به."
+  },
+  "Reads your project, edits files and runs commands, and asks you first.": {
+    "Reads your project, edits files and runs commands, and asks you first.": "يقرأ مشروعك ويحرر الملفات ويشغّل الأوامر، ويسألك أولًا."
+  },
+  "OpenAI's agent that reads, edits and runs the code in your project.": {
+    "OpenAI's agent that reads, edits and runs the code in your project.": "وكيل OpenAI الذي يقرأ الشيفرة في مشروعك ويحررها ويشغّلها."
+  },
+  "Google's coding agent: a command (agy), a desktop app and a code editor.": {
+    "Google's coding agent: a command (agy), a desktop app and a code editor.": "وكيل البرمجة من Google: أمر (agy) وتطبيق سطح مكتب ومحرر شيفرة."
+  },
+  "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": {
+    "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": "وكيل البرمجة من xAI للطرفية، ومحرر Grok Build الذي كان Cursor."
+  },
+  "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": {
+    "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": "وكيل البرمجة من GitHub. يشغّل تطبيقه الوكلاء على مستودعاتك، هنا أو في السحابة."
+  },
+  "A coding agent for the terminal and its own app that uses several AI models.": {
+    "A coding agent for the terminal and its own app that uses several AI models.": "وكيل برمجة للطرفية وتطبيق خاص به يستخدم عدة نماذج ذكاء اصطناعي."
+  },
+  "A coding agent for the terminal and the desktop that works with many AI services.": {
+    "A coding agent for the terminal and the desktop that works with many AI services.": "وكيل برمجة للطرفية وسطح المكتب يعمل مع خدمات ذكاء اصطناعي كثيرة."
+  },
+  "Factory's coding agent, Droid, for the terminal, with a desktop app.": {
+    "Factory's coding agent, Droid, for the terminal, with a desktop app.": "وكيل البرمجة من Factory، واسمه Droid، للطرفية، مع تطبيق سطح مكتب."
+  },
+  "An agent for the terminal and the desktop that works with many AI services.": {
+    "An agent for the terminal and the desktop that works with many AI services.": "وكيل للطرفية وسطح المكتب يعمل مع خدمات ذكاء اصطناعي كثيرة."
+  },
+  "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": {
+    "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": "وكيل البرمجة من Alibaba: يحرر الملفات ويشغّل الأوامر ويجيب عن أسئلة حول شيفرتك."
+  },
+  "Moonshot AI's coding agent. Start it with kimi in a project folder.": {
+    "Moonshot AI's coding agent. Start it with kimi in a project folder.": "وكيل البرمجة من Moonshot AI. شغّله بالأمر kimi داخل مجلد مشروع."
+  },
+  "A desktop app that drives Claude Code and Codex for you.": {
+    "A desktop app that drives Claude Code and Codex for you.": "تطبيق سطح مكتب يقود Claude Code وCodex نيابةً عنك."
+  },
+  "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": {
+    "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": "وكيل البرمجة من Kilo للطرفية، مبني على OpenCode، لخدمات ذكاء اصطناعي كثيرة."
+  },
+  "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": {
+    "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": "وكيل البرمجة من Cognition للطرفية، وDevin Desktop، المحرر الذي كان Windsurf."
+  },
+  "Amazon's coding agent for the terminal, and the Kiro code editor.": {
+    "Amazon's coding agent for the terminal, and the Kiro code editor.": "وكيل البرمجة من Amazon للطرفية، ومحرر الشيفرة Kiro."
+  },
+  "A fast code editor with AI built in.": {
+    "A fast code editor with AI built in.": "محرر شيفرة سريع مدمج فيه الذكاء الاصطناعي."
+  },
+  "Meta's coding agent for the terminal, built on its Muse models.": {
+    "Meta's coding agent for the terminal, built on its Muse models.": "وكيل البرمجة من Meta للطرفية، مبني على نماذج Muse الخاصة بها."
+  },
+  "Charm's coding agent for the terminal that works with many AI services.": {
+    "Charm's coding agent for the terminal that works with many AI services.": "وكيل البرمجة من Charm للطرفية، يعمل مع خدمات ذكاء اصطناعي كثيرة."
+  },
+  "Pair programming in the terminal: it edits the files in your git project.": {
+    "Pair programming in the terminal: it edits the files in your git project.": "برمجة ثنائية في الطرفية: يحرر الملفات في مشروع git الخاص بك."
+  },
+  "Keeps many coding agents running in one terminal and shows which ones need you.": {
+    "Keeps many coding agents running in one terminal and shows which ones need you.": "يُبقي وكلاء برمجة كثيرين يعملون في طرفية واحدة ويُظهر أيهم يحتاج إليك."
+  },
+  "A terminal dashboard to see and switch between all your agent sessions.": {
+    "A terminal dashboard to see and switch between all your agent sessions.": "لوحة في الطرفية لرؤية كل جلسات وكلائك والتنقل بينها."
+  },
+  "Runs agents side by side, each in its own terminal and git worktree.": {
+    "Runs agents side by side, each in its own terminal and git worktree.": "يشغّل الوكلاء جنبًا إلى جنب، كلٌّ في طرفيته وفي git worktree خاص به."
+  },
+  "A terminal menu for agent sessions across your git worktrees, without tmux.": {
+    "A terminal menu for agent sessions across your git worktrees, without tmux.": "قائمة في الطرفية لجلسات الوكلاء عبر git worktrees لديك، دون tmux."
+  },
+  "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": {
+    "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": "تطبيق سطح مكتب يشغّل الوكلاء في git worktrees منفصلة، على هذا الحاسوب أو عبر SSH."
+  },
+  "Runs open AI models on this PC and serves them to your other apps.": {
+    "Runs open AI models on this PC and serves them to your other apps.": "يشغّل نماذج ذكاء اصطناعي مفتوحة على هذا الحاسوب ويقدّمها لتطبيقاتك الأخرى."
+  },
+  "Finds, downloads and runs AI models on this PC, with a local server.": {
+    "Finds, downloads and runs AI models on this PC, with a local server.": "يبحث عن نماذج الذكاء الاصطناعي وينزّلها ويشغّلها على هذا الحاسوب، مع خادم محلي."
+  },
+  "Proton Pass for the terminal: your vaults, passwords and SSH keys.": {
+    "Proton Pass for the terminal: your vaults, passwords and SSH keys.": "Proton Pass للطرفية: خزائنك وكلمات مرورك ومفاتيح SSH الخاصة بك."
+  },
+  "Free. Bring a model: an online service's key, or one on this PC.": {
+    "Free. Bring a model: an online service's key, or one on this PC.": "مجاني. أحضر نموذجًا: مفتاح خدمة على الإنترنت، أو نموذجًا على هذا الحاسوب."
+  },
+  "An X Premium, Super or Ultra plan.": {
+    "An X Premium, Super or Ultra plan.": "اشتراك X Premium أو Super أو Ultra."
+  },
+  "A paid Claude plan (Pro or higher) or an Anthropic API account.": {
+    "A paid Claude plan (Pro or higher) or an Anthropic API account.": "اشتراك Claude مدفوع (Pro أو أعلى) أو حساب Anthropic API."
+  },
+  "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": {
+    "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": "اشتراك ChatGPT مدفوع (Plus أو أعلى) أو مفتاح OpenAI API."
+  },
+  "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": {
+    "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": "حساب Google (اشتراك مجاني أو Pro أو Ultra) أو مفتاح Gemini API."
+  },
+  "An xAI account or API key.": {
+    "An xAI account or API key.": "حساب xAI أو مفتاح API."
+  },
+  "A GitHub Copilot plan. The Free plan includes it.": {
+    "A GitHub Copilot plan. The Free plan includes it.": "اشتراك GitHub Copilot. الاشتراك المجاني يشمله."
+  },
+  "An Amp account. There's a free plan.": {
+    "An Amp account. There's a free plan.": "حساب Amp. يوجد اشتراك مجاني."
+  },
+  "Free, with a few free models. Or connect an AI service you use.": {
+    "Free, with a few free models. Or connect an AI service you use.": "مجاني، مع بعض النماذج المجانية. أو اربط خدمة ذكاء اصطناعي تستخدمها."
+  },
+  "A Factory account.": {
+    "A Factory account.": "حساب Factory."
+  },
+  "Free. Bring an AI service's API key.": {
+    "Free. Bring an AI service's API key.": "مجاني. أحضر مفتاح API لخدمة ذكاء اصطناعي."
+  },
+  "A Qwen plan, an API key, or a model on this PC.": {
+    "A Qwen plan, an API key, or a model on this PC.": "اشتراك Qwen، أو مفتاح API، أو نموذج على هذا الحاسوب."
+  },
+  "A Kimi Code account or a Kimi API key.": {
+    "A Kimi Code account or a Kimi API key.": "حساب Kimi Code أو مفتاح Kimi API."
+  },
+  "Claude Code or Codex, signed in with your own plan.": {
+    "Claude Code or Codex, signed in with your own plan.": "Claude Code أو Codex، مع تسجيل الدخول باشتراكك الخاص."
+  },
+  "An AI service's API key, or Kilo's own gateway.": {
+    "An AI service's API key, or Kilo's own gateway.": "مفتاح API لخدمة ذكاء اصطناعي، أو بوابة Kilo الخاصة."
+  },
+  "A Devin account.": {
+    "A Devin account.": "حساب Devin."
+  },
+  "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": {
+    "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": "تسجيل دخول بحساب Google أو GitHub أو AWS. يمنح Kiro Free كل شهر 50 رصيدًا."
+  },
+  "Nothing for the editor itself.": {
+    "Nothing for the editor itself.": "لا شيء للمحرر نفسه."
+  },
+  "A Meta sign-in or an API key.": {
+    "A Meta sign-in or an API key.": "تسجيل دخول بحساب Meta أو مفتاح API."
+  },
+  "An AI service's API key, or Charm's Hyper plan.": {
+    "An AI service's API key, or Charm's Hyper plan.": "مفتاح API لخدمة ذكاء اصطناعي، أو اشتراك Hyper من Charm."
+  },
+  "Free. It works with the agents you have.": {
+    "Free. It works with the agents you have.": "مجاني. يعمل مع الوكلاء الموجودين لديك."
+  },
+  "Free. Big models need a lot of memory.": {
+    "Free. Big models need a lot of memory.": "مجاني. النماذج الكبيرة تحتاج إلى ذاكرة كثيرة."
+  },
+  "Free, also for work.": {
+    "Free, also for work.": "مجاني، حتى للعمل."
+  },
+  "A paid Proton Pass plan for the command line.": {
+    "A paid Proton Pass plan for the command line.": "اشتراك Proton Pass مدفوع لسطر الأوامر."
+  },
+  "Zed's own updater is off, so two updaters never fight over it.": {
+    "Zed's own updater is off, so two updaters never fight over it.": "المحدِّث الخاص بـ Zed معطّل، كي لا يتنازع عليه محدِّثان أبدًا."
+  },
+  "It starts with its usage reports off. Emdash would send them otherwise.": {
+    "It starts with its usage reports off. Emdash would send them otherwise.": "يبدأ وتقارير الاستخدام متوقفة. لولا ذلك لأرسلها Emdash."
+  },
+  "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": {
+    "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": "عندما تشغّل شاشته ليتحكم بالحاسوب، يضيف Hermes أجزاءً من Xvnc وXfce إلى النظام باستخدام dnf. يحتفظ بها Oni Blue، وكل تحديث للنظام يثبّتها من جديد."
   }
 }

@@ -145,5 +145,383 @@
   },
   "Removing one keeps its settings.": {
     "Removing one keeps its settings.": "제거해도 설정은 남습니다."
+  },
+  "Agent managers": {
+    "Agent managers": "에이전트 관리 도구"
+  },
+  "%1's installer": {
+    "%1's installer": "%1 설치 프로그램"
+  },
+  "From PyPI": {
+    "From PyPI": "PyPI에서"
+  },
+  "From npm": {
+    "From npm": "npm에서"
+  },
+  "Oni Blue's installer": {
+    "Oni Blue's installer": "Oni Blue 설치 프로그램"
+  },
+  "%1's GitHub release": {
+    "%1's GitHub release": "%1의 GitHub 릴리스"
+  },
+  "%1's signed package": {
+    "%1's signed package": "%1의 서명된 패키지"
+  },
+  "%1's download": {
+    "%1's download": "%1 다운로드"
+  },
+  "Built on this PC": {
+    "Built on this PC": "이 PC에서 빌드"
+  },
+  "updates itself": {
+    "updates itself": "자체 업데이트"
+  },
+  "updated daily": {
+    "updated daily": "매일 업데이트"
+  },
+  "no updates of its own": {
+    "no updates of its own": "자체 업데이트 없음"
+  },
+  "updates from its web page": {
+    "updates from its web page": "웹 페이지에서 업데이트"
+  },
+  "updates with %1": {
+    "updates with %1": "%1 명령으로 업데이트"
+  },
+  "into your home folder": {
+    "into your home folder": "홈 폴더에 설치"
+  },
+  "The install command %1 gives for Linux.": {
+    "The install command %1 gives for Linux.": "%1이(가) Linux용으로 안내하는 설치 명령입니다."
+  },
+  "%1's package on PyPI, Python's package index, installed with uv.": {
+    "%1's package on PyPI, Python's package index, installed with uv.": "Python 패키지 색인인 PyPI에 있는 %1의 패키지를 uv로 설치합니다."
+  },
+  "%1's package on npm, installed with npm.": {
+    "%1's package on npm, installed with npm.": "npm에 있는 %1의 패키지를 npm으로 설치합니다."
+  },
+  "%1's own release, installed by Oni Blue.": {
+    "%1's own release, installed by Oni Blue.": "%1의 자체 릴리스를 Oni Blue가 설치합니다."
+  },
+  "The ready-made programs from %1's release.": {
+    "The ready-made programs from %1's release.": "%1 릴리스에 있는 미리 빌드된 프로그램입니다."
+  },
+  "%1's Debian package, from its signed repository, unpacked into your home folder.": {
+    "%1's Debian package, from its signed repository, unpacked into your home folder.": "%1의 서명된 저장소에서 받은 Debian 패키지를 홈 폴더에 풀어 넣습니다."
+  },
+  "%1's release on GitHub.": {
+    "%1's release on GitHub.": "GitHub에 있는 %1의 릴리스입니다."
+  },
+  "%1's own download.": {
+    "%1's own download.": "%1에서 직접 제공하는 다운로드입니다."
+  },
+  "%1's own installer.": {
+    "%1's own installer.": "%1의 자체 설치 프로그램입니다."
+  },
+  "%1 has no download for Linux yet, so its own command builds the app on this PC.": {
+    "%1 has no download for Linux yet, so its own command builds the app on this PC.": "%1은(는) 아직 Linux용 다운로드가 없어서, 자체 명령으로 이 PC에서 앱을 빌드합니다."
+  },
+  "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": {
+    "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": "확인 안 함: %1이(가) 체크섬을 공개하지 않습니다. 보안 연결(HTTPS)로 받습니다."
+  },
+  "Oni Blue checks %1's signature before anything is installed.": {
+    "Oni Blue checks %1's signature before anything is installed.": "Oni Blue가 설치하기 전에 %1의 서명을 확인합니다."
+  },
+  "npm compares the download with the checksum the npm registry keeps.": {
+    "npm compares the download with the checksum the npm registry keeps.": "npm이 다운로드한 파일을 npm 레지스트리에 있는 체크섬과 비교합니다."
+  },
+  "uv compares the download with the checksum PyPI keeps.": {
+    "uv compares the download with the checksum PyPI keeps.": "uv가 다운로드한 파일을 PyPI에 있는 체크섬과 비교합니다."
+  },
+  "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": {
+    "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": "Oni Blue가 다운로드한 파일을 %1이(가) 공개한 체크섬과 비교하고, 다르면 중단합니다."
+  },
+  "Its installer compares the download with %1's checksum, and stops if they differ.": {
+    "Its installer compares the download with %1's checksum, and stops if they differ.": "설치 프로그램이 다운로드한 파일을 %1의 체크섬과 비교하고, 다르면 중단합니다."
+  },
+  "It updates itself.": {
+    "It updates itself.": "스스로 업데이트합니다."
+  },
+  "Oni Blue looks for a new version every day and installs it.": {
+    "Oni Blue looks for a new version every day and installs it.": "Oni Blue가 매일 새 버전을 찾아 설치합니다."
+  },
+  "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": {
+    "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": "스스로 업데이트하지 않습니다. 새 버전을 쓰려면 제거한 뒤 다시 설치하세요. 설정은 그대로 남습니다."
+  },
+  "With the Update now button on its web page.": {
+    "With the Update now button on its web page.": "웹 페이지의 ‘Update now’ 버튼으로 업데이트합니다."
+  },
+  "Run this in a terminal:": {
+    "Run this in a terminal:": "터미널에서 다음을 실행하세요:"
+  },
+  "You get the same version and updates as on any other Linux PC, and the system stays as it is.": {
+    "You get the same version and updates as on any other Linux PC, and the system stays as it is.": "다른 Linux PC와 같은 버전과 업데이트를 받고, 시스템은 그대로 유지됩니다."
+  },
+  "That's where %1 publishes it. It stays in your home folder, apart from the system.": {
+    "That's where %1 publishes it. It stays in your home folder, apart from the system.": "%1이(가) 그곳에 공개합니다. 시스템과 분리되어 홈 폴더에 있습니다."
+  },
+  "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": {
+    "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": "%1의 자체 설치 프로그램은 관리자 비밀번호가 필요하고 시스템을 바꿉니다. 이 방법은 같은 릴리스를 홈 폴더에 넣습니다."
+  },
+  "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": {
+    "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": "%1의 설치 프로그램은 다운로드에 실패하면 소스에서 빌드하므로 오래 걸릴 수 있습니다. 이것은 미리 빌드된 같은 프로그램입니다."
+  },
+  "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": {
+    "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": "%1은(는) Debian과 Ubuntu용으로 만듭니다. 대신 시스템에 추가하면 시스템을 업데이트할 때마다 다시 추가해야 합니다."
+  },
+  "It's %1's own build for Linux. In your home folder it leaves the system alone.": {
+    "It's %1's own build for Linux. In your home folder it leaves the system alone.": "%1이(가) 직접 만든 Linux용 빌드입니다. 홈 폴더에 있으므로 시스템은 건드리지 않습니다."
+  },
+  "That's how %1 makes its app for Linux today, and how it updates it.": {
+    "That's how %1 makes its app for Linux today, and how it updates it.": "%1은(는) 현재 이 방식으로 Linux용 앱을 만들고 업데이트합니다."
+  },
+  "Open source · %1": {
+    "Open source · %1": "오픈 소스 · %1"
+  },
+  "Source available · %1": {
+    "Source available · %1": "소스 공개 · %1"
+  },
+  "Command line open source (%1), app closed source": {
+    "Command line open source (%1), app closed source": "명령줄은 오픈 소스(%1), 앱은 비공개 소스"
+  },
+  "Closed source": {
+    "Closed source": "비공개 소스"
+  },
+  "Agent manager by %1": {
+    "Agent manager by %1": "에이전트 관리 도구, 만든 곳: %1"
+  },
+  "Website": {
+    "Website": "웹사이트"
+  },
+  "Source code": {
+    "Source code": "소스 코드"
+  },
+  "Docs": {
+    "Docs": "문서"
+  },
+  "To use it: %1": {
+    "To use it: %1": "사용하려면: %1"
+  },
+  "What installing does to your PC": {
+    "What installing does to your PC": "설치하면 PC에 생기는 일"
+  },
+  "No admin password: each one goes into your home folder.": {
+    "No admin password: each one goes into your home folder.": "관리자 비밀번호가 필요 없습니다. 모두 홈 폴더에 설치됩니다."
+  },
+  "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": {
+    "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": "시스템 업데이트는 그대로입니다. 시스템에 아무것도 추가하지 않으므로 업데이트가 더 오래 걸리지 않고, 도구 때문에 막히는 일도 없습니다."
+  },
+  "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": {
+    "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": "제거하면 프로그램이 삭제됩니다. 설정과 로그인 정보는 남으므로 다시 설치하면 하던 곳에서 이어집니다."
+  },
+  "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": {
+    "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": "모두 사용자 권한으로 실행됩니다. 파일을 열 수 있고, 에이전트는 명령을 실행할 수 있습니다. 믿을 수 있는 것만 설치하세요."
+  },
+  "How it installs": {
+    "How it installs": "설치 방식"
+  },
+  "Less": {
+    "Less": "간단히"
+  },
+  "Details": {
+    "Details": "자세히"
+  },
+  "Comes from": {
+    "Comes from": "출처"
+  },
+  "Checked": {
+    "Checked": "검증"
+  },
+  "Goes to": {
+    "Goes to": "설치 위치"
+  },
+  "Updates": {
+    "Updates": "업데이트"
+  },
+  "Good to know": {
+    "Good to know": "참고"
+  },
+  "Why this way": {
+    "Why this way": "이렇게 하는 이유"
+  },
+  "An agent that learns skills as it works and remembers you between chats.": {
+    "An agent that learns skills as it works and remembers you between chats.": "일하면서 기술을 익히고, 대화가 바뀌어도 사용자를 기억하는 에이전트입니다."
+  },
+  "An assistant on your own PC that you message from chat apps such as Telegram.": {
+    "An assistant on your own PC that you message from chat apps such as Telegram.": "내 PC에서 실행되고, Telegram 같은 채팅 앱에서 메시지를 보낼 수 있는 어시스턴트입니다."
+  },
+  "Bots that work on their own computer in the cloud, with a browser and a terminal.": {
+    "Bots that work on their own computer in the cloud, with a browser and a terminal.": "클라우드에 있는 자체 컴퓨터에서 브라우저와 터미널로 일하는 봇입니다."
+  },
+  "One small program that connects AI models to your chat apps and tools, with approvals.": {
+    "One small program that connects AI models to your chat apps and tools, with approvals.": "AI 모델을 채팅 앱과 도구에 연결하는 작은 프로그램으로, 승인 기능이 있습니다."
+  },
+  "A small assistant you chat with in a browser, a terminal or chat apps.": {
+    "A small assistant you chat with in a browser, a terminal or chat apps.": "브라우저, 터미널, 채팅 앱에서 대화하는 작은 어시스턴트입니다."
+  },
+  "A personal assistant server: one program that you use through its web page.": {
+    "A personal assistant server: one program that you use through its web page.": "개인 어시스턴트 서버로, 웹 페이지에서 사용하는 프로그램 하나입니다."
+  },
+  "Reads your project, edits files and runs commands, and asks you first.": {
+    "Reads your project, edits files and runs commands, and asks you first.": "프로젝트를 읽고 파일을 편집하고 명령을 실행하며, 먼저 물어봅니다."
+  },
+  "OpenAI's agent that reads, edits and runs the code in your project.": {
+    "OpenAI's agent that reads, edits and runs the code in your project.": "프로젝트의 코드를 읽고, 편집하고, 실행하는 OpenAI의 에이전트입니다."
+  },
+  "Google's coding agent: a command (agy), a desktop app and a code editor.": {
+    "Google's coding agent: a command (agy), a desktop app and a code editor.": "Google의 코딩 에이전트: 명령(agy), 데스크톱 앱, 코드 편집기."
+  },
+  "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": {
+    "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": "터미널용 xAI 코딩 에이전트, 그리고 Cursor였던 Grok Build 편집기."
+  },
+  "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": {
+    "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": "GitHub의 코딩 에이전트입니다. 앱에서 저장소를 대상으로 에이전트를 이 PC나 클라우드에서 실행합니다."
+  },
+  "A coding agent for the terminal and its own app that uses several AI models.": {
+    "A coding agent for the terminal and its own app that uses several AI models.": "터미널과 자체 앱에서 쓰는 코딩 에이전트로, 여러 AI 모델을 사용합니다."
+  },
+  "A coding agent for the terminal and the desktop that works with many AI services.": {
+    "A coding agent for the terminal and the desktop that works with many AI services.": "터미널과 데스크톱에서 쓰는 코딩 에이전트로, 여러 AI 서비스와 함께 작동합니다."
+  },
+  "Factory's coding agent, Droid, for the terminal, with a desktop app.": {
+    "Factory's coding agent, Droid, for the terminal, with a desktop app.": "Factory의 터미널용 코딩 에이전트 Droid로, 데스크톱 앱도 있습니다."
+  },
+  "An agent for the terminal and the desktop that works with many AI services.": {
+    "An agent for the terminal and the desktop that works with many AI services.": "터미널과 데스크톱에서 쓰는 에이전트로, 여러 AI 서비스와 함께 작동합니다."
+  },
+  "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": {
+    "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": "Alibaba의 코딩 에이전트: 파일을 편집하고, 명령을 실행하고, 코드에 관한 질문에 답합니다."
+  },
+  "Moonshot AI's coding agent. Start it with kimi in a project folder.": {
+    "Moonshot AI's coding agent. Start it with kimi in a project folder.": "Moonshot AI의 코딩 에이전트입니다. 프로젝트 폴더에서 kimi로 시작하세요."
+  },
+  "A desktop app that drives Claude Code and Codex for you.": {
+    "A desktop app that drives Claude Code and Codex for you.": "Claude Code와 Codex를 대신 조작해 주는 데스크톱 앱입니다."
+  },
+  "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": {
+    "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": "OpenCode를 바탕으로 만든 Kilo의 터미널용 코딩 에이전트로, 여러 AI 서비스에 쓸 수 있습니다."
+  },
+  "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": {
+    "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": "Cognition의 터미널용 코딩 에이전트, 그리고 Windsurf였던 편집기 Devin Desktop."
+  },
+  "Amazon's coding agent for the terminal, and the Kiro code editor.": {
+    "Amazon's coding agent for the terminal, and the Kiro code editor.": "Amazon의 터미널용 코딩 에이전트와 Kiro 코드 편집기."
+  },
+  "A fast code editor with AI built in.": {
+    "A fast code editor with AI built in.": "AI가 내장된 빠른 코드 편집기입니다."
+  },
+  "Meta's coding agent for the terminal, built on its Muse models.": {
+    "Meta's coding agent for the terminal, built on its Muse models.": "Muse 모델을 바탕으로 만든 Meta의 터미널용 코딩 에이전트입니다."
+  },
+  "Charm's coding agent for the terminal that works with many AI services.": {
+    "Charm's coding agent for the terminal that works with many AI services.": "Charm의 터미널용 코딩 에이전트로, 여러 AI 서비스와 함께 작동합니다."
+  },
+  "Pair programming in the terminal: it edits the files in your git project.": {
+    "Pair programming in the terminal: it edits the files in your git project.": "터미널에서 하는 페어 프로그래밍: git 프로젝트의 파일을 편집합니다."
+  },
+  "Keeps many coding agents running in one terminal and shows which ones need you.": {
+    "Keeps many coding agents running in one terminal and shows which ones need you.": "터미널 하나에서 여러 코딩 에이전트를 계속 실행하고, 어느 것이 사용자를 기다리는지 보여 줍니다."
+  },
+  "A terminal dashboard to see and switch between all your agent sessions.": {
+    "A terminal dashboard to see and switch between all your agent sessions.": "모든 에이전트 세션을 보고 전환할 수 있는 터미널 대시보드입니다."
+  },
+  "Runs agents side by side, each in its own terminal and git worktree.": {
+    "Runs agents side by side, each in its own terminal and git worktree.": "에이전트를 나란히 실행하며, 각각 자체 터미널과 git worktree를 씁니다."
+  },
+  "A terminal menu for agent sessions across your git worktrees, without tmux.": {
+    "A terminal menu for agent sessions across your git worktrees, without tmux.": "여러 git worktree에 걸친 에이전트 세션을 위한 터미널 메뉴로, tmux가 필요 없습니다."
+  },
+  "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": {
+    "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": "에이전트를 각각 다른 git worktree에서 실행하는 데스크톱 앱으로, 이 PC나 SSH로 연결한 곳에서 씁니다."
+  },
+  "Runs open AI models on this PC and serves them to your other apps.": {
+    "Runs open AI models on this PC and serves them to your other apps.": "공개 AI 모델을 이 PC에서 실행하고 다른 앱에 제공합니다."
+  },
+  "Finds, downloads and runs AI models on this PC, with a local server.": {
+    "Finds, downloads and runs AI models on this PC, with a local server.": "AI 모델을 찾아 내려받고 이 PC에서 실행하며, 로컬 서버도 있습니다."
+  },
+  "Proton Pass for the terminal: your vaults, passwords and SSH keys.": {
+    "Proton Pass for the terminal: your vaults, passwords and SSH keys.": "터미널용 Proton Pass: 보관함, 비밀번호, SSH 키."
+  },
+  "Free. Bring a model: an online service's key, or one on this PC.": {
+    "Free. Bring a model: an online service's key, or one on this PC.": "무료. 모델은 직접 준비합니다: 온라인 서비스의 키나 이 PC의 모델."
+  },
+  "An X Premium, Super or Ultra plan.": {
+    "An X Premium, Super or Ultra plan.": "X Premium, Super 또는 Ultra 플랜."
+  },
+  "A paid Claude plan (Pro or higher) or an Anthropic API account.": {
+    "A paid Claude plan (Pro or higher) or an Anthropic API account.": "Claude 유료 플랜(Pro 이상) 또는 Anthropic API 계정."
+  },
+  "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": {
+    "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": "ChatGPT 유료 플랜(Plus 이상) 또는 OpenAI API 키."
+  },
+  "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": {
+    "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": "Google 계정(Free, Pro 또는 Ultra 플랜) 또는 Gemini API 키."
+  },
+  "An xAI account or API key.": {
+    "An xAI account or API key.": "xAI 계정 또는 API 키."
+  },
+  "A GitHub Copilot plan. The Free plan includes it.": {
+    "A GitHub Copilot plan. The Free plan includes it.": "GitHub Copilot 플랜. Free 플랜에도 포함됩니다."
+  },
+  "An Amp account. There's a free plan.": {
+    "An Amp account. There's a free plan.": "Amp 계정. 무료 플랜이 있습니다."
+  },
+  "Free, with a few free models. Or connect an AI service you use.": {
+    "Free, with a few free models. Or connect an AI service you use.": "무료이며 무료 모델이 몇 개 있습니다. 쓰고 있는 AI 서비스를 연결할 수도 있습니다."
+  },
+  "A Factory account.": {
+    "A Factory account.": "Factory 계정."
+  },
+  "Free. Bring an AI service's API key.": {
+    "Free. Bring an AI service's API key.": "무료. AI 서비스의 API 키를 준비하세요."
+  },
+  "A Qwen plan, an API key, or a model on this PC.": {
+    "A Qwen plan, an API key, or a model on this PC.": "Qwen 플랜, API 키, 또는 이 PC의 모델."
+  },
+  "A Kimi Code account or a Kimi API key.": {
+    "A Kimi Code account or a Kimi API key.": "Kimi Code 계정 또는 Kimi API 키."
+  },
+  "Claude Code or Codex, signed in with your own plan.": {
+    "Claude Code or Codex, signed in with your own plan.": "본인 플랜으로 로그인한 Claude Code 또는 Codex."
+  },
+  "An AI service's API key, or Kilo's own gateway.": {
+    "An AI service's API key, or Kilo's own gateway.": "AI 서비스의 API 키 또는 Kilo 자체 게이트웨이."
+  },
+  "A Devin account.": {
+    "A Devin account.": "Devin 계정."
+  },
+  "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": {
+    "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": "Google, GitHub 또는 AWS 로그인. Kiro Free는 매달 50크레딧을 줍니다."
+  },
+  "Nothing for the editor itself.": {
+    "Nothing for the editor itself.": "편집기 자체는 아무것도 필요 없습니다."
+  },
+  "A Meta sign-in or an API key.": {
+    "A Meta sign-in or an API key.": "Meta 로그인 또는 API 키."
+  },
+  "An AI service's API key, or Charm's Hyper plan.": {
+    "An AI service's API key, or Charm's Hyper plan.": "AI 서비스의 API 키 또는 Charm의 Hyper 플랜."
+  },
+  "Free. It works with the agents you have.": {
+    "Free. It works with the agents you have.": "무료. 가지고 있는 에이전트와 함께 작동합니다."
+  },
+  "Free. Big models need a lot of memory.": {
+    "Free. Big models need a lot of memory.": "무료. 큰 모델은 메모리가 많이 필요합니다."
+  },
+  "Free, also for work.": {
+    "Free, also for work.": "무료이며 업무용으로도 쓸 수 있습니다."
+  },
+  "A paid Proton Pass plan for the command line.": {
+    "A paid Proton Pass plan for the command line.": "명령줄용 Proton Pass 유료 플랜."
+  },
+  "Zed's own updater is off, so two updaters never fight over it.": {
+    "Zed's own updater is off, so two updaters never fight over it.": "Zed 자체 업데이터는 꺼 두었으므로 두 업데이터가 서로 충돌하지 않습니다."
+  },
+  "It starts with its usage reports off. Emdash would send them otherwise.": {
+    "It starts with its usage reports off. Emdash would send them otherwise.": "사용 보고서가 꺼진 상태로 시작합니다. 그렇지 않으면 Emdash가 보고서를 보냅니다."
+  },
+  "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": {
+    "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": "컴퓨터를 조작하기 위한 화면을 켜면 Hermes가 dnf로 Xvnc와 Xfce 구성 요소를 시스템에 추가합니다. Oni Blue는 이를 유지하며, 시스템을 업데이트할 때마다 다시 설치합니다."
   }
 }

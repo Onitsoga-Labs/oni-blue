@@ -145,5 +145,383 @@
   },
   "Removing one keeps its settings.": {
     "Removing one keeps its settings.": "移除後會保留其設定。"
+  },
+  "Agent managers": {
+    "Agent managers": "代理程式管理工具"
+  },
+  "%1's installer": {
+    "%1's installer": "%1 的安裝程式"
+  },
+  "From PyPI": {
+    "From PyPI": "來自 PyPI"
+  },
+  "From npm": {
+    "From npm": "來自 npm"
+  },
+  "Oni Blue's installer": {
+    "Oni Blue's installer": "Oni Blue 的安裝程式"
+  },
+  "%1's GitHub release": {
+    "%1's GitHub release": "%1 的 GitHub 發行版本"
+  },
+  "%1's signed package": {
+    "%1's signed package": "%1 已簽署的套件"
+  },
+  "%1's download": {
+    "%1's download": "%1 官方下載"
+  },
+  "Built on this PC": {
+    "Built on this PC": "在這台電腦上建置"
+  },
+  "updates itself": {
+    "updates itself": "自行更新"
+  },
+  "updated daily": {
+    "updated daily": "每天更新"
+  },
+  "no updates of its own": {
+    "no updates of its own": "不會自行更新"
+  },
+  "updates from its web page": {
+    "updates from its web page": "從其網頁更新"
+  },
+  "updates with %1": {
+    "updates with %1": "用 %1 更新"
+  },
+  "into your home folder": {
+    "into your home folder": "裝進你的個人資料夾"
+  },
+  "The install command %1 gives for Linux.": {
+    "The install command %1 gives for Linux.": "%1 為 Linux 提供的安裝指令。"
+  },
+  "%1's package on PyPI, Python's package index, installed with uv.": {
+    "%1's package on PyPI, Python's package index, installed with uv.": "%1 在 PyPI（Python 的套件索引）上的套件，用 uv 安裝。"
+  },
+  "%1's package on npm, installed with npm.": {
+    "%1's package on npm, installed with npm.": "%1 在 npm 上的套件，用 npm 安裝。"
+  },
+  "%1's own release, installed by Oni Blue.": {
+    "%1's own release, installed by Oni Blue.": "%1 自己的發行版本，由 Oni Blue 安裝。"
+  },
+  "The ready-made programs from %1's release.": {
+    "The ready-made programs from %1's release.": "%1 發行版本中現成的程式。"
+  },
+  "%1's Debian package, from its signed repository, unpacked into your home folder.": {
+    "%1's Debian package, from its signed repository, unpacked into your home folder.": "%1 的 Debian 套件，來自其已簽署的軟體庫，解開到你的個人資料夾。"
+  },
+  "%1's release on GitHub.": {
+    "%1's release on GitHub.": "%1 在 GitHub 上的發行版本。"
+  },
+  "%1's own download.": {
+    "%1's own download.": "%1 自己提供的下載。"
+  },
+  "%1's own installer.": {
+    "%1's own installer.": "%1 自己的安裝程式。"
+  },
+  "%1 has no download for Linux yet, so its own command builds the app on this PC.": {
+    "%1 has no download for Linux yet, so its own command builds the app on this PC.": "%1 還沒有 Linux 版下載，所以由它自己的指令在這台電腦上建置應用程式。"
+  },
+  "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": {
+    "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": "未驗證：%1 沒有為它公布檢查碼。它透過安全連線（HTTPS）下載。"
+  },
+  "Oni Blue checks %1's signature before anything is installed.": {
+    "Oni Blue checks %1's signature before anything is installed.": "Oni Blue 會在安裝任何內容之前檢查 %1 的簽章。"
+  },
+  "npm compares the download with the checksum the npm registry keeps.": {
+    "npm compares the download with the checksum the npm registry keeps.": "npm 會把下載的內容與 npm 套件庫保存的檢查碼進行比對。"
+  },
+  "uv compares the download with the checksum PyPI keeps.": {
+    "uv compares the download with the checksum PyPI keeps.": "uv 會把下載的內容與 PyPI 保存的檢查碼進行比對。"
+  },
+  "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": {
+    "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": "Oni Blue 會把下載的內容與 %1 公布的檢查碼進行比對，不一致就停止。"
+  },
+  "Its installer compares the download with %1's checksum, and stops if they differ.": {
+    "Its installer compares the download with %1's checksum, and stops if they differ.": "它的安裝程式會把下載的內容與 %1 的檢查碼進行比對，不一致就停止。"
+  },
+  "It updates itself.": {
+    "It updates itself.": "它會自行更新。"
+  },
+  "Oni Blue looks for a new version every day and installs it.": {
+    "Oni Blue looks for a new version every day and installs it.": "Oni Blue 每天檢查新版本並安裝。"
+  },
+  "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": {
+    "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": "它不會自行更新。要換新版本，請移除後重新安裝：你的設定會保留。"
+  },
+  "With the Update now button on its web page.": {
+    "With the Update now button on its web page.": "透過其網頁上的「Update now」按鈕更新。"
+  },
+  "Run this in a terminal:": {
+    "Run this in a terminal:": "在終端機中執行："
+  },
+  "You get the same version and updates as on any other Linux PC, and the system stays as it is.": {
+    "You get the same version and updates as on any other Linux PC, and the system stays as it is.": "你得到的版本和更新與其他 Linux 電腦上的相同，系統保持不變。"
+  },
+  "That's where %1 publishes it. It stays in your home folder, apart from the system.": {
+    "That's where %1 publishes it. It stays in your home folder, apart from the system.": "%1 就在那裡發布它。它放在你的個人資料夾中，與系統分開。"
+  },
+  "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": {
+    "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": "%1 自己的安裝程式需要管理員密碼，並且會變更系統。這種方式把同一個發行版本放進你的個人資料夾。"
+  },
+  "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": {
+    "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": "%1 的安裝程式在下載失敗時會從原始碼建置，可能要很長時間。這些是同樣的程式，現成可用。"
+  },
+  "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": {
+    "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": "%1 為 Debian 和 Ubuntu 製作它。如果改為加到系統裡，每次系統更新後都得重新加入。"
+  },
+  "It's %1's own build for Linux. In your home folder it leaves the system alone.": {
+    "It's %1's own build for Linux. In your home folder it leaves the system alone.": "這是 %1 自己為 Linux 建置的版本。放在你的個人資料夾中，不會動到系統。"
+  },
+  "That's how %1 makes its app for Linux today, and how it updates it.": {
+    "That's how %1 makes its app for Linux today, and how it updates it.": "%1 目前就是這樣為 Linux 製作和更新它的應用程式的。"
+  },
+  "Open source · %1": {
+    "Open source · %1": "開放原始碼 · %1"
+  },
+  "Source available · %1": {
+    "Source available · %1": "原始碼公開 · %1"
+  },
+  "Command line open source (%1), app closed source": {
+    "Command line open source (%1), app closed source": "命令列開放原始碼（%1），應用程式封閉原始碼"
+  },
+  "Closed source": {
+    "Closed source": "封閉原始碼"
+  },
+  "Agent manager by %1": {
+    "Agent manager by %1": "代理程式管理工具，來自 %1"
+  },
+  "Website": {
+    "Website": "網站"
+  },
+  "Source code": {
+    "Source code": "原始碼"
+  },
+  "Docs": {
+    "Docs": "文件"
+  },
+  "To use it: %1": {
+    "To use it: %1": "使用需要：%1"
+  },
+  "What installing does to your PC": {
+    "What installing does to your PC": "安裝會對你的電腦做什麼"
+  },
+  "No admin password: each one goes into your home folder.": {
+    "No admin password: each one goes into your home folder.": "不需要管理員密碼：每一項都放進你的個人資料夾。"
+  },
+  "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": {
+    "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": "系統更新維持不變。系統裡不會加入任何東西，所以更新不會變慢，也不會被某個工具卡住。"
+  },
+  "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": {
+    "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": "移除會刪除程式。它的設定和登入資訊會保留，所以重新安裝後可以接著用。"
+  },
+  "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": {
+    "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": "每一項都以你的身分執行：它能開啟你的檔案，代理程式還能執行指令。請安裝你信任的工具。"
+  },
+  "How it installs": {
+    "How it installs": "安裝方式"
+  },
+  "Less": {
+    "Less": "收合"
+  },
+  "Details": {
+    "Details": "詳細資訊"
+  },
+  "Comes from": {
+    "Comes from": "來源"
+  },
+  "Checked": {
+    "Checked": "驗證"
+  },
+  "Goes to": {
+    "Goes to": "安裝位置"
+  },
+  "Updates": {
+    "Updates": "更新"
+  },
+  "Good to know": {
+    "Good to know": "小提醒"
+  },
+  "Why this way": {
+    "Why this way": "為什麼這樣做"
+  },
+  "An agent that learns skills as it works and remembers you between chats.": {
+    "An agent that learns skills as it works and remembers you between chats.": "一個在工作中學習技能、並在不同對話之間記住你的代理程式。"
+  },
+  "An assistant on your own PC that you message from chat apps such as Telegram.": {
+    "An assistant on your own PC that you message from chat apps such as Telegram.": "在你自己電腦上執行的助理，可以從 Telegram 等聊天應用程式傳訊息給它。"
+  },
+  "Bots that work on their own computer in the cloud, with a browser and a terminal.": {
+    "Bots that work on their own computer in the cloud, with a browser and a terminal.": "在雲端自己的電腦上工作的機器人，附有瀏覽器和終端機。"
+  },
+  "One small program that connects AI models to your chat apps and tools, with approvals.": {
+    "One small program that connects AI models to your chat apps and tools, with approvals.": "一個小程式，把 AI 模型連接到你的聊天應用程式和工具，並附有核准機制。"
+  },
+  "A small assistant you chat with in a browser, a terminal or chat apps.": {
+    "A small assistant you chat with in a browser, a terminal or chat apps.": "一個小助理，可以在瀏覽器、終端機或聊天應用程式裡和它聊天。"
+  },
+  "A personal assistant server: one program that you use through its web page.": {
+    "A personal assistant server: one program that you use through its web page.": "個人助理伺服器：一個透過網頁使用的程式。"
+  },
+  "Reads your project, edits files and runs commands, and asks you first.": {
+    "Reads your project, edits files and runs commands, and asks you first.": "讀取你的專案、編輯檔案、執行指令，並且會先問你。"
+  },
+  "OpenAI's agent that reads, edits and runs the code in your project.": {
+    "OpenAI's agent that reads, edits and runs the code in your project.": "OpenAI 的代理程式，能讀取、編輯並執行你專案中的程式碼。"
+  },
+  "Google's coding agent: a command (agy), a desktop app and a code editor.": {
+    "Google's coding agent: a command (agy), a desktop app and a code editor.": "Google 的程式設計代理程式：一個指令（agy）、一個桌面應用程式和一個程式碼編輯器。"
+  },
+  "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": {
+    "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": "xAI 的終端機程式設計代理程式，以及原為 Cursor 的 Grok Build 編輯器。"
+  },
+  "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": {
+    "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": "GitHub 的程式設計代理程式。它的應用程式可以在本機或雲端，對你的儲存庫執行代理程式。"
+  },
+  "A coding agent for the terminal and its own app that uses several AI models.": {
+    "A coding agent for the terminal and its own app that uses several AI models.": "一個用於終端機和自家應用程式的程式設計代理程式，會使用多個 AI 模型。"
+  },
+  "A coding agent for the terminal and the desktop that works with many AI services.": {
+    "A coding agent for the terminal and the desktop that works with many AI services.": "一個用於終端機和桌面的程式設計代理程式，支援許多 AI 服務。"
+  },
+  "Factory's coding agent, Droid, for the terminal, with a desktop app.": {
+    "Factory's coding agent, Droid, for the terminal, with a desktop app.": "Factory 的終端機程式設計代理程式 Droid，另有桌面應用程式。"
+  },
+  "An agent for the terminal and the desktop that works with many AI services.": {
+    "An agent for the terminal and the desktop that works with many AI services.": "一個用於終端機和桌面的代理程式，支援許多 AI 服務。"
+  },
+  "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": {
+    "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": "Alibaba 的程式設計代理程式：能編輯檔案、執行指令，並回答關於你程式碼的問題。"
+  },
+  "Moonshot AI's coding agent. Start it with kimi in a project folder.": {
+    "Moonshot AI's coding agent. Start it with kimi in a project folder.": "Moonshot AI 的程式設計代理程式。在專案資料夾中用 kimi 啟動它。"
+  },
+  "A desktop app that drives Claude Code and Codex for you.": {
+    "A desktop app that drives Claude Code and Codex for you.": "一個替你操作 Claude Code 和 Codex 的桌面應用程式。"
+  },
+  "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": {
+    "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": "Kilo 的終端機程式設計代理程式，以 OpenCode 為基礎，支援許多 AI 服務。"
+  },
+  "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": {
+    "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": "Cognition 的終端機程式設計代理程式，以及原為 Windsurf 的編輯器 Devin Desktop。"
+  },
+  "Amazon's coding agent for the terminal, and the Kiro code editor.": {
+    "Amazon's coding agent for the terminal, and the Kiro code editor.": "Amazon 的終端機程式設計代理程式，以及 Kiro 程式碼編輯器。"
+  },
+  "A fast code editor with AI built in.": {
+    "A fast code editor with AI built in.": "內建 AI 的快速程式碼編輯器。"
+  },
+  "Meta's coding agent for the terminal, built on its Muse models.": {
+    "Meta's coding agent for the terminal, built on its Muse models.": "Meta 的終端機程式設計代理程式，以其 Muse 模型為基礎。"
+  },
+  "Charm's coding agent for the terminal that works with many AI services.": {
+    "Charm's coding agent for the terminal that works with many AI services.": "Charm 的終端機程式設計代理程式，支援許多 AI 服務。"
+  },
+  "Pair programming in the terminal: it edits the files in your git project.": {
+    "Pair programming in the terminal: it edits the files in your git project.": "在終端機裡結對程式設計：它會編輯你 git 專案中的檔案。"
+  },
+  "Keeps many coding agents running in one terminal and shows which ones need you.": {
+    "Keeps many coding agents running in one terminal and shows which ones need you.": "在一個終端機裡讓多個程式設計代理程式持續執行，並顯示哪些需要你處理。"
+  },
+  "A terminal dashboard to see and switch between all your agent sessions.": {
+    "A terminal dashboard to see and switch between all your agent sessions.": "一個終端機儀表板，用來查看並切換你所有的代理程式工作階段。"
+  },
+  "Runs agents side by side, each in its own terminal and git worktree.": {
+    "Runs agents side by side, each in its own terminal and git worktree.": "並排執行代理程式，每個都有自己的終端機和 git worktree。"
+  },
+  "A terminal menu for agent sessions across your git worktrees, without tmux.": {
+    "A terminal menu for agent sessions across your git worktrees, without tmux.": "一個終端機選單，管理你各個 git worktree 中的代理程式工作階段，不需要 tmux。"
+  },
+  "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": {
+    "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": "一個桌面應用程式，在獨立的 git worktree 中執行代理程式，可以在這台電腦上，也可以透過 SSH。"
+  },
+  "Runs open AI models on this PC and serves them to your other apps.": {
+    "Runs open AI models on this PC and serves them to your other apps.": "在這台電腦上執行開放的 AI 模型，並提供給你的其他應用程式使用。"
+  },
+  "Finds, downloads and runs AI models on this PC, with a local server.": {
+    "Finds, downloads and runs AI models on this PC, with a local server.": "尋找、下載並在這台電腦上執行 AI 模型，附有本機伺服器。"
+  },
+  "Proton Pass for the terminal: your vaults, passwords and SSH keys.": {
+    "Proton Pass for the terminal: your vaults, passwords and SSH keys.": "終端機版 Proton Pass：你的保管庫、密碼和 SSH 金鑰。"
+  },
+  "Free. Bring a model: an online service's key, or one on this PC.": {
+    "Free. Bring a model: an online service's key, or one on this PC.": "免費。自備模型：線上服務的金鑰，或這台電腦上的模型。"
+  },
+  "An X Premium, Super or Ultra plan.": {
+    "An X Premium, Super or Ultra plan.": "X Premium、Super 或 Ultra 方案。"
+  },
+  "A paid Claude plan (Pro or higher) or an Anthropic API account.": {
+    "A paid Claude plan (Pro or higher) or an Anthropic API account.": "Claude 付費方案（Pro 或更高）或 Anthropic API 帳號。"
+  },
+  "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": {
+    "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": "ChatGPT 付費方案（Plus 或更高）或 OpenAI API 金鑰。"
+  },
+  "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": {
+    "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": "Google 帳號（Free、Pro 或 Ultra 方案）或 Gemini API 金鑰。"
+  },
+  "An xAI account or API key.": {
+    "An xAI account or API key.": "xAI 帳號或 API 金鑰。"
+  },
+  "A GitHub Copilot plan. The Free plan includes it.": {
+    "A GitHub Copilot plan. The Free plan includes it.": "GitHub Copilot 方案。Free 方案也包含它。"
+  },
+  "An Amp account. There's a free plan.": {
+    "An Amp account. There's a free plan.": "Amp 帳號。有免費方案。"
+  },
+  "Free, with a few free models. Or connect an AI service you use.": {
+    "Free, with a few free models. Or connect an AI service you use.": "免費，附幾個免費模型。也可以連接你在用的 AI 服務。"
+  },
+  "A Factory account.": {
+    "A Factory account.": "Factory 帳號。"
+  },
+  "Free. Bring an AI service's API key.": {
+    "Free. Bring an AI service's API key.": "免費。自備 AI 服務的 API 金鑰。"
+  },
+  "A Qwen plan, an API key, or a model on this PC.": {
+    "A Qwen plan, an API key, or a model on this PC.": "Qwen 方案、API 金鑰，或這台電腦上的模型。"
+  },
+  "A Kimi Code account or a Kimi API key.": {
+    "A Kimi Code account or a Kimi API key.": "Kimi Code 帳號或 Kimi API 金鑰。"
+  },
+  "Claude Code or Codex, signed in with your own plan.": {
+    "Claude Code or Codex, signed in with your own plan.": "Claude Code 或 Codex，用你自己的方案登入。"
+  },
+  "An AI service's API key, or Kilo's own gateway.": {
+    "An AI service's API key, or Kilo's own gateway.": "AI 服務的 API 金鑰，或 Kilo 自己的閘道。"
+  },
+  "A Devin account.": {
+    "A Devin account.": "Devin 帳號。"
+  },
+  "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": {
+    "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": "用 Google、GitHub 或 AWS 登入。Kiro Free 每月提供 50 點額度。"
+  },
+  "Nothing for the editor itself.": {
+    "Nothing for the editor itself.": "編輯器本身不需要任何東西。"
+  },
+  "A Meta sign-in or an API key.": {
+    "A Meta sign-in or an API key.": "Meta 登入或 API 金鑰。"
+  },
+  "An AI service's API key, or Charm's Hyper plan.": {
+    "An AI service's API key, or Charm's Hyper plan.": "AI 服務的 API 金鑰，或 Charm 的 Hyper 方案。"
+  },
+  "Free. It works with the agents you have.": {
+    "Free. It works with the agents you have.": "免費。搭配你已有的代理程式使用。"
+  },
+  "Free. Big models need a lot of memory.": {
+    "Free. Big models need a lot of memory.": "免費。大型模型需要大量記憶體。"
+  },
+  "Free, also for work.": {
+    "Free, also for work.": "免費，工作上也可以用。"
+  },
+  "A paid Proton Pass plan for the command line.": {
+    "A paid Proton Pass plan for the command line.": "命令列需要 Proton Pass 付費方案。"
+  },
+  "Zed's own updater is off, so two updaters never fight over it.": {
+    "Zed's own updater is off, so two updaters never fight over it.": "Zed 自帶的更新程式已關閉，這樣兩個更新程式就不會互相衝突。"
+  },
+  "It starts with its usage reports off. Emdash would send them otherwise.": {
+    "It starts with its usage reports off. Emdash would send them otherwise.": "它啟動時使用情況報告是關閉的。否則 Emdash 會傳送這些報告。"
+  },
+  "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": {
+    "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": "當你開啟它的螢幕讓它操作電腦時，Hermes 會用 dnf 在系統裡加入 Xvnc 和 Xfce 的元件。Oni Blue 會保留這些元件，每次系統更新後都會重新安裝它們。"
   }
 }

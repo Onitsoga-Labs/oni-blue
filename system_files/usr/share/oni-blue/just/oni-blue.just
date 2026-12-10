@@ -548,6 +548,10 @@ install-tailscale *args:
       "") ;;
       *) echo "Use: ujust install-tailscale [--remove]"; exit 1 ;;
     esac
+    # How it installs, and what it does to system updates: every install command says so (MAINTAINING -> ujust install commands)
+    echo "How it installs: from Tailscale's signed repository for Fedora, added to the system (rpm-ostree)."
+    echo "Why: Tailscale is a system service that changes how this PC connects. An app in your home folder can't do that."
+    echo "System updates: each one installs it again, so it takes a little longer. When Tailscale's repository can't be reached, that night's update stops and tries again the next night."
     echo "Adding Tailscale (you'll be asked for your password once)…"
     # Same steps as Tailscale's guide for Fedora Silverblue; packages are GPG-checked (repo_gpgcheck=1, gpgcheck=1).
     # Already there (this command before, or added another way): only the service and operator.
@@ -595,6 +599,9 @@ install-1password *args:
       "") ;;
       *) echo "Use: ujust install-1password [--remove]"; exit 1 ;;
     esac
+    echo "How it installs: from 1Password's signed repository, added to the system (rpm-ostree), with its command line (op)."
+    echo "Why: its SSH agent, its command line and unlocking with your system password need this package. The Flathub copy has none of them."
+    echo "System updates: each one installs it again, so it takes a little longer. When 1Password's repository can't be reached, that night's update stops and tries again the next night."
     echo "Adding 1Password (you'll be asked for your password once)…"
     # Exit 3: added, but it couldn't go live (say an update is waiting): it works after a restart.
     rc=0
@@ -670,6 +677,7 @@ install-proton-pass *args:
       "") ;;
       *) echo "Use: ujust install-proton-pass [--remove]"; exit 1 ;;
     esac
+    echo "How it installs: Proton's own download, checked against Proton's checksum, into your home folder. No admin password, and system updates stay the same. Details: ujust ai info proton-pass"
     if [ "$(uname -m)" = x86_64 ]; then
         "$tool" install proton-pass || { echo "Check the internet connection and try again."; exit 1; }
     else
@@ -683,7 +691,8 @@ install-proton-pass-cli *args:
     set -euo pipefail
     case "{{args}}" in
       --remove) /usr/libexec/oni-blue/ai-tools remove pass-cli ;;
-      "") /usr/libexec/oni-blue/ai-tools install pass-cli ;;
+      "") echo "How it installs: Proton's installer, which checks its checksum, into your home folder. No admin password, and system updates stay the same. Details: ujust ai info pass-cli"
+          /usr/libexec/oni-blue/ai-tools install pass-cli ;;
       *) echo "Use: ujust install-proton-pass-cli [--remove]"; exit 1 ;;
     esac
 
@@ -708,6 +717,9 @@ install-docker *args:
       "") ;;
       *) echo "Use: ujust install-docker [--remove]"; exit 1 ;;
     esac
+    echo "How it installs: Fedora's own Docker packages, added to the system (rpm-ostree)."
+    echo "Why: Docker's service runs as root for the whole PC. Podman is already here and runs most docker commands without this."
+    echo "System updates: each one installs it again, so it takes a little longer. The packages come from Fedora, like the update itself."
     echo "Adding Docker (you'll be asked for an admin's password once)…"
     # Exit 3: added, but it couldn't go live (say an update is waiting): it works after a restart.
     rc=0
@@ -746,6 +758,9 @@ install-vscode *args:
       "") ;;
       *) echo "Use: ujust install-vscode [--remove]"; exit 1 ;;
     esac
+    echo "How it installs: from Microsoft's signed repository, added to the system (rpm-ostree). It updates with the system."
+    echo "Why: the Flathub app runs in a sandbox that sees little of your tools and toolboxes."
+    echo "System updates: each one installs it again, so it takes a little longer. When Microsoft's repository can't be reached, that night's update stops and tries again the next night."
     echo "Adding VS Code (you'll be asked for an admin's password once)…"
     rc=0
     pkexec sh -c 'if ! command -v code >/dev/null; then
@@ -927,6 +942,7 @@ install-claude-desktop *args:
         echo "Your chats stay in your Claude account."
         exit 0
     fi
+    echo "How it installs: Anthropic's signed package, unpacked into your home folder. No admin password, and system updates stay the same. Details: ujust ai info claude-desktop"
     /usr/libexec/oni-blue/ai-tools install claude-desktop
     echo "It updates every day."
 
@@ -937,6 +953,7 @@ install-ollama *args:
     #!/bin/bash
     set -eu
     if [ "{{args}}" = "--remove" ]; then exec /usr/libexec/oni-blue/ollama-update --remove; fi
+    echo "How it installs: Ollama's own release from GitHub, checked against its checksum, into your home folder. No admin password, and system updates stay the same. Details: ujust ai info ollama"
     /usr/libexec/oni-blue/ollama-update --install
     echo "Try it: ollama run gemma3"
     echo "Cloud models and web search are off. To turn them on, set disable_ollama_cloud to false in ~/.ollama/server.json."

@@ -8,13 +8,14 @@ cd "$(dirname "$0")/.."
 README=README.md
 missing=()
 
-# GitHub projects (raw.githubusercontent.com counts as its repo)
+# GitHub projects (raw.githubusercontent.com counts as its repo; github.com/features/… and
+# docs.github.com/en/… are GitHub's own pages, not projects)
 while read -r ref; do
   grep -qiF "$ref" "$README" || missing+=("https://$ref")
 done < <(grep -rhoE "(raw\.githubusercontent\.com|github\.com)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+" \
            build_files Containerfile system_files nvidia \
          | sed -E 's#^raw\.githubusercontent\.com#github.com#; s/\.git$//; s/\.(glsl|md|tar\.gz)$//' \
-         | grep -viE "github\.com/(Onitsoga-Labs|sponsors|user-attachments)/" | sort -u)
+         | grep -viE "github\.com/(Onitsoga-Labs|sponsors|user-attachments|features|en)/" | sort -u)
 
 # Fedora COPRs
 while read -r copr; do

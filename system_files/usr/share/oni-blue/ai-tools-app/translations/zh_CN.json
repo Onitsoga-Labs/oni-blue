@@ -145,5 +145,383 @@
   },
   "Removing one keeps its settings.": {
     "Removing one keeps its settings.": "移除后会保留其设置。"
+  },
+  "Agent managers": {
+    "Agent managers": "智能体管理工具"
+  },
+  "%1's installer": {
+    "%1's installer": "%1 的安装程序"
+  },
+  "From PyPI": {
+    "From PyPI": "来自 PyPI"
+  },
+  "From npm": {
+    "From npm": "来自 npm"
+  },
+  "Oni Blue's installer": {
+    "Oni Blue's installer": "Oni Blue 的安装程序"
+  },
+  "%1's GitHub release": {
+    "%1's GitHub release": "%1 的 GitHub 发布版"
+  },
+  "%1's signed package": {
+    "%1's signed package": "%1 的签名软件包"
+  },
+  "%1's download": {
+    "%1's download": "%1 官方下载"
+  },
+  "Built on this PC": {
+    "Built on this PC": "在这台电脑上构建"
+  },
+  "updates itself": {
+    "updates itself": "自行更新"
+  },
+  "updated daily": {
+    "updated daily": "每天更新"
+  },
+  "no updates of its own": {
+    "no updates of its own": "不会自行更新"
+  },
+  "updates from its web page": {
+    "updates from its web page": "从其网页更新"
+  },
+  "updates with %1": {
+    "updates with %1": "用 %1 更新"
+  },
+  "into your home folder": {
+    "into your home folder": "装进你的主文件夹"
+  },
+  "The install command %1 gives for Linux.": {
+    "The install command %1 gives for Linux.": "%1 为 Linux 提供的安装命令。"
+  },
+  "%1's package on PyPI, Python's package index, installed with uv.": {
+    "%1's package on PyPI, Python's package index, installed with uv.": "%1 在 PyPI（Python 的软件包索引）上的软件包，用 uv 安装。"
+  },
+  "%1's package on npm, installed with npm.": {
+    "%1's package on npm, installed with npm.": "%1 在 npm 上的软件包，用 npm 安装。"
+  },
+  "%1's own release, installed by Oni Blue.": {
+    "%1's own release, installed by Oni Blue.": "%1 自己的发布版，由 Oni Blue 安装。"
+  },
+  "The ready-made programs from %1's release.": {
+    "The ready-made programs from %1's release.": "%1 发布版中现成的程序。"
+  },
+  "%1's Debian package, from its signed repository, unpacked into your home folder.": {
+    "%1's Debian package, from its signed repository, unpacked into your home folder.": "%1 的 Debian 软件包，来自其签名的软件源，解包到你的主文件夹。"
+  },
+  "%1's release on GitHub.": {
+    "%1's release on GitHub.": "%1 在 GitHub 上的发布版。"
+  },
+  "%1's own download.": {
+    "%1's own download.": "%1 自己提供的下载。"
+  },
+  "%1's own installer.": {
+    "%1's own installer.": "%1 自己的安装程序。"
+  },
+  "%1 has no download for Linux yet, so its own command builds the app on this PC.": {
+    "%1 has no download for Linux yet, so its own command builds the app on this PC.": "%1 还没有 Linux 版下载，所以由它自己的命令在这台电脑上构建应用。"
+  },
+  "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": {
+    "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": "未校验：%1 没有为它公布校验和。它通过安全连接（HTTPS）下载。"
+  },
+  "Oni Blue checks %1's signature before anything is installed.": {
+    "Oni Blue checks %1's signature before anything is installed.": "Oni Blue 会在安装任何内容之前检查 %1 的签名。"
+  },
+  "npm compares the download with the checksum the npm registry keeps.": {
+    "npm compares the download with the checksum the npm registry keeps.": "npm 会把下载的内容与 npm 仓库保存的校验和进行比对。"
+  },
+  "uv compares the download with the checksum PyPI keeps.": {
+    "uv compares the download with the checksum PyPI keeps.": "uv 会把下载的内容与 PyPI 保存的校验和进行比对。"
+  },
+  "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": {
+    "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": "Oni Blue 会把下载的内容与 %1 公布的校验和进行比对，不一致就停止。"
+  },
+  "Its installer compares the download with %1's checksum, and stops if they differ.": {
+    "Its installer compares the download with %1's checksum, and stops if they differ.": "它的安装程序会把下载的内容与 %1 的校验和进行比对，不一致就停止。"
+  },
+  "It updates itself.": {
+    "It updates itself.": "它会自行更新。"
+  },
+  "Oni Blue looks for a new version every day and installs it.": {
+    "Oni Blue looks for a new version every day and installs it.": "Oni Blue 每天检查新版本并安装。"
+  },
+  "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": {
+    "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": "它不会自行更新。要换新版本，请移除后重新安装：你的设置会保留。"
+  },
+  "With the Update now button on its web page.": {
+    "With the Update now button on its web page.": "通过其网页上的“Update now”按钮更新。"
+  },
+  "Run this in a terminal:": {
+    "Run this in a terminal:": "在终端中运行："
+  },
+  "You get the same version and updates as on any other Linux PC, and the system stays as it is.": {
+    "You get the same version and updates as on any other Linux PC, and the system stays as it is.": "你得到的版本和更新与其他 Linux 电脑上的相同，系统保持不变。"
+  },
+  "That's where %1 publishes it. It stays in your home folder, apart from the system.": {
+    "That's where %1 publishes it. It stays in your home folder, apart from the system.": "%1 就在那里发布它。它放在你的主文件夹中，与系统分开。"
+  },
+  "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": {
+    "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": "%1 自己的安装程序需要管理员密码，并且会改动系统。这种方式把同一个发布版放进你的主文件夹。"
+  },
+  "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": {
+    "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": "%1 的安装程序在下载失败时会从源代码构建，可能要很长时间。这些是同样的程序，现成可用。"
+  },
+  "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": {
+    "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": "%1 为 Debian 和 Ubuntu 制作它。如果改为加到系统里，每次系统更新后都得重新添加。"
+  },
+  "It's %1's own build for Linux. In your home folder it leaves the system alone.": {
+    "It's %1's own build for Linux. In your home folder it leaves the system alone.": "这是 %1 自己为 Linux 构建的版本。放在你的主文件夹中，不会动到系统。"
+  },
+  "That's how %1 makes its app for Linux today, and how it updates it.": {
+    "That's how %1 makes its app for Linux today, and how it updates it.": "%1 目前就是这样为 Linux 制作和更新它的应用的。"
+  },
+  "Open source · %1": {
+    "Open source · %1": "开源 · %1"
+  },
+  "Source available · %1": {
+    "Source available · %1": "源代码公开 · %1"
+  },
+  "Command line open source (%1), app closed source": {
+    "Command line open source (%1), app closed source": "命令行开源（%1），应用闭源"
+  },
+  "Closed source": {
+    "Closed source": "闭源"
+  },
+  "Agent manager by %1": {
+    "Agent manager by %1": "智能体管理工具，来自 %1"
+  },
+  "Website": {
+    "Website": "网站"
+  },
+  "Source code": {
+    "Source code": "源代码"
+  },
+  "Docs": {
+    "Docs": "文档"
+  },
+  "To use it: %1": {
+    "To use it: %1": "使用需要：%1"
+  },
+  "What installing does to your PC": {
+    "What installing does to your PC": "安装会对你的电脑做什么"
+  },
+  "No admin password: each one goes into your home folder.": {
+    "No admin password: each one goes into your home folder.": "无需管理员密码：每一项都放进你的主文件夹。"
+  },
+  "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": {
+    "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": "系统更新保持不变。系统里不会添加任何东西，所以更新不会变慢，也不会被某个工具卡住。"
+  },
+  "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": {
+    "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": "移除会删除程序。它的设置和登录信息会保留，所以重新安装后可以接着用。"
+  },
+  "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": {
+    "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": "每一项都以你的身份运行：它能打开你的文件，智能体还能运行命令。请安装你信任的工具。"
+  },
+  "How it installs": {
+    "How it installs": "安装方式"
+  },
+  "Less": {
+    "Less": "收起"
+  },
+  "Details": {
+    "Details": "详情"
+  },
+  "Comes from": {
+    "Comes from": "来源"
+  },
+  "Checked": {
+    "Checked": "校验"
+  },
+  "Goes to": {
+    "Goes to": "安装位置"
+  },
+  "Updates": {
+    "Updates": "更新"
+  },
+  "Good to know": {
+    "Good to know": "提示"
+  },
+  "Why this way": {
+    "Why this way": "为什么这样做"
+  },
+  "An agent that learns skills as it works and remembers you between chats.": {
+    "An agent that learns skills as it works and remembers you between chats.": "一个在工作中学习技能、并在不同对话之间记住你的智能体。"
+  },
+  "An assistant on your own PC that you message from chat apps such as Telegram.": {
+    "An assistant on your own PC that you message from chat apps such as Telegram.": "运行在你自己电脑上的助手，可以从 Telegram 等聊天应用给它发消息。"
+  },
+  "Bots that work on their own computer in the cloud, with a browser and a terminal.": {
+    "Bots that work on their own computer in the cloud, with a browser and a terminal.": "在云端自己的电脑上工作的机器人，带有浏览器和终端。"
+  },
+  "One small program that connects AI models to your chat apps and tools, with approvals.": {
+    "One small program that connects AI models to your chat apps and tools, with approvals.": "一个小程序，把 AI 模型连接到你的聊天应用和工具，并带有审批。"
+  },
+  "A small assistant you chat with in a browser, a terminal or chat apps.": {
+    "A small assistant you chat with in a browser, a terminal or chat apps.": "一个小助手，可以在浏览器、终端或聊天应用里和它聊天。"
+  },
+  "A personal assistant server: one program that you use through its web page.": {
+    "A personal assistant server: one program that you use through its web page.": "个人助手服务器：一个通过网页使用的程序。"
+  },
+  "Reads your project, edits files and runs commands, and asks you first.": {
+    "Reads your project, edits files and runs commands, and asks you first.": "读取你的项目、编辑文件、运行命令，并且会先问你。"
+  },
+  "OpenAI's agent that reads, edits and runs the code in your project.": {
+    "OpenAI's agent that reads, edits and runs the code in your project.": "OpenAI 的智能体，能读取、编辑并运行你项目中的代码。"
+  },
+  "Google's coding agent: a command (agy), a desktop app and a code editor.": {
+    "Google's coding agent: a command (agy), a desktop app and a code editor.": "Google 的编程智能体：一个命令（agy）、一个桌面应用和一个代码编辑器。"
+  },
+  "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": {
+    "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": "xAI 的终端编程智能体，以及原为 Cursor 的 Grok Build 编辑器。"
+  },
+  "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": {
+    "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": "GitHub 的编程智能体。它的应用可以在本机或云端，对你的仓库运行智能体。"
+  },
+  "A coding agent for the terminal and its own app that uses several AI models.": {
+    "A coding agent for the terminal and its own app that uses several AI models.": "一个用于终端和自带应用的编程智能体，会使用多个 AI 模型。"
+  },
+  "A coding agent for the terminal and the desktop that works with many AI services.": {
+    "A coding agent for the terminal and the desktop that works with many AI services.": "一个用于终端和桌面的编程智能体，支持许多 AI 服务。"
+  },
+  "Factory's coding agent, Droid, for the terminal, with a desktop app.": {
+    "Factory's coding agent, Droid, for the terminal, with a desktop app.": "Factory 的终端编程智能体 Droid，另有桌面应用。"
+  },
+  "An agent for the terminal and the desktop that works with many AI services.": {
+    "An agent for the terminal and the desktop that works with many AI services.": "一个用于终端和桌面的智能体，支持许多 AI 服务。"
+  },
+  "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": {
+    "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": "Alibaba 的编程智能体：能编辑文件、运行命令，并回答关于你代码的问题。"
+  },
+  "Moonshot AI's coding agent. Start it with kimi in a project folder.": {
+    "Moonshot AI's coding agent. Start it with kimi in a project folder.": "Moonshot AI 的编程智能体。在项目文件夹中用 kimi 启动它。"
+  },
+  "A desktop app that drives Claude Code and Codex for you.": {
+    "A desktop app that drives Claude Code and Codex for you.": "一个替你操作 Claude Code 和 Codex 的桌面应用。"
+  },
+  "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": {
+    "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": "Kilo 的终端编程智能体，基于 OpenCode，支持许多 AI 服务。"
+  },
+  "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": {
+    "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": "Cognition 的终端编程智能体，以及原为 Windsurf 的编辑器 Devin Desktop。"
+  },
+  "Amazon's coding agent for the terminal, and the Kiro code editor.": {
+    "Amazon's coding agent for the terminal, and the Kiro code editor.": "Amazon 的终端编程智能体，以及 Kiro 代码编辑器。"
+  },
+  "A fast code editor with AI built in.": {
+    "A fast code editor with AI built in.": "内置 AI 的快速代码编辑器。"
+  },
+  "Meta's coding agent for the terminal, built on its Muse models.": {
+    "Meta's coding agent for the terminal, built on its Muse models.": "Meta 的终端编程智能体，基于其 Muse 模型。"
+  },
+  "Charm's coding agent for the terminal that works with many AI services.": {
+    "Charm's coding agent for the terminal that works with many AI services.": "Charm 的终端编程智能体，支持许多 AI 服务。"
+  },
+  "Pair programming in the terminal: it edits the files in your git project.": {
+    "Pair programming in the terminal: it edits the files in your git project.": "在终端里结对编程：它会编辑你 git 项目中的文件。"
+  },
+  "Keeps many coding agents running in one terminal and shows which ones need you.": {
+    "Keeps many coding agents running in one terminal and shows which ones need you.": "在一个终端里让多个编程智能体持续运行，并显示哪些需要你处理。"
+  },
+  "A terminal dashboard to see and switch between all your agent sessions.": {
+    "A terminal dashboard to see and switch between all your agent sessions.": "一个终端仪表板，用来查看并切换你所有的智能体会话。"
+  },
+  "Runs agents side by side, each in its own terminal and git worktree.": {
+    "Runs agents side by side, each in its own terminal and git worktree.": "并排运行智能体，每个都有自己的终端和 git worktree。"
+  },
+  "A terminal menu for agent sessions across your git worktrees, without tmux.": {
+    "A terminal menu for agent sessions across your git worktrees, without tmux.": "一个终端菜单，管理你各个 git worktree 中的智能体会话，无需 tmux。"
+  },
+  "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": {
+    "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": "一个桌面应用，在独立的 git worktree 中运行智能体，可以在这台电脑上，也可以通过 SSH。"
+  },
+  "Runs open AI models on this PC and serves them to your other apps.": {
+    "Runs open AI models on this PC and serves them to your other apps.": "在这台电脑上运行开放的 AI 模型，并提供给你的其他应用使用。"
+  },
+  "Finds, downloads and runs AI models on this PC, with a local server.": {
+    "Finds, downloads and runs AI models on this PC, with a local server.": "查找、下载并在这台电脑上运行 AI 模型，带有本地服务器。"
+  },
+  "Proton Pass for the terminal: your vaults, passwords and SSH keys.": {
+    "Proton Pass for the terminal: your vaults, passwords and SSH keys.": "终端版 Proton Pass：你的保险库、密码和 SSH 密钥。"
+  },
+  "Free. Bring a model: an online service's key, or one on this PC.": {
+    "Free. Bring a model: an online service's key, or one on this PC.": "免费。自备模型：在线服务的密钥，或这台电脑上的模型。"
+  },
+  "An X Premium, Super or Ultra plan.": {
+    "An X Premium, Super or Ultra plan.": "X Premium、Super 或 Ultra 套餐。"
+  },
+  "A paid Claude plan (Pro or higher) or an Anthropic API account.": {
+    "A paid Claude plan (Pro or higher) or an Anthropic API account.": "Claude 付费套餐（Pro 或更高）或 Anthropic API 账号。"
+  },
+  "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": {
+    "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": "ChatGPT 付费套餐（Plus 或更高）或 OpenAI API 密钥。"
+  },
+  "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": {
+    "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": "Google 账号（Free、Pro 或 Ultra 套餐）或 Gemini API 密钥。"
+  },
+  "An xAI account or API key.": {
+    "An xAI account or API key.": "xAI 账号或 API 密钥。"
+  },
+  "A GitHub Copilot plan. The Free plan includes it.": {
+    "A GitHub Copilot plan. The Free plan includes it.": "GitHub Copilot 套餐。Free 套餐也包含它。"
+  },
+  "An Amp account. There's a free plan.": {
+    "An Amp account. There's a free plan.": "Amp 账号。有免费套餐。"
+  },
+  "Free, with a few free models. Or connect an AI service you use.": {
+    "Free, with a few free models. Or connect an AI service you use.": "免费，带几个免费模型。也可以连接你在用的 AI 服务。"
+  },
+  "A Factory account.": {
+    "A Factory account.": "Factory 账号。"
+  },
+  "Free. Bring an AI service's API key.": {
+    "Free. Bring an AI service's API key.": "免费。自备 AI 服务的 API 密钥。"
+  },
+  "A Qwen plan, an API key, or a model on this PC.": {
+    "A Qwen plan, an API key, or a model on this PC.": "Qwen 套餐、API 密钥，或这台电脑上的模型。"
+  },
+  "A Kimi Code account or a Kimi API key.": {
+    "A Kimi Code account or a Kimi API key.": "Kimi Code 账号或 Kimi API 密钥。"
+  },
+  "Claude Code or Codex, signed in with your own plan.": {
+    "Claude Code or Codex, signed in with your own plan.": "Claude Code 或 Codex，用你自己的套餐登录。"
+  },
+  "An AI service's API key, or Kilo's own gateway.": {
+    "An AI service's API key, or Kilo's own gateway.": "AI 服务的 API 密钥，或 Kilo 自己的网关。"
+  },
+  "A Devin account.": {
+    "A Devin account.": "Devin 账号。"
+  },
+  "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": {
+    "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": "用 Google、GitHub 或 AWS 登录。Kiro Free 每月提供 50 个额度。"
+  },
+  "Nothing for the editor itself.": {
+    "Nothing for the editor itself.": "编辑器本身不需要任何东西。"
+  },
+  "A Meta sign-in or an API key.": {
+    "A Meta sign-in or an API key.": "Meta 登录或 API 密钥。"
+  },
+  "An AI service's API key, or Charm's Hyper plan.": {
+    "An AI service's API key, or Charm's Hyper plan.": "AI 服务的 API 密钥，或 Charm 的 Hyper 套餐。"
+  },
+  "Free. It works with the agents you have.": {
+    "Free. It works with the agents you have.": "免费。配合你已有的智能体使用。"
+  },
+  "Free. Big models need a lot of memory.": {
+    "Free. Big models need a lot of memory.": "免费。大模型需要大量内存。"
+  },
+  "Free, also for work.": {
+    "Free, also for work.": "免费，工作中也可以用。"
+  },
+  "A paid Proton Pass plan for the command line.": {
+    "A paid Proton Pass plan for the command line.": "命令行需要 Proton Pass 付费套餐。"
+  },
+  "Zed's own updater is off, so two updaters never fight over it.": {
+    "Zed's own updater is off, so two updaters never fight over it.": "Zed 自带的更新程序已关闭，这样两个更新程序就不会互相冲突。"
+  },
+  "It starts with its usage reports off. Emdash would send them otherwise.": {
+    "It starts with its usage reports off. Emdash would send them otherwise.": "它启动时使用情况报告是关闭的。否则 Emdash 会发送这些报告。"
+  },
+  "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": {
+    "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": "当你打开它的屏幕让它操作电脑时，Hermes 会用 dnf 往系统里添加 Xvnc 和 Xfce 的组件。Oni Blue 会保留这些组件，每次系统更新后都会重新安装它们。"
   }
 }

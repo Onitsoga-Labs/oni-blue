@@ -884,12 +884,16 @@ bash -n /usr/libexec/oni-blue/ai-tools-app
 test -s /usr/share/oni-blue/ai-tools-app/shell.qml
 command -v qs jq stdbuf gio >/dev/null
 # Each tool: a group the window knows, and at least one form (command line, desktop app,
-# code editor); the three groups all there, with their logos
+# code editor); the four groups all there, with their logos. Each says what it does and
+# what you need, links to its pages, and each form says how it installs (facts.json, how())
 HOME=/tmp/aitools /usr/libexec/oni-blue/ai-tools list --json | jq -e 'length > 20
-  and all(.[]; (.group | IN("assistants", "coding", "local")) and (.cli or .app or .editor)
-    and (.cli == null or (.cli.id and .cli.cmd)) and ([.app, .editor][] | . == null or .id))
-  and ([.[].group] | unique == ["assistants", "coding", "local"])
+  and all(.[]; (.group | IN("assistants", "coding", "managers", "local")) and (.cli or .app or .editor)
+    and (.cli == null or (.cli.id and .cli.cmd)) and ([.app, .editor][] | . == null or .id)
+    and .about != "" and .needs != "" and (.site != "" or .code != "")
+    and ([.cli, .app, .editor][] | . == null or ((.how.method | length > 0) and (.how.where | length > 0))))
+  and ([.[].group] | unique == ["assistants", "coding", "local", "managers"])
   and ([.[] | select(.logo != "")] | length > 20)' >/dev/null
+HOME=/tmp/aitools /usr/libexec/oni-blue/ai-tools info hermes | grep 'hermes-agent.nousresearch.com' >/dev/null
 rm -rf /tmp/aitools
 grep -qx 'Exec=/usr/libexec/oni-blue/ai-tools-app' /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop

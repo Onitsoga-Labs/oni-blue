@@ -13,7 +13,7 @@ choices() {
     case "$1" in
         artcraft|browser-picker|connectivity-check|countme|dms-plugins|location) echo on off ;;
         dictation|fastfetch|ram-saver|ssh) echo on off status ;;
-        ai) echo install remove list update ;;
+        ai) echo install remove list update info ;;
         blender-gpu) echo install update remove status ;;
         channel) echo stable testing ;;
         file-dialogs) echo dux gtk ;;
@@ -68,9 +68,10 @@ if [ $# -eq 0 ]; then
         locale) localectl list-locales 2>/dev/null ;;
     esac
 elif [ "$cmd" = ai ]; then
-    # Names: install offers what isn't installed yet, remove and update what is
+    # Names: install offers what isn't installed yet, remove and update what is, info every one
     case "$1" in
         install) /usr/libexec/oni-blue/ai-tools list 2>/dev/null | awk '$2 == "-" {print $1}' ;;
+        info) /usr/libexec/oni-blue/ai-tools list 2>/dev/null | awk '{print $1}' ;;
         remove|update) /usr/libexec/oni-blue/ai-tools list 2>/dev/null | awk '$2 != "-" {print $1}' ;;
     esac
 elif [ "$cmd" = password ] && [ "$1" = chip ] && [ $# -eq 1 ]; then

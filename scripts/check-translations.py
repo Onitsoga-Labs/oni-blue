@@ -42,6 +42,9 @@ DESKTOP_KEYS = ["Name", "GenericName", "Comment", "Keywords"]
 # Translated from data at run time: {code folder: [(JSON list in the repo, field)]}
 DATA_TERMS = {
     "installer/files/usr/share/oni-blue/installer": [("branding/avatars/avatars.json", "name")],  # the account pictures
+    "system_files/usr/share/oni-blue/ai-tools-app": [  # what each tool does and needs
+        ("system_files/usr/share/oni-blue/ai-tools-app/facts.json", "about"),
+        ("system_files/usr/share/oni-blue/ai-tools-app/facts.json", "needs")],
     "system_files/usr/share/oni-blue/security-app": [  # the firewall's default rules
         ("system_files/usr/share/oni-blue/firewall/default-rules.json", "name"),
         ("system_files/usr/share/oni-blue/firewall/default-rules.json", "about")],

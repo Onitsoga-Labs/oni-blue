@@ -145,5 +145,383 @@
   },
   "Removing one keeps its settings.": {
     "Removing one keeps its settings.": "Supprimer un outil garde ses réglages."
+  },
+  "Agent managers": {
+    "Agent managers": "Gestionnaires d'agents"
+  },
+  "%1's installer": {
+    "%1's installer": "Programme d'installation de %1"
+  },
+  "From PyPI": {
+    "From PyPI": "Depuis PyPI"
+  },
+  "From npm": {
+    "From npm": "Depuis npm"
+  },
+  "Oni Blue's installer": {
+    "Oni Blue's installer": "Programme d'installation d'Oni Blue"
+  },
+  "%1's GitHub release": {
+    "%1's GitHub release": "Version GitHub de %1"
+  },
+  "%1's signed package": {
+    "%1's signed package": "Paquet signé de %1"
+  },
+  "%1's download": {
+    "%1's download": "Téléchargement de %1"
+  },
+  "Built on this PC": {
+    "Built on this PC": "Compilé sur ce PC"
+  },
+  "updates itself": {
+    "updates itself": "se met à jour tout seul"
+  },
+  "updated daily": {
+    "updated daily": "mis à jour chaque jour"
+  },
+  "no updates of its own": {
+    "no updates of its own": "pas de mises à jour propres"
+  },
+  "updates from its web page": {
+    "updates from its web page": "se met à jour depuis sa page web"
+  },
+  "updates with %1": {
+    "updates with %1": "mise à jour avec %1"
+  },
+  "into your home folder": {
+    "into your home folder": "dans votre dossier personnel"
+  },
+  "The install command %1 gives for Linux.": {
+    "The install command %1 gives for Linux.": "La commande d'installation que %1 donne pour Linux."
+  },
+  "%1's package on PyPI, Python's package index, installed with uv.": {
+    "%1's package on PyPI, Python's package index, installed with uv.": "Le paquet de %1 sur PyPI, l'index des paquets de Python, installé avec uv."
+  },
+  "%1's package on npm, installed with npm.": {
+    "%1's package on npm, installed with npm.": "Le paquet de %1 sur npm, installé avec npm."
+  },
+  "%1's own release, installed by Oni Blue.": {
+    "%1's own release, installed by Oni Blue.": "La version officielle de %1, installée par Oni Blue."
+  },
+  "The ready-made programs from %1's release.": {
+    "The ready-made programs from %1's release.": "Les programmes prêts à l'emploi de la version de %1."
+  },
+  "%1's Debian package, from its signed repository, unpacked into your home folder.": {
+    "%1's Debian package, from its signed repository, unpacked into your home folder.": "Le paquet Debian de %1, depuis son dépôt signé, décompressé dans votre dossier personnel."
+  },
+  "%1's release on GitHub.": {
+    "%1's release on GitHub.": "La version de %1 sur GitHub."
+  },
+  "%1's own download.": {
+    "%1's own download.": "Le téléchargement officiel de %1."
+  },
+  "%1's own installer.": {
+    "%1's own installer.": "Le programme d'installation officiel de %1."
+  },
+  "%1 has no download for Linux yet, so its own command builds the app on this PC.": {
+    "%1 has no download for Linux yet, so its own command builds the app on this PC.": "%1 ne propose pas encore de téléchargement pour Linux : sa propre commande compile donc l'application sur ce PC."
+  },
+  "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": {
+    "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": "Non vérifié : %1 ne publie pas de somme de contrôle pour ce fichier. Le téléchargement passe par une connexion sécurisée (HTTPS)."
+  },
+  "Oni Blue checks %1's signature before anything is installed.": {
+    "Oni Blue checks %1's signature before anything is installed.": "Oni Blue vérifie la signature de %1 avant toute installation."
+  },
+  "npm compares the download with the checksum the npm registry keeps.": {
+    "npm compares the download with the checksum the npm registry keeps.": "npm compare le téléchargement avec la somme de contrôle conservée par le registre npm."
+  },
+  "uv compares the download with the checksum PyPI keeps.": {
+    "uv compares the download with the checksum PyPI keeps.": "uv compare le téléchargement avec la somme de contrôle conservée par PyPI."
+  },
+  "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": {
+    "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": "Oni Blue compare le téléchargement avec la somme de contrôle publiée par %1, et s'arrête si elles diffèrent."
+  },
+  "Its installer compares the download with %1's checksum, and stops if they differ.": {
+    "Its installer compares the download with %1's checksum, and stops if they differ.": "Son programme d'installation compare le téléchargement avec la somme de contrôle de %1, et s'arrête si elles diffèrent."
+  },
+  "It updates itself.": {
+    "It updates itself.": "Il se met à jour tout seul."
+  },
+  "Oni Blue looks for a new version every day and installs it.": {
+    "Oni Blue looks for a new version every day and installs it.": "Oni Blue cherche une nouvelle version chaque jour et l'installe."
+  },
+  "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": {
+    "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": "Il ne se met pas à jour tout seul. Pour une version plus récente, supprimez-le et réinstallez-le : vos réglages sont conservés."
+  },
+  "With the Update now button on its web page.": {
+    "With the Update now button on its web page.": "Avec le bouton « Update now » sur sa page web."
+  },
+  "Run this in a terminal:": {
+    "Run this in a terminal:": "Lancez ceci dans un terminal :"
+  },
+  "You get the same version and updates as on any other Linux PC, and the system stays as it is.": {
+    "You get the same version and updates as on any other Linux PC, and the system stays as it is.": "Vous avez la même version et les mêmes mises à jour que sur n'importe quel autre PC Linux, et le système reste tel quel."
+  },
+  "That's where %1 publishes it. It stays in your home folder, apart from the system.": {
+    "That's where %1 publishes it. It stays in your home folder, apart from the system.": "C'est là que %1 le publie. Il reste dans votre dossier personnel, à l'écart du système."
+  },
+  "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": {
+    "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": "Le programme d'installation officiel de %1 demande un mot de passe administrateur et modifie le système. Ici, la même version va dans votre dossier personnel."
+  },
+  "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": {
+    "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": "Le programme d'installation de %1 le compile depuis les sources quand un téléchargement échoue, ce qui peut prendre longtemps. Ce sont ici les mêmes programmes, prêts à l'emploi."
+  },
+  "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": {
+    "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": "%1 le publie pour Debian et Ubuntu. Ajouté au système à la place, il faudrait l'ajouter à nouveau à chaque mise à jour du système."
+  },
+  "It's %1's own build for Linux. In your home folder it leaves the system alone.": {
+    "It's %1's own build for Linux. In your home folder it leaves the system alone.": "C'est la version Linux officielle de %1. Dans votre dossier personnel, elle ne touche pas au système."
+  },
+  "That's how %1 makes its app for Linux today, and how it updates it.": {
+    "That's how %1 makes its app for Linux today, and how it updates it.": "C'est ainsi que %1 distribue aujourd'hui son application pour Linux, et la met à jour."
+  },
+  "Open source · %1": {
+    "Open source · %1": "Open source · %1"
+  },
+  "Source available · %1": {
+    "Source available · %1": "Code source disponible · %1"
+  },
+  "Command line open source (%1), app closed source": {
+    "Command line open source (%1), app closed source": "Ligne de commande open source (%1), application propriétaire"
+  },
+  "Closed source": {
+    "Closed source": "Propriétaire"
+  },
+  "Agent manager by %1": {
+    "Agent manager by %1": "Gestionnaire d'agents de %1"
+  },
+  "Website": {
+    "Website": "Site web"
+  },
+  "Source code": {
+    "Source code": "Code source"
+  },
+  "Docs": {
+    "Docs": "Documentation"
+  },
+  "To use it: %1": {
+    "To use it: %1": "Pour l'utiliser : %1"
+  },
+  "What installing does to your PC": {
+    "What installing does to your PC": "Ce que l'installation change sur votre PC"
+  },
+  "No admin password: each one goes into your home folder.": {
+    "No admin password: each one goes into your home folder.": "Pas de mot de passe administrateur : chacun va dans votre dossier personnel."
+  },
+  "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": {
+    "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": "Les mises à jour du système ne changent pas. Rien n'est ajouté au système : elles ne prennent pas plus de temps et aucun outil ne peut les bloquer."
+  },
+  "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": {
+    "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": "Supprimer un outil efface le programme. Ses réglages et ses connexions restent : en le réinstallant, vous reprenez là où vous en étiez."
+  },
+  "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": {
+    "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": "Chacun s'exécute en votre nom : il peut ouvrir vos fichiers, et les agents peuvent lancer des commandes. Installez ceux en qui vous avez confiance."
+  },
+  "How it installs": {
+    "How it installs": "Comment il s'installe"
+  },
+  "Less": {
+    "Less": "Moins"
+  },
+  "Details": {
+    "Details": "Détails"
+  },
+  "Comes from": {
+    "Comes from": "Provenance"
+  },
+  "Checked": {
+    "Checked": "Vérification"
+  },
+  "Goes to": {
+    "Goes to": "Destination"
+  },
+  "Updates": {
+    "Updates": "Mises à jour"
+  },
+  "Good to know": {
+    "Good to know": "Bon à savoir"
+  },
+  "Why this way": {
+    "Why this way": "Pourquoi ce choix"
+  },
+  "An agent that learns skills as it works and remembers you between chats.": {
+    "An agent that learns skills as it works and remembers you between chats.": "Un agent qui apprend des compétences en travaillant et se souvient de vous d'une discussion à l'autre."
+  },
+  "An assistant on your own PC that you message from chat apps such as Telegram.": {
+    "An assistant on your own PC that you message from chat apps such as Telegram.": "Un assistant sur votre propre PC, à qui vous écrivez depuis des applis de messagerie comme Telegram."
+  },
+  "Bots that work on their own computer in the cloud, with a browser and a terminal.": {
+    "Bots that work on their own computer in the cloud, with a browser and a terminal.": "Des bots qui travaillent sur leur propre ordinateur dans le cloud, avec un navigateur et un terminal."
+  },
+  "One small program that connects AI models to your chat apps and tools, with approvals.": {
+    "One small program that connects AI models to your chat apps and tools, with approvals.": "Un seul petit programme qui relie des modèles d'IA à vos applis de messagerie et à vos outils, avec votre validation."
+  },
+  "A small assistant you chat with in a browser, a terminal or chat apps.": {
+    "A small assistant you chat with in a browser, a terminal or chat apps.": "Un petit assistant avec qui vous discutez dans un navigateur, un terminal ou des applis de messagerie."
+  },
+  "A personal assistant server: one program that you use through its web page.": {
+    "A personal assistant server: one program that you use through its web page.": "Un serveur d'assistant personnel : un seul programme, que vous utilisez depuis sa page web."
+  },
+  "Reads your project, edits files and runs commands, and asks you first.": {
+    "Reads your project, edits files and runs commands, and asks you first.": "Lit votre projet, modifie des fichiers et lance des commandes, en vous demandant d'abord."
+  },
+  "OpenAI's agent that reads, edits and runs the code in your project.": {
+    "OpenAI's agent that reads, edits and runs the code in your project.": "L'agent d'OpenAI qui lit, modifie et exécute le code de votre projet."
+  },
+  "Google's coding agent: a command (agy), a desktop app and a code editor.": {
+    "Google's coding agent: a command (agy), a desktop app and a code editor.": "L'agent de code de Google : une commande (agy), une application de bureau et un éditeur de code."
+  },
+  "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": {
+    "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": "L'agent de code de xAI pour le terminal, et l'éditeur Grok Build, anciennement Cursor."
+  },
+  "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": {
+    "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": "L'agent de code de GitHub. Son application fait tourner des agents sur vos dépôts, ici ou dans le cloud."
+  },
+  "A coding agent for the terminal and its own app that uses several AI models.": {
+    "A coding agent for the terminal and its own app that uses several AI models.": "Un agent de code pour le terminal et sa propre application, qui utilise plusieurs modèles d'IA."
+  },
+  "A coding agent for the terminal and the desktop that works with many AI services.": {
+    "A coding agent for the terminal and the desktop that works with many AI services.": "Un agent de code pour le terminal et le bureau, compatible avec de nombreux services d'IA."
+  },
+  "Factory's coding agent, Droid, for the terminal, with a desktop app.": {
+    "Factory's coding agent, Droid, for the terminal, with a desktop app.": "Droid, l'agent de code de Factory, pour le terminal, avec une application de bureau."
+  },
+  "An agent for the terminal and the desktop that works with many AI services.": {
+    "An agent for the terminal and the desktop that works with many AI services.": "Un agent pour le terminal et le bureau, compatible avec de nombreux services d'IA."
+  },
+  "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": {
+    "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": "L'agent de code d'Alibaba : il modifie des fichiers, lance des commandes et répond aux questions sur votre code."
+  },
+  "Moonshot AI's coding agent. Start it with kimi in a project folder.": {
+    "Moonshot AI's coding agent. Start it with kimi in a project folder.": "L'agent de code de Moonshot AI. Lancez-le avec kimi dans un dossier de projet."
+  },
+  "A desktop app that drives Claude Code and Codex for you.": {
+    "A desktop app that drives Claude Code and Codex for you.": "Une application de bureau qui pilote Claude Code et Codex pour vous."
+  },
+  "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": {
+    "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": "L'agent de code de Kilo pour le terminal, basé sur OpenCode, pour de nombreux services d'IA."
+  },
+  "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": {
+    "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": "L'agent de code de Cognition pour le terminal, et Devin Desktop, l'éditeur anciennement appelé Windsurf."
+  },
+  "Amazon's coding agent for the terminal, and the Kiro code editor.": {
+    "Amazon's coding agent for the terminal, and the Kiro code editor.": "L'agent de code d'Amazon pour le terminal, et l'éditeur de code Kiro."
+  },
+  "A fast code editor with AI built in.": {
+    "A fast code editor with AI built in.": "Un éditeur de code rapide avec l'IA intégrée."
+  },
+  "Meta's coding agent for the terminal, built on its Muse models.": {
+    "Meta's coding agent for the terminal, built on its Muse models.": "L'agent de code de Meta pour le terminal, basé sur ses modèles Muse."
+  },
+  "Charm's coding agent for the terminal that works with many AI services.": {
+    "Charm's coding agent for the terminal that works with many AI services.": "L'agent de code de Charm pour le terminal, compatible avec de nombreux services d'IA."
+  },
+  "Pair programming in the terminal: it edits the files in your git project.": {
+    "Pair programming in the terminal: it edits the files in your git project.": "De la programmation en binôme dans le terminal : il modifie les fichiers de votre projet git."
+  },
+  "Keeps many coding agents running in one terminal and shows which ones need you.": {
+    "Keeps many coding agents running in one terminal and shows which ones need you.": "Fait tourner de nombreux agents de code dans un seul terminal et montre lesquels ont besoin de vous."
+  },
+  "A terminal dashboard to see and switch between all your agent sessions.": {
+    "A terminal dashboard to see and switch between all your agent sessions.": "Un tableau de bord dans le terminal pour voir toutes vos sessions d'agents et passer de l'une à l'autre."
+  },
+  "Runs agents side by side, each in its own terminal and git worktree.": {
+    "Runs agents side by side, each in its own terminal and git worktree.": "Fait tourner des agents côte à côte, chacun dans son propre terminal et son propre git worktree."
+  },
+  "A terminal menu for agent sessions across your git worktrees, without tmux.": {
+    "A terminal menu for agent sessions across your git worktrees, without tmux.": "Un menu dans le terminal pour les sessions d'agents de tous vos git worktrees, sans tmux."
+  },
+  "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": {
+    "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": "Une application de bureau qui fait tourner des agents dans des git worktrees séparés, sur ce PC ou via SSH."
+  },
+  "Runs open AI models on this PC and serves them to your other apps.": {
+    "Runs open AI models on this PC and serves them to your other apps.": "Fait tourner des modèles d'IA ouverts sur ce PC et les met à disposition de vos autres applications."
+  },
+  "Finds, downloads and runs AI models on this PC, with a local server.": {
+    "Finds, downloads and runs AI models on this PC, with a local server.": "Trouve, télécharge et fait tourner des modèles d'IA sur ce PC, avec un serveur local."
+  },
+  "Proton Pass for the terminal: your vaults, passwords and SSH keys.": {
+    "Proton Pass for the terminal: your vaults, passwords and SSH keys.": "Proton Pass pour le terminal : vos coffres, mots de passe et clés SSH."
+  },
+  "Free. Bring a model: an online service's key, or one on this PC.": {
+    "Free. Bring a model: an online service's key, or one on this PC.": "Gratuit. Apportez un modèle : la clé d'un service en ligne, ou un modèle sur ce PC."
+  },
+  "An X Premium, Super or Ultra plan.": {
+    "An X Premium, Super or Ultra plan.": "Un abonnement X Premium, Super ou Ultra."
+  },
+  "A paid Claude plan (Pro or higher) or an Anthropic API account.": {
+    "A paid Claude plan (Pro or higher) or an Anthropic API account.": "Un abonnement Claude payant (Pro ou supérieur) ou un compte API Anthropic."
+  },
+  "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": {
+    "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": "Un abonnement ChatGPT payant (Plus ou supérieur) ou une clé API OpenAI."
+  },
+  "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": {
+    "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": "Un compte Google (gratuit, Pro ou Ultra) ou une clé API Gemini."
+  },
+  "An xAI account or API key.": {
+    "An xAI account or API key.": "Un compte ou une clé API xAI."
+  },
+  "A GitHub Copilot plan. The Free plan includes it.": {
+    "A GitHub Copilot plan. The Free plan includes it.": "Un abonnement GitHub Copilot. L'offre Free l'inclut."
+  },
+  "An Amp account. There's a free plan.": {
+    "An Amp account. There's a free plan.": "Un compte Amp. Il existe une offre gratuite."
+  },
+  "Free, with a few free models. Or connect an AI service you use.": {
+    "Free, with a few free models. Or connect an AI service you use.": "Gratuit, avec quelques modèles gratuits. Ou connectez un service d'IA que vous utilisez."
+  },
+  "A Factory account.": {
+    "A Factory account.": "Un compte Factory."
+  },
+  "Free. Bring an AI service's API key.": {
+    "Free. Bring an AI service's API key.": "Gratuit. Apportez la clé API d'un service d'IA."
+  },
+  "A Qwen plan, an API key, or a model on this PC.": {
+    "A Qwen plan, an API key, or a model on this PC.": "Un abonnement Qwen, une clé API ou un modèle sur ce PC."
+  },
+  "A Kimi Code account or a Kimi API key.": {
+    "A Kimi Code account or a Kimi API key.": "Un compte Kimi Code ou une clé API Kimi."
+  },
+  "Claude Code or Codex, signed in with your own plan.": {
+    "Claude Code or Codex, signed in with your own plan.": "Claude Code ou Codex, connecté avec votre propre abonnement."
+  },
+  "An AI service's API key, or Kilo's own gateway.": {
+    "An AI service's API key, or Kilo's own gateway.": "La clé API d'un service d'IA, ou la passerelle de Kilo."
+  },
+  "A Devin account.": {
+    "A Devin account.": "Un compte Devin."
+  },
+  "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": {
+    "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": "Une connexion Google, GitHub ou AWS. Kiro Free donne 50 crédits par mois."
+  },
+  "Nothing for the editor itself.": {
+    "Nothing for the editor itself.": "Rien pour l'éditeur lui-même."
+  },
+  "A Meta sign-in or an API key.": {
+    "A Meta sign-in or an API key.": "Une connexion Meta ou une clé API."
+  },
+  "An AI service's API key, or Charm's Hyper plan.": {
+    "An AI service's API key, or Charm's Hyper plan.": "La clé API d'un service d'IA, ou l'abonnement Hyper de Charm."
+  },
+  "Free. It works with the agents you have.": {
+    "Free. It works with the agents you have.": "Gratuit. Il fonctionne avec les agents que vous avez."
+  },
+  "Free. Big models need a lot of memory.": {
+    "Free. Big models need a lot of memory.": "Gratuit. Les gros modèles demandent beaucoup de mémoire."
+  },
+  "Free, also for work.": {
+    "Free, also for work.": "Gratuit, même pour le travail."
+  },
+  "A paid Proton Pass plan for the command line.": {
+    "A paid Proton Pass plan for the command line.": "Un abonnement Proton Pass payant pour la ligne de commande."
+  },
+  "Zed's own updater is off, so two updaters never fight over it.": {
+    "Zed's own updater is off, so two updaters never fight over it.": "Le programme de mise à jour de Zed est désactivé : ainsi, deux programmes de mise à jour ne se gênent jamais."
+  },
+  "It starts with its usage reports off. Emdash would send them otherwise.": {
+    "It starts with its usage reports off. Emdash would send them otherwise.": "Il démarre avec ses rapports d'utilisation désactivés. Sinon, Emdash les enverrait."
+  },
+  "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": {
+    "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": "Quand vous activez son écran pour qu'il puisse utiliser l'ordinateur, Hermes ajoute au système des composants de Xvnc et Xfce avec dnf. Oni Blue les conserve, et chaque mise à jour du système les réinstalle."
   }
 }

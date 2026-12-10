@@ -145,5 +145,383 @@
   },
   "Removing one keeps its settings.": {
     "Removing one keeps its settings.": "Att ta bort en behåller dess inställningar."
+  },
+  "Agent managers": {
+    "Agent managers": "Agenthanterare"
+  },
+  "%1's installer": {
+    "%1's installer": "Installationsprogram från %1"
+  },
+  "From PyPI": {
+    "From PyPI": "Från PyPI"
+  },
+  "From npm": {
+    "From npm": "Från npm"
+  },
+  "Oni Blue's installer": {
+    "Oni Blue's installer": "Installationsprogram från Oni Blue"
+  },
+  "%1's GitHub release": {
+    "%1's GitHub release": "Utgåva från %1 på GitHub"
+  },
+  "%1's signed package": {
+    "%1's signed package": "Signerat paket från %1"
+  },
+  "%1's download": {
+    "%1's download": "Nedladdning från %1"
+  },
+  "Built on this PC": {
+    "Built on this PC": "Byggs på den här datorn"
+  },
+  "updates itself": {
+    "updates itself": "uppdaterar sig själv"
+  },
+  "updated daily": {
+    "updated daily": "uppdateras dagligen"
+  },
+  "no updates of its own": {
+    "no updates of its own": "inga egna uppdateringar"
+  },
+  "updates from its web page": {
+    "updates from its web page": "uppdateras från sin webbsida"
+  },
+  "updates with %1": {
+    "updates with %1": "uppdateras med %1"
+  },
+  "into your home folder": {
+    "into your home folder": "i din hemmapp"
+  },
+  "The install command %1 gives for Linux.": {
+    "The install command %1 gives for Linux.": "Installationskommandot som %1 anger för Linux."
+  },
+  "%1's package on PyPI, Python's package index, installed with uv.": {
+    "%1's package on PyPI, Python's package index, installed with uv.": "Paketet från %1 på PyPI, Pythons paketindex, installerat med uv."
+  },
+  "%1's package on npm, installed with npm.": {
+    "%1's package on npm, installed with npm.": "Paketet från %1 på npm, installerat med npm."
+  },
+  "%1's own release, installed by Oni Blue.": {
+    "%1's own release, installed by Oni Blue.": "Egen utgåva från %1, installerad av Oni Blue."
+  },
+  "The ready-made programs from %1's release.": {
+    "The ready-made programs from %1's release.": "De färdiga programmen ur utgåvan från %1."
+  },
+  "%1's Debian package, from its signed repository, unpacked into your home folder.": {
+    "%1's Debian package, from its signed repository, unpacked into your home folder.": "Debian-paketet från %1, ur dess signerade förråd, uppackat i din hemmapp."
+  },
+  "%1's release on GitHub.": {
+    "%1's release on GitHub.": "Utgåvan från %1 på GitHub."
+  },
+  "%1's own download.": {
+    "%1's own download.": "Nedladdningen direkt från %1."
+  },
+  "%1's own installer.": {
+    "%1's own installer.": "Installationsprogrammet direkt från %1."
+  },
+  "%1 has no download for Linux yet, so its own command builds the app on this PC.": {
+    "%1 has no download for Linux yet, so its own command builds the app on this PC.": "%1 har ingen nedladdning för Linux än, så dess eget kommando bygger appen på den här datorn."
+  },
+  "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": {
+    "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": "Inte kontrollerat: %1 publicerar ingen kontrollsumma för det. Det kommer över en säker anslutning (HTTPS)."
+  },
+  "Oni Blue checks %1's signature before anything is installed.": {
+    "Oni Blue checks %1's signature before anything is installed.": "Oni Blue kontrollerar signaturen från %1 innan något installeras."
+  },
+  "npm compares the download with the checksum the npm registry keeps.": {
+    "npm compares the download with the checksum the npm registry keeps.": "npm jämför nedladdningen med kontrollsumman som npm-registret har."
+  },
+  "uv compares the download with the checksum PyPI keeps.": {
+    "uv compares the download with the checksum PyPI keeps.": "uv jämför nedladdningen med kontrollsumman som PyPI har."
+  },
+  "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": {
+    "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": "Oni Blue jämför nedladdningen med kontrollsumman som %1 publicerar, och avbryter om de skiljer sig åt."
+  },
+  "Its installer compares the download with %1's checksum, and stops if they differ.": {
+    "Its installer compares the download with %1's checksum, and stops if they differ.": "Dess installationsprogram jämför nedladdningen med kontrollsumman från %1, och avbryter om de skiljer sig åt."
+  },
+  "It updates itself.": {
+    "It updates itself.": "Den uppdaterar sig själv."
+  },
+  "Oni Blue looks for a new version every day and installs it.": {
+    "Oni Blue looks for a new version every day and installs it.": "Oni Blue letar efter en ny version varje dag och installerar den."
+  },
+  "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": {
+    "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": "Den uppdaterar sig inte själv. För en nyare version tar du bort den och installerar den igen: dina inställningar finns kvar."
+  },
+  "With the Update now button on its web page.": {
+    "With the Update now button on its web page.": "Med knappen ”Update now” på dess webbsida."
+  },
+  "Run this in a terminal:": {
+    "Run this in a terminal:": "Kör det här i en terminal:"
+  },
+  "You get the same version and updates as on any other Linux PC, and the system stays as it is.": {
+    "You get the same version and updates as on any other Linux PC, and the system stays as it is.": "Du får samma version och uppdateringar som på vilken annan Linux-dator som helst, och systemet förblir som det är."
+  },
+  "That's where %1 publishes it. It stays in your home folder, apart from the system.": {
+    "That's where %1 publishes it. It stays in your home folder, apart from the system.": "Det är där %1 publicerar den. Den stannar i din hemmapp, skild från systemet."
+  },
+  "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": {
+    "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": "Det egna installationsprogrammet från %1 kräver ett administratörslösenord och ändrar systemet. Det här lägger samma utgåva i din hemmapp."
+  },
+  "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": {
+    "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": "Installationsprogrammet från %1 bygger den från källkod när en nedladdning misslyckas, vilket kan ta lång tid. Det här är samma program, färdigbyggda."
+  },
+  "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": {
+    "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": "%1 gör den för Debian och Ubuntu. Om den i stället lades till i systemet skulle den behöva läggas till igen vid varje systemuppdatering."
+  },
+  "It's %1's own build for Linux. In your home folder it leaves the system alone.": {
+    "It's %1's own build for Linux. In your home folder it leaves the system alone.": "Det är det egna Linux-bygget från %1. I din hemmapp lämnar den systemet i fred."
+  },
+  "That's how %1 makes its app for Linux today, and how it updates it.": {
+    "That's how %1 makes its app for Linux today, and how it updates it.": "Det är så %1 gör sin app för Linux i dag, och så uppdateras den."
+  },
+  "Open source · %1": {
+    "Open source · %1": "Öppen källkod · %1"
+  },
+  "Source available · %1": {
+    "Source available · %1": "Källkod tillgänglig · %1"
+  },
+  "Command line open source (%1), app closed source": {
+    "Command line open source (%1), app closed source": "Kommandorad med öppen källkod (%1), app med sluten källkod"
+  },
+  "Closed source": {
+    "Closed source": "Sluten källkod"
+  },
+  "Agent manager by %1": {
+    "Agent manager by %1": "Agenthanterare från %1"
+  },
+  "Website": {
+    "Website": "Webbplats"
+  },
+  "Source code": {
+    "Source code": "Källkod"
+  },
+  "Docs": {
+    "Docs": "Dokumentation"
+  },
+  "To use it: %1": {
+    "To use it: %1": "För att använda den: %1"
+  },
+  "What installing does to your PC": {
+    "What installing does to your PC": "Vad installationen gör med din dator"
+  },
+  "No admin password: each one goes into your home folder.": {
+    "No admin password: each one goes into your home folder.": "Inget administratörslösenord: var och en hamnar i din hemmapp."
+  },
+  "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": {
+    "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": "Systemuppdateringarna förblir desamma. Inget läggs till i systemet, så uppdateringarna tar inte längre tid och inget verktyg kan hålla upp dem."
+  },
+  "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": {
+    "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": "Tar du bort ett verktyg raderas programmet. Dess inställningar och inloggningar finns kvar, så installerar du det igen fortsätter du där du slutade."
+  },
+  "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": {
+    "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": "Var och en körs som du: den kan öppna dina filer, och agenter kan köra kommandon. Installera de du litar på."
+  },
+  "How it installs": {
+    "How it installs": "Så installeras den"
+  },
+  "Less": {
+    "Less": "Mindre"
+  },
+  "Details": {
+    "Details": "Detaljer"
+  },
+  "Comes from": {
+    "Comes from": "Kommer från"
+  },
+  "Checked": {
+    "Checked": "Kontroll"
+  },
+  "Goes to": {
+    "Goes to": "Hamnar i"
+  },
+  "Updates": {
+    "Updates": "Uppdateringar"
+  },
+  "Good to know": {
+    "Good to know": "Bra att veta"
+  },
+  "Why this way": {
+    "Why this way": "Varför så här"
+  },
+  "An agent that learns skills as it works and remembers you between chats.": {
+    "An agent that learns skills as it works and remembers you between chats.": "En agent som lär sig färdigheter medan den arbetar och minns dig mellan chattar."
+  },
+  "An assistant on your own PC that you message from chat apps such as Telegram.": {
+    "An assistant on your own PC that you message from chat apps such as Telegram.": "En assistent på din egen dator som du skriver till från chattappar som Telegram."
+  },
+  "Bots that work on their own computer in the cloud, with a browser and a terminal.": {
+    "Bots that work on their own computer in the cloud, with a browser and a terminal.": "Bottar som arbetar på en egen dator i molnet, med en webbläsare och en terminal."
+  },
+  "One small program that connects AI models to your chat apps and tools, with approvals.": {
+    "One small program that connects AI models to your chat apps and tools, with approvals.": "Ett litet program som kopplar AI-modeller till dina chattappar och verktyg, med godkännanden."
+  },
+  "A small assistant you chat with in a browser, a terminal or chat apps.": {
+    "A small assistant you chat with in a browser, a terminal or chat apps.": "En liten assistent som du chattar med i en webbläsare, en terminal eller chattappar."
+  },
+  "A personal assistant server: one program that you use through its web page.": {
+    "A personal assistant server: one program that you use through its web page.": "En server för en personlig assistent: ett program som du använder via dess webbsida."
+  },
+  "Reads your project, edits files and runs commands, and asks you first.": {
+    "Reads your project, edits files and runs commands, and asks you first.": "Läser ditt projekt, redigerar filer och kör kommandon, och frågar dig först."
+  },
+  "OpenAI's agent that reads, edits and runs the code in your project.": {
+    "OpenAI's agent that reads, edits and runs the code in your project.": "Agenten från OpenAI som läser, redigerar och kör koden i ditt projekt."
+  },
+  "Google's coding agent: a command (agy), a desktop app and a code editor.": {
+    "Google's coding agent: a command (agy), a desktop app and a code editor.": "Kodagenten från Google: ett kommando (agy), en skrivbordsapp och en kodredigerare."
+  },
+  "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": {
+    "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": "Kodagenten från xAI för terminalen, och Grok Build-redigeraren som tidigare var Cursor."
+  },
+  "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": {
+    "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": "Kodagenten från GitHub. Dess app kör agenter på dina kodförråd, här eller i molnet."
+  },
+  "A coding agent for the terminal and its own app that uses several AI models.": {
+    "A coding agent for the terminal and its own app that uses several AI models.": "En kodagent för terminalen och en egen app som använder flera AI-modeller."
+  },
+  "A coding agent for the terminal and the desktop that works with many AI services.": {
+    "A coding agent for the terminal and the desktop that works with many AI services.": "En kodagent för terminalen och skrivbordet som fungerar med många AI-tjänster."
+  },
+  "Factory's coding agent, Droid, for the terminal, with a desktop app.": {
+    "Factory's coding agent, Droid, for the terminal, with a desktop app.": "Kodagenten Droid från Factory, för terminalen, med en skrivbordsapp."
+  },
+  "An agent for the terminal and the desktop that works with many AI services.": {
+    "An agent for the terminal and the desktop that works with many AI services.": "En agent för terminalen och skrivbordet som fungerar med många AI-tjänster."
+  },
+  "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": {
+    "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": "Kodagenten från Alibaba: den redigerar filer, kör kommandon och svarar på frågor om din kod."
+  },
+  "Moonshot AI's coding agent. Start it with kimi in a project folder.": {
+    "Moonshot AI's coding agent. Start it with kimi in a project folder.": "Kodagenten från Moonshot AI. Starta den med kimi i en projektmapp."
+  },
+  "A desktop app that drives Claude Code and Codex for you.": {
+    "A desktop app that drives Claude Code and Codex for you.": "En skrivbordsapp som styr Claude Code och Codex åt dig."
+  },
+  "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": {
+    "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": "Kodagenten från Kilo för terminalen, byggd på OpenCode, för många AI-tjänster."
+  },
+  "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": {
+    "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": "Kodagenten från Cognition för terminalen, och Devin Desktop, redigeraren som tidigare var Windsurf."
+  },
+  "Amazon's coding agent for the terminal, and the Kiro code editor.": {
+    "Amazon's coding agent for the terminal, and the Kiro code editor.": "Kodagenten från Amazon för terminalen, och kodredigeraren Kiro."
+  },
+  "A fast code editor with AI built in.": {
+    "A fast code editor with AI built in.": "En snabb kodredigerare med inbyggd AI."
+  },
+  "Meta's coding agent for the terminal, built on its Muse models.": {
+    "Meta's coding agent for the terminal, built on its Muse models.": "Kodagenten från Meta för terminalen, byggd på dess Muse-modeller."
+  },
+  "Charm's coding agent for the terminal that works with many AI services.": {
+    "Charm's coding agent for the terminal that works with many AI services.": "Kodagenten från Charm för terminalen, som fungerar med många AI-tjänster."
+  },
+  "Pair programming in the terminal: it edits the files in your git project.": {
+    "Pair programming in the terminal: it edits the files in your git project.": "Parprogrammering i terminalen: den redigerar filerna i ditt git-projekt."
+  },
+  "Keeps many coding agents running in one terminal and shows which ones need you.": {
+    "Keeps many coding agents running in one terminal and shows which ones need you.": "Håller många kodagenter igång i en terminal och visar vilka som behöver dig."
+  },
+  "A terminal dashboard to see and switch between all your agent sessions.": {
+    "A terminal dashboard to see and switch between all your agent sessions.": "En terminalpanel där du ser och växlar mellan alla dina agentsessioner."
+  },
+  "Runs agents side by side, each in its own terminal and git worktree.": {
+    "Runs agents side by side, each in its own terminal and git worktree.": "Kör agenter sida vid sida, var och en i sin egen terminal och git worktree."
+  },
+  "A terminal menu for agent sessions across your git worktrees, without tmux.": {
+    "A terminal menu for agent sessions across your git worktrees, without tmux.": "En terminalmeny för agentsessioner i alla dina git worktrees, utan tmux."
+  },
+  "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": {
+    "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": "En skrivbordsapp som kör agenter i separata git worktrees, på den här datorn eller över SSH."
+  },
+  "Runs open AI models on this PC and serves them to your other apps.": {
+    "Runs open AI models on this PC and serves them to your other apps.": "Kör öppna AI-modeller på den här datorn och gör dem tillgängliga för dina andra appar."
+  },
+  "Finds, downloads and runs AI models on this PC, with a local server.": {
+    "Finds, downloads and runs AI models on this PC, with a local server.": "Hittar, laddar ner och kör AI-modeller på den här datorn, med en lokal server."
+  },
+  "Proton Pass for the terminal: your vaults, passwords and SSH keys.": {
+    "Proton Pass for the terminal: your vaults, passwords and SSH keys.": "Proton Pass för terminalen: dina valv, lösenord och SSH-nycklar."
+  },
+  "Free. Bring a model: an online service's key, or one on this PC.": {
+    "Free. Bring a model: an online service's key, or one on this PC.": "Gratis. Ta med en modell: en nyckel till en onlinetjänst, eller en på den här datorn."
+  },
+  "An X Premium, Super or Ultra plan.": {
+    "An X Premium, Super or Ultra plan.": "Ett X Premium-, Super- eller Ultra-abonnemang."
+  },
+  "A paid Claude plan (Pro or higher) or an Anthropic API account.": {
+    "A paid Claude plan (Pro or higher) or an Anthropic API account.": "Ett betalt Claude-abonnemang (Pro eller högre) eller ett Anthropic API-konto."
+  },
+  "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": {
+    "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": "Ett betalt ChatGPT-abonnemang (Plus eller högre) eller en OpenAI API-nyckel."
+  },
+  "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": {
+    "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": "Ett Google-konto (abonnemanget Free, Pro eller Ultra) eller en Gemini API-nyckel."
+  },
+  "An xAI account or API key.": {
+    "An xAI account or API key.": "Ett xAI-konto eller en API-nyckel."
+  },
+  "A GitHub Copilot plan. The Free plan includes it.": {
+    "A GitHub Copilot plan. The Free plan includes it.": "Ett GitHub Copilot-abonnemang. Det ingår även i Free-abonnemanget."
+  },
+  "An Amp account. There's a free plan.": {
+    "An Amp account. There's a free plan.": "Ett Amp-konto. Det finns ett gratisabonnemang."
+  },
+  "Free, with a few free models. Or connect an AI service you use.": {
+    "Free, with a few free models. Or connect an AI service you use.": "Gratis, med några gratismodeller. Eller anslut en AI-tjänst du använder."
+  },
+  "A Factory account.": {
+    "A Factory account.": "Ett Factory-konto."
+  },
+  "Free. Bring an AI service's API key.": {
+    "Free. Bring an AI service's API key.": "Gratis. Ta med en API-nyckel till en AI-tjänst."
+  },
+  "A Qwen plan, an API key, or a model on this PC.": {
+    "A Qwen plan, an API key, or a model on this PC.": "Ett Qwen-abonnemang, en API-nyckel eller en modell på den här datorn."
+  },
+  "A Kimi Code account or a Kimi API key.": {
+    "A Kimi Code account or a Kimi API key.": "Ett Kimi Code-konto eller en Kimi API-nyckel."
+  },
+  "Claude Code or Codex, signed in with your own plan.": {
+    "Claude Code or Codex, signed in with your own plan.": "Claude Code eller Codex, inloggat med ditt eget abonnemang."
+  },
+  "An AI service's API key, or Kilo's own gateway.": {
+    "An AI service's API key, or Kilo's own gateway.": "En API-nyckel till en AI-tjänst, eller Kilos egen gateway."
+  },
+  "A Devin account.": {
+    "A Devin account.": "Ett Devin-konto."
+  },
+  "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": {
+    "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": "En inloggning med Google, GitHub eller AWS. Kiro Free ger 50 krediter i månaden."
+  },
+  "Nothing for the editor itself.": {
+    "Nothing for the editor itself.": "Inget för själva redigeraren."
+  },
+  "A Meta sign-in or an API key.": {
+    "A Meta sign-in or an API key.": "En Meta-inloggning eller en API-nyckel."
+  },
+  "An AI service's API key, or Charm's Hyper plan.": {
+    "An AI service's API key, or Charm's Hyper plan.": "En API-nyckel till en AI-tjänst, eller Charms Hyper-abonnemang."
+  },
+  "Free. It works with the agents you have.": {
+    "Free. It works with the agents you have.": "Gratis. Den fungerar med de agenter du har."
+  },
+  "Free. Big models need a lot of memory.": {
+    "Free. Big models need a lot of memory.": "Gratis. Stora modeller behöver mycket minne."
+  },
+  "Free, also for work.": {
+    "Free, also for work.": "Gratis, även för arbete."
+  },
+  "A paid Proton Pass plan for the command line.": {
+    "A paid Proton Pass plan for the command line.": "Ett betalt Proton Pass-abonnemang för kommandoraden."
+  },
+  "Zed's own updater is off, so two updaters never fight over it.": {
+    "Zed's own updater is off, so two updaters never fight over it.": "Zeds egen uppdaterare är avstängd, så att två uppdaterare aldrig bråkar om den."
+  },
+  "It starts with its usage reports off. Emdash would send them otherwise.": {
+    "It starts with its usage reports off. Emdash would send them otherwise.": "Den startar med användningsrapporterna avstängda. Annars skulle Emdash skicka dem."
+  },
+  "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": {
+    "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": "När du slår på dess skärm så att den kan styra datorn lägger Hermes till delar av Xvnc och Xfce i systemet med dnf. Oni Blue behåller dem, och varje systemuppdatering installerar dem igen."
   }
 }

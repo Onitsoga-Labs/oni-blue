@@ -392,6 +392,54 @@ try:
         dict(version='1.7.1', updateTo=dict(url=base.replace('1.7.2', '1.7.1') + 'kiro-ide-1.7.1.tar.gz'))])))
     got, out, err = run(m.latest, kiro, tmp)
     check('it picks 1.7.2\'s .tar.gz', got == ('1.7.2', base + f'kiro-ide-1.7.2-stable-linux-{arch}.tar.gz', None), got)
+
+    print("== What the window says: every row's facts, and how each form installs")
+    repo = os.path.join(here, '..', '..')
+    m.FACTS = os.path.join(repo, 'system_files', 'usr', 'share', 'oni-blue', 'ai-tools-app', 'facts.json')
+    facts = m.facts()
+    missing = [r['id'] for r in m.ROWS if r['id'] not in facts]
+    check('every row has its facts', not missing, missing)
+    extra = sorted(set(facts) - {r['id'] for r in m.ROWS})
+    check('no facts for a row that is gone', not extra, extra)
+    bad = [(i, k, f[k]) for i, f in facts.items() for k in ('site', 'code', 'docs') if f[k] and not f[k].startswith('https://')]
+    check('every link is https', not bad, bad)
+    bad = [i for i, f in facts.items() if f['kind'] not in ('open', 'source', 'mixed', 'closed')
+           or (f['kind'] != 'closed') != bool(f['license'])]
+    check('each license is open, source, mixed or closed, with its name unless closed', not bad, bad)
+    bad = [i for i, f in facts.items() if not f['about'] or not f['needs']]
+    check('each says what it does and what you need', not bad, bad)
+    hows = {p['id']: m.how(p) for p in m.parts()}
+    bad = [i for i, h in hows.items() if not h['src'] or not h['where'] or h['method'] not in
+           ('script', 'pypi', 'npm', 'oni', 'release', 'apt', 'github', 'download', 'own', 'built')]
+    check('every form says where it comes from and where it goes', not bad, bad)
+    bad = [i for i, h in hows.items() if any(w.startswith('~/') is False and not w.startswith('/') for w in h['where'])
+           or any(u != w and w.startswith(u + '/') for w in h['where'] for u in h['where'])]
+    check('its folders are paths, none inside another', not bad, bad)
+    bad = [i for i, h in hows.items() if h['check'] not in ('', 'none', 'signature', 'sha256', 'sha512')]
+    check('what is checked is known', not bad, bad)
+    clis = [p for p in m.parts() if 'src' not in p and m.ROWS[[r['cli'] for r in m.ROWS].index(p)]['group'] != m.PASSWORDS]
+    bad = [p['id'] for p in clis if p['id'] != 'muse' and not hows[p['id']]['updates']]
+    check('every command line says how it updates (Muse has no updater of its own)', not bad, bad)
+    check("Ollama: Oni Blue's installer, SHA-256, its own folder too",
+          hows['ollama']['method'] == 'oni' and hows['ollama']['check'] == 'sha256'
+          and '~/.local/share/ollama' in hows['ollama']['where'], hows['ollama'])
+    check('Hermes Desktop: built on this PC, updated by hermes update',
+          hows['hermes-desktop']['method'] == 'built' and hows['hermes-desktop']['updates'] == 'hermes update',
+          hows['hermes-desktop'])
+    check('Emdash starts with its usage reports off, and says so',
+          app('emdash')['env'] == {'TELEMETRY_ENABLED': 'false'} and hows['emdash']['note'], app('emdash'))
+    rows = m.as_json()
+    check('a command line in the window has no src (the window tells apps by it)',
+          all('src' not in r['cli'] for r in rows if r['cli']))
+    check('Herdr is in Agent managers', next(r for r in rows if r['id'] == 'herdr')['group'] == 'managers')
+    words = os.path.join(repo, 'system_files', 'usr', 'share', 'oni-blue', 'ai-tools-app', 'translations')
+    notes = [h['note'] for h in hows.values() if h['note']]
+    bad = [(f, n) for f in sorted(os.listdir(words)) for n in notes if n not in json.load(open(os.path.join(words, f)))]
+    check("every form's note is translated (the window translates it)", not bad, bad[:3])
+    got, out, err = run(m.info, m.find(['claude-code'])[0])
+    check('ai-tools info: links, license and how each form installs',
+          got == 0 and 'https://code.claude.com/docs/en/setup' in out and 'Closed source' in out
+          and 'downloads.claude.ai/claude-desktop/apt/stable' in out and '~/.local/bin/claude' in out, out)
 finally:
     for what in ('--kill', '--remove-socketdir'):                 # the signing key's gpg-agent
         subprocess.run(['gpgconf', what] + (['gpg-agent'] if what == '--kill' else []),

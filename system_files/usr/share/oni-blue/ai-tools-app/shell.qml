@@ -1,6 +1,10 @@
 // Oni Blue: AI Tools. One window to find an AI tool by typing, then install, open or
-// remove its command line, its desktop app or its code editor with a click. Three groups:
-// assistants, coding agents and models on this PC. The tools, and every change,
+// remove its desktop app, its command line or its code editor with a click. The desktop app
+// comes first and its Install is the main button (it brings its command line along). Four
+// groups: assistants, coding agents, agent managers and models on this PC. Each tool shows its
+// maker's own pages, its license, what you need to use it, and how each form installs:
+// where it comes from, what's checked, where it goes, how it updates and why it's done that
+// way (ai-tools how(), and facts.json next to this file). The tools, and every change,
 // come from /usr/libexec/oni-blue/ai-tools: `list --json` for what's there, then
 // `install`, `remove`, `run` (an agent in the terminal) and `open` (a desktop app). Its
 // own lines show live under the tool while it works. One change at a time; more clicks
@@ -10,7 +14,8 @@
 // Testing: ONI_AI_TOOLS_CMD swaps the helper, ONI_AI_SEARCH types into the search,
 // ONI_AI_FILTER=installed shows only what's installed, ONI_AI_PICK=<id> picks a tool,
 // ONI_AI_DO=<install|remove>:<id> starts a change, ONI_AI_SHOT=<png> saves a picture and
-// quits (ONI_AI_SHOT_DELAY, ms). scripts/test-aitools-app/run.sh shows each state.
+// quits (ONI_AI_SHOT_DELAY, ms), ONI_AI_HOW=1 opens How it installs on each form.
+// scripts/test-aitools-app/run.sh shows each state.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -23,8 +28,9 @@ ShellRoot {
 
     // ---- the tools (ai-tools list --json) ---------------------------------------------------
     readonly property string tool: Quickshell.env("ONI_AI_TOOLS_CMD") || "/usr/libexec/oni-blue/ai-tools"
-    // [{id, name, by, group (assistants|coding|local), runs (pc|cloud|""), bg, also, letters, color,
-    //   logo, cli, app, editor}]: cli, app and editor are null when the tool has none
+    // [{id, name, by, group (assistants|coding|managers|local), runs (pc|cloud|""), bg, also, letters,
+    //   color, logo, site, code, docs, license, kind (open|source|mixed|closed), about, needs,
+    //   cli, app, editor}]: cli, app and editor are null when the tool has none; each has `how`
     property var tools: []
     property bool loaded: false
     property bool listBad: false
@@ -54,15 +60,21 @@ ShellRoot {
         return typeof s.normalize === "function" ? s.normalize("NFD").replace(/[̀-ͯ]/g, "") : s
     }
     function words() { return plain(query).trim().split(/\s+/).filter(w => w) }
-    function forms(x) { return [x.cli, x.app, x.editor].filter(p => !!p) }
+    function forms(x) { return [x.app, x.cli, x.editor].filter(p => !!p) }
+    // The main Install button: the desktop app's when it has one for this PC, else the next form
+    function lead(x) { const f = forms(x).find(p => p.ok && !p.installed); return f ? f.id : "" }
     function has(x) { return forms(x).some(p => p.installed) }
-    function groupName(g) { return g === "assistants" ? t("Assistants") : g === "coding" ? t("Coding agents") : t("Run AI models on this PC") }
+    function groupName(g) {
+        return g === "assistants" ? t("Assistants") : g === "coding" ? t("Coding agents")
+             : g === "managers" ? t("Agent managers") : t("Run AI models on this PC")
+    }
     // What's searched: the names and commands, the group, the kinds of forms it has (in this
     // language and in English: "ide", "bot"), and the names it had before (Cursor, Windsurf)
     function hay(x) {
         const kinds = (x.cli ? t("Command line") + " terminal cli " : "") + (x.app ? t("Desktop app") + " app desktop " : "")
                     + (x.editor ? t("Code editor") + " editor ide " : "")
-        const group = groupName(x.group) + (x.group === "assistants" ? " assistant bot" : x.group === "coding" ? " coding agent" : " model local")
+        const group = groupName(x.group) + (x.group === "assistants" ? " assistant bot" : x.group === "coding" ? " coding agent"
+                    : x.group === "managers" ? " manager orchestrator parallel worktree session" : " model local")
         return plain([x.name, x.by, x.also, group, kinds].concat(forms(x).map(p => [p.name, p.id, p.cmd || ""].join(" "))).join(" "))
     }
     readonly property var shown: {
@@ -139,7 +151,69 @@ ShellRoot {
             root.next()
         }
     }
-    function toButtons() { if (cur) [cliPart, appPart, editorPart].some(p => p.visible && p.focusFirst()) }
+    function toButtons() { if (cur) [appPart, cliPart, editorPart].some(p => p.visible && p.focusFirst()) }
+    function visit(url) {
+        if (!url) return
+        Quickshell.execDetached(["xdg-open", url])
+        say(t("Opening %1…").arg(url.replace(/^https:\/\//, "").replace(/\/$/, "")), false)
+    }
+
+    // ---- how a form installs, in words (the facts: ai-tools how()) -------------------------
+    function upd(h) { return h.updates === "self" || h.updates === "daily" || h.updates === "reinstall" || h.updates === "web" || !h.updates ? "" : h.updates }
+    function howLine(h, by) {
+        const from = { script: t("%1's installer"), pypi: t("From PyPI"), npm: t("From npm"), oni: t("Oni Blue's installer"),
+                       release: t("%1's GitHub release"), apt: t("%1's signed package"), github: t("%1's GitHub release"),
+                       download: t("%1's download"), own: t("%1's installer"), built: t("Built on this PC") }[h.method] || ""
+        const up = h.updates === "self" ? t("updates itself") : h.updates === "daily" ? t("updated daily")
+                 : h.updates === "reinstall" ? t("no updates of its own") : h.updates === "web" ? t("updates from its web page")
+                 : h.updates ? t("updates with %1").arg(h.updates) : ""
+        return [from.indexOf("%1") >= 0 ? from.arg(by) : from, t("into your home folder"), up].filter(x => x).join(" · ")
+    }
+    function methodLong(h, by) {
+        return ({ script: t("The install command %1 gives for Linux."),
+                  pypi: t("%1's package on PyPI, Python's package index, installed with uv."),
+                  npm: t("%1's package on npm, installed with npm."),
+                  oni: t("%1's own release, installed by Oni Blue."),
+                  release: t("The ready-made programs from %1's release."),
+                  apt: t("%1's Debian package, from its signed repository, unpacked into your home folder."),
+                  github: t("%1's release on GitHub."),
+                  download: t("%1's own download."),
+                  own: t("%1's own installer."),
+                  built: t("%1 has no download for Linux yet, so its own command builds the app on this PC.") }[h.method] || "").arg(by)
+    }
+    function checkText(h, by) {
+        if (h.check === "none") return t("Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).").arg(by)
+        if (h.check === "signature") return t("Oni Blue checks %1's signature before anything is installed.").arg(by)
+        if (h.by === "npm") return t("npm compares the download with the checksum the npm registry keeps.")
+        if (h.by === "uv") return t("uv compares the download with the checksum PyPI keeps.")
+        if (h.by === "oni") return t("Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.").arg(by)
+        return t("Its installer compares the download with %1's checksum, and stops if they differ.").arg(by)
+    }
+    function updLong(h) {
+        return h.updates === "self" ? t("It updates itself.")
+             : h.updates === "daily" ? t("Oni Blue looks for a new version every day and installs it.")
+             : h.updates === "reinstall" ? t("It doesn't update itself. For a newer version, remove it and install it again: your settings stay.")
+             : h.updates === "web" ? t("With the Update now button on its web page.")
+             : t("Run this in a terminal:")
+    }
+    function whyText(h, by) {
+        return ({ script: t("You get the same version and updates as on any other Linux PC, and the system stays as it is."),
+                  own: t("You get the same version and updates as on any other Linux PC, and the system stays as it is."),
+                  pypi: t("That's where %1 publishes it. It stays in your home folder, apart from the system."),
+                  npm: t("That's where %1 publishes it. It stays in your home folder, apart from the system."),
+                  oni: t("%1's own installer needs an admin password and changes the system. This puts the same release in your home folder."),
+                  release: t("%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made."),
+                  apt: t("%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update."),
+                  github: t("It's %1's own build for Linux. In your home folder it leaves the system alone."),
+                  download: t("It's %1's own build for Linux. In your home folder it leaves the system alone."),
+                  built: t("That's how %1 makes its app for Linux today, and how it updates it.") }[h.method] || "").arg(by)
+    }
+    function licenseText(x) {
+        return x.kind === "open" ? t("Open source · %1").arg(x.license)
+             : x.kind === "source" ? t("Source available · %1").arg(x.license)
+             : x.kind === "mixed" ? t("Command line open source (%1), app closed source").arg(x.license)
+             : x.kind === "closed" ? t("Closed source") : ""
+    }
     function open(part, kind) {
         Quickshell.execDetached([tool, kind === "cli" ? "run" : "open", part.id])
         say(t("Opening %1…").arg(part.name), false)
@@ -380,18 +454,50 @@ ShellRoot {
                                         Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
                                         text: (detail.x0.group === "assistants" ? root.t("AI assistant by %1")
                                               : detail.x0.group === "coding" ? root.t("Coding agent by %1")
+                                              : detail.x0.group === "managers" ? root.t("Agent manager by %1")
                                               : root.t("AI models on this PC, by %1")).arg(detail.x0.by || "")
                                         font.family: root.font; font.pixelSize: 14; color: root.dim
+                                    }
+                                }
+                            }
+                            // What it does, in one line
+                            Text {
+                                visible: (detail.x0.about || "") !== ""
+                                Layout.fillWidth: true; Layout.topMargin: -10
+                                wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                                text: root.t(detail.x0.about || "")
+                                font.family: root.font; font.pixelSize: 15; color: root.ink
+                            }
+                            // Its maker's own pages, and its license
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: 8
+                                Btn { visible: (detail.x0.site || "") !== ""; small: true; icon: "public"; text: root.t("Website"); onClicked: root.visit(detail.x0.site) }
+                                Btn { visible: (detail.x0.code || "") !== ""; small: true; icon: "code"; text: root.t("Source code"); onClicked: root.visit(detail.x0.code) }
+                                Btn { visible: (detail.x0.docs || "") !== ""; small: true; icon: "menu_book"; text: root.t("Docs"); onClicked: root.visit(detail.x0.docs) }
+                                Rectangle {
+                                    visible: root.licenseText(detail.x0) !== ""
+                                    implicitHeight: 36; implicitWidth: licText.implicitWidth + 28; radius: 18
+                                    color: "transparent"; border.width: 1; border.color: root.outline
+                                    Text {
+                                        id: licText
+                                        anchors.centerIn: parent
+                                        text: root.licenseText(detail.x0)
+                                        font.family: root.font; font.pixelSize: 13; color: root.dim
                                     }
                                 }
                             }
 
                             // An assistant: where it does its work, and what runs in the background
                             ColumnLayout {
-                                visible: (detail.x0.runs || "") !== "" || (detail.x0.bg || "") !== ""
+                                visible: (detail.x0.runs || "") !== "" || (detail.x0.bg || "") !== "" || (detail.x0.needs || "") !== ""
                                 Layout.fillWidth: true
-                                Layout.topMargin: -6
                                 spacing: 8
+                                Fact {
+                                    visible: (detail.x0.needs || "") !== ""
+                                    icon: "key"
+                                    text: root.t("To use it: %1").arg(root.t(detail.x0.needs || ""))
+                                }
                                 Fact {
                                     visible: (detail.x0.runs || "") !== ""
                                     icon: detail.x0.runs === "cloud" ? "cloud" : "computer"
@@ -406,35 +512,20 @@ ShellRoot {
                                 }
                             }
 
-                            // Its command line, its desktop app and its code editor: the ones its maker makes.
-                            // Install is the main button on the first one that isn't installed
-                            Part {
-                                id: cliPart
-                                readonly property var p: detail.x0.cli
-                                visible: !!p
-                                part: p || {}
-                                icon: "terminal"
-                                kind: root.t("Command line")
-                                about: root.t("Works in a terminal.")
-                                command: p ? p.cmd : ""
-                                canOpen: !!(p && p.open)
-                                lead: true
-                                hint: p && p.installed && detail.x0.app && detail.x0.app.installed
-                                      ? root.t("Removing it also removes the desktop app, %1.").arg(detail.x0.app.name) : ""
-                                onInstall: root.start(root.cur, "install", p)
-                                onRemove: root.start(root.cur, "remove", p)
-                                onOpenIt: root.open(p, "cli")
-                            }
+                            // Its desktop app, its command line and its code editor: the ones its maker makes.
+                            // Install is the main button on the first one that isn't installed: the desktop app
+                            // when there's one for this PC (it brings its command line along)
                             Part {
                                 id: appPart
                                 readonly property var p: detail.x0.app
                                 visible: !!p
                                 part: p || {}
+                                by: detail.x0.by || ""
                                 icon: "desktop_windows"
                                 kind: root.t("Desktop app")
                                 about: root.t("Works in its own window.")
                                 canOpen: !!(p && p.open)
-                                lead: !detail.x0.cli || !!detail.x0.cli.installed
+                                lead: !!p && root.lead(detail.x0) === p.id
                                 hint: !p ? "" : !p.ok ? root.t("%1 isn't made for this kind of PC yet.").arg(p.name)
                                       : !p.installed && detail.x0.cli && !detail.x0.cli.installed ? root.t("Comes with its command line, %1.").arg(detail.x0.cli.name) : ""
                                 onInstall: root.start(root.cur, "install", p)
@@ -442,15 +533,34 @@ ShellRoot {
                                 onOpenIt: root.open(p, "app")
                             }
                             Part {
+                                id: cliPart
+                                readonly property var p: detail.x0.cli
+                                visible: !!p
+                                part: p || {}
+                                by: detail.x0.by || ""
+                                icon: "terminal"
+                                kind: root.t("Command line")
+                                about: root.t("Works in a terminal.")
+                                command: p ? p.cmd : ""
+                                canOpen: !!(p && p.open)
+                                lead: !!p && root.lead(detail.x0) === p.id
+                                hint: p && p.installed && detail.x0.app && detail.x0.app.installed
+                                      ? root.t("Removing it also removes the desktop app, %1.").arg(detail.x0.app.name) : ""
+                                onInstall: root.start(root.cur, "install", p)
+                                onRemove: root.start(root.cur, "remove", p)
+                                onOpenIt: root.open(p, "cli")
+                            }
+                            Part {
                                 id: editorPart
                                 readonly property var p: detail.x0.editor
                                 visible: !!p
                                 part: p || {}
+                                by: detail.x0.by || ""
                                 icon: "code"
                                 kind: root.t("Code editor")
                                 about: root.t("A code editor with the AI built in.")
                                 canOpen: !!(p && p.open)
-                                lead: !detail.x0.cli && !detail.x0.app
+                                lead: !!p && root.lead(detail.x0) === p.id
                                 hint: p && !p.ok ? root.t("%1 isn't made for this kind of PC yet.").arg(p.name) : ""
                                 onInstall: root.start(root.cur, "install", p)
                                 onRemove: root.start(root.cur, "remove", p)
@@ -558,13 +668,28 @@ ShellRoot {
                                 }
                             }
 
-                            Text {
+                            // What installing any of them does to this PC: the same for every tool here
+                            Rectangle {
                                 Layout.fillWidth: true; Layout.topMargin: 4
-                                wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
-                                text: root.t("Each one installs into your home folder and updates the way its maker built it.") + " "
-                                    + root.t("Removing one keeps its settings.") + " "
-                                    + root.t("In a terminal: ujust ai.")
-                                font.family: root.font; font.pixelSize: 13; color: root.dim
+                                implicitHeight: pcCol.implicitHeight + 40
+                                radius: 24
+                                color: "transparent"
+                                border.width: 1; border.color: root.outline
+                                ColumnLayout {
+                                    id: pcCol
+                                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 20 }
+                                    spacing: 10
+                                    Text {
+                                        Layout.fillWidth: true; horizontalAlignment: Text.AlignLeft; wrapMode: Text.WordWrap
+                                        text: root.t("What installing does to your PC")
+                                        font.family: root.font; font.pixelSize: 15; font.weight: Font.DemiBold; color: root.ink
+                                    }
+                                    Fact { icon: "home"; small: true; text: root.t("No admin password: each one goes into your home folder.") }
+                                    Fact { icon: "system_update_alt"; small: true; text: root.t("System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.") }
+                                    Fact { icon: "delete"; small: true; text: root.t("Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.") }
+                                    Fact { icon: "person"; small: true; text: root.t("Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.") }
+                                    Fact { icon: "terminal"; small: true; text: root.t("In a terminal: ujust ai.") }
+                                }
                             }
                         }
                     }
@@ -767,13 +892,13 @@ ShellRoot {
                     onRunningChanged: if (!running) mark.rotation = 0
                 }
             }
-            // Its forms, one small mark each: command line, desktop app, code editor. Filled in
+            // Its forms, one small mark each: desktop app, command line, code editor. Filled in
             // the accent color once installed, faint until then
             Row {
                 visible: root.hasIcons && !tr0.working
                 spacing: 3
                 Repeater {
-                    model: [["terminal", tr0.tool.cli], ["desktop_windows", tr0.tool.app], ["code", tr0.tool.editor]].filter(f => !!f[1] && f[1].ok)
+                    model: [["desktop_windows", tr0.tool.app], ["terminal", tr0.tool.cli], ["code", tr0.tool.editor]].filter(f => !!f[1] && f[1].ok)
                     Text {
                         required property var modelData
                         text: modelData[0]
@@ -788,11 +913,16 @@ ShellRoot {
         MouseArea { id: rm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.picked = tr0.tool.id }
     }
 
-    // A part of a tool (its command line or its desktop app): what it is, whether it's
-    // installed, and the buttons. lead: Install is the main button here.
+    // A part of a tool (its desktop app, command line or code editor): what it is, whether it's
+    // installed, the buttons, and how it installs: one line, and Details for the rest.
+    // lead: Install is the main button here.
     component Part: Rectangle {
         id: pt
         property var part: ({})
+        property string by: ""           // the maker, for "Anthropic's installer"
+        readonly property var how: part.how || ({})
+        property bool open: Quickshell.env("ONI_AI_HOW") === "1"
+        onPartChanged: open = Quickshell.env("ONI_AI_HOW") === "1"
         property string icon: ""
         property string kind: ""
         property string command: ""
@@ -893,24 +1023,117 @@ ShellRoot {
                 text: pt.say
                 font.family: root.font; font.pixelSize: 13; color: root.dim
             }
+            // How it installs, in one line; Details opens where from, what's checked, where it
+            // goes, how it updates and why
+            Rectangle {
+                visible: !!pt.how.method
+                Layout.fillWidth: true; Layout.leftMargin: root.hasIcons ? 54 : 0
+                implicitHeight: 1; color: root.outline
+            }
+            RowLayout {
+                visible: !!pt.how.method
+                Layout.fillWidth: true; Layout.leftMargin: root.hasIcons ? 54 : 0
+                spacing: 12
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    Text {
+                        Layout.fillWidth: true; horizontalAlignment: Text.AlignLeft
+                        text: root.t("How it installs")
+                        font.family: root.font; font.pixelSize: 13; font.weight: Font.DemiBold; color: root.ink
+                    }
+                    Text {
+                        Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
+                        text: root.howLine(pt.how, pt.by)
+                        font.family: root.font; font.pixelSize: 13; color: root.dim
+                    }
+                }
+                Btn {
+                    small: true
+                    icon: pt.open ? "expand_less" : "expand_more"
+                    text: pt.open ? root.t("Less") : root.t("Details")
+                    onClicked: pt.open = !pt.open
+                }
+            }
+            ColumnLayout {
+                visible: pt.open && !!pt.how.method
+                Layout.fillWidth: true; Layout.leftMargin: root.hasIcons ? 54 : 0; Layout.topMargin: 4
+                spacing: 12
+                HowRow { icon: "download"; label: root.t("Comes from"); text: root.methodLong(pt.how, pt.by); code: pt.how.src || "" }
+                HowRow {
+                    visible: !!pt.how.check
+                    icon: pt.how.check === "none" ? "gpp_maybe" : "verified_user"
+                    label: root.t("Checked"); text: root.checkText(pt.how, pt.by)
+                }
+                HowRow { icon: "folder"; label: root.t("Goes to"); code: (pt.how.where || []).join("\n") }
+                HowRow { visible: !!pt.how.updates; icon: "sync"; label: root.t("Updates"); text: root.updLong(pt.how); code: root.upd(pt.how) }
+                HowRow { visible: !!pt.how.note; icon: "info"; label: root.t("Good to know"); text: root.t(pt.how.note || "") }
+                HowRow { icon: "lightbulb"; label: root.t("Why this way"); text: root.whyText(pt.how, pt.by) }
+            }
         }
     }
 
-    // One line about a tool, with its icon (an assistant: where it works, what runs in the background)
-    component Fact: RowLayout {
+    // One fact about how a form installs: a label, its words, and any address, folder or
+    // command in monospace (both can be selected and copied)
+    component HowRow: RowLayout {
+        id: hr
         property string icon: ""
+        property string label: ""
         property string text: ""
+        property string code: ""
         Layout.fillWidth: true
         spacing: 12
         Text {
             visible: root.hasIcons
             Layout.alignment: Qt.AlignTop
-            text: parent.icon; font.family: root.icons; font.pixelSize: 20; color: root.primary
+            text: hr.icon; font.family: root.icons; font.pixelSize: 18; color: root.primary
+        }
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 3
+            Text {
+                Layout.fillWidth: true; horizontalAlignment: Text.AlignLeft
+                text: hr.label
+                font.family: root.font; font.pixelSize: 12; font.weight: Font.DemiBold; color: root.dim
+            }
+            TextEdit {
+                visible: hr.text !== ""
+                Layout.fillWidth: true
+                readOnly: true; selectByMouse: true
+                wrapMode: TextEdit.Wrap; horizontalAlignment: Text.AlignLeft
+                text: hr.text
+                font.family: root.font; font.pixelSize: 13; color: root.ink
+                selectionColor: root.primary; selectedTextColor: root.inkOnPrimary
+            }
+            TextEdit {
+                visible: hr.code !== ""
+                Layout.fillWidth: true
+                readOnly: true; selectByMouse: true
+                wrapMode: TextEdit.WrapAnywhere; horizontalAlignment: Text.AlignLeft
+                text: hr.code
+                font.family: "monospace"; font.pixelSize: 12; color: root.ink
+                selectionColor: root.primary; selectedTextColor: root.inkOnPrimary
+            }
+        }
+    }
+
+    // One line about a tool, with its icon (what you need, where an assistant works, what runs in
+    // the background; small: the notes about every tool at the bottom)
+    component Fact: RowLayout {
+        property string icon: ""
+        property string text: ""
+        property bool small: false
+        Layout.fillWidth: true
+        spacing: 12
+        Text {
+            visible: root.hasIcons
+            Layout.alignment: Qt.AlignTop
+            text: parent.icon; font.family: root.icons; font.pixelSize: parent.small ? 18 : 20; color: root.primary
         }
         Text {
             Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
             text: parent.text
-            font.family: root.font; font.pixelSize: 14; color: root.ink
+            font.family: root.font; font.pixelSize: parent.small ? 13 : 14; color: parent.small ? root.dim : root.ink
         }
     }
 

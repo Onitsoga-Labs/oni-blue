@@ -145,5 +145,383 @@
   },
   "Removing one keeps its settings.": {
     "Removing one keeps its settings.": "Az eltávolítás megtartja a beállításokat."
+  },
+  "Agent managers": {
+    "Agent managers": "Ügynökkezelők"
+  },
+  "%1's installer": {
+    "%1's installer": "A(z) %1 telepítője"
+  },
+  "From PyPI": {
+    "From PyPI": "PyPI-ról"
+  },
+  "From npm": {
+    "From npm": "npm-ről"
+  },
+  "Oni Blue's installer": {
+    "Oni Blue's installer": "Az Oni Blue telepítője"
+  },
+  "%1's GitHub release": {
+    "%1's GitHub release": "A(z) %1 GitHub-kiadása"
+  },
+  "%1's signed package": {
+    "%1's signed package": "A(z) %1 aláírt csomagja"
+  },
+  "%1's download": {
+    "%1's download": "A(z) %1 letölthető fájlja"
+  },
+  "Built on this PC": {
+    "Built on this PC": "Ezen a gépen készül"
+  },
+  "updates itself": {
+    "updates itself": "saját magát frissíti"
+  },
+  "updated daily": {
+    "updated daily": "naponta frissül"
+  },
+  "no updates of its own": {
+    "no updates of its own": "nincs saját frissítése"
+  },
+  "updates from its web page": {
+    "updates from its web page": "a weboldaláról frissül"
+  },
+  "updates with %1": {
+    "updates with %1": "a(z) %1 paranccsal frissül"
+  },
+  "into your home folder": {
+    "into your home folder": "a saját mappádba"
+  },
+  "The install command %1 gives for Linux.": {
+    "The install command %1 gives for Linux.": "A telepítőparancs, amelyet a(z) %1 Linuxra ad."
+  },
+  "%1's package on PyPI, Python's package index, installed with uv.": {
+    "%1's package on PyPI, Python's package index, installed with uv.": "A(z) %1 csomagja a PyPI-on, a Python csomagjegyzékén, uv-vel telepítve."
+  },
+  "%1's package on npm, installed with npm.": {
+    "%1's package on npm, installed with npm.": "A(z) %1 csomagja az npm-en, npm-mel telepítve."
+  },
+  "%1's own release, installed by Oni Blue.": {
+    "%1's own release, installed by Oni Blue.": "A(z) %1 saját kiadása, amelyet az Oni Blue telepít."
+  },
+  "The ready-made programs from %1's release.": {
+    "The ready-made programs from %1's release.": "Kész programok a(z) %1 kiadásából."
+  },
+  "%1's Debian package, from its signed repository, unpacked into your home folder.": {
+    "%1's Debian package, from its signed repository, unpacked into your home folder.": "A(z) %1 Debian-csomagja az aláírt tárolójából, a saját mappádba kicsomagolva."
+  },
+  "%1's release on GitHub.": {
+    "%1's release on GitHub.": "A(z) %1 kiadása a GitHubon."
+  },
+  "%1's own download.": {
+    "%1's own download.": "A(z) %1 saját letölthető fájlja."
+  },
+  "%1's own installer.": {
+    "%1's own installer.": "A(z) %1 saját telepítője."
+  },
+  "%1 has no download for Linux yet, so its own command builds the app on this PC.": {
+    "%1 has no download for Linux yet, so its own command builds the app on this PC.": "A(z) %1 még nem kínál letöltést Linuxra, ezért a saját parancsa ezen a gépen építi fel az alkalmazást."
+  },
+  "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": {
+    "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": "Nincs ellenőrizve: a(z) %1 nem tesz közzé hozzá ellenőrzőösszeget. Biztonságos kapcsolaton (HTTPS) érkezik."
+  },
+  "Oni Blue checks %1's signature before anything is installed.": {
+    "Oni Blue checks %1's signature before anything is installed.": "Az Oni Blue ellenőrzi a(z) %1 aláírását, mielőtt bármi települne."
+  },
+  "npm compares the download with the checksum the npm registry keeps.": {
+    "npm compares the download with the checksum the npm registry keeps.": "Az npm összeveti a letöltést az npm-jegyzékben tárolt ellenőrzőösszeggel."
+  },
+  "uv compares the download with the checksum PyPI keeps.": {
+    "uv compares the download with the checksum PyPI keeps.": "Az uv összeveti a letöltést a PyPI-on tárolt ellenőrzőösszeggel."
+  },
+  "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": {
+    "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": "Az Oni Blue összeveti a letöltést a(z) %1 által közzétett ellenőrzőösszeggel, és leáll, ha eltérnek."
+  },
+  "Its installer compares the download with %1's checksum, and stops if they differ.": {
+    "Its installer compares the download with %1's checksum, and stops if they differ.": "A telepítője összeveti a letöltést a(z) %1 ellenőrzőösszegével, és leáll, ha eltérnek."
+  },
+  "It updates itself.": {
+    "It updates itself.": "Saját magát frissíti."
+  },
+  "Oni Blue looks for a new version every day and installs it.": {
+    "Oni Blue looks for a new version every day and installs it.": "Az Oni Blue minden nap új verziót keres, és telepíti."
+  },
+  "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": {
+    "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": "Nem frissíti saját magát. Újabb verzióhoz távolítsd el, és telepítsd újra: a beállításaid megmaradnak."
+  },
+  "With the Update now button on its web page.": {
+    "With the Update now button on its web page.": "Az „Update now” gombbal a weboldalán."
+  },
+  "Run this in a terminal:": {
+    "Run this in a terminal:": "Futtasd ezt egy terminálban:"
+  },
+  "You get the same version and updates as on any other Linux PC, and the system stays as it is.": {
+    "You get the same version and updates as on any other Linux PC, and the system stays as it is.": "Ugyanazt a verziót és ugyanazokat a frissítéseket kapod, mint bármely más, Linuxot futtató gépen, a rendszer pedig változatlan marad."
+  },
+  "That's where %1 publishes it. It stays in your home folder, apart from the system.": {
+    "That's where %1 publishes it. It stays in your home folder, apart from the system.": "A(z) %1 ott teszi közzé. A saját mappádban marad, a rendszertől elkülönítve."
+  },
+  "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": {
+    "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": "A(z) %1 saját telepítője rendszergazdai jelszót kér, és módosítja a rendszert. Ez ugyanazt a kiadást a saját mappádba teszi."
+  },
+  "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": {
+    "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": "A(z) %1 telepítője forráskódból építi fel, ha egy letöltés nem sikerül, ami sokáig tarthat. Ezek ugyanazok a programok, készen."
+  },
+  "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": {
+    "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": "A(z) %1 Debianra és Ubuntura készíti. Ha a rendszerhez adnánk, minden rendszerfrissítéskor újra hozzá kellene adni."
+  },
+  "It's %1's own build for Linux. In your home folder it leaves the system alone.": {
+    "It's %1's own build for Linux. In your home folder it leaves the system alone.": "Ez a(z) %1 saját Linux-változata. A saját mappádban nem nyúl a rendszerhez."
+  },
+  "That's how %1 makes its app for Linux today, and how it updates it.": {
+    "That's how %1 makes its app for Linux today, and how it updates it.": "A(z) %1 ma így készíti el az alkalmazását Linuxra, és így frissíti."
+  },
+  "Open source · %1": {
+    "Open source · %1": "Nyílt forráskódú · %1"
+  },
+  "Source available · %1": {
+    "Source available · %1": "Elérhető forráskód · %1"
+  },
+  "Command line open source (%1), app closed source": {
+    "Command line open source (%1), app closed source": "Nyílt forráskódú parancssor (%1), zárt forráskódú alkalmazás"
+  },
+  "Closed source": {
+    "Closed source": "Zárt forráskódú"
+  },
+  "Agent manager by %1": {
+    "Agent manager by %1": "Ügynökkezelő, készítette: %1"
+  },
+  "Website": {
+    "Website": "Weboldal"
+  },
+  "Source code": {
+    "Source code": "Forráskód"
+  },
+  "Docs": {
+    "Docs": "Dokumentáció"
+  },
+  "To use it: %1": {
+    "To use it: %1": "Használatához: %1"
+  },
+  "What installing does to your PC": {
+    "What installing does to your PC": "Mit tesz a telepítés a gépeddel"
+  },
+  "No admin password: each one goes into your home folder.": {
+    "No admin password: each one goes into your home folder.": "Nem kell rendszergazdai jelszó: mindegyik a saját mappádba kerül."
+  },
+  "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": {
+    "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": "A rendszerfrissítések nem változnak. A rendszerhez semmi sem kerül, így a frissítések nem tartanak tovább, és egy eszköz sem tarthatja fel őket."
+  },
+  "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": {
+    "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": "Az eltávolítás törli a programot. A beállításai és bejelentkezései megmaradnak, így újratelepítés után ott folytathatod, ahol abbahagytad."
+  },
+  "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": {
+    "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": "Mindegyik a te nevedben fut: megnyithatja a fájljaidat, az ügynökök pedig parancsokat futtathatnak. Azokat telepítsd, amelyekben megbízol."
+  },
+  "How it installs": {
+    "How it installs": "Hogyan települ"
+  },
+  "Less": {
+    "Less": "Kevesebb"
+  },
+  "Details": {
+    "Details": "Részletek"
+  },
+  "Comes from": {
+    "Comes from": "Forrás"
+  },
+  "Checked": {
+    "Checked": "Ellenőrzés"
+  },
+  "Goes to": {
+    "Goes to": "Hová kerül"
+  },
+  "Updates": {
+    "Updates": "Frissítések"
+  },
+  "Good to know": {
+    "Good to know": "Jó tudni"
+  },
+  "Why this way": {
+    "Why this way": "Miért így"
+  },
+  "An agent that learns skills as it works and remembers you between chats.": {
+    "An agent that learns skills as it works and remembers you between chats.": "Egy ügynök, amely munka közben új készségeket tanul, és a csevegések között is emlékszik rád."
+  },
+  "An assistant on your own PC that you message from chat apps such as Telegram.": {
+    "An assistant on your own PC that you message from chat apps such as Telegram.": "Egy asszisztens a saját gépeden, amelynek csevegőalkalmazásokból, például a Telegramból írhatsz."
+  },
+  "Bots that work on their own computer in the cloud, with a browser and a terminal.": {
+    "Bots that work on their own computer in the cloud, with a browser and a terminal.": "Botok, amelyek a saját felhőbeli számítógépükön dolgoznak, böngészővel és terminállal."
+  },
+  "One small program that connects AI models to your chat apps and tools, with approvals.": {
+    "One small program that connects AI models to your chat apps and tools, with approvals.": "Egyetlen kis program, amely összeköti az MI-modelleket a csevegőalkalmazásaiddal és eszközeiddel, jóváhagyásokkal."
+  },
+  "A small assistant you chat with in a browser, a terminal or chat apps.": {
+    "A small assistant you chat with in a browser, a terminal or chat apps.": "Egy kis asszisztens, amellyel böngészőben, terminálban vagy csevegőalkalmazásokban beszélgethetsz."
+  },
+  "A personal assistant server: one program that you use through its web page.": {
+    "A personal assistant server: one program that you use through its web page.": "Személyes asszisztensszerver: egyetlen program, amelyet a weboldalán keresztül használsz."
+  },
+  "Reads your project, edits files and runs commands, and asks you first.": {
+    "Reads your project, edits files and runs commands, and asks you first.": "Beolvassa a projektedet, szerkeszti a fájlokat és parancsokat futtat, de előbb megkérdez."
+  },
+  "OpenAI's agent that reads, edits and runs the code in your project.": {
+    "OpenAI's agent that reads, edits and runs the code in your project.": "Az OpenAI ügynöke, amely olvassa, szerkeszti és futtatja a projekted kódját."
+  },
+  "Google's coding agent: a command (agy), a desktop app and a code editor.": {
+    "Google's coding agent: a command (agy), a desktop app and a code editor.": "A Google programozó ügynöke: egy parancs (agy), egy asztali alkalmazás és egy kódszerkesztő."
+  },
+  "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": {
+    "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": "Az xAI programozó ügynöke terminálhoz, és a Grok Build szerkesztő, amely korábban a Cursor volt."
+  },
+  "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": {
+    "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": "A GitHub programozó ügynöke. Az alkalmazása ügynököket futtat a tárolóidon, itt vagy a felhőben."
+  },
+  "A coding agent for the terminal and its own app that uses several AI models.": {
+    "A coding agent for the terminal and its own app that uses several AI models.": "Programozó ügynök terminálhoz és saját alkalmazásban, amely több MI-modellt használ."
+  },
+  "A coding agent for the terminal and the desktop that works with many AI services.": {
+    "A coding agent for the terminal and the desktop that works with many AI services.": "Programozó ügynök terminálhoz és asztali alkalmazásként, amely sok MI-szolgáltatással működik."
+  },
+  "Factory's coding agent, Droid, for the terminal, with a desktop app.": {
+    "Factory's coding agent, Droid, for the terminal, with a desktop app.": "A Factory programozó ügynöke, a Droid, terminálhoz, asztali alkalmazással."
+  },
+  "An agent for the terminal and the desktop that works with many AI services.": {
+    "An agent for the terminal and the desktop that works with many AI services.": "Ügynök terminálhoz és asztali alkalmazásként, amely sok MI-szolgáltatással működik."
+  },
+  "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": {
+    "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": "Az Alibaba programozó ügynöke: szerkeszti a fájlokat, parancsokat futtat, és válaszol a kódoddal kapcsolatos kérdésekre."
+  },
+  "Moonshot AI's coding agent. Start it with kimi in a project folder.": {
+    "Moonshot AI's coding agent. Start it with kimi in a project folder.": "A Moonshot AI programozó ügynöke. Indítsd a kimi paranccsal egy projektmappában."
+  },
+  "A desktop app that drives Claude Code and Codex for you.": {
+    "A desktop app that drives Claude Code and Codex for you.": "Asztali alkalmazás, amely helyetted kezeli a Claude Code-ot és a Codexet."
+  },
+  "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": {
+    "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": "A Kilo programozó ügynöke terminálhoz, az OpenCode-ra építve, sok MI-szolgáltatáshoz."
+  },
+  "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": {
+    "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": "A Cognition programozó ügynöke terminálhoz, és a Devin Desktop szerkesztő, amely korábban a Windsurf volt."
+  },
+  "Amazon's coding agent for the terminal, and the Kiro code editor.": {
+    "Amazon's coding agent for the terminal, and the Kiro code editor.": "Az Amazon programozó ügynöke terminálhoz, és a Kiro kódszerkesztő."
+  },
+  "A fast code editor with AI built in.": {
+    "A fast code editor with AI built in.": "Gyors kódszerkesztő beépített MI-vel."
+  },
+  "Meta's coding agent for the terminal, built on its Muse models.": {
+    "Meta's coding agent for the terminal, built on its Muse models.": "A Meta programozó ügynöke terminálhoz, a saját Muse modelljeire építve."
+  },
+  "Charm's coding agent for the terminal that works with many AI services.": {
+    "Charm's coding agent for the terminal that works with many AI services.": "A Charm programozó ügynöke terminálhoz, amely sok MI-szolgáltatással működik."
+  },
+  "Pair programming in the terminal: it edits the files in your git project.": {
+    "Pair programming in the terminal: it edits the files in your git project.": "Páros programozás a terminálban: szerkeszti a fájlokat a git-projektedben."
+  },
+  "Keeps many coding agents running in one terminal and shows which ones need you.": {
+    "Keeps many coding agents running in one terminal and shows which ones need you.": "Sok programozó ügynököt futtat egy terminálban, és megmutatja, melyiknek van rád szüksége."
+  },
+  "A terminal dashboard to see and switch between all your agent sessions.": {
+    "A terminal dashboard to see and switch between all your agent sessions.": "Terminálos irányítópult, amelyben láthatod az összes ügynökmunkamenetedet, és válthatsz köztük."
+  },
+  "Runs agents side by side, each in its own terminal and git worktree.": {
+    "Runs agents side by side, each in its own terminal and git worktree.": "Egymás mellett futtat ügynököket, mindegyiket a saját termináljában és git worktree-jében."
+  },
+  "A terminal menu for agent sessions across your git worktrees, without tmux.": {
+    "A terminal menu for agent sessions across your git worktrees, without tmux.": "Terminálos menü a git worktree-jeidben futó ügynökmunkamenetekhez, tmux nélkül."
+  },
+  "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": {
+    "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": "Asztali alkalmazás, amely külön git worktree-kben futtat ügynököket, ezen a gépen vagy SSH-n keresztül."
+  },
+  "Runs open AI models on this PC and serves them to your other apps.": {
+    "Runs open AI models on this PC and serves them to your other apps.": "Nyílt MI-modelleket futtat ezen a gépen, és elérhetővé teszi őket a többi alkalmazásod számára."
+  },
+  "Finds, downloads and runs AI models on this PC, with a local server.": {
+    "Finds, downloads and runs AI models on this PC, with a local server.": "MI-modelleket keres, tölt le és futtat ezen a gépen, helyi szerverrel."
+  },
+  "Proton Pass for the terminal: your vaults, passwords and SSH keys.": {
+    "Proton Pass for the terminal: your vaults, passwords and SSH keys.": "Proton Pass a terminálhoz: a széfjeid, jelszavaid és SSH-kulcsaid."
+  },
+  "Free. Bring a model: an online service's key, or one on this PC.": {
+    "Free. Bring a model: an online service's key, or one on this PC.": "Ingyenes. Hozz egy modellt: egy online szolgáltatás kulcsát, vagy egyet ezen a gépen."
+  },
+  "An X Premium, Super or Ultra plan.": {
+    "An X Premium, Super or Ultra plan.": "X Premium, Super vagy Ultra előfizetés."
+  },
+  "A paid Claude plan (Pro or higher) or an Anthropic API account.": {
+    "A paid Claude plan (Pro or higher) or an Anthropic API account.": "Fizetős Claude-előfizetés (Pro vagy magasabb) vagy Anthropic API-fiók."
+  },
+  "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": {
+    "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": "Fizetős ChatGPT-előfizetés (Plus vagy magasabb) vagy OpenAI API-kulcs."
+  },
+  "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": {
+    "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": "Google-fiók (Free, Pro vagy Ultra csomag) vagy Gemini API-kulcs."
+  },
+  "An xAI account or API key.": {
+    "An xAI account or API key.": "xAI-fiók vagy API-kulcs."
+  },
+  "A GitHub Copilot plan. The Free plan includes it.": {
+    "A GitHub Copilot plan. The Free plan includes it.": "GitHub Copilot-előfizetés. A Free csomag is tartalmazza."
+  },
+  "An Amp account. There's a free plan.": {
+    "An Amp account. There's a free plan.": "Amp-fiók. Van ingyenes csomag."
+  },
+  "Free, with a few free models. Or connect an AI service you use.": {
+    "Free, with a few free models. Or connect an AI service you use.": "Ingyenes, néhány ingyenes modellel. Vagy csatlakoztass egy MI-szolgáltatást, amelyet használsz."
+  },
+  "A Factory account.": {
+    "A Factory account.": "Factory-fiók."
+  },
+  "Free. Bring an AI service's API key.": {
+    "Free. Bring an AI service's API key.": "Ingyenes. Hozd egy MI-szolgáltatás API-kulcsát."
+  },
+  "A Qwen plan, an API key, or a model on this PC.": {
+    "A Qwen plan, an API key, or a model on this PC.": "Qwen-előfizetés, API-kulcs vagy egy modell ezen a gépen."
+  },
+  "A Kimi Code account or a Kimi API key.": {
+    "A Kimi Code account or a Kimi API key.": "Kimi Code-fiók vagy Kimi API-kulcs."
+  },
+  "Claude Code or Codex, signed in with your own plan.": {
+    "Claude Code or Codex, signed in with your own plan.": "Claude Code vagy Codex, a saját előfizetéseddel bejelentkezve."
+  },
+  "An AI service's API key, or Kilo's own gateway.": {
+    "An AI service's API key, or Kilo's own gateway.": "Egy MI-szolgáltatás API-kulcsa, vagy a Kilo saját átjárója."
+  },
+  "A Devin account.": {
+    "A Devin account.": "Devin-fiók."
+  },
+  "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": {
+    "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": "Google-, GitHub- vagy AWS-bejelentkezés. A Kiro Free havi 50 kreditet ad."
+  },
+  "Nothing for the editor itself.": {
+    "Nothing for the editor itself.": "Magához a szerkesztőhöz semmi sem kell."
+  },
+  "A Meta sign-in or an API key.": {
+    "A Meta sign-in or an API key.": "Meta-bejelentkezés vagy API-kulcs."
+  },
+  "An AI service's API key, or Charm's Hyper plan.": {
+    "An AI service's API key, or Charm's Hyper plan.": "Egy MI-szolgáltatás API-kulcsa, vagy a Charm Hyper csomagja."
+  },
+  "Free. It works with the agents you have.": {
+    "Free. It works with the agents you have.": "Ingyenes. A meglévő ügynökeiddel működik."
+  },
+  "Free. Big models need a lot of memory.": {
+    "Free. Big models need a lot of memory.": "Ingyenes. A nagy modellekhez sok memória kell."
+  },
+  "Free, also for work.": {
+    "Free, also for work.": "Ingyenes, munkához is."
+  },
+  "A paid Proton Pass plan for the command line.": {
+    "A paid Proton Pass plan for the command line.": "Fizetős Proton Pass-előfizetés a parancssorhoz."
+  },
+  "Zed's own updater is off, so two updaters never fight over it.": {
+    "Zed's own updater is off, so two updaters never fight over it.": "A Zed saját frissítője ki van kapcsolva, így két frissítő sosem veszekszik rajta."
+  },
+  "It starts with its usage reports off. Emdash would send them otherwise.": {
+    "It starts with its usage reports off. Emdash would send them otherwise.": "Kikapcsolt használati jelentésekkel indul. Különben az Emdash elküldené őket."
+  },
+  "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": {
+    "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": "Ha bekapcsolod a képernyőjét, hogy kezelhesse a számítógépet, a Hermes a dnf-fel Xvnc- és Xfce-összetevőket ad a rendszerhez. Az Oni Blue megtartja őket, és minden rendszerfrissítés újra telepíti őket."
   }
 }

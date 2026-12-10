@@ -266,9 +266,9 @@ ShellRoot {
     property bool krFix: false      // the older-password form, with auto-login (else it shows when locked)
     property bool krSure: false     // Start over asks twice
     readonly property var managers: [
-        { id: "1password", name: "1Password", about: t("From 1Password's own repository, with its SSH agent and command line. Installs in a terminal.") },
+        { id: "1password", name: "1Password", about: t("From 1Password's own repository, with its SSH agent and command line. It's added to the system, so system updates take a little longer. Installs in a terminal.") },
         { id: "bitwarden", name: "Bitwarden", about: t("From Flathub, published by Bitwarden.") },
-        { id: "protonpass", name: "Proton Pass", about: t("From Proton's own download, with its command line. Installs in a terminal.") },
+        { id: "protonpass", name: "Proton Pass", about: t("From Proton's own download, with its command line, into your home folder. System updates stay the same. Installs in a terminal.") },
         { id: "keepassxc", name: "KeePassXC", about: t("From Flathub. Your passwords stay in one file on this computer, with no account.") },
         { id: "secrets", name: "GNOME Secrets", about: t("From Flathub. A simpler app for the same kind of file as KeePassXC.") }
     ]

@@ -39,6 +39,11 @@ shot 13-search-ide    ONI_AI_SEARCH=ide FAKE_INSTALLED=antigravity-ide
 shot 14-old-name      ONI_AI_SEARCH=windsurf
 shot 15-runs-here     ONI_AI_PICK=zeroclaw FAKE_INSTALLED=zeroclaw
 shot 16-editor-only   ONI_AI_PICK=zed
+shot 17-app-first     ONI_AI_PICK=hermes FAKE_INSTALLED=
+shot 18-how-details   ONI_AI_PICK=claude-code ONI_AI_HOW=1
+shot 19-managers      ONI_AI_SEARCH=herder
+shot 20-emdash-how    ONI_AI_PICK=emdash ONI_AI_HOW=1
+shot 21-german-how    LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8 ONI_AI_PICK=ollama ONI_AI_HOW=1
 echo "Pictures: $out"
 echo "passed $pass, failed $fail"
 [ "$fail" -eq 0 ]

@@ -145,5 +145,383 @@
   },
   "Removing one keeps its settings.": {
     "Removing one keeps its settings.": "Під час вилучення налаштування зберігаються."
+  },
+  "Agent managers": {
+    "Agent managers": "Менеджери агентів"
+  },
+  "%1's installer": {
+    "%1's installer": "Інсталятор %1"
+  },
+  "From PyPI": {
+    "From PyPI": "З PyPI"
+  },
+  "From npm": {
+    "From npm": "З npm"
+  },
+  "Oni Blue's installer": {
+    "Oni Blue's installer": "Інсталятор Oni Blue"
+  },
+  "%1's GitHub release": {
+    "%1's GitHub release": "Реліз %1 на GitHub"
+  },
+  "%1's signed package": {
+    "%1's signed package": "Підписаний пакет %1"
+  },
+  "%1's download": {
+    "%1's download": "Завантаження з сайту %1"
+  },
+  "Built on this PC": {
+    "Built on this PC": "Збирається на цьому ПК"
+  },
+  "updates itself": {
+    "updates itself": "оновлюється самостійно"
+  },
+  "updated daily": {
+    "updated daily": "оновлюється щодня"
+  },
+  "no updates of its own": {
+    "no updates of its own": "без власних оновлень"
+  },
+  "updates from its web page": {
+    "updates from its web page": "оновлюється через свою вебсторінку"
+  },
+  "updates with %1": {
+    "updates with %1": "оновлюється командою %1"
+  },
+  "into your home folder": {
+    "into your home folder": "у вашу домашню теку"
+  },
+  "The install command %1 gives for Linux.": {
+    "The install command %1 gives for Linux.": "Команда встановлення, яку %1 надає для Linux."
+  },
+  "%1's package on PyPI, Python's package index, installed with uv.": {
+    "%1's package on PyPI, Python's package index, installed with uv.": "Пакет %1 у PyPI, каталозі пакетів Python, встановлюється через uv."
+  },
+  "%1's package on npm, installed with npm.": {
+    "%1's package on npm, installed with npm.": "Пакет %1 у npm, встановлюється через npm."
+  },
+  "%1's own release, installed by Oni Blue.": {
+    "%1's own release, installed by Oni Blue.": "Власний реліз %1, який встановлює Oni Blue."
+  },
+  "The ready-made programs from %1's release.": {
+    "The ready-made programs from %1's release.": "Готові програми з релізу %1."
+  },
+  "%1's Debian package, from its signed repository, unpacked into your home folder.": {
+    "%1's Debian package, from its signed repository, unpacked into your home folder.": "Пакет Debian від %1 з його підписаного репозиторію, розпакований у вашу домашню теку."
+  },
+  "%1's release on GitHub.": {
+    "%1's release on GitHub.": "Реліз %1 на GitHub."
+  },
+  "%1's own download.": {
+    "%1's own download.": "Завантаження з власного сайту %1."
+  },
+  "%1's own installer.": {
+    "%1's own installer.": "Власний інсталятор %1."
+  },
+  "%1 has no download for Linux yet, so its own command builds the app on this PC.": {
+    "%1 has no download for Linux yet, so its own command builds the app on this PC.": "У %1 поки немає завантаження для Linux, тому застосунок збирається на цьому ПК власною командою встановлення."
+  },
+  "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": {
+    "Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).": "Не перевіряється: %1 не публікує для нього контрольну суму. Завантаження йде захищеним з'єднанням (HTTPS)."
+  },
+  "Oni Blue checks %1's signature before anything is installed.": {
+    "Oni Blue checks %1's signature before anything is installed.": "Oni Blue перевіряє підпис %1, перш ніж щось буде встановлено."
+  },
+  "npm compares the download with the checksum the npm registry keeps.": {
+    "npm compares the download with the checksum the npm registry keeps.": "npm звіряє завантажений файл із контрольною сумою, яку зберігає реєстр npm."
+  },
+  "uv compares the download with the checksum PyPI keeps.": {
+    "uv compares the download with the checksum PyPI keeps.": "uv звіряє завантажений файл із контрольною сумою, яку зберігає PyPI."
+  },
+  "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": {
+    "Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.": "Oni Blue звіряє завантажений файл із контрольною сумою, яку публікує %1, і зупиняється, якщо вони не збігаються."
+  },
+  "Its installer compares the download with %1's checksum, and stops if they differ.": {
+    "Its installer compares the download with %1's checksum, and stops if they differ.": "Його інсталятор звіряє завантажений файл із контрольною сумою %1 і зупиняється, якщо вони не збігаються."
+  },
+  "It updates itself.": {
+    "It updates itself.": "Оновлюється самостійно."
+  },
+  "Oni Blue looks for a new version every day and installs it.": {
+    "Oni Blue looks for a new version every day and installs it.": "Oni Blue щодня шукає нову версію та встановлює її."
+  },
+  "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": {
+    "It doesn't update itself. For a newer version, remove it and install it again: your settings stay.": "Сам не оновлюється. Щоб отримати новішу версію, вилучіть його та встановіть знову: ваші налаштування збережуться."
+  },
+  "With the Update now button on its web page.": {
+    "With the Update now button on its web page.": "Кнопкою «Update now» на його вебсторінці."
+  },
+  "Run this in a terminal:": {
+    "Run this in a terminal:": "Виконайте в терміналі:"
+  },
+  "You get the same version and updates as on any other Linux PC, and the system stays as it is.": {
+    "You get the same version and updates as on any other Linux PC, and the system stays as it is.": "Ви отримуєте ту саму версію й оновлення, що й на будь-якому іншому ПК з Linux, а система залишається без змін."
+  },
+  "That's where %1 publishes it. It stays in your home folder, apart from the system.": {
+    "That's where %1 publishes it. It stays in your home folder, apart from the system.": "Саме там %1 його публікує. Він залишається у вашій домашній теці, окремо від системи."
+  },
+  "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": {
+    "%1's own installer needs an admin password and changes the system. This puts the same release in your home folder.": "Власному інсталятору %1 потрібен пароль адміністратора, і він змінює систему. Тут той самий реліз встановлюється у вашу домашню теку."
+  },
+  "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": {
+    "%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made.": "Якщо завантаження не вдалося, інсталятор %1 збирає його з вихідного коду, а це може тривати довго. Тут ті самі програми, але вже готові."
+  },
+  "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": {
+    "%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update.": "%1 випускає його для Debian і Ubuntu. Якби його додали до системи, його довелося б додавати знову після кожного оновлення системи."
+  },
+  "It's %1's own build for Linux. In your home folder it leaves the system alone.": {
+    "It's %1's own build for Linux. In your home folder it leaves the system alone.": "Це власна збірка %1 для Linux. У домашній теці вона не зачіпає систему."
+  },
+  "That's how %1 makes its app for Linux today, and how it updates it.": {
+    "That's how %1 makes its app for Linux today, and how it updates it.": "Саме так %1 зараз випускає свій застосунок для Linux і так його оновлює."
+  },
+  "Open source · %1": {
+    "Open source · %1": "Відкритий код · %1"
+  },
+  "Source available · %1": {
+    "Source available · %1": "Код доступний · %1"
+  },
+  "Command line open source (%1), app closed source": {
+    "Command line open source (%1), app closed source": "Командний рядок з відкритим кодом (%1), застосунок із закритим кодом"
+  },
+  "Closed source": {
+    "Closed source": "Закритий код"
+  },
+  "Agent manager by %1": {
+    "Agent manager by %1": "Менеджер агентів від %1"
+  },
+  "Website": {
+    "Website": "Сайт"
+  },
+  "Source code": {
+    "Source code": "Вихідний код"
+  },
+  "Docs": {
+    "Docs": "Документація"
+  },
+  "To use it: %1": {
+    "To use it: %1": "Для роботи: %1"
+  },
+  "What installing does to your PC": {
+    "What installing does to your PC": "Що встановлення змінює на вашому ПК"
+  },
+  "No admin password: each one goes into your home folder.": {
+    "No admin password: each one goes into your home folder.": "Без пароля адміністратора: кожен встановлюється у вашу домашню теку."
+  },
+  "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": {
+    "System updates stay the same. Nothing is added to the system, so updates take no longer and a tool can't hold them up.": "Оновлення системи не змінюються. До системи нічого не додається, тому оновлення не тривають довше і жоден інструмент не може їх затримати."
+  },
+  "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": {
+    "Removing one deletes the program. Its settings and sign-ins stay, so installing it again picks up where you left off.": "Вилучення видаляє саму програму. Її налаштування та входи в акаунти зберігаються, тож після повторного встановлення можна продовжити з того самого місця."
+  },
+  "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": {
+    "Each one runs as you: it can open your files, and agents can run commands. Install the ones you trust.": "Кожен працює від вашого імені: може відкривати ваші файли, а агенти можуть виконувати команди. Встановлюйте ті, яким довіряєте."
+  },
+  "How it installs": {
+    "How it installs": "Як встановлюється"
+  },
+  "Less": {
+    "Less": "Згорнути"
+  },
+  "Details": {
+    "Details": "Докладніше"
+  },
+  "Comes from": {
+    "Comes from": "Джерело"
+  },
+  "Checked": {
+    "Checked": "Перевірка"
+  },
+  "Goes to": {
+    "Goes to": "Куди"
+  },
+  "Updates": {
+    "Updates": "Оновлення"
+  },
+  "Good to know": {
+    "Good to know": "Корисно знати"
+  },
+  "Why this way": {
+    "Why this way": "Чому так"
+  },
+  "An agent that learns skills as it works and remembers you between chats.": {
+    "An agent that learns skills as it works and remembers you between chats.": "Агент, який опановує навички під час роботи й пам'ятає вас між чатами."
+  },
+  "An assistant on your own PC that you message from chat apps such as Telegram.": {
+    "An assistant on your own PC that you message from chat apps such as Telegram.": "Асистент на вашому власному ПК, якому ви пишете з месенджерів на кшталт Telegram."
+  },
+  "Bots that work on their own computer in the cloud, with a browser and a terminal.": {
+    "Bots that work on their own computer in the cloud, with a browser and a terminal.": "Боти, які працюють на власному комп'ютері в хмарі, з браузером і терміналом."
+  },
+  "One small program that connects AI models to your chat apps and tools, with approvals.": {
+    "One small program that connects AI models to your chat apps and tools, with approvals.": "Одна невелика програма, яка підключає моделі ШІ до ваших месенджерів та інструментів, з підтвердженням дій."
+  },
+  "A small assistant you chat with in a browser, a terminal or chat apps.": {
+    "A small assistant you chat with in a browser, a terminal or chat apps.": "Невеликий асистент, з яким можна спілкуватися в браузері, терміналі або месенджерах."
+  },
+  "A personal assistant server: one program that you use through its web page.": {
+    "A personal assistant server: one program that you use through its web page.": "Сервер особистого асистента: одна програма, якою ви користуєтеся через її вебсторінку."
+  },
+  "Reads your project, edits files and runs commands, and asks you first.": {
+    "Reads your project, edits files and runs commands, and asks you first.": "Читає ваш проєкт, редагує файли й виконує команди, але спершу питає вас."
+  },
+  "OpenAI's agent that reads, edits and runs the code in your project.": {
+    "OpenAI's agent that reads, edits and runs the code in your project.": "Агент від OpenAI, який читає, редагує й запускає код у вашому проєкті."
+  },
+  "Google's coding agent: a command (agy), a desktop app and a code editor.": {
+    "Google's coding agent: a command (agy), a desktop app and a code editor.": "Агент для програмування від Google: команда (agy), застосунок і редактор коду."
+  },
+  "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": {
+    "xAI's coding agent for the terminal, and the Grok Build editor that was Cursor.": "Агент для програмування від xAI у терміналі та редактор Grok Build, колишній Cursor."
+  },
+  "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": {
+    "GitHub's coding agent. Its app runs agents on your repositories, here or in the cloud.": "Агент для програмування від GitHub. Його застосунок запускає агентів у ваших репозиторіях, тут або в хмарі."
+  },
+  "A coding agent for the terminal and its own app that uses several AI models.": {
+    "A coding agent for the terminal and its own app that uses several AI models.": "Агент для програмування в терміналі та у власному застосунку, що працює з кількома моделями ШІ."
+  },
+  "A coding agent for the terminal and the desktop that works with many AI services.": {
+    "A coding agent for the terminal and the desktop that works with many AI services.": "Агент для програмування в терміналі та в застосунку, що працює з багатьма сервісами ШІ."
+  },
+  "Factory's coding agent, Droid, for the terminal, with a desktop app.": {
+    "Factory's coding agent, Droid, for the terminal, with a desktop app.": "Droid, агент для програмування від Factory: працює в терміналі, є й застосунок."
+  },
+  "An agent for the terminal and the desktop that works with many AI services.": {
+    "An agent for the terminal and the desktop that works with many AI services.": "Агент у терміналі та в застосунку, що працює з багатьма сервісами ШІ."
+  },
+  "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": {
+    "Alibaba's coding agent: it edits files, runs commands and answers questions about your code.": "Агент для програмування від Alibaba: редагує файли, виконує команди й відповідає на запитання про ваш код."
+  },
+  "Moonshot AI's coding agent. Start it with kimi in a project folder.": {
+    "Moonshot AI's coding agent. Start it with kimi in a project folder.": "Агент для програмування від Moonshot AI. Запустіть його командою kimi в теці проєкту."
+  },
+  "A desktop app that drives Claude Code and Codex for you.": {
+    "A desktop app that drives Claude Code and Codex for you.": "Застосунок, який керує Claude Code і Codex замість вас."
+  },
+  "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": {
+    "Kilo's coding agent for the terminal, built on OpenCode, for many AI services.": "Агент для програмування від Kilo в терміналі, на основі OpenCode, для багатьох сервісів ШІ."
+  },
+  "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": {
+    "Cognition's coding agent for the terminal, and Devin Desktop, the editor that was Windsurf.": "Агент для програмування від Cognition у терміналі та редактор Devin Desktop, колишній Windsurf."
+  },
+  "Amazon's coding agent for the terminal, and the Kiro code editor.": {
+    "Amazon's coding agent for the terminal, and the Kiro code editor.": "Агент для програмування від Amazon у терміналі та редактор коду Kiro."
+  },
+  "A fast code editor with AI built in.": {
+    "A fast code editor with AI built in.": "Швидкий редактор коду з вбудованим ШІ."
+  },
+  "Meta's coding agent for the terminal, built on its Muse models.": {
+    "Meta's coding agent for the terminal, built on its Muse models.": "Агент для програмування від Meta в терміналі, на основі її моделей Muse."
+  },
+  "Charm's coding agent for the terminal that works with many AI services.": {
+    "Charm's coding agent for the terminal that works with many AI services.": "Агент для програмування від Charm у терміналі, що працює з багатьма сервісами ШІ."
+  },
+  "Pair programming in the terminal: it edits the files in your git project.": {
+    "Pair programming in the terminal: it edits the files in your git project.": "Парне програмування в терміналі: редагує файли у вашому git-проєкті."
+  },
+  "Keeps many coding agents running in one terminal and shows which ones need you.": {
+    "Keeps many coding agents running in one terminal and shows which ones need you.": "Запускає багато агентів для програмування в одному терміналі й показує, кому з них потрібні ви."
+  },
+  "A terminal dashboard to see and switch between all your agent sessions.": {
+    "A terminal dashboard to see and switch between all your agent sessions.": "Панель у терміналі, щоб бачити всі сеанси агентів і перемикатися між ними."
+  },
+  "Runs agents side by side, each in its own terminal and git worktree.": {
+    "Runs agents side by side, each in its own terminal and git worktree.": "Запускає агентів поруч, кожного у власному терміналі та git worktree."
+  },
+  "A terminal menu for agent sessions across your git worktrees, without tmux.": {
+    "A terminal menu for agent sessions across your git worktrees, without tmux.": "Меню в терміналі для сеансів агентів у всіх ваших git worktrees, без tmux."
+  },
+  "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": {
+    "A desktop app that runs agents in separate git worktrees, on this PC or over SSH.": "Застосунок, який запускає агентів в окремих git worktrees, на цьому ПК або через SSH."
+  },
+  "Runs open AI models on this PC and serves them to your other apps.": {
+    "Runs open AI models on this PC and serves them to your other apps.": "Запускає відкриті моделі ШІ на цьому ПК і надає їх іншим вашим застосункам."
+  },
+  "Finds, downloads and runs AI models on this PC, with a local server.": {
+    "Finds, downloads and runs AI models on this PC, with a local server.": "Знаходить, завантажує й запускає моделі ШІ на цьому ПК, з локальним сервером."
+  },
+  "Proton Pass for the terminal: your vaults, passwords and SSH keys.": {
+    "Proton Pass for the terminal: your vaults, passwords and SSH keys.": "Proton Pass у терміналі: ваші сховища, паролі та ключі SSH."
+  },
+  "Free. Bring a model: an online service's key, or one on this PC.": {
+    "Free. Bring a model: an online service's key, or one on this PC.": "Безкоштовно. Потрібна модель: ключ онлайн-сервісу або модель на цьому ПК."
+  },
+  "An X Premium, Super or Ultra plan.": {
+    "An X Premium, Super or Ultra plan.": "Тариф X Premium, Super або Ultra."
+  },
+  "A paid Claude plan (Pro or higher) or an Anthropic API account.": {
+    "A paid Claude plan (Pro or higher) or an Anthropic API account.": "Платний тариф Claude (Pro або вищий) або акаунт Anthropic API."
+  },
+  "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": {
+    "A paid ChatGPT plan (Plus or higher) or an OpenAI API key.": "Платний тариф ChatGPT (Plus або вищий) або ключ OpenAI API."
+  },
+  "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": {
+    "A Google account (Free, Pro or Ultra plan) or a Gemini API key.": "Акаунт Google (тариф Free, Pro або Ultra) або ключ Gemini API."
+  },
+  "An xAI account or API key.": {
+    "An xAI account or API key.": "Акаунт xAI або ключ API."
+  },
+  "A GitHub Copilot plan. The Free plan includes it.": {
+    "A GitHub Copilot plan. The Free plan includes it.": "Тариф GitHub Copilot. Входить навіть у тариф Free."
+  },
+  "An Amp account. There's a free plan.": {
+    "An Amp account. There's a free plan.": "Акаунт Amp. Є безкоштовний тариф."
+  },
+  "Free, with a few free models. Or connect an AI service you use.": {
+    "Free, with a few free models. Or connect an AI service you use.": "Безкоштовно, з кількома безкоштовними моделями. Або підключіть сервіс ШІ, яким ви користуєтеся."
+  },
+  "A Factory account.": {
+    "A Factory account.": "Акаунт Factory."
+  },
+  "Free. Bring an AI service's API key.": {
+    "Free. Bring an AI service's API key.": "Безкоштовно. Потрібен ключ API від сервісу ШІ."
+  },
+  "A Qwen plan, an API key, or a model on this PC.": {
+    "A Qwen plan, an API key, or a model on this PC.": "Тариф Qwen, ключ API або модель на цьому ПК."
+  },
+  "A Kimi Code account or a Kimi API key.": {
+    "A Kimi Code account or a Kimi API key.": "Акаунт Kimi Code або ключ Kimi API."
+  },
+  "Claude Code or Codex, signed in with your own plan.": {
+    "Claude Code or Codex, signed in with your own plan.": "Claude Code або Codex, у які ви ввійшли зі своїм тарифом."
+  },
+  "An AI service's API key, or Kilo's own gateway.": {
+    "An AI service's API key, or Kilo's own gateway.": "Ключ API від сервісу ШІ або власний шлюз Kilo."
+  },
+  "A Devin account.": {
+    "A Devin account.": "Акаунт Devin."
+  },
+  "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": {
+    "A Google, GitHub or AWS sign-in. Kiro Free gives 50 credits a month.": "Вхід через Google, GitHub або AWS. Kiro Free дає 50 кредитів на місяць."
+  },
+  "Nothing for the editor itself.": {
+    "Nothing for the editor itself.": "Для самого редактора нічого не потрібно."
+  },
+  "A Meta sign-in or an API key.": {
+    "A Meta sign-in or an API key.": "Вхід через Meta або ключ API."
+  },
+  "An AI service's API key, or Charm's Hyper plan.": {
+    "An AI service's API key, or Charm's Hyper plan.": "Ключ API від сервісу ШІ або тариф Hyper від Charm."
+  },
+  "Free. It works with the agents you have.": {
+    "Free. It works with the agents you have.": "Безкоштовно. Працює з агентами, які у вас уже є."
+  },
+  "Free. Big models need a lot of memory.": {
+    "Free. Big models need a lot of memory.": "Безкоштовно. Великим моделям потрібно багато пам'яті."
+  },
+  "Free, also for work.": {
+    "Free, also for work.": "Безкоштовно, зокрема для роботи."
+  },
+  "A paid Proton Pass plan for the command line.": {
+    "A paid Proton Pass plan for the command line.": "Платний тариф Proton Pass для командного рядка."
+  },
+  "Zed's own updater is off, so two updaters never fight over it.": {
+    "Zed's own updater is off, so two updaters never fight over it.": "Власне оновлення Zed вимкнено, щоб два механізми оновлення не заважали один одному."
+  },
+  "It starts with its usage reports off. Emdash would send them otherwise.": {
+    "It starts with its usage reports off. Emdash would send them otherwise.": "Запускається з вимкненими звітами про використання. Інакше Emdash надсилав би їх."
+  },
+  "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": {
+    "When you turn on its screen for computer use, Hermes adds Xvnc and Xfce parts to the system with dnf. Oni Blue keeps them, and each system update installs them again.": "Коли ви вмикаєте його екран, щоб він міг керувати комп'ютером, Hermes додає до системи компоненти Xvnc і Xfce через dnf. Oni Blue зберігає їх, і кожне оновлення системи встановлює їх знову."
   }
 }
