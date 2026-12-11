@@ -1,0 +1,158 @@
+---
+// The privacy page: what the site counts with Pirsch, and the switch to turn it off
+// (src/scripts/count.js). The events table is lib/count.js EVENTS, the list the site sends
+// from, so the page can't fall behind (test/count.test.js).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { GITHUB, breadcrumbs } from '../lib/site.js';
+import { EVENTS, OPT_OUT_KEY } from '../lib/count.js';
+
+const description = 'This site counts visits with Pirsch, without cookies and without keeping IP addresses. What it counts, what it never sends, and how to turn it off.';
+const CHANGED = 'December 11, 2026';
+const history = (file) => `${GITHUB}/commits/main/web/src/${file}`;
+---
+
+<Base
+  title="Privacy: what this site counts"
+  description={description}
+  schema={[breadcrumbs(Astro.site, [['Privacy', '/privacy/']])]}
+  spaces={[['short', 'In short'], ['counts', 'What we count'], ['others', 'Other services'], ['changes', 'Changes']]}
+>
+  <header class="page-head">
+    <h1>What this site <em>counts</em></h1>
+    <p class="lead">
+      We count visits to learn which pages help and which installers people download. The count
+      uses no cookies, and nothing in it says who you are.
+    </p>
+  </header>
+
+  <div class="tiles privacy" id="short">
+    <section class="win span-7" aria-labelledby="short-title">
+      <h2 class="win-head" id="short-title"><Icon name="list-checks" />In short</h2>
+      <ul class="icon-steps">
+        <li><Icon name="chart-bar" /><p>Each page you open, and a few clicks such as the installer you download, go to Pirsch, a visitor counter made in Germany.</p></li>
+        <li><Icon name="cookie" /><p>No cookies, and nothing kept in your browser for counting.</p></li>
+        <li><Icon name="fingerprint" /><p>Pirsch doesn’t keep your IP address. It turns it into a code that changes every day, so your visits can’t be linked from one day to the next.</p></li>
+        <li><Icon name="keyboard" /><p>Nothing you type is counted: not your searches, your messages or your email address.</p></li>
+        <li><Icon name="graphics-card" /><p>The download page’s guess at your computer and graphics stays in your browser. We see which installer you picked when you download it.</p></li>
+      </ul>
+    </section>
+
+    <section class="win span-5 count-choice" id="choice" aria-labelledby="choice-title" data-count-choice>
+      <h2 class="win-head" id="choice-title"><Icon name="toggle-right" />Your choice</h2>
+      <p>Turn counting off for this browser. The choice stays in this browser, under Pirsch’s own key, <code>{OPT_OUT_KEY}</code>.</p>
+      <fieldset class="needs-js" aria-label="Count visits from this browser">
+        <div class="seg">
+          <label><input type="radio" name="count-visits" value="on" checked /><Icon name="chart-bar" />Count visits</label>
+          <label><input type="radio" name="count-visits" value="off" /><Icon name="eye-slash" />Don’t count</label>
+        </div>
+      </fieldset>
+      <p class="count-status needs-js" role="status" data-count-status></p>
+      <p class="no-js">Without JavaScript nothing is counted, so there’s nothing to turn off.</p>
+      <p class="quiet">With Global Privacy Control or Do Not Track on in your browser, nothing is counted on any page. Blocking <code>api.pirsch.io</code> works too.</p>
+    </section>
+
+    <article class="win read span-12" id="counts" aria-labelledby="counts-title">
+      <h2 id="counts-title">What a visit sends</h2>
+      <p>Each page you open sends Pirsch one page view with:</p>
+      <ul>
+        <li>the page’s address and title, with any campaign tags in the link (<code>utm_source</code> and the like)</li>
+        <li>the address of the page that sent you here, if your browser shares it</li>
+        <li>your screen’s width and height</li>
+      </ul>
+      <p>Pirsch also reads what every web request carries:</p>
+      <ul>
+        <li>your IP address, to look up your country, region and city in its own database</li>
+        <li>your browser’s name and version, which also give your operating system and the kind of device</li>
+        <li>the languages your browser asks for</li>
+      </ul>
+      <p>
+        To tell visitors apart without cookies, Pirsch mixes your IP address, your browser’s
+        details, the date and a secret value into a code. The date is part of it, so you get a new
+        code every day, and the code can’t be turned back into your address. Pirsch keeps the code,
+        not the address.
+      </p>
+
+      <h2 id="events">Events</h2>
+      <p>
+        A few clicks send an event. Each carries the page it happened on, as a page view does, plus
+        what this table says. That’s every one: this table and the site’s code read the same list.
+      </p>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Event</th><th scope="col">When</th><th scope="col">What it adds</th></tr></thead>
+          <tbody>
+            {EVENTS.map((e) => <tr><th scope="row">{e.name}</th><td>{e.when}</td><td>{e.sends}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="never">What we never count</h2>
+      <ul>
+        <li>What you type: searches, sums, messages and email addresses.</li>
+        <li>The graphics name your browser reports on the download page, and the page’s guess at your computer.</li>
+        <li>Your light or dark choice in quick settings.</li>
+      </ul>
+
+      <h2 id="who">Who gets it</h2>
+      <p>
+        Pirsch Analytics, made by Emvi Software GmbH, Nickelstraße 1b, 33378 Rheda-Wiedenbrück,
+        Germany. It stores the counts on servers in Germany, at Hetzner. We read them in Pirsch’s
+        dashboard to decide what to fix and what to build next. Pirsch’s own rules are in
+        its <a href="https://pirsch.io/privacy">privacy policy</a>.
+      </p>
+      <p>
+        We count on the basis of our legitimate interest in knowing how the site is used (GDPR
+        Article 6(1)(f)). Nothing in the count points to you, so there’s no data about you that we
+        could show you, correct or delete.
+      </p>
+    </article>
+
+    <article class="win read span-12" id="others" aria-labelledby="others-title">
+      <h2 id="others-title">Other services on this site</h2>
+      <ul>
+        <li>
+          <strong>Cloudflare</strong> runs this site and the download server,
+          <code>files.oniblue.onitsoga.com</code>. Like any web host, it sees your IP address and
+          browser with each request, to deliver the pages and keep attacks out. See
+          <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.
+        </li>
+        <li>
+          <strong>The contact form</strong> loads Cloudflare Turnstile once you start writing. It
+          checks that you’re not a bot and sees your IP address for that. Your message reaches us
+          as one email, and the site keeps no copy. We use your email address, if you give one, only
+          to reply. The count notes only that a message went out, and its topic.
+        </li>
+        <li>
+          <strong>The progress page</strong> shows our public board in a frame from
+          <code>kanbanmcp.com</code>. Opening that page loads the board from there, so that site
+          sees the visit as any site would.
+        </li>
+        <li>Fonts and pictures come from this site itself. Nothing loads from font or picture services.</li>
+        <li>
+          In your browser the site keeps your light or dark choice (<code>oni-blue-look</code>) and,
+          if you turn counting off, <code>{OPT_OUT_KEY}</code>. It sets no cookies.
+        </li>
+        <li>Links to GitHub and other sites take you to their own rules.</li>
+      </ul>
+
+      <h2 id="system">Oni Blue itself</h2>
+      <p>
+        This page is about the website. Oni Blue, on your computer, shares nothing unless you turn
+        it on. The installer lists every choice that shares data, all of them off, and
+        <code>ujust privacy</code> shows them again later. The welcome guide inside the system has
+        no counter.
+      </p>
+    </article>
+
+    <article class="win read span-12" id="changes" aria-labelledby="changes-title">
+      <h2 id="changes-title">Changes</h2>
+      <p>
+        Last changed on {CHANGED}. Each change is in the history on GitHub, for
+        <a href={history('pages/privacy.astro')}>this page</a> and for
+        <a href={history('lib/count.js')}>the list of events</a>.
+      </p>
+      <p>Onitsoga Labs makes this site. Questions about privacy? <a href="/contact/">Write to us</a>.</p>
+    </article>
+  </div>
+</Base>

@@ -903,6 +903,25 @@ html:not(.js) .os-panel + .os-panel { margin-top: 1rem; }
 .send-row .status[data-kind='error'] { color: var(--text); font-weight: 700; }
 .send-row .button:disabled { cursor: progress; background: color-mix(in srgb, var(--accent) 60%, var(--panel)); box-shadow: none; translate: none; }
 .fine-print { margin: 0; max-width: 62ch; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+
+/* Privacy: the short list, the switch that turns counting off (count.js), the events table */
+.privacy .icon-steps { margin: 0; }
+.privacy .icon-steps p { margin: 0; }
+.count-choice fieldset { border: 0; margin: 1.1rem 0 0; padding: 0; min-width: 0; }
+.count-choice { container-type: inline-size; }
+.count-choice .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.count-choice .seg label { gap: 0.45rem; justify-content: center; white-space: nowrap; }
+@container (max-width: 18rem) {
+  .count-choice .seg { grid-template-columns: 1fr; }
+  .count-choice .seg > label { border-radius: 999px; }
+}
+.count-choice .seg .icon { width: 1.15em; height: 1.15em; }
+.count-choice .seg label:has(input:disabled) { cursor: default; }
+.count-choice .seg label:has(input:disabled):not(:has(input:checked)) { color: var(--muted); }
+.count-choice .seg label:has(input:disabled):not(:has(input:checked)):hover { background: none; }
+.count-status { margin: 0.9rem 0; font-weight: 600; }
+.count-status:empty { display: none; }
+.privacy tbody th { background: none; white-space: nowrap; }
 .contact-done { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.25rem; align-items: start; }
 .contact-done[hidden] { display: none; }
 .contact-done:focus { outline: none; }

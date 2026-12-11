@@ -18,6 +18,7 @@ export const GET = ({ site }) => {
 - [Switching from a Mac](${url('/switch/mac/')})
 - [Coming from another Linux](${url('/switch/linux/')})
 - [Contact](${url('/contact/')}): a form that emails the team; bug reports go to GitHub issues
+- [Privacy](${url('/privacy/')}): what the site counts with Pirsch (no cookies, no IP addresses kept), and how to turn it off
 
 ## Source
 - [GitHub repository](${GITHUB})

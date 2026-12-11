@@ -86,6 +86,7 @@ Save these in the password vault.
 | Image signing key and password | PCs refuse updates not signed with it (docs/RELEASES.md) | GitHub secrets `SIGNING_SECRET`, `SIGNING_PASSWORD`; `scripts/setup-signing.sh` leaves a copy in `output/signing/` | **Yes, above all.** GitHub never shows it again |
 | Turnstile secret | The contact form's spam check: the shared Onitsoga Labs widget's secret | Worker secret `TURNSTILE_SECRET` on `oni-blue-web`; the same value as on the mailer and Dice Linked | Already saved with those |
 | Contact inbox | Where the contact form sends | Worker secret `CONTACT_TO` on `oni-blue-web`, so the address stays out of this public repo | No |
+| Pirsch identification code | Tells Pirsch which site a visit is for. Public: every page sends it | `PIRSCH.code` in `web/src/lib/count.js` | No |
 | Cloudflare's build token | Used by auto-build | Made and kept by Cloudflare | No |
 | `GITHUB_TOKEN` | Made by GitHub for each run | Nowhere | No |
 
@@ -255,8 +256,8 @@ there. `/download/latest` points at the newest Oni Blue DX for x86_64;
 ## Search engines
 
 Each page has its own title, description, canonical address, link preview and structured
-data; there's a sitemap, `robots.txt` and `llms.txt`. The site sets no cookies and runs
-no analytics. To see how it ranks, add the domain in Google Search Console and submit
+data; there's a sitemap, `robots.txt` and `llms.txt`. The site sets no cookies; it counts
+visits with Pirsch (Counting visits, below). To see how it ranks, add the domain in Google Search Console and submit
 `https://oniblue.onitsoga.com/sitemap-index.xml`.
 
 **Titles and descriptions.** A page passes its title without the name, such as
@@ -279,7 +280,39 @@ longer than two lines fail the build as well. Check a live page with
 Platforms keep a preview for days. Facebook's Sharing Debugger and LinkedIn's Post
 Inspector can fetch it again, but both need a sign-in.
 
+## Counting visits
+
+The site counts visits with [Pirsch](https://pirsch.io), which uses no cookies and keeps
+no IP addresses (owner, 2026-12-11). The counts are in Pirsch's dashboard.
+
+- **What's sent.** A page view for each page you land on, and the events in
+  `web/src/lib/count.js` (`EVENTS`). The privacy page (`/privacy/`) shows that list as its
+  table, so a new event appears there by itself. The build fails if the code sends an event
+  that isn't in the list, or the list has one that nothing sends (`test/count.test.js`).
+- **What's never sent.** Anything typed (search, sums, the contact form), the download page's
+  guess at the visitor's graphics, the light or dark choice.
+- **Who isn't counted.** Copies of the site at another address (the dev server, a preview),
+  browsers with Global Privacy Control or Do Not Track on, and anyone who turned it off on
+  the privacy page. Then Pirsch's script isn't loaded at all. To leave your own visits
+  out, use that switch: it stores Pirsch's own opt-out key, `disable_pirsch`.
+- **How it loads.** `web/src/scripts/count.js` adds Pirsch's script, `pa.js`, once per page
+  you land on, and each run sends that page's view. Pirsch's own history tracking stays off:
+  under Astro's client router it would file each page under the previous page's title.
+  Its link and download tracking stays off too. `count.js` catches clicks on the document,
+  so pages swapped in later work without setup and a download counts once.
+- **A new event.** Add it to `EVENTS` with a plain `when` and `sends`, then call
+  `count('Name', { key: value })` from `count.js` or `site.js`. Meta values are short strings.
+  Never put typed text in them.
+- **Watching events.** In the browser console run `sessionStorage.setItem('oni-count', 'log')`.
+  Every event is then logged, with the reason when it isn't sent (on `localhost` that's
+  `copy`).
+- **Not counted here.** Downloads straight from `/download/latest` or the bucket, such as
+  links in the README or on GitHub, never load a page. Cloudflare's traffic numbers for
+  `files.oniblue.onitsoga.com` include those.
+- **Content-Security-Policy.** `public/_headers` allows `https://api.pirsch.io` in
+  `script-src` and `connect-src`; the test checks it.
+
 ## Changing the address
 
 `web/astro.config.mjs` (`site`), `web/wrangler.jsonc` (`routes`, `FILES_URL`), the
-bucket's custom domain in R2, and this page. Redirect the old address to the new one.
+bucket's custom domain in R2, the site's domain in Pirsch, and this page. Redirect the old address to the new one.

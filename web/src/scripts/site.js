@@ -4,6 +4,9 @@
 // client router), so page() sets up each page as it lands and `ctl` takes down the last.
 import { navigate } from 'astro:transitions/client';
 import { EDITIONS, GRAPHICS, MACHINES, graphicsFor, graphicsFromRenderer, imageFor, imageParts, rendererName } from '../lib/editions.js';
+// Counting visits (Pirsch): page views, and links, copies and folds on any page, are counted
+// there; what only a part of a page knows (a search result, a sent message) is counted here
+import { count, countChoice } from './count.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const hover = matchMedia('(hover: hover) and (pointer: fine)');
 const root = document.documentElement;
@@ -433,6 +436,7 @@ if (launcher) {
   const choose = async (i) => {
     const item = shown[i];
     if (!item) return;
+    count('Search', { kind: item.kind, result: item.kind === 'sum' ? '' : item.title });
     if (item.url) {
       launcher.close();
       navigate(item.url);
@@ -1004,6 +1008,15 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
     next.classList.toggle('button', at !== 'download');
     next.classList.toggle('ghost', at === 'download');
   };
+  // What has no installer yet for what was picked (lib/count.js → Installer Not Ready): once
+  // per choice, when the visitor reaches the Download step or changes a choice on it
+  let want = null;
+  const told = new Set();
+  const tell = () => {
+    if (!want || told.has(want.key)) return;
+    told.add(want.key);
+    count('Installer Not Ready', want.meta);
+  };
   // Moving between steps: the new pane comes in from the side you're heading to, and takes
   // the focus, so a screen reader reads its question next
   const go = (id, focus = true) => {
@@ -1013,6 +1026,7 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
     const to = steps.indexOf(id);
     at = id;
     paint();
+    if (focus && id === 'download') tell();
     const pane = panes.find((p) => p.dataset.pane === id);
     if (!calm.matches && from !== to) {
       pane.animate([{ opacity: 0, translate: `${to < from ? -36 : 36}px 0`, filter: 'blur(6px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
@@ -1061,6 +1075,10 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
       else reason = graphics.nvidia ? 'nvidia' : 'build';
     }
     notYet.forEach((n) => { n.hidden = n.dataset.notYet !== reason; });
+    want = reason && reason !== 'bootc' ? {
+      key: `${reason} ${image} ${m.arch}`,
+      meta: { image, arch: m.arch ?? 'any (bootc)', reason: ['mac', 'edition'].includes(reason) ? 'planned' : 'not built yet' },
+    } : null;
     // Beside the Download button one experimental line says enough: the fold with the whole
     // text opens from its link. Steps with no button (bootc, Mac, nothing yet) keep the fold
     risk.hidden = Boolean(match) && !riskWanted;
@@ -1076,6 +1094,7 @@ for (const picker of document.querySelectorAll('[data-picker]')) {
     }
     picker.querySelectorAll('[data-graphics-tag]').forEach((t) => { t.textContent = graphics.tag; });
     paint();
+    if (at === 'download' && touched) tell();
     if (match && at === 'download' && !calm.matches) match.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'cubic-bezier(.33,1,.68,1)' });
   };
 
@@ -1291,6 +1310,9 @@ if (gpu) {
   ctl.signal.addEventListener('abort', () => near.disconnect());
 }
 
+// --- Privacy: count this browser's visits, or not (count.js) ------------------------------
+document.querySelectorAll('[data-count-choice]').forEach((box) => countChoice(box, ctl.signal));
+
 // --- Contact form (worker/contact.js) ------------------------------------------------------
 // GET /api/contact says whether it's on. Turnstile, the spam check, loads only once someone
 // starts writing, so just opening the page talks to nobody else.
@@ -1367,6 +1389,7 @@ for (const form of document.querySelectorAll('[data-contact]')) {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       const out = await res.json().catch(() => ({}));
       if (res.ok && out.ok) {
+        count('Contact Form Sent', { topic: body.topic });
         form.reset();
         hint.textContent = form.querySelector('input[name="topic"]:checked')?.dataset.hint ?? '';
         say('');

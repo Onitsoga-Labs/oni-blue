@@ -1,12 +1,14 @@
-# challenges.cloudflare.com: Turnstile, the contact form's spam check (worker/contact.js). The site is
-# one document under the client router, so the page you land on sets the policy for every page after.
+# challenges.cloudflare.com: Turnstile, the contact form's spam check (worker/contact.js).
+# api.pirsch.io: the visitor counter (src/scripts/count.js): its script, and the page views and
+# events it sends. The site is one document under the client router, so the page you land on
+# sets the policy for every page after.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-src 'self' https://kanbanmcp.com https://challenges.cloudflare.com; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://api.pirsch.io; connect-src 'self' https://api.pirsch.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-src 'self' https://kanbanmcp.com https://challenges.cloudflare.com; frame-ancestors 'none'
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

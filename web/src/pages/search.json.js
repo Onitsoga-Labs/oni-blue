@@ -35,6 +35,7 @@ export const PLACES = [
   ['Coming from another Linux', '/switch/linux/', 'Image-based updates, Flatpak and Homebrew, Hyprland’s Lua config'],
   ['Progress', '/board/', 'The public board: what we’re working on'],
   ['Contact', '/contact/', 'Write to us: questions, ideas and problems'],
+  ['Privacy', '/privacy/', 'What this site counts, without cookies, and how to turn it off'],
 ];
 
 export function GET() {

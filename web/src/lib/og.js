@@ -28,6 +28,7 @@ export const CARDS = {
   ...Object.fromEntries(SWITCH.map((s) => [`switch-${s.from}`, { path: `/switch/${s.from}/`, title: s.heading, lead: s.cardLead ?? s.lead }])),
   board: { path: '/board/', title: 'What we’re *working on*', lead: 'Every change to Oni Blue starts as a card on this board, live as it happens.' },
   contact: { path: '/contact/', title: 'Write to us', lead: 'Ask a question, share an idea or tell us what went wrong. Your message goes to the people who make Oni Blue.' },
+  privacy: { path: '/privacy/', title: 'What this site *counts*', lead: 'We count visits with Pirsch, without cookies. Nothing in the count says who you are.' },
 };
 
 /** The card a page shares (pages without one, like the 404, share the home page's) */
