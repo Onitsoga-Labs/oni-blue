@@ -8,7 +8,7 @@ import { parseKey } from './editions.js';
  *  The code is public: it's in every page. Empty, nothing loads and nothing is counted. */
 export const PIRSCH = {
   script: 'https://api.pirsch.io/pa.js',
-  code: '',
+  code: '0sGK59L26kW9kFsbxCwr8qXolafHfBcu',
 };
 
 /** Pirsch's own opt-out: with this key in localStorage its script sends nothing. The privacy
