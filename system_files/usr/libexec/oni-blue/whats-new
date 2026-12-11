@@ -7,6 +7,11 @@ update that waits for a restart brings its own file, read from its deployment on
 What's new is told apart by version number, never by commit: a rewritten history, or
 notes that dropped off the list, can't make old notes look new.
 
+Fedora's updates come the same way: each image lists its packages and Fedora's security
+fixes (/usr/share/oni-blue/packages.json, oni_updates.py), and this compares the version
+you had with the new one. A security fix shows in the notification; the window lists
+them, the packages people know by name, and how many others were updated.
+
     whats-new login    at login: after an update, a notification with what changed
     whats-new ready    an update waits for a restart: a notification that says so, once
                        per update (oni-update-ready.path runs it when one is staged)
@@ -14,7 +19,8 @@ notes that dropped off the list, can't make old notes look new.
     whats-new print    the same in the terminal (ujust whats-new)
 
 What you've seen is kept in ~/.local/state/oni-blue/whats-new.json, the last update said
-to be ready in ~/.local/state/oni-blue/update-ready.json. The window reads
+to be ready in ~/.local/state/oni-blue/update-ready.json, the packages of the version you
+last logged in to in packages.json there, and what its update brought in updates.json. The window reads
 ~/.cache/oni-blue/whats-new.json, which this writes. docs/RELEASES.md → Release notes.
 """
 import json
@@ -34,11 +40,22 @@ except Exception:  # noqa: BLE001 - English still works
             s = s.replace(f"%{i}", str(a))
         return s
 
+sys.path.insert(0, "/usr/share/oni-blue/updates")
+try:
+    from oni_updates import changes, read as read_packages, render, security_line
+except Exception:  # noqa: BLE001 - the release notes still work
+    changes = read_packages = None
+    render = lambda ch, tr: []  # noqa: E731
+    security_line = lambda ch, tr: ""  # noqa: E731
+
 NOTES = "/usr/share/oni-blue/release-notes.json"
+PACKAGES = "/usr/share/oni-blue/packages.json"
 HOME = os.path.expanduser("~")
 STATE_DIR = os.path.join(os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state", "oni-blue")
 STATE = os.path.join(STATE_DIR, "whats-new.json")
 READY = os.path.join(STATE_DIR, "update-ready.json")
+SAVED = os.path.join(STATE_DIR, "packages.json")    # the packages of the version last logged in to
+UPDATES = os.path.join(STATE_DIR, "updates.json")   # what that version's update brought
 VIEW = os.path.join(os.environ.get("XDG_CACHE_HOME") or HOME + "/.cache", "oni-blue", "whats-new.json")
 BUILDS = 5            # builds the window lists (owner, 2026-12-08)
 SHOWN = 3             # notes the notification names before "and N more"
@@ -91,24 +108,47 @@ def older(a, b):
     return bool(ka and kb) and ka < kb
 
 
-def deployments():
-    """(booted, staged) from rpm-ostree, as dicts; None where there's none."""
+def deployments(rollback=False):
+    """(booted, staged) from rpm-ostree, as dicts; None where there's none. With rollback,
+    (booted, staged, rollback): the one the PC ran before, kept on disk."""
     try:
         out = subprocess.run(["rpm-ostree", "status", "--json"], capture_output=True, text=True, timeout=20).stdout
         deps = json.loads(out).get("deployments", [])
     except (OSError, ValueError, subprocess.TimeoutExpired):
-        return None, None
+        deps = []
     booted = next((d for d in deps if d.get("booted")), None)
     staged = next((d for d in deps if d.get("staged")), None)
-    return booted, staged
+    if not rollback:
+        return booted, staged
+    after = deps[deps.index(booted) + 1:] if booted in deps else []
+    return booted, staged, next((d for d in after if not d.get("staged")), None)
+
+
+def root_of(d):
+    """A deployment's files on disk."""
+    return f"/ostree/deploy/{d.get('osname', 'default')}/deploy/{d['checksum']}.{d.get('serial', 0)}"
 
 
 def staged_builds(staged):
     """The builds in the notes of an update waiting for a restart, from its deployment on disk."""
     if not staged or not staged.get("checksum"):
         return []
-    root = f"/ostree/deploy/{staged.get('osname', 'default')}/deploy/{staged['checksum']}.{staged.get('serial', 0)}"
-    return builds_of(root + NOTES)
+    return builds_of(root_of(staged) + NOTES)
+
+
+def packages_of(d=None):
+    """The image's packages and security fixes (oni_updates.read), of a deployment or of
+    the running system; None for an image from before the file existed."""
+    if not read_packages or (d is not None and not d.get("checksum")):
+        return None
+    return read_packages((root_of(d) if d is not None else "") + PACKAGES)
+
+
+def since_rollback(booted, rollback):
+    """(version, changes) from the deployment the PC ran before to the running one."""
+    if not rollback or not older(rollback.get("version", ""), (booted or {}).get("version", "")):
+        return "", None
+    return rollback.get("version", ""), changes(packages_of(rollback), packages_of())
 
 
 def image_of(d):
@@ -126,15 +166,41 @@ def waiting(booted, staged):
         return None
     # Its builds after the one running; none when either version is unknown
     fresh = newer(staged_builds(staged), (booted or {}).get("version", ""))
-    return {"version": staged.get("version", ""), "notes": notes_in(fresh)}
+    return {"version": staged.get("version", ""), "notes": notes_in(fresh),
+            "changes": changes(packages_of(), packages_of(staged)) if changes else None}
+
+
+def updates_section(title, hint, ch):
+    """A headed group of Fedora's updates for the window, or None when there are none."""
+    lines = render(ch, tr)
+    if not lines:
+        return None
+    if ch and not ch.get("security_known", True):
+        hint = " ".join(s for s in (hint, tr("Fedora’s security fixes weren’t listed for this version.")) if s)
+    return {"title": title, "hint": hint, "notes": lines}
 
 
 def view(state):
-    """What the window shows: what waits for a restart, then the newest builds."""
-    booted, staged = deployments()
+    """What the window shows: what waits for a restart, Fedora's updates in it and in the
+    version running, then the newest builds."""
+    booted, staged, rollback = deployments(rollback=True)
+    version = (booted or {}).get("version", "")
+    w = waiting(booted, staged)
+    # The running version's updates: saved at login, else from the deployment before it
+    saved = read_json(UPDATES) or {}
+    if version and saved.get("version") == version and isinstance(saved.get("changes"), dict):
+        since, now = str(saved.get("from") or ""), saved["changes"]
+    else:
+        since, now = since_rollback(booted, rollback) if changes else ("", None)
+    updates = [
+        updates_section(tr("Also in this update"), tr("Fedora’s updates that come with it."), w and w.get("changes")),
+        updates_section(tr("System updates in this version"),
+                        tr("Fedora’s updates since ONI BLUE %1.", since) if since else "", now),
+    ]
     return {
-        "version": (booted or {}).get("version", ""),
-        "staged": waiting(booted, staged),
+        "version": version,
+        "staged": w,
+        "updates": [u for u in updates if u],
         "builds": builds_of(NOTES)[:BUILDS],
     }
 
@@ -190,10 +256,20 @@ def notify(summary, lines, actions):
 
 
 def login():
-    booted, _ = deployments()
+    booted, _, rollback = deployments(rollback=True)
     version = (booted or {}).get("version", "")
     if not version:  # rpm-ostree didn't answer: nothing to compare
         return 0
+    # Fedora's updates since the version this account last logged in to, so an update it
+    # didn't log in to between counts too; else since the deployment the PC ran before
+    now = packages_of()
+    saved = read_json(SAVED) or {}
+    if older(saved.get("version", ""), version) and isinstance(saved.get("packages"), dict):
+        since, ch = saved["version"], changes({"packages": saved["packages"], "security": None}, now) if changes else None
+    else:
+        since, ch = since_rollback(booted, rollback) if changes else ("", None)
+    if now and saved.get("version") != version and not older(version, saved.get("version", "")):
+        write_json(SAVED, {"version": version, "packages": now["packages"]})
     state = read_json(STATE) or {}
     seen = state.get("version") or ""
     if seen == version:
@@ -206,10 +282,15 @@ def login():
     # The first login (a new account): nothing to say
     if not seen:
         return 0
+    if ch:
+        write_json(UPDATES, {"version": version, "from": since, "changes": ch})
     fresh = notes_in(newer(builds_of(NOTES), seen))
-    if fresh:
+    # Security fixes are worth a word even on a day with no notes; other updates aren't
+    secure = security_line(ch, tr)
+    if fresh or secure:
         summary = tr("ONI BLUE updated to %1", version) if version else tr("ONI BLUE updated")
-        if notify(summary, bullets(fresh), [("show", tr("What’s new"))]) == "show":
+        lines = ([secure] if secure else []) + bullets(fresh)
+        if notify(summary, lines, [("show", tr("What’s new"))]) == "show":
             show()
     return 0
 
@@ -230,7 +311,8 @@ def ready():
     write_json(READY, {"checksum": staged["checksum"], "version": w["version"]})
     # The notes first: a popup shows only the first two lines of the text
     version = w["version"]
-    lines = bullets(w["notes"]) + [tr("ONI BLUE %1 installs the next time you restart.", version) if version
+    secure = security_line(w.get("changes"), tr)
+    lines = ([secure] if secure else []) + bullets(w["notes"]) + [tr("ONI BLUE %1 installs the next time you restart.", version) if version
                               else tr("It installs the next time you restart.")]
     # Restart… opens DMS's power menu: nothing restarts until the person picks Reboot there
     answer = notify(tr("Update ready: restart to finish"), lines,
@@ -262,6 +344,9 @@ def print_notes():
                 "  " + (tr("ONI BLUE %1 installs the next time you restart.", staged["version"]) if staged["version"]
                         else tr("It installs the next time you restart."))]
         out += [f"  {n['date']}  {n['text']}" for n in staged["notes"]]
+    for u in v["updates"]:
+        out += ["", u["title"]] + (["  " + u["hint"]] if u["hint"] else [])
+        out += [f"  {n['text']}" for n in u["notes"]]
     for b in v["builds"]:
         out += ["", b["day"] or (tr("ONI BLUE %1", b["version"]) if b["version"] else "")]
         out += [f"  {n['date']}  {n['text']}" for n in b["notes"]]

@@ -13,6 +13,11 @@ Oni Blue's release notes in a DMS window.
   commits that change the system into `/usr/share/oni-blue/release-notes.json` before
   each image build. Nothing is downloaded. An update that waits for a restart brings its
   own file, read from its deployment on disk. The notes are in English.
+- **Fedora's updates.** Each image also lists its packages and Fedora's security fixes
+  (`/usr/share/oni-blue/packages.json`, `oni_updates.py`). `whats-new` compares the
+  version you had with the new one and adds a group to the window: security fixes
+  first, then the packages people know by name, then how many others. A security fix
+  is also the first line of the notification.
 - Off for an account that switched it off in Settings → Plugins. Accounts made before
   it existed get it switched on the first time it's needed.
 

@@ -98,14 +98,16 @@ jobs:
       - name: Repack (rechunk)
         run: scripts/rechunk.sh "localhost/$IMAGE_NAME:${{ matrix.arch }}"
 
-      # Two tests that need only the image, no VM (under a minute): the PIN login with the
-      # real PAM files, and Camera off with PipeWire and fake cameras. x86 only: the ARM
+      # Tests that need only the image, no VM (under a minute): the PIN login with the
+      # real PAM files, Camera off with PipeWire and fake cameras, and What's new (release
+      # notes, Fedora's updates and security fixes between two versions). x86 only: the ARM
       # image has the same files.
       - name: PIN login and Camera off
         if: matrix.arch == 'amd64'
         run: |
           IMAGE="localhost/$IMAGE_NAME:amd64" scripts/test-pin/run.sh
           scripts/test-camera-off/run.sh "localhost/$IMAGE_NAME:amd64"
+          scripts/test-whats-new/run.sh "localhost/$IMAGE_NAME:amd64"
 
       # NVIDIA's driver from Universal Blue's signed akmods images, on the DX just built.
       # x86 only (no NVIDIA driver for Fedora's ARM kernel). Each is repacked like DX.

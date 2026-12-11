@@ -98,12 +98,47 @@ downloads nothing extra.
   section. Then the newest 5 builds (owner, 2026-12-08), each under its number, or its
   date for a day of older notes. The launcher's **What's new** entry and
   `ujust whats-new` show the same list.
+- **Fedora's updates.** Most nightly builds bring only Fedora's package updates and no
+  commit of ours, so the notes alone would say nothing about them. Each image also
+  carries `/usr/share/oni-blue/packages.json`, written at the end of its build
+  (`build_files/build.sh`, and `nvidia/build.sh` for the NVIDIA images) by
+  `/usr/share/oni-blue/updates/oni_updates.py write`:
+  - every source package in the image and its version;
+  - Fedora's security advisories whose fix the image has: id, severity, day, the fixed
+    versions and the CVE numbers. They come from Fedora's update metadata (`dnf advisory
+    info --installed --security`), the data Fedora's update system (Bodhi) publishes,
+    read with a throwaway dnf cache so none of it stays in the image. If it can't be
+    read, the build goes on, the file says `"security": null`, and GitHub shows a warning.
+
+  The PC compares two of these files, both on disk, so nothing is downloaded and every
+  build in between counts:
+  - at login, the packages saved at this account's last login
+    (`~/.local/state/oni-blue/packages.json`), else the deployment the PC ran before;
+  - for an update waiting for a restart, the running version and the staged one.
+
+  A security fix counts when its fixed version is newer than what the PC had and not
+  newer than what it gets: fixes the PC already had, packages that didn't change or went
+  back to an older version, and new packages bring none. Versions compare the way rpm
+  compares them (checked against rpm's own on 1,156 pairs).
+  - **The window** gets a group for the waiting update ("Also in this update") and one
+    for the running version ("System updates in this version", since which version).
+    Security fixes come first, worst first, with up to 3 CVE numbers per package. Then
+    the packages people know by name with their versions (Linux kernel, Mesa, NVIDIA
+    driver, firmware, PipeWire, Hyprland, DMS, Quickshell, systemd, listed in
+    `oni_updates.py`), then how many others were updated. These lines are translated;
+    package names aren't.
+  - **The notifications** ("ONI BLUE updated", "Update ready") start with "Security
+    fixes: …" when there are any. After an update with security fixes and no notes,
+    the login notification still comes, with just that line. Other package updates
+    alone bring no notification: they're in the window.
+  - What that login found is kept in `~/.local/state/oni-blue/updates.json` for the window.
+  - Flatpak apps (Firefox, Steam and others) update on their own and aren't in it.
 - **Where the version number shows:** under What's new's title, fastfetch's **Version**
   line, `rpm-ostree status`, and `/usr/lib/os-release` (`VERSION`, `IMAGE_VERSION`).
   It's `<fedora>.<date>.<run>`, for example 45.20261206.90: Fedora 45, built on
   6 December 2026 (UTC), GitHub build 90. MAINTAINING → Software updates → Version label.
 - The notes stay in English; the window says so when the PC uses another language. Its
-  headings are translated.
+  headings and the lines about Fedora's updates are translated.
 
 ## Make the image public (one-time, owner only)
 

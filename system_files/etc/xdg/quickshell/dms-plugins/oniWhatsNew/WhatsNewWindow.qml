@@ -14,7 +14,7 @@ import qs.Widgets as DmsWidgets
 PanelWindow {
     id: win
 
-    required property var view           // whats-new's file: version, staged, builds (the newest 5)
+    required property var view           // whats-new's file: version, staged, updates, builds (the newest 5)
     required property bool shown
     signal closeRequested
 
@@ -37,6 +37,12 @@ PanelWindow {
                 out.push({ title: t("Waiting for a restart"), notes: notes, dated: true,
                            hint: v.staged.version ? t("ONI BLUE %1 installs the next time you restart.").arg(v.staged.version)
                                                   : t("Restart to get these.") });
+        }
+        // Fedora's updates in that version and in the one running: security fixes, the
+        // packages people know by name, how many others (whats-new writes them translated)
+        for (const u of (Array.isArray(v.updates) ? v.updates : [])) {
+            if (u && Array.isArray(u.notes) && u.notes.length > 0)
+                out.push({ title: String(u.title || ""), hint: String(u.hint || ""), notes: u.notes, dated: false });
         }
         // Each build by its number; notes older than any build the image knew of, by day
         for (const b of (Array.isArray(v.builds) ? v.builds : [])) {

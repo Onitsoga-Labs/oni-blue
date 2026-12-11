@@ -129,3 +129,8 @@ echo "NVIDIA: $(rpm -q --qf '%{VERSION}' nvidia-driver) on $KVER, $IMG"
 # The image's own packages now include NVIDIA's: dnf may not remove them (dnf-door)
 /usr/libexec/oni-blue/base-packages
 grep -qx nvidia-driver /etc/dnf/protected.d/oni-blue.conf
+# What's new: every package's version and Fedora's security fixes in this image, NVIDIA's driver included, for
+# comparing two versions on a PC (oni_updates.py, docs/RELEASES.md -> Release notes).
+# Fedora's advisories need its update metadata: without it the file still lists packages.
+python3 -I /usr/share/oni-blue/updates/oni_updates.py write
+python3 -I -c 'import json, sys; d = json.load(open("/usr/share/oni-blue/packages.json")); p = d["packages"]; sys.exit(0 if all(p.get(n) for n in ("kernel", "nvidia-driver")) and isinstance(d["security"], (list, type(None))) else "packages.json: packages missing")'

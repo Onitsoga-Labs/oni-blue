@@ -121,4 +121,99 @@ p=$(/usr/libexec/oni-blue/whats-new print)
 ok "print: each build by number" 'grep -qx "ONI BLUE 45.20261204.1" <<<"$p"'
 ok "  a day by its date" 'grep -qx "2026-12-01" <<<"$p"'
 
+# Fedora's updates (packages.json, oni_updates.py): the version before is on disk (the
+# rollback deployment, r1) or saved at the last login; the waiting one is c1
+pk() {  # file, packages as name=evr..., then -- and advisories as id|severity|name=evr|cve,cve
+    local f=$1; shift; local p="{}" a="[]"
+    while [ $# -gt 0 ] && [ "$1" != -- ]; do p=$(jq -c --arg k "${1%%=*}" --arg v "${1#*=}" '.[$k] = $v' <<<"$p"); shift; done
+    [ "${1:-}" = -- ] && shift
+    if [ "${1:-}" = null ]; then a=null; else
+        for x in "$@"; do IFS="|" read -r id sev fix cves <<<"$x"
+            a=$(jq -c --arg id "$id" --arg s "$sev" --arg n "${fix%%=*}" --arg v "${fix#*=}" --arg c "$cves" \
+                '. + [{id: $id, severity: $s, day: "2026-12-05", fixes: {($n): $v}, cves: ($c | split(",") | map(select(. != "")))}]' <<<"$a")
+        done; fi
+    mkdir -p "$(dirname "$f")"; jq -n --argjson p "$p" --argjson a "$a" '{version: 1, packages: $p, security: $a}' > "$f"
+}
+R=/ostree/deploy/default/deploy/r1.0/usr/share/oni-blue/packages.json
+C=/ostree/deploy/default/deploy/c1.0/usr/share/oni-blue/packages.json
+old_pk="kernel=7.3.7-300.fc45 openssl=1:3.5.3-1.fc45 glibc=2.42-5.fc45 mesa=26.2.8-1.fc45 curl=8.15.0-1.fc45 foo=1.0-1 bar=2.0-1 zlib=1.3-1"
+new_pk="kernel=7.3.8-300.fc45 openssl=1:3.5.4-1.fc45 glibc=2.42-5.fc45 mesa=26.2.8-1.fc45 curl=8.15.0-2.fc45 foo=1.1-1 bar=1.9-1 newpkg=1.0-1"
+adv="A1|important|openssl=1:3.5.4-1.fc45|CVE-2026-0001,CVE-2026-0002 A2|moderate|openssl=1:3.5.3-2.fc45|CVE-2026-0003 A3|low|openssl=1:3.5.3-1.fc45| A4|moderate|curl=8.15.0-2.fc45| A5|critical|glibc=2.42-5.fc45| A6|important|bar=1.9-1| A7|important|kernel=7.3.9-300.fc45|CVE-2026-0007"
+# shellcheck disable=SC2086
+pk "$R" $old_pk -- "A3|low|openssl=1:3.5.3-1.fc45|"
+pk /usr/share/oni-blue/packages.json $new_pk -- $adv
+pk "$C" ${new_pk/kernel=7.3.8-300.fc45/kernel=7.3.9-300.fc45} -- $adv
+withrb() {  # status with the rollback deployment r1 (45.20261204.1) after the booted one
+    jq '.deployments |= (map(select(.booted)) + [{"booted": false, "osname": "default", "serial": 0, "checksum": "r1", "version": "45.20261204.1"}] + map(select(.booted | not)))' \
+        "$T/status.json" > "$T/s2" && mv "$T/s2" "$T/status.json"
+}
+saved="$HOME/.local/state/oni-blue/packages.json"
+status sha256:a none; withrb; rm -f "$saved" "$HOME/.local/state/oni-blue/updates.json"
+echo '{"version": "45.20261204.1"}' > "$st"; login
+n=$(grep '^\["notify"' "$T/calls")
+ok "updates at login: security fixes first, worst first" 'jq -e ".[-1] | split(\"\n\")[0] == \"Security fixes: openssl, curl\"" <<<"$n" >/dev/null'
+ok "  then the notes" 'jq -e ".[-1] | split(\"\n\")[1] == \"• Note of build 5\"" <<<"$n" >/dev/null'
+ok "  the packages saved for next time" 'jq -e ".version == \"45.20261205.1\" and .packages.kernel == \"7.3.8-300.fc45\"" "$saved" >/dev/null'
+/usr/libexec/oni-blue/whats-new show >/dev/null
+u=$(jq -c '.updates' "$w")
+ok "window: one group, this version's, since the version before" 'jq -e "length == 1 and .[0].title == \"System updates in this version\" and .[0].hint == \"Fedora’s updates since ONI BLUE 45.20261204.1.\"" <<<"$u" >/dev/null'
+ok "  openssl: 2 fixes this update brought, the worst severity, their CVEs" 'jq -e ".[0].notes[0].text == \"openssl: 2 security fixes (important) · CVE-2026-0001, CVE-2026-0002, CVE-2026-0003\"" <<<"$u" >/dev/null'
+ok "  curl: a fix in a release bump" 'jq -e ".[0].notes[1].text == \"curl: a security fix (moderate)\"" <<<"$u" >/dev/null'
+ok "  no fix the PC already had, nor for unchanged, downgraded or not-yet packages" '! grep -qE "glibc|bar|CVE-2026-0007" <<<"$u"'
+ok "  the kernel by name, with versions" 'jq -e ".[0].notes[2].text == \"Linux kernel 7.3.7 → 7.3.8\"" <<<"$u" >/dev/null'
+ok "  packages one fix covers share a line" 'python3 -I -c "
+import sys; sys.path.insert(0, \"/usr/share/oni-blue/updates\"); import oni_updates as u
+o = {\"packages\": {\"cups\": \"2.5-1\", \"cups-filters\": \"2.0-1\"}, \"security\": None}
+n = {\"packages\": {\"cups\": \"2.5-2\", \"cups-filters\": \"2.0-2\"}, \"security\": [{\"id\": \"X\", \"severity\": \"moderate\", \"fixes\": {\"cups\": \"2.5-2\", \"cups-filters\": \"2.0-2\"}, \"cups\": []}]}
+r = u.render(u.changes(o, n), lambda s, *a: u.re.sub(r\"%(\\d)\", lambda m: str(a[int(m.group(1)) - 1]), s))
+sys.exit(r[0][\"text\"] != \"cups, cups-filters: a security fix (moderate)\" or len(r) != 1)
+"'
+ok "  the rest counted (foo and newpkg; not mesa, unchanged)" 'jq -e ".[0].notes[3].text == \"2 other packages updated\" and (.[0].notes | length) == 4" <<<"$u" >/dev/null'
+p=$(/usr/libexec/oni-blue/whats-new print)
+ok "print: the same group" 'grep -qx "System updates in this version" <<<"$p" && grep -qx "  Linux kernel 7.3.7 → 7.3.8" <<<"$p"'
+p=$(LC_ALL=de_DE.UTF-8 /usr/libexec/oni-blue/whats-new print)
+ok "  German" 'grep -qx "Systemupdates in dieser Version" <<<"$p" && grep -q "openssl: 2 Sicherheitskorrekturen (wichtig)" <<<"$p" && grep -q "Linux-Kernel 7.3.7 → 7.3.8" <<<"$p"'
+
+# The waiting update: its own fixes, over the running version
+status sha256:a sha256:b c1; withrb; rm -f "$HOME/.local/state/oni-blue/update-ready.json"; run
+n=$(grep '^\["notify"' "$T/calls")
+ok "update ready: its security fix first" 'jq -e ".[-1] | split(\"\n\")[0] == \"Security fixes: Linux kernel\"" <<<"$n" >/dev/null'
+/usr/libexec/oni-blue/whats-new show >/dev/null
+u=$(jq -c '.updates' "$w")
+ok "window: the waiting update's group first" 'jq -e "length == 2 and .[0].title == \"Also in this update\" and .[0].notes[0].text == \"Linux kernel: a security fix (important) · CVE-2026-0007\" and .[0].notes[1].text == \"Linux kernel 7.3.8 → 7.3.9\"" <<<"$u" >/dev/null'
+ok "  only the kernel changed: nothing counted" 'jq -e ".[0].notes | length == 2" <<<"$u" >/dev/null'
+
+# A day with no notes: a security fix still says so, other updates don't
+cp /usr/share/oni-blue/release-notes.json "$T/notes.bak"; echo '{"version":2,"builds":[],"notes":[]}' > /usr/share/oni-blue/release-notes.json
+status sha256:a none; withrb; rm -f "$saved"; echo '{"version": "45.20261204.1"}' > "$st"; login
+n=$(grep '^\["notify"' "$T/calls")
+ok "no notes, security fixes: a notification with just them" '[ "$(notifies)" = 1 ] && jq -e ".[-1] == \"Security fixes: openssl, curl\"" <<<"$n" >/dev/null'
+pk /usr/share/oni-blue/packages.json $new_pk -- "A3|low|openssl=1:3.5.3-1.fc45|"
+rm -f "$saved"; echo '{"version": "45.20261204.1"}' > "$st"; login
+ok "no notes, no security fixes: no notification" '[ "$(notifies)" = 0 ]'
+cp "$T/notes.bak" /usr/share/oni-blue/release-notes.json
+pk /usr/share/oni-blue/packages.json $new_pk -- $adv
+
+# The packages saved at the last login win over the rollback: an update not logged in to counts
+pk "$saved" kernel=7.3.6-300.fc45 mesa=26.2.8-1.fc45 openssl=1:3.5.4-1.fc45 curl=8.15.0-2.fc45 foo=1.1-1 newpkg=1.0-1 bar=2.0-1 -- null
+jq '.version = "45.20261203.1"' "$saved" > "$T/s3" && mv "$T/s3" "$saved"
+echo '{"version": "45.20261203.1"}' > "$st"; login
+/usr/libexec/oni-blue/whats-new show >/dev/null
+u=$(jq -c '.updates' "$w")
+ok "saved packages: since that version" 'jq -e ".[0].hint == \"Fedora’s updates since ONI BLUE 45.20261203.1.\"" <<<"$u" >/dev/null'
+ok "  the kernel from the saved version, openssl and curl already had" 'jq -e ".[0].notes[0].text == \"Linux kernel 7.3.6 → 7.3.8\"" <<<"$u" >/dev/null && ! grep -q "openssl" <<<"$u"'
+ok "  glibc, new to that list, counts as added" 'jq -e ".[0].notes[-1].text == \"1 other package updated\"" <<<"$u" >/dev/null'
+
+# Fedora's list missing from the new image: the packages still, and it says so
+pk /usr/share/oni-blue/packages.json $new_pk -- null
+rm -f "$saved" "$HOME/.local/state/oni-blue/updates.json"; echo '{"version": "45.20261204.1"}' > "$st"; login
+/usr/libexec/oni-blue/whats-new show >/dev/null
+u=$(jq -c '.updates' "$w")
+ok "no security list: updates still shown, and why no fixes" 'jq -e ".[0].notes[0].text == \"Linux kernel 7.3.7 → 7.3.8\" and (.[0].hint | endswith(\"weren’t listed for this version.\"))" <<<"$u" >/dev/null'
+# An image from before packages.json: nothing breaks, no group
+rm -f /usr/share/oni-blue/packages.json "$saved" "$HOME/.local/state/oni-blue/updates.json"; login
+/usr/libexec/oni-blue/whats-new show >/dev/null
+ok "no packages.json: no group" 'jq -e ".updates == []" "$w" >/dev/null'
+
 echo "passed $pass, failed $fail"
+[ "$fail" = 0 ]

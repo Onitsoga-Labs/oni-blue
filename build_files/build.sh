@@ -1445,3 +1445,8 @@ test -s /usr/share/unicode/cldr/common/annotations/en.xml   # emoji keywords (cl
 # dnf may not remove (dnf-door, docs/MAINTAINING.md -> dnf on ONI BLUE)
 /usr/libexec/oni-blue/base-packages
 grep -qx bash /etc/dnf/protected.d/oni-blue.conf
+# What's new: every package's version and Fedora's security fixes in this image, for
+# comparing two versions on a PC (oni_updates.py, docs/RELEASES.md -> Release notes).
+# Fedora's advisories need its update metadata: without it the file still lists packages.
+python3 -I /usr/share/oni-blue/updates/oni_updates.py write
+python3 -I -c 'import json, sys; d = json.load(open("/usr/share/oni-blue/packages.json")); p = d["packages"]; sys.exit(0 if all(p.get(n) for n in ("kernel", "dms", "hyprland", "mesa")) and isinstance(d["security"], (list, type(None))) else "packages.json: packages missing")'
