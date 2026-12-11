@@ -1,7 +1,7 @@
 // Counting visits with Pirsch, in the browser. What it sends and why: lib/count.js and the
-// privacy page. It counts nothing on a copy of the site (localhost, a preview), in a browser
-// with Pirsch's own opt-out key set (how the team leaves its own visits out), or when the
-// browser sends Global Privacy Control or Do Not Track; then Pirsch's script isn't even loaded.
+// privacy page. It counts nothing on a copy of the site (localhost, a preview) or in a browser
+// with Pirsch's own opt-out key set (how the team leaves its own visits out); then Pirsch's
+// script isn't even loaded. Otherwise it counts as Pirsch does by default.
 //
 // The site is one document under Astro's client router. Pirsch's own history tracking would
 // file every new page under the last page's title (the router puts the title back only after
@@ -25,13 +25,9 @@ const queue = [];
 
 const logging = () => { try { return sessionStorage.getItem('oni-count') === 'log'; } catch { return false; } };
 const optedOut = () => { try { return Boolean(localStorage.getItem(OPT_OUT_KEY)); } catch { return false; } };
-const dnt = () => [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some((v) => v === '1' || v === 'yes');
-
-/** Why this browser isn't counted ('off', 'gpc', 'dnt', 'copy', 'nocode', 'blocked'), or ''. */
-export const countReason = () => blockReason({
-  code: PIRSCH.code, host: location.hostname, siteHost: SITE_HOST,
-  optedOut: optedOut(), gpc: navigator.globalPrivacyControl === true, dnt: dnt(),
-}) || (failed ? 'blocked' : '');
+/** Why this browser isn't counted ('off', 'copy', 'nocode', 'blocked'), or ''. */
+const countReason = () => blockReason({ code: PIRSCH.code, host: location.hostname, siteHost: SITE_HOST, optedOut: optedOut() })
+  || (failed ? 'blocked' : '');
 
 const send = (name, meta, nonInteractive) => {
   try { window.pirsch?.(name, { meta, non_interactive: nonInteractive })?.catch?.(() => {}); } catch { /* counting never breaks the page */ }

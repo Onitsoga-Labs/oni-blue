@@ -45,14 +45,13 @@ export const EVENTS = [
 ];
 
 /** Why this browser isn't counted, or '' when it is. In order: the site isn't set up yet, it's
- *  a copy at another address (a preview, the dev server, a mirror), the visitor turned it off,
- *  their browser asks sites not to track (Global Privacy Control, Do Not Track). */
-export function blockReason({ code, host, siteHost, optedOut, gpc, dnt }) {
+ *  a copy at another address (a preview, the dev server, a mirror), or Pirsch's own opt-out key
+ *  is set. Do Not Track and Global Privacy Control count as Pirsch counts them by default: they
+ *  change nothing, since nothing counted says who anyone is (owner, 2026-12-11). */
+export function blockReason({ code, host, siteHost, optedOut }) {
   if (!code) return 'nocode';
   if (host !== siteHost) return 'copy';
   if (optedOut) return 'off';
-  if (gpc) return 'gpc';
-  if (dnt) return 'dnt';
   return '';
 }
 

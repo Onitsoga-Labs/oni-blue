@@ -11,16 +11,14 @@ const dist = join(web, 'dist');
 const SITE = 'https://oniblue.onitsoga.com/download/';
 
 test('who is counted', () => {
-  const base = { code: 'abc', host: 'oniblue.onitsoga.com', siteHost: 'oniblue.onitsoga.com', optedOut: false, gpc: false, dnt: false };
+  const base = { code: 'abc', host: 'oniblue.onitsoga.com', siteHost: 'oniblue.onitsoga.com', optedOut: false };
   assert.equal(blockReason(base), '');
   assert.equal(blockReason({ ...base, code: '' }), 'nocode');
   assert.equal(blockReason({ ...base, host: 'localhost' }), 'copy');
   assert.equal(blockReason({ ...base, host: 'oni-blue-web.example.workers.dev' }), 'copy');
   assert.equal(blockReason({ ...base, optedOut: true }), 'off');
-  assert.equal(blockReason({ ...base, gpc: true }), 'gpc');
-  assert.equal(blockReason({ ...base, dnt: true }), 'dnt');
   // A copy never counts, whatever else is set
-  assert.equal(blockReason({ ...base, host: 'localhost', gpc: true, optedOut: true }), 'copy');
+  assert.equal(blockReason({ ...base, host: 'localhost', optedOut: true }), 'copy');
 });
 
 test('installer links become downloads', () => {
