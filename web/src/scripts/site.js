@@ -6,7 +6,7 @@ import { navigate } from 'astro:transitions/client';
 import { EDITIONS, GRAPHICS, MACHINES, graphicsFor, graphicsFromRenderer, imageFor, imageParts, rendererName } from '../lib/editions.js';
 // Counting visits (Pirsch): page views, and links, copies and folds on any page, are counted
 // there; what only a part of a page knows (a search result, a sent message) is counted here
-import { count, countChoice } from './count.js';
+import { count } from './count.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const hover = matchMedia('(hover: hover) and (pointer: fine)');
 const root = document.documentElement;
@@ -1309,9 +1309,6 @@ if (gpu) {
   near.observe(gpu);
   ctl.signal.addEventListener('abort', () => near.disconnect());
 }
-
-// --- Privacy: count this browser's visits, or not (count.js) ------------------------------
-document.querySelectorAll('[data-count-choice]').forEach((box) => countChoice(box, ctl.signal));
 
 // --- Contact form (worker/contact.js) ------------------------------------------------------
 // GET /api/contact says whether it's on. Turnstile, the spam check, loads only once someone

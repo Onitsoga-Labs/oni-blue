@@ -1,13 +1,12 @@
 ---
-// The privacy page: what the site counts with Pirsch, and the switch to turn it off
-// (src/scripts/count.js). The events table is lib/count.js EVENTS, the list the site sends
+// The privacy page: what the site counts with Pirsch (src/scripts/count.js). The events table is lib/count.js EVENTS, the list the site sends
 // from, so the page can't fall behind (test/count.test.js).
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { GITHUB, breadcrumbs } from '../lib/site.js';
-import { EVENTS, OPT_OUT_KEY } from '../lib/count.js';
+import { EVENTS } from '../lib/count.js';
 
-const description = 'This site counts visits with Pirsch, without cookies and without keeping IP addresses. What it counts, what it never sends, and how to turn it off.';
+const description = 'This site counts visits with Pirsch, without cookies and without keeping IP addresses. What it counts, what it never sends, and who gets it.';
 const CHANGED = 'December 11, 2026';
 const history = (file) => `${GITHUB}/commits/main/web/src/${file}`;
 ---
@@ -27,7 +26,7 @@ const history = (file) => `${GITHUB}/commits/main/web/src/${file}`;
   </header>
 
   <div class="tiles privacy" id="short">
-    <section class="win span-7" aria-labelledby="short-title">
+    <section class="win span-12" aria-labelledby="short-title">
       <h2 class="win-head" id="short-title"><Icon name="list-checks" />In short</h2>
       <ul class="icon-steps">
         <li><Icon name="chart-bar" /><p>Each page you open, and a few clicks such as the installer you download, go to Pirsch, a visitor counter made in Germany.</p></li>
@@ -35,21 +34,8 @@ const history = (file) => `${GITHUB}/commits/main/web/src/${file}`;
         <li><Icon name="fingerprint" /><p>Pirsch doesn’t keep your IP address. It turns it into a code that changes every day, so your visits can’t be linked from one day to the next.</p></li>
         <li><Icon name="keyboard" /><p>Nothing you type is counted: not your searches, your messages or your email address.</p></li>
         <li><Icon name="graphics-card" /><p>The download page’s guess at your computer and graphics stays in your browser. We see which installer you picked when you download it.</p></li>
+        <li><Icon name="hand-palm" /><p>Browsers that send Global Privacy Control or Do Not Track aren’t counted at all.</p></li>
       </ul>
-    </section>
-
-    <section class="win span-5 count-choice" id="choice" aria-labelledby="choice-title" data-count-choice>
-      <h2 class="win-head" id="choice-title"><Icon name="toggle-right" />Your choice</h2>
-      <p>Turn counting off for this browser. The choice stays in this browser, under Pirsch’s own key, <code>{OPT_OUT_KEY}</code>.</p>
-      <fieldset class="needs-js" aria-label="Count visits from this browser">
-        <div class="seg">
-          <label><input type="radio" name="count-visits" value="on" checked /><Icon name="chart-bar" />Count visits</label>
-          <label><input type="radio" name="count-visits" value="off" /><Icon name="eye-slash" />Don’t count</label>
-        </div>
-      </fieldset>
-      <p class="count-status needs-js" role="status" data-count-status></p>
-      <p class="no-js">Without JavaScript nothing is counted, so there’s nothing to turn off.</p>
-      <p class="quiet">With Global Privacy Control or Do Not Track on in your browser, nothing is counted on any page. Blocking <code>api.pirsch.io</code> works too.</p>
     </section>
 
     <article class="win read span-12" id="counts" aria-labelledby="counts-title">
@@ -130,8 +116,8 @@ const history = (file) => `${GITHUB}/commits/main/web/src/${file}`;
         </li>
         <li>Fonts and pictures come from this site itself. Nothing loads from font or picture services.</li>
         <li>
-          In your browser the site keeps your light or dark choice (<code>oni-blue-look</code>) and,
-          if you turn counting off, <code>{OPT_OUT_KEY}</code>. It sets no cookies.
+          In your browser the site keeps your light or dark choice (<code>oni-blue-look</code>). It
+          sets no cookies.
         </li>
         <li>Links to GitHub and other sites take you to their own rules.</li>
       </ul>

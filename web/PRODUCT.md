@@ -44,7 +44,7 @@ The idea a visitor should leave with: **a desktop that's hard to break and looks
 
 ## Capabilities and Constraints
 
-- **Stack:** Astro static site in `web/`, deployed by Cloudflare Workers Builds on push to `main`. A Worker (`web/worker/`) fills the download page from the R2 bucket `oni-blue` (`files.oniblue.onitsoga.com`). No cookies. Visits are counted with Pirsch, without cookies or IP addresses; `/privacy/` lists every event and has the switch to turn it off (owner, 2026-12-11).
+- **Stack:** Astro static site in `web/`, deployed by Cloudflare Workers Builds on push to `main`. A Worker (`web/worker/`) fills the download page from the R2 bucket `oni-blue` (`files.oniblue.onitsoga.com`). No cookies. Visits are counted with Pirsch, without cookies or IP addresses; `/privacy/` lists every event (owner, 2026-12-11; no opt-out switch on the site, by the owner's choice).
 - **Pages today:** home, features, welcome guide, download, switching from Windows / Mac / Linux, 404, `llms.txt`.
 - **Editions:** Oni Blue DX (available: the full desktop plus developer tools). Oni Blue without dev tools is planned, not available.
 - **Downloads (owner, 2026-12-06):** installer ISOs for every computer but Macs, one per `:stable` build, kept 7 days, each with a SHA-256 file: `oni-blue-dx` for x86_64 PCs with AMD or Intel graphics, `oni-blue-dx-nvidia` (NVIDIA's 620 driver: GTX 16, RTX 20 and newer) and `oni-blue-dx-nvidia-legacy` (580 driver: GTX 900 and 10 series, Titan V) for x86_64, and `oni-blue-dx` aarch64 for ARM PCs that boot with UEFI. Until a choice's first ISO is in the bucket, the page shows a not-yet window with the rebase command (and `ujust graphics` for NVIDIA). NVIDIA support has not been tested on real NVIDIA cards; the site says so wherever NVIDIA is offered. Macs: planned (Asahi). Images are built nightly for x86_64 and arm64 and signed.
@@ -86,7 +86,7 @@ The idea a visitor should leave with: **a desktop that's hard to break and looks
 3. **The site is the OS, on the web.** Same type, color system, shapes and words as the desktop, so a visitor who installs it feels they've arrived somewhere they already know.
 4. **Show the real thing.** Real screenshots and real commands over illustrations and adjectives.
 5. **Every promise maps to the ethos:** easy to use, easy coming from Windows, super stable, fast and light, secure, AI-forward, modern, beautiful, calm.
-6. **Calm, like the desktop.** No nagging, no hype, nothing that shares data. The site sets no cookies; it counts visits anonymously with Pirsch and says exactly what on `/privacy/`, where anyone can turn it off.
+6. **Calm, like the desktop.** No nagging, no hype, nothing that shares data. The site sets no cookies; it counts visits anonymously with Pirsch and says exactly what on `/privacy/`.
 
 ## Accessibility & Inclusion
 

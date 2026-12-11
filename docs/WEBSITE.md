@@ -292,9 +292,12 @@ no IP addresses (owner, 2026-12-11). The counts are in Pirsch's dashboard.
 - **What's never sent.** Anything typed (search, sums, the contact form), the download page's
   guess at the visitor's graphics, the light or dark choice.
 - **Who isn't counted.** Copies of the site at another address (the dev server, a preview),
-  browsers with Global Privacy Control or Do Not Track on, and anyone who turned it off on
-  the privacy page. Then Pirsch's script isn't loaded at all. To leave your own visits
-  out, use that switch: it stores Pirsch's own opt-out key, `disable_pirsch`.
+  browsers with Global Privacy Control or Do Not Track on, and browsers with Pirsch's own
+  opt-out key set. Then Pirsch's script isn't loaded at all. The site has no opt-out switch
+  (owner, 2026-12-11).
+- **Leaving your own visits out.** On each of your browsers, open the site, then the
+  browser console (F12), and run `localStorage.setItem('disable_pirsch', '1')`. To count
+  that browser again, run `localStorage.removeItem('disable_pirsch')`.
 - **How it loads.** `web/src/scripts/count.js` adds Pirsch's script, `pa.js`, once per page
   you land on, and each run sends that page's view. Pirsch's own history tracking stays off:
   under Astro's client router it would file each page under the previous page's title.

@@ -1,7 +1,7 @@
 // Counting visits with Pirsch, in the browser. What it sends and why: lib/count.js and the
-// privacy page. It counts nothing on a copy of the site (localhost, a preview), when the visitor
-// turned it off on the privacy page, or when their browser sends Global Privacy Control or Do
-// Not Track; then Pirsch's script isn't even loaded.
+// privacy page. It counts nothing on a copy of the site (localhost, a preview), in a browser
+// with Pirsch's own opt-out key set (how the team leaves its own visits out), or when the
+// browser sends Global Privacy Control or Do Not Track; then Pirsch's script isn't even loaded.
 //
 // The site is one document under Astro's client router. Pirsch's own history tracking would
 // file every new page under the last page's title (the router puts the title back only after
@@ -20,12 +20,11 @@ const NAMES = new Set(EVENTS.map((e) => e.name));
 let ready = false;    // Pirsch's script has run once, so window.pirsch sends
 let loading = false;
 let failed = false;   // it never loaded: the browser or an extension blocks it
-let offHere = false;  // turned off where the browser keeps no settings: lasts for this tab
 let counted = null;   // the page (path and query) whose view went last
 const queue = [];
 
 const logging = () => { try { return sessionStorage.getItem('oni-count') === 'log'; } catch { return false; } };
-export const optedOut = () => { try { return offHere || Boolean(localStorage.getItem(OPT_OUT_KEY)); } catch { return offHere; } };
+const optedOut = () => { try { return Boolean(localStorage.getItem(OPT_OUT_KEY)); } catch { return false; } };
 const dnt = () => [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some((v) => v === '1' || v === 'yes');
 
 /** Why this browser isn't counted ('off', 'gpc', 'dnt', 'copy', 'nocode', 'blocked'), or ''. */
@@ -77,7 +76,6 @@ function view() {
     if (ready) return;
     failed = true;
     queue.length = 0;
-    document.dispatchEvent(new Event('oni-count'));
   };
   document.head.append(s);
 }
@@ -139,43 +137,3 @@ document.addEventListener('toggle', (e) => {
   const question = fold.querySelector(':scope > summary')?.textContent.replace(/\s*\(\d+\)\s*$/, '');
   count('Open Answer', { question });
 }, true);
-
-// --- The privacy page's switch ------------------------------------------------------------
-const STATUS = {
-  '': 'Visits from this browser are counted.',
-  off: 'You turned counting off for this browser. It stays off until you turn it on here.',
-  gpc: 'Your browser sends Global Privacy Control, so nothing is counted. This switch can’t change that.',
-  dnt: 'Your browser sends Do Not Track, so nothing is counted. This switch can’t change that.',
-  copy: 'This is a copy of the site at another address, so nothing is counted here.',
-  nocode: 'Visits aren’t counted at the moment.',
-  blocked: 'Your browser or an extension blocks the counter, so nothing is counted.',
-};
-const canKeep = () => {
-  try { localStorage.setItem('oni-count-check', '1'); localStorage.removeItem('oni-count-check'); return true; } catch { return false; }
-};
-
-/** The switch: on counts this browser's visits, off stores Pirsch's own opt-out key. */
-export function countChoice(box, signal) {
-  const on = box.querySelector('input[value="on"]');
-  const off = box.querySelector('input[value="off"]');
-  const status = box.querySelector('[data-count-status]');
-  const keeps = canKeep();
-  const paint = () => {
-    const why = countReason();
-    const locked = ['gpc', 'dnt', 'copy', 'nocode'].includes(why);
-    on.checked = !locked && !optedOut();
-    off.checked = !on.checked;
-    on.disabled = off.disabled = locked;
-    status.textContent = `${STATUS[why] ?? ''}${keeps || locked ? '' : ' This browser doesn’t let sites keep settings, so your choice lasts until you close this tab.'}`;
-  };
-  box.addEventListener('change', (e) => {
-    offHere = e.target.value === 'off';
-    try {
-      if (offHere) localStorage.setItem(OPT_OUT_KEY, '1');
-      else localStorage.removeItem(OPT_OUT_KEY);
-    } catch { /* kept for this tab only (offHere) */ }
-    paint();
-  }, { signal });
-  document.addEventListener('oni-count', paint, { signal });
-  paint();
-}

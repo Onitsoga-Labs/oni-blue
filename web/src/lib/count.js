@@ -11,8 +11,9 @@ export const PIRSCH = {
   code: '0sGK59L26kW9kFsbxCwr8qXolafHfBcu',
 };
 
-/** Pirsch's own opt-out: with this key in localStorage its script sends nothing. The privacy
- *  page's switch sets it, and src/scripts/count.js doesn't even load the script then. */
+/** Pirsch's own opt-out: with this key in localStorage its script sends nothing, and
+ *  src/scripts/count.js doesn't even load it. The site has no switch for it (owner,
+ *  2026-12-11); the team sets it by hand to leave its own visits out (docs/WEBSITE.md). */
 export const OPT_OUT_KEY = 'disable_pirsch';
 
 /** Every event the site sends, with what it carries besides the page it happened on. */
