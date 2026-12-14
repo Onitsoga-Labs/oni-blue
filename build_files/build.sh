@@ -505,7 +505,13 @@ test -x /usr/libexec/oni-blue/launch
 ( ! grep -rn 'setsid -f' /usr/libexec/oni-blue /usr/bin/oni-android )
 # DMS stays exactly as packaged: we change what it reads (os-release, icons), not DMS
 test -z "$(rpm -V dms | grep -v ' /etc/')"
-( ! grep -rq DMS_SHELL_DIR /usr/lib/systemd/user/dms.service.d )
+# DMS reads its shell from the packaged copy on disk (48 MB less RAM than unpacking
+# it into /run/user, see dms.service.d/10-oni-blue.conf). That copy must be DMS's own,
+# for this very version: owned by the package (rpm -V above: unchanged) and the same
+# VERSION as the program.
+grep -qx 'Environment=DMS_SHELL_DIR=/usr/share/quickshell/dms' /usr/lib/systemd/user/dms.service.d/10-oni-blue.conf
+[ "$(rpm -qf --qf '%{NAME}' /usr/share/quickshell/dms/shell.qml)" = dms ]
+[ "$(sed 's/^v//' /usr/share/quickshell/dms/VERSION)" = "$(rpm -q --qf '%{VERSION}' dms)" ]
 # Title bars: Auto by default, Ghostty ships as On
 grep -qP '^com\.mitchellh\.ghostty\tbar$' /etc/skel/.config/hypr/hyprbars-user.txt
 # Emoji picker reads its list on the first search (DMS doesn't refresh on late loads)

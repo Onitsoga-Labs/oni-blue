@@ -624,7 +624,27 @@ restart, and the screen stops updating after you switch to a text console and ba
   its own allocator options (`MALLOC_CONF`), so changing them saved nothing.
   `QSG_RENDER_LOOP=basic` saved nothing. Turning off our six DMS plugins made no
   measurable difference.
-- DMS is two programs: the shell (`qs -p /run/user/…/dms-shell/…`, the big one) and its
+- DMS's shell files: since DMS 2.1 the `dms` program carries its own copy of the shell
+  and unpacks it into `/run/user/<uid>/dms-shell/` at every start. `/run/user` is
+  memory, so that was 48 MB used for as long as you were logged in. The dms package
+  also installs the same files on disk (`/usr/share/quickshell/dms`; only a version
+  string, a logo and two script first lines differ, no QML). `DMS_SHELL_DIR` (DMS's own
+  setting, in `dms.service.d/10-oni-blue.conf`) makes DMS read that copy, which sits in
+  the page cache the system frees when apps need it. DMS itself is unchanged (`rpm -V`
+  is clean). The build checks the folder belongs to the dms package and has its
+  version. Measured 2026-11-29, GPU drawing, after a reboot each: 1060 MB used before,
+  1015 MB after. If a DMS update stops shipping that folder, the build fails there:
+  remove the setting, don't copy files in.
+- GNOME's services (checked 2026-11-29 in the Hyprland session, every process): GNOME's
+  session services (gnome-settings-daemon, Evolution's data server, the file indexer,
+  IBus, gnome-keyring's login part) all hang off `gnome-session.target` or say
+  `OnlyShowIn=GNOME`, so none of them start here. What does run is small and on demand:
+  the GTK portal (file pickers, dark mode for apps: 6 MB), gvfs (trash, phones,
+  network shares: 2 MB), colord (2 MB), the login screen's daemon and session worker
+  (5 MB), accessibility (2 MB), dconf. Together about 15 MB; nothing there is worth a
+  break. fwupd, cups, malcontent, passim and the GNOME remote desktop are D-Bus or
+  socket started and stay off at idle.
+- DMS is two programs: the shell (`qs -p /usr/share/quickshell/dms`, the big one) and its
   helper `dms run` (about 90 MB PSS, but only about 10 MB its own; the rest is its
   program file, shared and reclaimable). DMS's process list names both after the first
   menu entry whose Exec runs `dms`, so our entries never do: "Help: Keyboard Shortcuts"
@@ -678,7 +698,7 @@ Digital wellbeing for new accounts (`wellbeingEnabled: false`: it logged app use
 disk every minute), DMS's frame for new accounts (2026-11-29; frame and background blur together, software
 drawing: 1232 MB used before, 1166 MB after; background blur came back the same day for
 the look), the second clipboard history
-(cliphist, 2026-11-29). Before adding anything that runs at every login, measure it this
+(cliphist, 2026-11-29), DMS's unpacked shell in `/run/user` (48 MB, 2026-11-29). Before adding anything that runs at every login, measure it this
 way. Differences under about 20 MB are within the noise between two boots.
 
 **DMS settings that don't help at idle** (checked in its source): the audio visualizer
