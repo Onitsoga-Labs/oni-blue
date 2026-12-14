@@ -2,8 +2,23 @@
 
 A short guide for people coming from Windows, a Mac or another Linux. It explains what
 the pieces are, what works differently, and where to find things.
-It opens by itself the first time you log in. Open it again any time: **Welcome to Oni
-Blue** in the launcher.
+It opens by itself the first time you log in, and asks whether you'd like it full
+screen or in a window. Open it again any time: **Welcome to Oni Blue** in the launcher.
+There it's a set of slides: it asks where you're coming from, compares each piece with
+what you know, and after each part asks whether you're comfortable with it yet. The bar
+at the top shows your answers, so you can come back to the parts you marked, or reset
+them all. Parts you say you already know get a tick and are skipped: **Next** goes past
+them, and **Skip to …** beside it jumps to the next part you haven't covered. Looking for
+one thing? Press `/` or **Search** on any slide.
+
+**Your Super key.** Most shortcuts start with one key, called **Super**. On a PC keyboard
+it's the one with the Windows logo, between Ctrl and Alt; on a Mac keyboard it's
+`⌘` Command, next to the space bar. Tap it alone for the launcher, or hold it and press
+another key for a shortcut: `Super+T` opens a terminal. In the slides, right after you
+say where you're coming from, the guide shows you that key, and from then on every
+shortcut is drawn with it instead of the word "Super". Coming from another Linux, you
+pick which key your keyboard has: the Windows key, `⌘` Command, or both (then shortcuts
+show both, with a slash between them).
 
 **In 30 seconds:**
 
@@ -23,7 +38,7 @@ Blue** in the launcher.
 | **Fedora Silverblue** | The foundation: the Linux system underneath, the drivers and the core programs. Oni Blue is built on it | The part of Windows you never see |
 | **Hyprland** | The *window manager*. It draws your windows, arranges them and animates them | The part of Windows that moves and snaps windows |
 | **DMS** (Dux Modular Shell) | Everything around your windows: the top bar, app launcher, notifications, quick settings, lock screen and settings app | The taskbar, Start menu, Action Center and lock screen together |
-| **GNOME** | A second, more traditional desktop, kept as a backup | A spare desktop for when you want something familiar |
+| **Quickshell** | The toolkit DMS is built with. You never need to touch it: if DMS is the house you live in, Quickshell is the bricks | The parts the taskbar is made of |
 
 You don't need to know any of these names to use Oni Blue. They help when you search the
 web for help, or when someone says "that's a Hyprland thing".
@@ -50,8 +65,26 @@ They split the screen, so everything you opened stays visible.
 ### Title bars appear only where they're needed
 
 Many apps draw their own title bar with their own buttons, so Oni Blue adds no second one.
-Windows without one get a slim bar with buttons to float, maximize or close them. That's **Auto**, the
-default. You can set any app to **On** or **Off** instead in **DMS Settings → Title bars**.
+Windows without one get a slim bar with buttons to float, maximize or close them. These bars
+come from **hyprbars**, a Hyprland plugin. On **Auto**, the default, Oni Blue does its best to
+tell which windows already have a bar, but it can guess wrong. When it does, change that app:
+
+1. Press `Super+Shift+T`, or type **title bars** in the launcher. The Title bars panel opens.
+2. Under **Open windows**, pick **Auto**, **On** or **Off** next to the app. It's saved for that app.
+3. Close that app's window and open it again. The bar comes or goes.
+
+**All title bars** at the top of the panel turns every bar on or off at once; apps you set
+one by one stay as you set them.
+
+Bar or no bar, these always work:
+
+| Keys | What they do |
+|---|---|
+| `Super` + drag | Move a window |
+| `Super` + right-drag | Resize it |
+| `Super+Q` | Close it |
+| `Super+Up` / `Super+Down` | Maximize / restore |
+| `Super+Left` / `Super+Right` | Snap it to a side |
 
 ### Colors follow your wallpaper
 
@@ -63,6 +96,15 @@ at 87%. Change how much in **Window opacity** in DMS Settings → Hyprland; **Ba
 Theme → Surfaces frosts what shows through. The **Window transparency** button in the top
 bar switches between solid and your setting, and the sun and moon button next to the
 weather switches light and dark.
+
+### Plugins add the little things
+
+DMS takes plugins: small add-ons that live in the bar or pop up when you need them. Oni
+Blue comes with some, among them **Wisp**, its own: press a shortcut that opens an app and
+a glowing pill says what's opening, then fades when the window appears, so a slow app
+never feels like a missed key. Change it in **DMS Settings → Plugins → Wisp**. Others
+switch window transparency or light and dark from the bar, pick a color from the screen,
+find emoji, and show a battery backup (UPS).
 
 ### Your wallpapers
 
@@ -114,8 +156,9 @@ Apps update while you use them. They never need a full restart, only a restart o
 
 ### Already on your computer
 
-Apps marked *Flathub* download the first time you're online. A notice says when they're
-waiting for the internet, downloading, and ready. If you remove one, it stays removed.
+Apps marked *Flathub* come with the installer and update by themselves once you're online.
+If one didn't come along, a notice says when it's waiting for the internet, downloading,
+and ready. If you remove one, it stays removed.
 
 | App | What it's for | |
 |---|---|---|
@@ -144,6 +187,22 @@ waiting for the internet, downloading, and ready. If you remove one, it stays re
 They come with the installer, so they're there the first time you start, even
 offline, and update by themselves once you're online. Missing one of the Flathub apps?
 Run `sudo systemctl restart oni-flatpak-install.service` to try the download again now.
+
+### Every link asks where it belongs
+
+Work, personal, school: most of us have several browser profiles, and links land in
+whichever was open last. Oni Blue asks first.
+
+- **Every browser, every profile.** Helium, Chrome, Brave, Chromium, Edge, Vivaldi,
+  Firefox, LibreWolf and Zen, native or Flatpak, found on their own. Each profile gets a
+  card with its own name, color and photo, and its web apps.
+- **Asks only when there's a choice.** One browser with one profile opens straight
+  away. Press `R` and that site always opens in that profile. `Shift` with a number
+  opens a private window. `Super+B` opens the picker without a link.
+- **Your call.** The picker starts as the default browser. Pick another in DMS Settings
+  → Default apps and it stays, or turn on **Keep the picker as the default browser** in
+  its settings so no browser can take over. Want no question at all? The gear (or `S`)
+  opens its settings, where you can choose **Never ask**.
 
 ---
 
@@ -227,9 +286,7 @@ The parts that work differently from a classic distro:
   in your binds. Log out with `uwsm stop`.
 - **The shell is fish**, with starship, zoxide (`cd` jumps to folders you use often), eza and bat.
   `micro` is the default editor. bash is still there.
-- **The terminal is Ghostty** (`Super+T`). The GNOME session has GNOME's own terminal.
-- **GNOME is a full second session.** Pick it at the login screen. It has its own settings and
-  doesn't share Hyprland's shortcuts.
+- **The terminal is Ghostty** (`Super+T`).
 
 ---
 
@@ -245,5 +302,4 @@ The full default list is in [FEATURES.md](FEATURES.md#keybindings).
 1. **Not sure what's wrong?** Open a terminal and run `ujust check-health`. It checks updates, disks, space and services. `ujust clean-system` frees up space safely.
 2. **An app misbehaves:** close it and open it again. Apps update separately from the system.
 3. **Something broke after an update:** restart and choose the previous version in the boot menu.
-4. **The desktop won't start:** choose **GNOME** at the login screen. It doesn't depend on Hyprland or DMS.
-5. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).
+4. **Still stuck:** open an issue at [github.com/Onitsoga-Labs/oni-blue/issues](https://github.com/Onitsoga-Labs/oni-blue/issues).

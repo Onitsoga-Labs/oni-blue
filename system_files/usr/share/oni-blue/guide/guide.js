@@ -8,12 +8,15 @@
   /* ------------------------------------------------------------------ basics */
   var STORE = 'oni-guide-v1';
   function load() {
-    try { return JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { return {}; }
+    try { var v = JSON.parse(localStorage.getItem(STORE)); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; }
   }
   var S = load();
   S.seen = S.seen || {};
   S.todo = S.todo || {};
   S.quizBest = S.quizBest || 0;
+  S.comfort = S.comfort || {};   // chapter: 'yes' (comfortable) or 'no' (come back later)
+  S.fromKnow = S.fromKnow || {}; // ticks that came from "I know it", not from a check
+  S.know = S.know || {};         // what you said you've heard of
   function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* private mode: fine */ } }
 
   var mqReduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -25,6 +28,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  // A Phosphor icon (duotone) from the sprite at the top of index.html
+  function ph(name, cls) { return '<svg class="ph' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#ph-' + name + '"/></svg>'; }
   function el(tag, cls, html) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -35,9 +40,39 @@
 
   /* ------------------------------------------------------------ key chips */
   var LABEL = { Left: '←', Right: '→', Up: '↑', Down: '↓', Space: 'Space', Esc: 'Esc', Del: 'Del', Print: 'Print' };
-  function keyLabel(k) {
-    if (k === 'Super') return S.path === 'mac' ? '⌘ Super' : 'Super';
-    return LABEL[k] || k;
+  function keyLabel(k) { return LABEL[k] || k; }
+  // The Super key is drawn as the key you press: the Windows logo, ⌘ Command, or both
+  // (S.superKey, asked on the Super key slide; until then it follows where you come from).
+  function superKind() { return S.superKey || (S.path === 'mac' ? 'cmd' : 'win'); }
+  function superIcons() {
+    var k = superKind();
+    return k === 'cmd' ? ph('command') : k === 'both' ? ph('windows-logo') + '<i class="sl" aria-hidden="true">/</i>' + ph('command') : ph('windows-logo');
+  }
+  function superName() {
+    var k = superKind();
+    return k === 'cmd' ? 'the ⌘ Command key' : k === 'both' ? 'the Windows key or ⌘ Command' : 'the Windows key';
+  }
+  function superCap() {
+    return '<kbd class="sk" data-tip="Super: ' + superName() + '"><span class="sr-only">Super</span>' + superIcons() + '</kbd>';
+  }
+  // Every "Super" in the words on screen becomes that key too (not "Super key", which names it)
+  var SUPER_WORD = /\bSuper\b(?!\s*key)/;
+  function superize(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (t) {
+      if (!SUPER_WORD.test(t.nodeValue)) return NodeFilter.FILTER_REJECT;
+      var p = t.parentElement;
+      return !p || p.closest('kbd, code, pre, script, style, textarea, input, svg, .sr-only, .nosk, .tooltip') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } });
+    var list = [];
+    while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(function (t) {
+      var parts = t.nodeValue.split(/\bSuper\b(?!\s*key)/g), tpl = document.createElement('template');
+      tpl.innerHTML = parts.map(function (p) { return esc(p); }).join(superCap());
+      t.parentNode.replaceChild(tpl.content, t);
+    });
+  }
+  function paintSuper() {
+    $$('kbd.sk').forEach(function (k) { k.outerHTML = superCap(); });
   }
   function splitCombo(c) {
     // "Super+," and "Super+." keep their punctuation key; "+" is only ever a joiner.
@@ -45,7 +80,7 @@
   }
   function comboHTML(c) {
     return '<span class="combo">' + splitCombo(c).map(function (k) {
-      return '<kbd>' + esc(keyLabel(k)) + '</kbd>';
+      return k === 'Super' ? superCap() : '<kbd>' + esc(keyLabel(k)) + '</kbd>';
     }).join('<span class="plus">+</span>') + '</span>';
   }
   // Text with {Combo} tokens and **bold**.
@@ -57,7 +92,8 @@
   }
   function renderCombos(root) {
     $$('[data-combo]', root).forEach(function (n) { n.outerHTML = comboHTML(n.getAttribute('data-combo')).replace('<span class="combo"', '<span class="combo" data-combo="' + esc(n.getAttribute('data-combo')) + '"'); });
-    $$('[data-superkey]', root).forEach(function (n) { n.textContent = keyLabel('Super'); });
+    $$('[data-superkey]', root).forEach(function (n) { n.outerHTML = superCap(); });
+    paintSuper();
   }
 
   /* -------------------------------------------- the shortcuts (binds.lua) */
@@ -82,6 +118,7 @@
     ['System', 'Super+W', 'Wallpaper picker', 'Change the wallpaper'],
     ['System', 'Super+Y', 'Wallpaper picker'],
     ['System', 'Super+Shift+W', 'Next wallpaper (random)', 'Switch to another wallpaper'],
+    ['System', 'Super+Shift+T', 'Title bars', 'Choose which apps get a title bar'],
     ['System', 'Super+/', 'Show every keyboard shortcut', 'Show every keyboard shortcut'],
     ['System', 'Ctrl+Shift+Esc', 'Task manager (system monitor)', 'Open the task manager'],
     ['System', 'Ctrl+Alt+Del', 'Lock, log out or power'],
@@ -140,124 +177,63 @@
   SC.forEach(function (s) { BYCOMBO[canonStr(s[1])] = { act: s[2], sys: true, combo: s[1] }; });
   Object.keys(APPKEYS).forEach(function (c) { BYCOMBO[canonStr(c)] = { act: APPKEYS[c], sys: false, combo: c }; });
 
-  /* ------------------------------------------------------------ chapters */
-  var ORDER = {
-    none: ['quick', 'pieces', 'keys', 'tiling', 'dms', 'titlebars', 'colors', 'workspaces', 'browser', 'battery', 'safe', 'apps', 'from', 'help', 'firsts'],
-    windows: ['quick', 'from', 'keys', 'tiling', 'workspaces', 'browser', 'dms', 'battery', 'apps', 'safe', 'colors', 'titlebars', 'pieces', 'help', 'firsts'],
-    mac: ['quick', 'from', 'keys', 'tiling', 'workspaces', 'dms', 'browser', 'battery', 'apps', 'safe', 'colors', 'titlebars', 'pieces', 'help', 'firsts'],
-    linux: ['quick', 'pieces', 'from', 'safe', 'tiling', 'keys', 'dms', 'workspaces', 'browser', 'battery', 'colors', 'titlebars', 'apps', 'help', 'firsts'],
-    'new': ['quick', 'pieces', 'keys', 'tiling', 'workspaces', 'dms', 'colors', 'browser', 'battery', 'safe', 'apps', 'titlebars', 'help', 'firsts', 'from']
-  };
-  var REDRAW = []; // things that print key names, redrawn when the path changes (⌘ for Mac)
+  /* ----------------------------------------------------- where you come from */
+  var REDRAW = []; // things that print key names or comparisons, redrawn when the path changes
   var PATHNAME = { windows: 'Windows', mac: 'a Mac', linux: 'another Linux', 'new': 'a fresh start' };
-  var chapters = $('#chapters');
-  $$('.ch .eyebrow').forEach(function (e) { e.setAttribute('data-base', e.textContent); });
-
-  function applyOrder() {
-    var order = ORDER[S.path] || ORDER.none;
-    order.forEach(function (id, i) {
-      var sec = document.getElementById(id);
-      chapters.appendChild(sec);
-      var eb = $('.eyebrow', sec);
-      eb.textContent = (i < 9 ? '0' : '') + (i + 1) + ' · ' + eb.getAttribute('data-base');
-    });
-    buildNav(order);
+  function curPath() { return S.path || 'new'; }
+  // Lines that only make sense for one path carry data-for="windows mac …"
+  function showFor() {
+    var p = curPath();
+    document.documentElement.setAttribute('data-path', p);
+    $$('[data-for]').forEach(function (e) { e.hidden = e.getAttribute('data-for').split(' ').indexOf(p) < 0; });
   }
-
-  var navdots = $('#navdots');
-  function buildNav(order) {
-    navdots.innerHTML = '';
-    order.forEach(function (id, i) {
-      var sec = document.getElementById(id);
-      var a = el('a', S.seen[id] ? 'seen' : '', '<span class="tip">' + esc(sec.getAttribute('data-title')) + '</span>');
-      a.href = '#' + id;
-      a.setAttribute('aria-label', (i + 1) + '. ' + sec.getAttribute('data-title'));
-      a.dataset.id = id;
-      navdots.appendChild(a);
-    });
-  }
-
-  function setPath(p, jump) {
-    S.path = p; save();
-    $$('#paths .path').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.path === p)); });
-    applyOrder();
-    renderCombos(document);
+  // The bar shows just the logo of where you come from, so the chapter names keep their room
+  var PICON = { windows: 'windows-logo', mac: 'apple-logo', linux: 'linux-logo', 'new': 'sparkle' };
+  function pathButton(p) {
     var pb = $('#pathbtn');
     pb.hidden = false;
+    pb.classList.add('icon');
+    $('use', pb).setAttribute('href', '#ph-' + PICON[p]);
     $('#pathlabel').textContent = 'From ' + PATHNAME[p];
+    pb.title = 'Coming from ' + PATHNAME[p] + '. Click to change';
     pb.setAttribute('aria-label', 'Coming from ' + PATHNAME[p] + '. Change');
+  }
+  function setPath(p) {
+    S.path = p; delete S.superKey; save();
+    $$('#paths .path').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.path === p)); });
+    showFor();
+    renderCombos(document);
+    pathButton(p);
     if (p !== 'new') FROM.show(p);
     REDRAW.forEach(function (f) { f(); });
-    if (jump) {
-      var first = chapters.firstElementChild;
-      later(function () { first.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); }, 250);
-    }
   }
 
-  /* --------------------------------------------------------------- hero */
-  function initHero() {
-    // Stars: a fixed pattern so the sky looks the same every visit.
-    var sky = $('#sky'), seed = 7;
-    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-    for (var i = 0; i < 90; i++) {
-      var s = el('i');
-      var big = rnd() > 0.9;
-      s.style.cssText = 'left:' + (rnd() * 100).toFixed(2) + '%;top:' + (rnd() * 100).toFixed(2) + '%;--s:' + (big ? 3 : 1.5 + rnd()).toFixed(1) + 'px;--o:' + (0.25 + rnd() * 0.6).toFixed(2) + ';--d:' + (3 + rnd() * 5).toFixed(1) + 's;--delay:-' + (rnd() * 6).toFixed(1) + 's';
-      sky.appendChild(s);
-    }
+  /* --------------------------------------------------------------- marks */
+  function initMarks() {
     // The hover flick from BRAND.md: a quick 120° turn with a small overshoot.
     $$('.mark').forEach(function (m) {
       var f = $('.flick', m);
       if (!f) return;
       var turns = 0;
-      var host = m.closest('button, a') || m;
+      var host = m.closest('button, a, .promise') || m;
       function flick() { turns++; f.style.transform = 'rotate(' + turns * 120 + 'deg)'; }
       host.addEventListener('mouseenter', flick);
       host.addEventListener('click', flick);
     });
-    $$('#paths .path').forEach(function (b) {
-      b.addEventListener('click', function () { setPath(b.dataset.path, true); });
-    });
-    $('#pathbtn').addEventListener('click', function () {
-      $('#hero').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
-      later(function () { var b = $('#paths .path[aria-pressed="true"]') || $('#paths .path'); b.focus({ preventScroll: true }); }, 500);
-    });
+    function themeTip() {
+      var light = document.documentElement.getAttribute('data-theme') === 'light';
+      TIP.set($('#themebtn'), light ? 'Dark mode' : 'Light mode');
+    }
+    setTimeout(themeTip, 0);
     $('#themebtn').addEventListener('click', function () {
       var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
+      themeTip();
+      var tb = $('#themebtn'); tb.classList.remove('spun'); void tb.offsetWidth; tb.classList.add('spun');
       S.theme = t; save();
+      SKY.redraw();
+      COLORS.follow();
     });
-    var tb = $('.topbar');
-    window.addEventListener('scroll', function () { tb.classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
-  }
-
-  /* -------------------------------------------------- watching the scroll */
-  function initObservers() {
-    if (!('IntersectionObserver' in window)) {
-      $$('.reveal').forEach(function (r) { r.classList.add('in'); });
-      return;
-    }
-    var rio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
-      });
-    }, { threshold: 0.15 });
-    $$('.reveal').forEach(function (r, i) { r.style.transitionDelay = (i % 5) * 70 + 'ms'; rio.observe(r); });
-
-    var cio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var id = e.target.id;
-        if (e.isIntersecting) {
-          if (!S.seen[id]) { S.seen[id] = 1; save(); }
-          $$('#navdots a').forEach(function (a) {
-            if (a.dataset.id === id) { a.classList.add('here', 'seen'); a.setAttribute('aria-current', 'true'); }
-            else { a.classList.remove('here'); a.removeAttribute('aria-current'); }
-          });
-        }
-        if (id === 'colors') COLORS.visible(e.isIntersecting);
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    $$('.ch').forEach(function (c) { cio.observe(c); });
   }
 
   function tickClocks() {
@@ -281,7 +257,7 @@
     if (kind === 'term') return '<div class="wbody term"><p><span>❯</span> ls</p><p>Documents  Pictures</p><p><span>❯</span> ▌</p></div>';
     if (kind === 'grid') return '<div class="wbody grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
     if (kind === 'dialog') return '<div class="wbody" style="gap:1cqi"><i></i><i style="width:60%"></i><span class="dlg-ok" style="justify-self:end;padding:.4cqi 1.2cqi;border-radius:1cqi;background:#4F8DF5;color:#0A1020;font:700 clamp(6px,1.2cqi,11px) var(--font)">OK</span></div>';
-    return '<div class="wbody"><i></i><i></i><i></i><i></i></div>';
+    return '<div class="wbody page"><i></i><b></b><i></i><i></i><i></i></div>';
   }
   function winEl(app) {
     var a = APPS[app];
@@ -351,7 +327,6 @@
     if (n.leaf != null) { if (n.leaf === a) n.leaf = b; else if (n.leaf === b) n.leaf = a; return; }
     swapLeaves(n.a, a, b); swapLeaves(n.b, a, b);
   }
-  function countLeaves(n) { return !n ? 0 : n.leaf != null ? 1 : countLeaves(n.a) + countLeaves(n.b); }
 
   /* --------------------------------------------------------- tiling demo */
   var TILE = (function () {
@@ -381,14 +356,13 @@
           function mv(m) {
             var v = n.dir === 'h' ? ((m.clientX - box.left) / box.width * 100 - r.x) / r.w : ((m.clientY - box.top) / box.height * 100 - r.y) / r.h;
             n.ratio = Math.max(0.2, Math.min(0.8, v));
-            render();
+            render(true);   // the windows only: rebuilding the gutters would drop the one in hand
+            if (n.dir === 'h') g.style.left = (r.x + r.w * n.ratio) + '%'; else g.style.top = (r.y + r.h * n.ratio) + '%';
           }
-          function up() {
-            desk.classList.remove('resizing');
-            window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+          track(mv, function () {
+            desk.classList.remove('resizing'); drawGutters();
             say('Resized. On your desktop, drag any edge between windows the same way.');
-          }
-          window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+          });
         });
         area.appendChild(g);
         gutters.push(g);
@@ -402,7 +376,7 @@
       wispEl.classList.add('show');
       wispT.push(setTimeout(function () { wispEl.classList.remove('show'); }, calm() ? 700 : 900));
     }
-    function render() {
+    function render(keepGutters) {
       var rects = layout(tree, AREA, {});
       all().forEach(function (id) {
         var w = wins[id], r;
@@ -418,7 +392,7 @@
         w.el.classList.toggle('fullscreen', full === id);
       });
       desk.classList.toggle('full', full != null);
-      drawGutters();
+      if (!keepGutters) drawGutters();
     }
     function setFocus(id) { focus = id; render(); }
 
@@ -728,46 +702,74 @@
       say('One window fills the screen. Open a second one, then drag one by its title bar.');
     }
 
-    REDRAW.push(drawCtl);
     return { init: function () { drawCtl(); reset(); } };
   })();
 
   /* ---------------------------------------------------------- the pieces */
+  // like: what each piece compares to, for where you come from. go: the slide that explains it.
   var PIECES = [
-    { id: 'oni', name: 'Oni Blue', sub: 'The whole thing', what: 'The whole operating system: everything below, set up to work together.', like: 'Windows or macOS as a whole' },
-    { id: 'fedora', name: 'Fedora Silverblue', sub: 'The foundation', what: 'The Linux system underneath: the drivers and the core programs. Oni Blue is built on it.', like: 'The part of Windows you never see' },
-    { id: 'hyprland', name: 'Hyprland', sub: 'The tiling window manager', what: 'It draws your windows, tiles them as you open them and animates them. Drag an edge to resize. It also runs your desktops: Super+1 to Super+0, and Super+Tab for the overview.', like: 'The part of Windows that moves and snaps windows' },
-    { id: 'dms', name: 'DMS (Dux Modular Shell)', sub: 'Everything around your windows', what: 'The bar, launcher, dock, notifications, control center, lock screen, settings and wallpaper picker. Plugins add more.', like: 'The taskbar, Start menu, Action Center and lock screen together' },
-    { id: 'gnome', name: 'GNOME', sub: 'The spare desktop', what: 'A second, more traditional desktop, kept as a backup. Pick it at the login screen.', like: 'A spare desktop for when you want something familiar' }
+    { id: 'oni', ico: 'planet', name: 'Oni Blue', sub: 'The whole thing', go: 'what', what: 'The whole operating system: everything below, set up to work together.',
+      like: { windows: 'Windows as a whole', mac: 'macOS as a whole', linux: 'A distro: Fedora Silverblue with Hyprland and DMS, set up for you', 'new': 'iOS or Android on a phone' } },
+    { id: 'hyprland', ico: 'squares-four', name: 'Hyprland', sub: 'Places your windows', go: 'hypr', what: 'It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.',
+      like: { windows: 'The part of Windows that moves and snaps windows', mac: 'The part of macOS that moves windows, plus Spaces', linux: 'A tiling Wayland compositor, like sway, with animations', 'new': 'Split-screen on a tablet, done for you' } },
+    { id: 'dms', ico: 'app-window', name: 'DMS', sub: 'Everything around your windows', go: 'dms', what: 'Dux Modular Shell: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more.',
+      like: { windows: 'The taskbar, Start menu, Action Center and lock screen together', mac: 'The menu bar, Dock, Spotlight and Control Center together', linux: 'A full shell in one: bar, launcher, notifications and settings, written for Quickshell', 'new': 'The home screen, the status bar and the pull-down settings on a phone' } },
+    { id: 'fedora', ico: 'shield-check', name: 'Fedora Silverblue', sub: 'The foundation', go: 'silverblue', what: 'The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.',
+      like: { windows: 'The part of Windows you never see, with System Restore built in', mac: 'The part of macOS you never see, sealed so apps can\'t change it', linux: 'Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest', 'new': 'The engine under the hood' } }
   ];
   function initPieces() {
-    var stage = $('#stage'), list = $('#layers'), info = $('#layerinfo');
+    // Pointing at a piece (in the list or in the picture) shows it; clicking keeps it.
+    // Moving away goes back to the one you kept. Nothing changes size, so the eye can
+    // follow what lights up.
+    var stage = $('#stage'), list = $('#layers'), info = $('#layerinfo'), cur = 'oni', kept = 'oni';
     function pick(id) {
+      if (id === cur && info.firstChild) return;
       var p = PIECES.filter(function (x) { return x.id === id; })[0];
+      cur = id;
       stage.setAttribute('data-sel', id);
       $$('.layer', list).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === id)); });
-      info.innerHTML = '<h3>' + esc(p.name) + '</h3><p>' + esc(p.what) + '</p><p class="like"><span>Like…</span> ' + esc(p.like) + '</p>';
+      var lk = p.like[curPath()];
+      info.innerHTML = '<h3>' + esc(p.name) + '</h3><p>' + esc(p.what) + '</p><p class="like"><span>' + (curPath() === 'new' ? 'Think of…' : 'Like…') + '</span> ' + esc(lk) + '</p>' +
+        '<button class="ctl meet" type="button" data-go="' + p.go + '">' + (p.id === 'oni' ? 'What it is' : 'Meet ' + esc(p.name)) + ph('arrow-right') + '</button>';
     }
+    function keep(id) { kept = id; pick(id); }
     PIECES.forEach(function (p) {
-      var b = el('button', 'layer', '<span class="dot" aria-hidden="true"></span><span><b>' + esc(p.name) + '</b><br><small>' + esc(p.sub) + '</small></span><span aria-hidden="true">→</span>');
+      var b = el('button', 'layer', '<span class="lic" aria-hidden="true">' + ph(p.ico) + '</span><span><b>' + esc(p.name) + '</b><br><small>' + esc(p.sub) + '</small></span>' + ph('caret-right', 'chev'));
       b.type = 'button'; b.dataset.id = p.id;
-      b.addEventListener('click', function () { pick(p.id); });
+      b.addEventListener('click', function () { keep(p.id); });
       b.addEventListener('mouseenter', function () { pick(p.id); });
-      b.addEventListener('focus', function () { pick(p.id); });
+      b.addEventListener('focus', function () { keep(p.id); });
       list.appendChild(b);
     });
+    list.addEventListener('mouseleave', function () { pick(kept); });
+    // The picture: the wall is Fedora Silverblue, the windows Hyprland, the bar, dock
+    // and notification DMS
+    function partOf(t) {
+      if (!t.closest) return null;
+      if (t.closest('.p-dms .dbar, .p-dms .notif, .p-dms .ddock')) return 'dms';
+      if (t.closest('.p-hypr .win')) return 'hyprland';
+      if (t.closest('.p-base')) return 'fedora';
+      return null;
+    }
+    stage.addEventListener('mouseover', function (e) { var id = partOf(e.target); if (id) pick(id); });
+    stage.addEventListener('mouseleave', function () { pick(kept); });
+    stage.addEventListener('click', function (e) { var id = partOf(e.target); if (id) keep(id); });
     var ab = $('#apartbtn');
     ab.addEventListener('click', function () {
       var on = !stage.classList.contains('apart');
       stage.classList.toggle('apart', on);
       ab.setAttribute('aria-pressed', String(on));
       ab.classList.toggle('on', on);
-      ab.textContent = on ? 'Put it back together' : 'Take it apart';
+      label(on);
     });
-    ab.textContent = 'Put it back together';
+    function label(on) {
+      ab.dataset.ico = '-';
+      ab.innerHTML = ph(on ? 'stack-simple' : 'stack', 'deco') + (on ? 'Put it back together' : 'Take it apart');
+    }
+    label(true);
+    REDRAW.push(function () { info.innerHTML = ''; pick(cur); });
     pick('oni');
   }
-
   /* --------------------------------------------------------- coming from */
   var FROMDATA = {
     windows: {
@@ -803,7 +805,7 @@
       ]
     },
     mac: {
-      lede: 'The ⌘ key on a Mac keyboard works as Super. Search for the thing you reach for.',
+      lede: 'On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.',
       rows: [
         ['Spotlight (⌘+Space)', '{Super+Space}, or tap {Super}'],
         ['⌘+Tab', '{Alt+Tab}'],
@@ -834,8 +836,7 @@
     ['Hyprland uses its Lua config', '`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.'],
     ['The session runs under uwsm', 'Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.'],
     ['The shell is fish', 'With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.'],
-    ['The terminal is Ghostty', '{Super+T} opens it. The GNOME session has GNOME\'s own terminal.'],
-    ['GNOME is a full second session', 'Pick it at the login screen. It has its own settings and doesn\'t share Hyprland\'s shortcuts.']
+    ['The terminal is Ghostty', '{Super+T} opens it.']
   ];
   // The demo terminal explains commands. It never pretends to run them.
   var CMDS = [
@@ -867,7 +868,7 @@
     var panel = $('#from-panel'), q = $('#fromq'), lede = $('#from-lede'), cur = 'windows';
     function show(which) {
       cur = which;
-      $$('#from .tab').forEach(function (t) {
+      $$('#s-where .tab').forEach(function (t) {
         var on = t.dataset.from === which;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
@@ -883,13 +884,13 @@
       var h = '<div class="rows">';
       rows.forEach(function (r, i) {
         h += '<div class="row" style="animation-delay:' + Math.min(i, 12) * 25 + 'ms"><span class="from"><small>' + (cur === 'mac' ? 'On a Mac' : 'On Windows') + '</small>' + esc(r[0]) + '</span>' +
-          '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+          '<svg class="ph arrow" aria-hidden="true"><use href="#ph-arrow-right"/></svg>' +
           '<span class="to">' + fmt(r[1]) + '</span></div>';
       });
       if (!rows.length) h += '<p class="empty">Nothing matches. Try “settings”, “files” or “screenshot”. Or press ' + comboHTML('Super+/') + ' on your desktop for every shortcut.</p>';
       h += '</div><div class="after">';
       d.after.forEach(function (a) {
-        h += '<div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><p><b>' + esc(a[0]) + '.</b> ' + fmt(a[1]) + '</p></div>';
+        h += '<div class="callout"><svg class="ph" aria-hidden="true"><use href="#ph-info"/></svg><p><b>' + esc(a[0]) + '.</b> ' + fmt(a[1]) + '</p></div>';
       });
       panel.innerHTML = h + '</div>';
     }
@@ -899,7 +900,7 @@
         '<form id="ttform" autocomplete="off"><span class="p">❯</span><label class="sr-only" for="ttin">Command</label><input id="ttin" spellcheck="false" placeholder="rpm-ostree status"></form></div>' +
         '<div class="chips" id="ttchips"></div></div><div class="notes">';
       LINUX.forEach(function (c) {
-        h += '<div class="note"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 3 3-3 3M12 15h5"/></svg></span><div><b>' + fmt(c[0]) + '</b><p>' + fmt(c[1]) + '</p></div></div>';
+        h += '<div class="note"><span class="ni"><svg class="ph" aria-hidden="true"><use href="#ph-terminal-window"/></svg></span><div><b>' + fmt(c[0]) + '</b><p>' + fmt(c[1]) + '</p></div></div>';
       });
       panel.innerHTML = h + '</div></div>';
       var out = $('#ttout'), form = $('#ttform'), inp = $('#ttin'), chips = $('#ttchips');
@@ -927,11 +928,11 @@
         chips.appendChild(b);
       });
     }
-    $$('#from .tab').forEach(function (t) {
+    $$('#s-where .tab').forEach(function (t) {
       t.addEventListener('click', function () { show(t.dataset.from); });
       t.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        var tabs = $$('#from .tab'), i = tabs.indexOf(t);
+        var tabs = $$('#s-where .tab'), i = tabs.indexOf(t);
         var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
         n.focus(); show(n.dataset.from);
       });
@@ -941,52 +942,197 @@
   })();
 
   /* ---------------------------------------------------------- title bars */
+  // The real way: Super+Shift+T (or Title bars in the launcher) opens DMS's Title bars
+  // panel; pick Auto, On or Off next to the app; the window shows it when it opens again.
   function initTitlebars() {
     var W = [
-      { name: 'Helium', own: true, asks: false, def: 'auto', body: 'lines',
-        say: { auto: 'Helium draws its own bar, with tabs and buttons. Auto adds nothing.', on: 'Forced On, it gets a second bar on top of its own. That\'s why Auto is the default.', off: 'Off looks the same as Auto here, because Helium brings its own bar.' } },
-      { name: 'Ghostty', own: false, asks: false, def: 'on', body: 'term',
-        say: { auto: 'Ghostty draws no bar and doesn\'t ask for one, so Auto would give it none.', on: 'Ghostty ships set to On, so it gets the slim bar with maximize and close.', off: 'No bar at all. Close it with Super+Q.' } },
-      { name: 'Helium\'s profile picker', own: false, asks: true, def: 'auto', body: 'grid',
-        say: { auto: 'This small window draws no bar of its own and asks for one, so Auto gives it ours.', on: 'On: the same slim bar, always.', off: 'Off: no bar, even though it asked.' } }
+      { id: 'helium', name: 'Helium', cls: 'net.imput.helium', own: true, asks: false, def: 'auto', body: 'lines',
+        say: { auto: 'Auto: Helium draws its own bar with tabs, so it gets nothing extra.', on: 'On: a second bar on top of Helium\'s own. That\'s why Auto is the default.', off: 'Off: the same as Auto here, because Helium brings its own bar.' } },
+      { id: 'ghostty', name: 'Ghostty', cls: 'com.mitchellh.ghostty', own: false, asks: false, def: 'on', body: 'term',
+        say: { auto: 'Auto: Ghostty draws no bar and doesn\'t ask for one, so it gets none.', on: 'On: the slim bar with maximize and close. Ghostty starts this way.', off: 'Off: no bar at all. Close it with Super+Q.' } },
+      { id: 'keepass', name: 'KeePassXC', cls: 'org.keepassxc.KeePassXC', own: false, asks: true, def: 'auto', body: 'grid',
+        say: { auto: 'Auto: KeePassXC asks the desktop for a bar, so it gets ours.', on: 'On: the same slim bar, always.', off: 'Off: no bar, even though it asks for one.' } }
     ];
-    var grid = $('#tbgrid');
-    W.forEach(function (w, i) {
-      var box = el('div', 'tb');
-      var head = '<h3>' + esc(w.name) + '</h3>';
-      var win = '<div class="tb-win"><div class="tb-bar"><span>' + esc(w.name) + '</span><span class="btns" aria-hidden="true"><i></i><i></i><i></i></span></div>' +
+    var desk = $('#tbdesk'), wins = $('#tbwins'), panel = $('#tbpanel'), launch = $('#tblaunch'), live = $('#tblive'), steps = $('#tbsteps');
+    var mode = {}, shown = {}, open = false, typing = null, step = 0, pend = []; // pend: timers Start over cancels
+    W.forEach(function (w) { mode[w.id] = w.def; shown[w.id] = w.def; });
+    function hasBar(w, m) { return m === 'on' || (m === 'auto' && w.asks); }
+    function reach(n) {
+      step = Math.max(step, n);
+      $$('li', steps).forEach(function (li) {
+        var k = Number(li.dataset.step);
+        li.classList.toggle('done', k <= step);
+        li.classList.toggle('now', k === step + 1);
+      });
+    }
+    function say(t) { live.innerHTML = t; }
+
+    // The windows on the desktop: Helium on the left, Ghostty and KeePassXC on the right
+    W.forEach(function (w) {
+      var d = el('div', 'tbw tbw-' + w.id);
+      d.dataset.id = w.id;
+      d.innerHTML = '<div class="tb-win"><div class="tb-bar"><span>' + esc(w.name) + '</span><span class="btns" aria-hidden="true"><i></i><i></i><i></i></span></div>' +
         (w.own ? '<div class="tb-own"><span class="tabchip">New tab</span><span class="tabchip" style="opacity:.6">Docs</span><span class="sp"></span><span class="wb"><i></i><i></i><i></i></span></div>' : '') +
-        (w.body === 'term' ? '<div class="tb-body term"><p><span>❯</span> echo hello</p><p>hello</p></div>' : w.body === 'grid' ? '<div class="tb-body" style="grid-template-columns:1fr 1fr 1fr"><i style="height:38px;width:auto"></i><i style="height:38px;width:auto"></i><i style="height:38px;width:auto"></i></div>' : '<div class="tb-body"><i></i><i></i><i></i></div>') +
-        '<div class="tb-double">Two title bars</div></div>';
-      var seg = '<div class="seg" role="group" aria-label="Title bar for ' + esc(w.name) + '">' + ['auto', 'on', 'off'].map(function (m) {
-        return '<button type="button" data-m="' + m + '">' + m.charAt(0).toUpperCase() + m.slice(1) + (m === w.def ? '<span class="sr-only"> (default)</span>' : '') + '</button>';
-      }).join('') + '</div>';
-      box.innerHTML = head + win + seg + '<p aria-live="polite"></p>';
-      grid.appendChild(box);
-      function set(m) {
-        var bar = m === 'on' || (m === 'auto' && w.asks);
-        var tw = $('.tb-win', box);
-        tw.classList.toggle('nobar', !bar);
-        tw.classList.toggle('double', bar && w.own);
-        $$('.seg button', box).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === m)); });
-        $('p', box).textContent = w.say[m];
-      }
-      $$('.seg button', box).forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.m); }); });
-      set(w.def);
+        (w.body === 'term' ? '<div class="tb-body term"><p><span>❯</span> ls</p><p>Documents  Pictures</p></div>' : w.body === 'grid' ? '<div class="tb-body tbfiles"><i></i><i></i><i></i><i></i><i></i><i></i></div>' : '<div class="tb-body"><i></i><i></i><i></i></div>') +
+        '<div class="tb-double">Two title bars</div></div>' +
+        '<button type="button" class="tbre" tabindex="-1">' + ph('arrows-clockwise') + '<span>Open ' + esc(w.name) + ' again</span></button>';
+      wins.appendChild(d);
+      $('.tbre', d).addEventListener('click', function () { reopen(w); });
     });
+    function paintWin(w) {
+      var d = $('.tbw-' + w.id, wins), m = shown[w.id], bar = hasBar(w, m);
+      var tw = $('.tb-win', d);
+      tw.classList.toggle('nobar', !bar);
+      tw.classList.toggle('double', bar && w.own);
+      var pending = mode[w.id] !== shown[w.id];
+      d.classList.toggle('pending', pending);
+      $('.tbre', d).tabIndex = pending ? 0 : -1;
+      // the button says what reopening will do
+      var next = hasBar(w, mode[w.id]);
+      $('.tbre span', d).textContent = 'Open ' + w.name + ' again' +
+        (next && !bar ? (w.own ? ' to add a second bar' : ' to add its bar') : !next && bar ? ' to drop its bar' : '');
+    }
+    function reopen(w) {
+      var d = $('.tbw-' + w.id, wins);
+      d.classList.add('closing');
+      pend.push(later(function () {
+        shown[w.id] = mode[w.id];
+        paintWin(w);
+        d.classList.remove('closing'); d.classList.add('opening');
+        later(function () { d.classList.remove('opening'); }, 420);
+        reach(3);
+        say('<b>' + esc(w.name) + '</b> opened again. ' + esc(w.say[shown[w.id]]));
+        if (step >= 3) burst($('.tb-win', d), 12);
+      }, 320));
+    }
+
+    // The panel: the same rows as DMS's Title bars tab
+    function drawPanel() {
+      // The DMS dash, open on its Title bars tab: the tab strip, then cards
+      panel.innerHTML = '<div class="tbp-tabs" aria-hidden="true"><span>' + ph('squares-four') + 'Overview</span><span>' + ph('music-notes') + 'Media</span><span>' + ph('sun') + 'Weather</span><span class="on">' + ph('app-window') + 'Title bars</span></div>' +
+        '<div class="tbp-head"><b>Title bars</b><small>Each choice is saved for that app. Reopen a window to see it.</small></div>' +
+        '<div class="tbp-card tbp-all"><span><b>All title bars</b><small>Apps you set one by one stay as you set them.</small></span><span class="tbp-chips"><button type="button" class="on" tabindex="-1">On</button><button type="button" tabindex="-1">Off</button></span></div>' +
+        '<div class="tbp-card tbp-wins"><b class="tbp-sec">Open windows</b>' +
+        W.map(function (w) {
+          return '<div class="tbp-row" data-id="' + w.id + '"><span class="tbp-name"><b>' + esc(w.name) + '</b><small>' + esc(w.cls) + '</small></span><span class="tbp-chips">' +
+            ['auto', 'on', 'off'].map(function (m) { return '<button type="button" data-m="' + m + '" aria-pressed="' + (mode[w.id] === m) + '">' + m.charAt(0).toUpperCase() + m.slice(1) + '</button>'; }).join('') +
+            '</span></div>';
+        }).join('') + '</div>';
+      $$('.tbp-row', panel).forEach(function (r) {
+        var w = W.filter(function (x) { return x.id === r.dataset.id; })[0];
+        // pointing at a row outlines the window it's about
+        var win = $('.tbw-' + w.id, wins);
+        function peek(on) { win.classList.toggle('peek', on); }
+        r.addEventListener('pointerenter', function () { peek(true); });
+        r.addEventListener('pointerleave', function () { peek(false); });
+        r.addEventListener('focusin', function () { peek(true); });
+        r.addEventListener('focusout', function () { peek(false); });
+        $$('button', r).forEach(function (b) {
+          b.addEventListener('click', function () {
+            mode[w.id] = b.dataset.m;
+            $$('button', r).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+            paintWin(w);
+            reach(2);
+            if (mode[w.id] !== shown[w.id]) say('Saved for <b>' + esc(w.name) + '</b>. Hyprland sets the bar when a window opens, so this one stays as it is until it opens again. ' +
+              (w.id === 'helium' ? 'Close the panel (<kbd>Esc</kbd>), then click <b>Open Helium again</b>.' : 'Click <b>Open ' + esc(w.name) + ' again</b> on its window.'));
+            else say(esc(w.say[mode[w.id]]));
+          });
+        });
+      });
+      $$('.tbp-all button', panel).forEach(function (b) {
+        b.addEventListener('click', function () { say('<b>All title bars</b> turns every bar on or off at once. Apps you set one by one stay as you set them. Try a single app instead.'); });
+      });
+    }
+    function show(how) {
+      if (open) return;
+      open = true;
+      drawPanel();
+      desk.classList.add('panel');
+      panel.setAttribute('aria-hidden', 'false');
+      $$('button', panel).forEach(function (b) { b.tabIndex = 0; });
+      reach(1);
+      say((how === 'launcher' ? 'Opened from the launcher. ' : 'Opened with ' + comboHTML('Super+Shift+T') + '. ') + 'Pick <b>Auto</b>, <b>On</b> or <b>Off</b> next to an app.');
+      later(function () { var f = $('.tbp-row button[aria-pressed="false"]', panel); if (f && desk.contains(document.activeElement)) f.focus({ preventScroll: true }); }, 300);
+    }
+    function hide() {
+      if (!open) return;
+      open = false;
+      desk.classList.remove('panel');
+      panel.setAttribute('aria-hidden', 'true');
+      $$('button', panel).forEach(function (b) { b.tabIndex = -1; });
+      var p = W.filter(function (w) { return mode[w.id] !== shown[w.id]; });
+      if (p.length) {
+        say('Now open <b>' + esc(p[0].name) + '</b> again: click <b>Open ' + esc(p[0].name) + ' again</b> on its window.');
+        later(function () { var r = $('.tbw-' + p[0].id + ' .tbre', wins); if (r && desk.contains(document.activeElement)) r.focus({ preventScroll: true }); }, 250);
+      }
+    }
+    function viaKeys() {
+      if (open) { hide(); return; }
+      wisp('Super+Shift+T');
+      later(function () { show('keys'); }, 280);
+    }
+    // The launcher: type "title bars", the entry comes up, Enter
+    function viaLauncher() {
+      if (open) hide();
+      clearInterval(typing);
+      var q = $('#tblq'), word = 'title bars', i = 0;
+      q.textContent = '';
+      launch.classList.add('in'); launch.classList.remove('hit');
+      if (calm()) { q.textContent = word; launch.classList.add('hit'); pend.push(setTimeout(function () { launch.classList.remove('in'); show('launcher'); }, 400)); return; }
+      typing = setInterval(function () {
+        q.textContent = word.slice(0, ++i);
+        if (i >= 4) launch.classList.add('hit');
+        if (i >= word.length) {
+          clearInterval(typing);
+          pend.push(setTimeout(function () { launch.classList.remove('in'); show('launcher'); }, 520));
+        }
+      }, 70);
+    }
+    // The keys you pressed, shown for a moment like the real Wisp
+    function wisp(c) {
+      var wp = $('.tbwisp', desk);
+      if (!wp) { wp = el('div', 'tbwisp'); desk.appendChild(wp); }
+      wp.innerHTML = comboHTML(c);
+      wp.classList.remove('in'); void wp.offsetWidth; wp.classList.add('in');
+    }
+
+    var ctl = $('#tbctl');
+    [['Super+Shift+T', 'Open Title bars', viaKeys, 'tbk'], [null, 'From the launcher', viaLauncher, 'tbl'], [null, 'Start over', reset]].forEach(function (c) {
+      var b = el('button', 'ctl' + (c[3] ? ' ' + c[3] : ''), (c[0] ? comboHTML(c[0]) : ph(c[3] === 'tbl' ? 'magnifying-glass' : 'arrow-counter-clockwise')) + '<span>' + esc(c[1]) + '</span>');
+      b.type = 'button';
+      b.addEventListener('click', c[2]);
+      ctl.appendChild(b);
+    });
+    desk.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && open) { hide(); desk.focus({ preventScroll: true }); e.preventDefault(); return; }
+      if (e.target !== desk) return;
+      if ((e.key === 'T' || e.key === 't') && !e.ctrlKey && !e.altKey) { e.preventDefault(); viaKeys(); }
+    });
+    desk.addEventListener('click', function (e) { if (open && !panel.contains(e.target) && !e.target.closest('.tbre')) hide(); });
+
+    function reset() {
+      hide(); clearInterval(typing); pend.forEach(clearTimeout); pend = []; launch.classList.remove('in');
+      W.forEach(function (w) { mode[w.id] = w.def; shown[w.id] = w.def; paintWin(w); });
+      step = 0; reach(0);
+      say('Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it\'s ' + comboHTML('Super+Shift+T') + '.');
+    }
+    reset();
   }
 
   /* -------------------------------------------------------------- colors */
+  // The colorful ones (any: true) are small copies, in walls/, of wallpapers the installer
+  // adds to Pictures → Wallpapers → Any; their colors were measured from the pictures.
+  // The rest are the image's own brand wallpapers, one per mode.
   var WALLS = [
-    { id: 'procession', name: 'Procession', dark: ['#1A2847', '#2C3D63', '#4F8DF5'], light: ['#D7CCBB', '#BAAC96', '#2B5FD0'] },
-    { id: 'city', name: 'City', dark: ['#121D36', '#1F2E52', '#F3ECE0'], light: ['#DDD5C7', '#CDC1AD', '#2B5FD0'] },
-    { id: 'forest', name: 'Forest', dark: ['#121D36', '#1F2E52', '#E4EEFF'], light: ['#DDD5C7', '#C1B29A', '#8795B5'] },
-    { id: 'dunes', name: 'Dunes', dark: ['#1A2847', '#2A3B63', '#4F8DF5'], light: ['#E7E0D5', '#BFB097', '#2B5FD0'] },
-    { id: 'mark', name: 'The mark', dark: ['#121D36', '#2C3D63', '#2B5FD0'], light: ['#E7E0D5', '#BAAC96', '#4F8DF5'] },
-    { id: 'moonrise', name: 'Moonrise', dark: ['#0F1B31', '#121D36', '#F3ECE0'], light: ['#D7CCBB', '#CDC1AD', '#8795B5'] },
-    { id: 'terraces', name: 'Terraces', dark: ['#1A2847', '#2A3B63', '#E4EEFF'], light: ['#DDD5C7', '#BFB097', '#2B5FD0'] }
+    { id: 'anime-crimson-peaks', any: true, name: 'Crimson peaks', dark: ['#2A1512', '#5A1F20', '#F6A354'], light: ['#F6E4D8', '#E8C3B0', '#B8452A'] },
+    { id: 'pixel-vivid-bioluminescent-grotto', any: true, name: 'Glowing grotto', dark: ['#0E1A2C', '#0F4A5A', '#19B4B2'], light: ['#DFF2F1', '#B6DEDC', '#0F7F7D'] },
+    { id: 'pixel-vivid-bazaar-loft', any: true, name: 'Bazaar loft', dark: ['#231F3D', '#3A3661', '#A06DD9'], light: ['#EFE6F6', '#D9C6EB', '#6A3FA8'] },
+    { id: 'pixel-vivid-coastal-tram', any: true, name: 'Coastal tram', dark: ['#2A1A0E', '#632308', '#1FB8D1'], light: ['#F5EBDA', '#E5CFA8', '#0270EB'] },
+    { id: 'pixel-vivid-sakura-teaboat', any: true, name: 'Sakura teaboat', dark: ['#2B2422', '#4E4541', '#E19DA6'], light: ['#F7ECEC', '#EBCFD3', '#A54C5A'] },
+    { id: 'painterly-minimal-aurora-peaks', any: true, name: 'Aurora peaks', dark: ['#0F1830', '#1F2A4C', '#65A3A9'], light: ['#E3ECEE', '#C4D6DA', '#2D6E78'] },
+    { id: 'procession', name: 'Procession', dark: ['#1A2847', '#2C3D63', '#4F8DF5'], light: ['#D7CCBB', '#BAAC96', '#2B5FD0'] }
   ];
-  function wallSrc(w, mode) { return '../../backgrounds/oni-blue/' + mode + '/oni-blue-' + w.id + '-' + mode + '.png'; }
+  function wallSrc(w, mode) { return w.any ? 'walls/' + w.id + '.webp' : '../../backgrounds/oni-blue/' + mode + '/oni-blue-' + w.id + '-' + mode + '.png'; }
   function wallFallback(w, mode) {
     var c = w[mode];
     return 'radial-gradient(120% 60% at 50% 120%, ' + c[1] + ' 45%, transparent 46%), radial-gradient(3% 5% at 70% 22%, ' + c[2] + ' 60%, transparent 70%), linear-gradient(' + c[0] + ', ' + c[0] + ')';
@@ -1016,7 +1162,11 @@
       desk.style.setProperty('--t-surface', c[1]);
       desk.style.setProperty('--t-primary', c[2]);
       desk.style.setProperty('--t-text', mode === 'dark' ? '#F3ECE0' : '#0A1020');
-      $('#sw1').style.background = c[0]; $('#sw2').style.background = c[1]; $('#sw3').style.background = c[2];
+      ['#sw1', '#sw2', '#sw3'].forEach(function (id, k) {
+        var s = $(id);
+        s.style.background = c[k];
+        if (!instant) { s.classList.remove('swpop'); void s.offsetWidth; s.classList.add('swpop'); }
+      });
       $('#swname').textContent = w.name + ', ' + mode;
       $$('.wthumb', wallsBox).forEach(function (t, k) { t.setAttribute('aria-pressed', String(k === cur)); });
       mins = 0; drawRing();
@@ -1035,11 +1185,13 @@
         wallsBox.appendChild(t);
       });
     }
-    function drawRing() { ring.style.strokeDashoffset = String(100.5 * (1 - mins / 15)); }
+    // Sped up: a new wallpaper every 5 seconds here (every 15 minutes on your desktop)
+    var STEPS = 50; // ticks of 100 ms
+    function drawRing() { ring.style.strokeDashoffset = String(100.5 * (1 - mins / STEPS)); }
     function tick() {
-      if (!visible || calm() || document.hidden) return;
+      if (!visible || document.hidden) return;
       mins++;
-      if (mins >= 15) apply(cur + 1); else drawRing();
+      if (mins >= STEPS) apply(cur + 1); else drawRing();
     }
     $$('#cmode button').forEach(function (bt) {
       bt.addEventListener('click', function () {
@@ -1060,13 +1212,18 @@
     return {
       init: function () {
         thumbs(); apply(0, true);
-        timer = setInterval(tick, 1000);
         var lbl = $('#rotbtn').parentNode;
-        var note = el('small', 'hint', 'Sped up here: one second is one minute.');
+        var note = el('small', 'hint', 'Sped up here: a new one every 5 seconds.');
         note.style.margin = '0';
         lbl.appendChild(note);
       },
-      visible: function (v) { visible = v; }
+      visible: function (v) { visible = v; clearInterval(timer); timer = v ? setInterval(tick, 100) : null; },
+      // The demo starts in the guide's own theme, and switches with it
+      follow: function () {
+        var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var b = $('#cmode [data-mode="' + t + '"]');
+        if (b && mode !== t) b.click();
+      }
     };
   })();
 
@@ -1200,7 +1357,6 @@
       rb.addEventListener('click', function () { fresh(); desk.classList.remove('overview'); render(); say('You\'re on desktop <b>1</b>.'); });
       ctl.appendChild(rb);
     }
-    REDRAW.push(drawCtl);
     return { init: function () { fresh(); render(); drawCtl(); } };
   })();
 
@@ -1228,6 +1384,7 @@
         b.classList.toggle('done', st.phase >= n && n < 3 || (n === 3 && st.phase === 3));
       });
       $('#failbtn').disabled = st.phase !== 1 || busy;
+      $('#safereset').disabled = busy;
     }
     function lit(id) {
       var l = $(id); l.classList.add('lit');
@@ -1284,6 +1441,7 @@
       status.innerHTML = 'Restarting into Version ' + st.next + '…';
       turn(120, 1000, function () {
         status.innerHTML = 'Version ' + st.next + ' didn\'t start properly…';
+        busy = true;   // still mid-story: keep the steps shut until it has gone back
         setTimeout(function () {
           turn(-120, 1300, function () {
             st.next = null; st.phase = 0; labels(); lit('#lnow');
@@ -1304,13 +1462,8 @@
 
   /* ---------------------------------------------------------------- apps */
   function initApps() {
-    var IC = {
-      store: '<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
-      box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
-      phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
-      term: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/>'
-    };
-    function ic(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>'; }
+    var IC = { store: 'storefront', box: 'package', phone: 'android-logo', term: 'terminal-window' };
+    function ic(k) { return ph(IC[k]); }
     var A = [
       { k: 'desktop', icon: 'store', q: 'Desktop apps', sub: 'Browsers, chat, office, games, creative apps', a: 'Bazaar', t: 'The app store. Apps come from Flathub and update daily on their own.' },
       { k: 'appimage', icon: 'box', q: 'An AppImage', sub: 'An app that\'s only offered as an AppImage', a: 'Gear Lever', t: 'It installs and updates AppImages.' },
@@ -1368,18 +1521,27 @@
     ] }
   ];
   function initHave() {
-    var box = $('#have');
-    HAVE.forEach(function (grp) {
-      var g = el('div', 'have-g');
-      g.appendChild(el('h4', '', esc(grp.g)));
+    // One group at a time, so the slide never scrolls
+    var box = $('#have'), tabs = $('#havetabs');
+    function showGroup(i) {
+      var grp = HAVE[i];
+      $$('button', tabs).forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
+      box.innerHTML = '';
       var list = el('div', 'have-list');
-      grp.apps.forEach(function (a) {
-        list.appendChild(el('div', 'have-app', '<div class="have-top"><b>' + esc(a.n) + '</b><span class="src' + (a.fh ? ' fh' : '') + '">' +
-          esc(a.src || (a.fh ? 'Flathub' : 'Built in')) + '</span></div><p>' + fmt(a.t) + '</p>'));
+      grp.apps.forEach(function (a, k) {
+        var c = el('div', 'have-app', '<div class="have-top"><b>' + esc(a.n) + '</b><span class="src' + (a.fh ? ' fh' : '') + '">' +
+          esc(a.src || (a.fh ? 'Flathub' : 'Built in')) + '</span></div><p>' + fmt(a.t) + '</p>');
+        c.style.animation = 'rowin .5s var(--ease-out) ' + k * 35 + 'ms backwards';
+        list.appendChild(c);
       });
-      g.appendChild(list);
-      box.appendChild(g);
+      box.appendChild(list);
+    }
+    HAVE.forEach(function (grp, i) {
+      var b = el('button', '', esc(grp.g) + ' <span style="opacity:.6">' + grp.apps.length + '</span>'); b.type = 'button';
+      b.addEventListener('click', function () { showGroup(i); });
+      tabs.appendChild(b);
     });
+    showGroup(1);
     // The welcome app passes on how the first-start download is going (/run/oni-blue/apps)
     var st = String((window.oniDefaults || {}).apps || '').split(' '), n = st[1] || '';
     var apps = n === '1' ? '1 app' : n + ' apps';
@@ -1424,9 +1586,9 @@
           b.type = 'button'; b.tabIndex = -1;
           b.style.setProperty('--w', k[1]);
           b.dataset.k = k[0];
-          var lab = k[2] != null ? k[2] : (k[0] === 'Super' ? (S.path === 'mac' ? '⌘' : 'Super') : (LABEL[k[0]] || k[0]));
-          b.innerHTML = esc(lab) + (k[0] === 'Super' && S.path === 'mac' ? '<span class="sub">Super</span>' : '');
-          b.setAttribute('aria-label', k[0] === ' ' ? 'Space' : k[0]);
+          var lab = k[2] != null ? k[2] : (LABEL[k[0]] || k[0]);
+          b.innerHTML = k[0] === 'Super' ? superIcons() + '<span class="sub">Super</span>' : esc(lab);
+          b.setAttribute('aria-label', k[0]);
           b.addEventListener('mousedown', function (e) { e.preventDefault(); });
           b.addEventListener('click', function () { isMod ? toggleMod(k[0]) : press(held(), k[0]); });
           row.appendChild(b);
@@ -1459,7 +1621,7 @@
     function idle(h, lit) {
       out.classList.remove('hit');
       if (!h.length) {
-        out.innerHTML = '<div class="rc">' + comboHTML('Super') + '</div><div><div class="ra">Start with Super</div><div class="rs">Click it, or any key. ' + (S.path === 'mac' ? 'On a Mac keyboard, ⌘ is Super. ' : '') + 'Lit keys do something.</div></div>';
+        out.innerHTML = '<div class="rc">' + comboHTML('Super') + '</div><div><div class="ra">Start with Super</div><div class="rs">Click it, or any key. Lit keys do something.</div></div>';
         return;
       }
       var n = Object.keys(lit).length;
@@ -1514,7 +1676,8 @@
         return;
       }
       superAlone = false;
-      press(mods.filter(function (m) { return m !== k; }), k);
+      latched.forEach(function (m) { if (mods.indexOf(m) < 0) mods.push(m); }); // keys clicked on screen count too, as on a click
+      press(mods, k);
     });
     kb.addEventListener('keyup', function (e) {
       var k = codeKey(e.code);
@@ -1532,15 +1695,25 @@
       quiz = { qs: shuffle(POOL).slice(0, 8), i: 0, score: 0, done: false, wait: false };
       latched = []; paint(); askQ();
     }
+    // One strip: the question on the left, the score and Show me on the right, the
+    // answer under it. The keyboard below stays full size.
+    var QHELP = 'Click the keys: hold-keys first, then the key. A tap of Super is Super twice.';
     function askQ() {
       var q = quiz.qs[quiz.i];
-      quizBox.innerHTML = '<div class="qmeta"><span>Question ' + (quiz.i + 1) + ' of ' + quiz.qs.length + '</span><span>Score ' + quiz.score + (S.quizBest ? ' · Best ' + S.quizBest : '') + '</span></div>' +
+      quizBox.className = 'quiz';
+      quizBox.innerHTML =
         '<div class="qbar"><i style="width:' + (quiz.i / quiz.qs.length * 100) + '%"></i></div>' +
-        '<p class="qq">' + esc(q[3]) + '</p><p class="hint" style="margin:0">Click the keys below: modifiers first, then the key. For a tap of Super, click Super twice.</p>' +
-        '<p class="qres" aria-live="polite"></p><div class="controls" style="margin:0"><button class="ctl" type="button" id="qskip">Show me</button></div>';
-      $('#qskip').addEventListener('click', function () { reveal(false); });
-      out.innerHTML = '<div class="rc">' + comboHTML('Super') + '<span class="plus"> ?</span></div><div><div class="ra">' + esc(q[3]) + '</div><div class="rs">Your answer shows here.</div></div>';
-      out.classList.remove('hit');
+        '<div class="qrow">' +
+          '<span class="qnum" aria-label="Question ' + (quiz.i + 1) + ' of ' + quiz.qs.length + '">' + (quiz.i + 1) + '<small>/' + quiz.qs.length + '</small></span>' +
+          '<div class="qmain"><span class="qlbl">Which keys?</span><p class="qq">' + esc(q[3]) + '</p></div>' +
+          '<span class="qscore" title="' + (S.quizBest ? 'Best ' + S.quizBest : 'Score') + '">' + ph('star') + '<b>' + quiz.score + '</b></span>' +
+          '<button class="ctl" type="button" id="qskip">' + ph('eye') + 'Show me</button>' +
+        '</div>' +
+        '<p class="qres" aria-live="polite">' + esc(QHELP) + '</p>';
+      $('#qskip').onclick = function () { reveal(false); };
+    }
+    function bump(cls) {
+      quizBox.classList.remove('yay', 'nope'); void quizBox.offsetWidth; quizBox.classList.add(cls);
     }
     function same(c, q) {
       var a = BYCOMBO[c];
@@ -1550,30 +1723,41 @@
       if (!quiz || quiz.done || quiz.wait) return;
       var q = quiz.qs[quiz.i];
       latched = []; paint();
-      out.innerHTML = '<div class="rc">' + comboHTML(c) + '</div><div><div class="ra">' + esc(BYCOMBO[c] ? BYCOMBO[c].act : 'Nothing by default') + '</div><div class="rs">' + (same(c, q) ? 'That\'s it.' : 'Not this one.') + '</div></div>';
-      if (same(c, q)) { quiz.score++; reveal(true, c); }
-      else { $('.qres', quizBox).className = 'qres'; $('.qres', quizBox).innerHTML = 'Not quite. Try again, or press <b>Show me</b>.'; }
+      if (same(c, q)) { quiz.score++; reveal(true, c); return; }
+      var r = $('.qres', quizBox);
+      r.className = 'qres no';
+      r.innerHTML = comboHTML(c) + ' <span>' + (BYCOMBO[c] ? esc(BYCOMBO[c].act.replace(' (tap and release)', '')) : 'does nothing by default') + '.</span> Not this one: try again, or <b>Show me</b>.';
+      bump('nope');
     }
     function reveal(ok, c) {
       var q = quiz.qs[quiz.i];
       quiz.wait = true;
       var r = $('.qres', quizBox);
-      r.className = 'qres' + (ok ? ' ok' : '');
-      r.innerHTML = (ok ? 'Right: ' : 'It\'s ') + comboHTML(c || q[1]) + (ok ? '' : ' (' + esc(q[2]) + ')');
-      out.classList.toggle('hit', ok);
-      if (!ok) splitCombo(q[1]).forEach(function (k) { flash(k); });
-      var sk = $('#qskip'); sk.textContent = 'Next'; sk.onclick = next;
-      if (ok) setTimeout(function () { if (quiz && quiz.wait) next(); }, calm() ? 900 : 1300);
+      r.className = 'qres' + (ok ? ' ok' : ' show');
+      r.innerHTML = (ok ? ph('check-circle') + '<span>Right:</span> ' : '<span>It\'s</span> ') + comboHTML(c || q[1]);
+      if (ok) { bump('yay'); var sc = $('.qscore b', quizBox); if (sc) sc.textContent = quiz.score; }
+      // The answer's keys stay lit for a moment, so you can see where they are
+      var ks = splitCombo(c || q[1]);
+      $$('.key', kb).forEach(function (b) { if (ks.indexOf(b.dataset.k) >= 0) b.classList.add('ans'); });
+      setTimeout(function () { $$('.key.ans', kb).forEach(function (b) { b.classList.remove('ans'); }); }, ok ? 1200 : 2600);
+      var sk = $('#qskip'); sk.innerHTML = 'Next' + ph('arrow-right'); sk.onclick = next;
+      if (ok) quiz.auto = setTimeout(function () { if (quiz && quiz.wait) next(); }, calm() ? 900 : 1300);
     }
     function next() {
       if (!quiz) return;
+      clearTimeout(quiz.auto);
       quiz.wait = false; quiz.i++;
       if (quiz.i < quiz.qs.length) { askQ(); return; }
       quiz.done = true;
       if (quiz.score > S.quizBest) { S.quizBest = quiz.score; save(); }
-      quizBox.innerHTML = '<div class="qbar"><i style="width:100%"></i></div><p class="qq">' + quiz.score + ' of ' + quiz.qs.length + '</p><p>' +
-        (quiz.score === quiz.qs.length ? 'Every one. You know your way around.' : quiz.score >= 5 ? 'Nicely done. The rest will come with use.' : 'A fine start. Super+/ shows the list whenever you need it.') +
-        '</p><div class="controls" style="margin:0"><button class="ctl" type="button" id="qagain">Again</button></div>';
+      var all = quiz.score === quiz.qs.length;
+      quizBox.className = 'quiz done' + (all ? ' all' : '');
+      quizBox.innerHTML = '<div class="qbar"><i style="width:100%"></i></div>' +
+        '<div class="qrow"><span class="qnum big">' + quiz.score + '<small>/' + quiz.qs.length + '</small></span>' +
+        '<div class="qmain"><span class="qlbl">' + (all ? 'Perfect' : 'Done') + (S.quizBest ? ' · best ' + S.quizBest : '') + '</span><p class="qq">' +
+        (all ? 'Every one. You know your way around.' : quiz.score >= 5 ? 'Nicely done. The rest will come with use.' : 'A fine start. Super+/ shows the list whenever you need it.') +
+        '</p></div><button class="ctl" type="button" id="qagain">' + ph('arrow-counter-clockwise') + 'Again</button></div>';
+      if (all) { bump('yay'); burst($('.qnum', quizBox), 22); }
       $('#qagain').addEventListener('click', startQuiz);
     }
     $$('#kbmode button').forEach(function (b) {
@@ -1581,6 +1765,7 @@
         mode = b.dataset.mode;
         $$('#kbmode button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         quizBox.hidden = mode !== 'quiz';
+        kb.closest('.kb-wrap').classList.toggle('quizzing', mode === 'quiz');
         latched = []; delete out.dataset.locked;
         if (mode === 'quiz') startQuiz(); else { quiz = null; paint(); }
       });
@@ -1597,7 +1782,7 @@
         ['Pinch in / spread out', 'With your thumb and three fingers: all apps / show the desktop'],
         ['Two-finger click', 'Right-click'],
         ['Change gestures', 'Settings → Plugins → Gestures']
-      ].map(function (m) { return '<div class="note"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v3"/></svg></span><div><b>' + esc(m[0].replace('Super', keyLabel('Super'))) + '</b><p>' + esc(m[1]) + '</p></div></div>'; }).join('');
+      ].map(function (m) { return '<div class="note"><span class="ni"><svg class="ph" aria-hidden="true"><use href="#ph-mouse-simple"/></svg></span><div><b>' + esc(m[0].replace('Super', keyLabel('Super'))) + '</b><p>' + esc(m[1]) + '</p></div></div>'; }).join('');
     }
     // Full list
     function allList() {
@@ -1645,7 +1830,6 @@
       { q: 'I\'m not sure what\'s wrong', t: 'Run a health check', p: ['Open a terminal with {Super+T} and run:'], cmds: ['ujust check-health'], p2: 'It checks updates, disks, space and services. To free up space safely:', cmds2: ['ujust clean-system'] },
       { q: 'An app misbehaves', t: 'Close it and open it again', p: ['Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.'] },
       { q: 'Something broke after an update', t: 'Go back one version', p: ['Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.'], link: ['#safe', 'See how it works'] },
-      { q: 'The desktop won\'t start', t: 'Use the spare desktop', p: ['Choose **GNOME** at the login screen. It doesn\'t depend on Hyprland or DMS.'] },
       { q: 'I\'m still stuck', t: 'Ask for help', p: ['Open an issue and say what you see. Include what you tried.'], ext: ['https://github.com/Onitsoga-Labs/oni-blue/issues', 'github.com/Onitsoga-Labs/oni-blue/issues'] }
     ];
     var qbox = $('#helpq'), abox = $('#helpa'), curI = 0;
@@ -1702,9 +1886,10 @@
       ul.innerHTML = '';
       T.forEach(function (t) {
         var li = el('li');
-        li.innerHTML = '<input type="checkbox" id="todo-' + t[0] + '"' + (S.todo[t[0]] ? ' checked' : '') + '><label for="todo-' + t[0] + '"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="t">' + fmt(t[1]) + '</span></label>';
+        li.innerHTML = '<input type="checkbox" id="todo-' + t[0] + '"' + (S.todo[t[0]] ? ' checked' : '') + '><label for="todo-' + t[0] + '"><span class="box" aria-hidden="true"><svg class="ph" aria-hidden="true"><use href="#ph-check"/></svg></span><span class="t">' + fmt(t[1]) + '</span></label>';
         $('input', li).addEventListener('change', function (e) {
           S.todo[t[0]] = e.target.checked; save(); progress(true);
+          if (e.target.checked) burst($('.box', li), 8);
         });
         ul.appendChild(li);
       });
@@ -1718,6 +1903,7 @@
       if (cheer && n === T.length && !calm()) {
         // The spin-up finish from BRAND.md: ramp up, then land with "now" on top.
         mark.classList.remove('spinup'); void mark.getBoundingClientRect(); mark.classList.add('spinup');
+        burst(mark, 26);
         setTimeout(function () { mark.classList.remove('spinup'); }, 4600);
       }
     }
@@ -1739,20 +1925,37 @@
       ['settings', 'Settings', 'Super+I', '{Super+I} opens DMS Settings, where almost everything here can be changed.'],
       ['walls', 'Wallpaper picker', 'Super+W', '{Super+W} opens the wallpaper picker.']
     ];
+    // What each part is called where you come from
+    var LIKE = {
+      windows: { bar: 'Taskbar and system tray', launcher: 'Start menu', dock: 'Pinned taskbar apps', notif: 'Notification Center', cc: 'Quick Settings / Action Center', lock: 'Lock screen', settings: 'Settings', walls: 'Personalize → Background' },
+      mac: { bar: 'The menu bar', launcher: 'Spotlight and Launchpad', dock: 'The Dock', notif: 'Notification Center', cc: 'Control Center', lock: 'Lock screen', settings: 'System Settings', walls: 'Wallpaper settings' },
+      linux: { bar: 'Waybar', launcher: 'rofi or fuzzel', dock: 'nwg-dock', notif: 'mako or swaync', cc: 'A quick-settings panel', lock: 'hyprlock or swaylock', settings: 'One settings app for all of it', walls: 'swww or hyprpaper, with matugen colors' },
+      'new': { bar: 'The status bar on a phone', launcher: 'The list of all apps', dock: 'Favorite apps at the bottom', notif: 'Notifications', cc: 'Pull-down quick settings', lock: 'Lock screen', settings: 'The Settings app', walls: 'Choosing a wallpaper' }
+    };
+    var likeBox = $('#dmslike');
     function show(id) {
       var p = PARTS.filter(function (x) { return x[0] === id; })[0];
       desk.setAttribute('data-part', id);
       $$('button', box).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === id)); b.classList.toggle('on', b.dataset.id === id); });
+      $$('div', likeBox).forEach(function (d) { d.classList.toggle('on', d.dataset.id === id); });
       live.innerHTML = fmt(p[3]);
     }
     function draw() {
-      var cur = desk.getAttribute('data-part') || 'bar';
-      box.innerHTML = '';
-      PARTS.forEach(function (p) {
+      var cur = desk.getAttribute('data-part') || 'bar', lk = LIKE[curPath()];
+      box.innerHTML = ''; likeBox.innerHTML = '';
+      var where = { windows: 'On Windows', mac: 'On a Mac', linux: 'Elsewhere', 'new': 'On a phone' }[curPath()];
+      PARTS.forEach(function (p, i) {
         var b = el('button', 'ctl', (p[2] ? comboHTML(p[2]) : '') + '<span>' + esc(p[1]) + '</span>');
         b.type = 'button'; b.dataset.id = p[0];
         b.addEventListener('click', function () { show(p[0]); });
         box.appendChild(b);
+        if (i > 5) return; // the list on the left keeps to the six you meet first
+        var d = el('div', '', '<span><small>' + where + '</small>' + esc(lk[p[0]]) + '</span><svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg><span><small>On Oni Blue</small><b>' + esc(p[1]) + '</b></span>');
+        d.dataset.id = p[0]; d.tabIndex = 0; d.setAttribute('role', 'button');
+        d.addEventListener('click', function () { show(p[0]); });
+        d.addEventListener('mouseenter', function () { show(p[0]); });
+        d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(p[0]); } });
+        likeBox.appendChild(d);
       });
       show(cur);
     }
@@ -1799,12 +2002,12 @@
         var c = el('article', 'plug');
         var pv = '';
         if (x[2] === 'glass') pv = '<span class="blob"></span><span class="blob"></span><button type="button" class="glasswin" aria-label="Switch between frosted and solid"></button>';
-        else if (x[2] === 'light') pv = '<span class="ups"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Next to the weather</span>';
+        else if (x[2] === 'light') pv = '<span class="ups"><svg class="ph" width="22" height="22" aria-hidden="true"><use href="#ph-sun"/></svg>Next to the weather</span>';
         else if (x[2] === 'bars') pv = '<a class="ctl" href="#titlebars">See title bars →</a>';
         else if (x[2] === 'wisp') pv = '<span class="wisp show" style="transform:scale(.85)"><span class="wdot"></span><span class="wtxt">Opening Files</span></span>';
         else if (x[2] === 'color') pv = '<span class="sws"><button type="button" style="background:#4F8DF5" data-hex="#4F8DF5" aria-label="Pick #4F8DF5"></button><button type="button" style="background:#F3ECE0" data-hex="#F3ECE0" aria-label="Pick #F3ECE0"></button><button type="button" style="background:#2B5FD0" data-hex="#2B5FD0" aria-label="Pick #2B5FD0"></button></span><span class="hex" aria-live="polite">#4F8DF5</span>';
         else if (x[2] === 'emoji') pv = '<span class="emo"><input type="search" aria-label="Search emoji by name" placeholder="Try: fire, moon, heart"><div aria-live="polite"></div></span>';
-        else pv = '<span class="ups"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 7 9 12h6l-3 5"/></svg>Set up with <code>oni-setup-ups</code></span>';
+        else pv = '<span class="ups"><svg class="ph" width="22" height="22" aria-hidden="true"><use href="#ph-battery-charging-vertical"/></svg>Set up with <code>oni-setup-ups</code></span>';
         c.innerHTML = '<div class="pv">' + pv + '</div><h4>' + esc(x[0]) + '</h4><p>' + fmt(x[1]) + '</p>';
         grid.appendChild(c);
         var gw = $('.glasswin', c);
@@ -1852,6 +2055,7 @@
     function run() {
       clearInterval(timer);
       timer = setInterval(function () {
+        if (!batt.closest('.slide').classList.contains('on')) return;   // each tick rewrites text the stage observer watches
         var cap = unsupported ? 100 : applied;
         if (plugged) { if (level < cap) level = Math.min(cap, level + 1); }   // above the limit: holds, never drains
         else level = Math.max(8, level - 0.5);
@@ -1875,7 +2079,7 @@
     $('#applybtn').addEventListener('click', function () {
       applied = limit;   // a battery above the new limit stays where it is
       draw();
-      toast.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent)"><path d="m5 12 5 5 9-10"/></svg>Charge limit applied';
+      toast.innerHTML = '<svg class="ph" width="18" height="18" style="color:var(--accent)" aria-hidden="true"><use href="#ph-check"/></svg>Charge limit applied';
       toast.classList.add('show');
       setTimeout(function () { toast.classList.remove('show'); }, 2600);
     });
@@ -1893,7 +2097,7 @@
 
   /* ------------------------------------------------------ browser picker */
   function initBrowser() {
-    var msgs = $('#bpmsgs'), picker = $('#picker'), cards = $('#pcards'), plink = $('#plink'), live = $('#bplive'), desk = $('#bpdesk');
+    var pback = null, msgs = $('#bpmsgs'), picker = $('#picker'), cards = $('#pcards'), plink = $('#plink'), live = $('#bplive'), desk = $('#bpdesk');
     // Example profiles: yours show your own names, colors and photos.
     var PROF = [
       { n: 'Work', b: 'Helium', c: '#4F8DF5' },
@@ -1921,24 +2125,30 @@
       PROF.forEach(function (p, i) {
         var c = el('div', 'pcard');
         c.style.setProperty('--pc', p.c);
-        c.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="ph" aria-hidden="true">' + p.n.charAt(0) + '</span><span>' + esc(p.n) + '</span><small>' + esc(p.b) + '</small>';
-        var main = el('button', 'pcard-open', url ? 'Open link' : 'New window');
+        c.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="pav" aria-hidden="true">' + p.n.charAt(0) + '</span><span>' + esc(p.n) + '</span><small>' + esc(p.b) + '</small>';
+        var main = el('button', 'pcard-open', ph(url ? 'arrow-square-out' : 'app-window') + (url ? 'Open link' : 'New window'));
         main.type = 'button'; main.className = 'pgo';
         main.addEventListener('click', function () { openIn(i, pending, false); });
-        var pr = el('button', 'priv', 'Private'); pr.type = 'button';
+        var pr = el('button', 'priv', ph('detective') + 'Private'); pr.type = 'button';
         pr.addEventListener('click', function () { openIn(i, pending, true); });
         c.appendChild(main); c.appendChild(pr);
         cards.appendChild(c);
       });
+      if (!picker.contains(document.activeElement)) pback = document.activeElement;
       picker.classList.add('open');
       $('.pgo', cards).focus({ preventScroll: true });
       live.innerHTML = url ? 'The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>.' : comboHTML('Super+B') + ' opens a profile without a link.';
     }
+    // Closed, the picker only slides away: the focus goes back to what opened it
+    function shut() {
+      picker.classList.remove('open');
+      if (picker.contains(document.activeElement) && pback) pback.focus({ preventScroll: true });
+    }
     function openIn(i, url, priv, auto) {
       var p = PROF[i];
-      picker.classList.remove('open');
+      shut();
       if (opened) opened.remove();
-      opened = el('div', 'opened', '<div class="bar"><i></i>' + esc(p.n) + (priv ? ' · private' : '') + '</div><div class="url">' + esc(url || 'New tab') + '</div><div class="lines"><i></i><i style="width:70%"></i><i style="width:85%"></i></div>');
+      opened = el('div', 'opened', '<div class="bar"><i></i>' + (priv ? ph('detective', 'spy') : '') + esc(p.n) + (priv ? ' · private' : '') + '</div><div class="url">' + esc(url || 'New tab') + '</div><div class="lines"><i></i><i style="width:70%"></i><i style="width:85%"></i></div>');
       opened.style.setProperty('--pc', p.c);
       desk.appendChild(opened);
       if (url && rememberNext && !priv) { remember[host(url)] = i; }
@@ -1954,7 +2164,7 @@
     });
     $('#bpsuper').addEventListener('click', function () { ask(null); });
     $('#bpreset').addEventListener('click', function () {
-      remember = {}; rememberNext = false; syncRem(); picker.classList.remove('open');
+      remember = {}; rememberNext = false; syncRem(); shut();
       if (opened) { opened.remove(); opened = null; }
       live.textContent = 'Forgotten. Every link asks again.';
     });
@@ -1963,23 +2173,15 @@
       if (m) { e.preventDefault(); openIn(Number(m[1]) - 1, pending, e.shiftKey); }
       else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); rememberNext = !rememberNext; syncRem(); live.innerHTML = rememberNext ? '<kbd>R</kbd>: this site will remember the profile you pick.' : 'Not remembering.'; }
       else if (e.key === 's' || e.key === 'S') { e.preventDefault(); live.innerHTML = 'On your desktop, <kbd>S</kbd> (or the gear) opens the picker\'s settings: when links ask, a default profile, <b>Never ask</b> and more.'; }
-      else if (e.key === 'Escape') { picker.classList.remove('open'); live.textContent = 'Cancelled. Nothing opened.'; }
+      else if (e.key === 'Escape') { shut(); live.textContent = 'Cancelled. Nothing opened.'; }
     });
   }
 
   /* --------------------------------------------------------- default apps */
   function initOpens() {
-    var I = {
-      img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
-      music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
-      video: '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2"/>',
-      text: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',
-      zip: '<path d="M6 3h12v18H6z"/><path d="M12 3v2M12 7v2M12 11v2M11 15h2v3h-2z"/>',
-      pdf: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 14h2a1.5 1.5 0 0 0 0-3H9v5"/>',
-      link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-      folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
-    };
-    function ic(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
+    var I = { img: 'file-image', music: 'music-notes', video: 'film-strip', text: 'file-text', zip: 'file-zip',
+              pdf: 'file-pdf', link: 'link', folder: 'folder-open' };
+    function ic(k) { return ph(I[k]); }
     // The welcome app tells the page what this computer really uses (window.oniDefaults).
     // On the web, or before it knows, the examples name Oni Blue's own apps and no browser.
     var D = window.oniDefaults || {};
@@ -2012,20 +2214,1064 @@
     pick(0);
   }
 
+  /* ---------------------------------------------------------------- sky */
+  // Three layers of stars on a canvas behind the stage. They drift a little as you move
+  // through the slides (the near ones further), and lean toward the pointer.
+  var SKY = (function () {
+    var cv = $('#stars'), cx = cv.getContext('2d'), stars = [], seed = 7;
+    var pos = 0, want = 0, mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0, W = 0, H = 0, dpr = 1;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    for (var i = 0; i < 260; i++) {
+      var z = i < 150 ? 1 : i < 230 ? 2 : 3; // far, middle, near
+      stars.push({ x: rnd(), y: rnd(), z: z, r: z === 3 ? 1.3 + rnd() : z === 2 ? .9 + rnd() * .6 : .5 + rnd() * .5, o: .25 + rnd() * .6 });
+    }
+    function size() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      draw();
+    }
+    function draw() {
+      var light = document.documentElement.getAttribute('data-theme') === 'light';
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx.clearRect(0, 0, W, H);
+      cx.fillStyle = light ? '#0F1B31' : '#F3ECE0';
+      stars.forEach(function (s) {
+        var px = ((s.x * W - pos * s.z * 26 + mx * s.z * 6) % W + W) % W;
+        var py = ((s.y * H + my * s.z * 5) % H + H) % H;
+        cx.globalAlpha = s.o * (light ? .35 : 1);
+        cx.beginPath(); cx.arc(px, py, s.r, 0, 6.2832); cx.fill();
+      });
+    }
+    function step() {
+      raf = 0;
+      pos += (want - pos) * (calm() ? 1 : .07);
+      mx += (tmx - mx) * .08; my += (tmy - my) * .08;
+      draw();
+      if (Math.abs(want - pos) > .002 || Math.abs(tmx - mx) > .01 || Math.abs(tmy - my) > .01) raf = requestAnimationFrame(step);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(step); }
+    window.addEventListener('resize', size);
+    document.addEventListener('pointermove', function (e) {
+      if (calm()) return;
+      tmx = (e.clientX / W - .5) * 2; tmy = (e.clientY / H - .5) * 2; kick();
+    }, { passive: true });
+    size();
+    return { go: function (i) { want = i; kick(); }, redraw: draw };
+  })();
+
+  /* --------------------------------------------------------------- tilt */
+  // Things marked .tilt lean toward the pointer, like a card in your hand.
+  function initTilt() {
+    $$('.tilt').filter(function (t) { return !t.matches('.qstack, .copies'); }).forEach(function (t) {
+      t.addEventListener('pointermove', function (e) {
+        if (calm()) return;
+        var r = t.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        t.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
+        t.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+      });
+      t.addEventListener('pointerleave', function () { t.style.setProperty('--ry', '0deg'); t.style.setProperty('--rx', '0deg'); });
+    });
+  }
+
+  /* ---------------------------------------------------- what do you know */
+  // Plain questions: have you heard of it? Never "can you configure it".
+  var KNOW = [
+    { id: 'hyprland', ch: 'hypr', name: 'Hyprland', what: 'The part that arranges your windows',
+      ico: 'squares-four' },
+    { id: 'dms', ch: 'dms', name: 'DMS', what: 'The bar, launcher and settings around your windows',
+      ico: 'app-window' },
+    { id: 'quickshell', ch: null, name: 'Quickshell', what: 'What DMS is built with (you never have to touch it)',
+      ico: 'cube' },
+    { id: 'silverblue', ch: 'safe', name: 'Fedora Silverblue', what: 'The system underneath, which updates in one piece',
+      ico: 'stack' },
+    { id: 'flatpak', ch: 'apps', name: 'Flatpak and Flathub', what: 'Where most apps come from',
+      ico: 'package' }
+  ];
+  var KNOWOPT = ['New to me', 'Heard of it', 'I know it'];
+  /* ------------------------------------------------------- the Super key */
+  // Right after where you come from: the one key most shortcuts start with, drawn as
+  // the key on your keyboard. Another Linux gets asked which key it has.
+  function initSuper() {
+    var pick = $('#superpick'), big = $('#superbig'), row = $('#superrow'), lede = $('#superlede'), live = $('#superlive');
+    if (!pick) return function () {};
+    var MAC = '<span class="kk">control</span><span class="kk">option</span>';
+    function draw() {
+      var k = superKind(), ask = S.path === 'linux' && !S.superKey;
+      $$('button', pick).forEach(function (b) { b.setAttribute('aria-pressed', String(!ask && b.dataset.k === k)); });
+      pick.classList.toggle('ask', ask);
+      big.innerHTML = '<span class="sr-only">Super</span>' + superIcons();
+      big.setAttribute('aria-label', 'Super, ' + superName() + '. Tap it');
+      row.dataset.k = k;
+      row.querySelectorAll('.kk').forEach(function (x) { x.remove(); });
+      if (k === 'cmd') big.insertAdjacentHTML('beforebegin', MAC);
+      else { big.insertAdjacentHTML('beforebegin', '<span class="kk">Ctrl</span>'); big.insertAdjacentHTML('afterend', '<span class="kk">Alt</span>'); }
+      lede.innerHTML = ask
+        ? 'Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?'
+        : 'Most shortcuts start with one key, called <b>Super</b>. On your keyboard it\'s ' +
+          (k === 'cmd' ? '<b>⌘ Command</b>, beside the space bar.' : k === 'both' ? 'the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.' : 'the one with the <b>Windows logo</b>.');
+    }
+    $$('button', pick).forEach(function (b) {
+      b.addEventListener('click', function () {
+        S.superKey = b.dataset.k; save();
+        draw(); paintSuper(); REDRAW.forEach(function (f) { if (f !== draw) f(); });
+        live.innerHTML = fmt('From here on, every shortcut shows it that way, like {Super+T} for a terminal.');
+      });
+    });
+    big.addEventListener('click', function () {
+      big.classList.remove('tap'); void big.offsetWidth; big.classList.add('tap');
+      live.innerHTML = fmt('That\'s a tap. On its own it opens the launcher. Hold it and press another key for a shortcut: {Super+T} opens a terminal.');
+    });
+    draw();
+    return draw;
+  }
+
+  function initKnow() {
+    var box = $('#know');
+    function draw() {
+      box.innerHTML = '';
+      KNOW.forEach(function (k) {
+        var v = S.know[k.id];
+        var row = el('div', 'kn', '<span class="ki">' + ph(k.ico) + '</span><div><b>' + esc(k.name) + '</b><span>' + esc(k.what) + '</span></div>');
+        if (v != null) row.setAttribute('data-v', v);
+        var seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', k.name);
+        KNOWOPT.forEach(function (o, i) {
+          var b = el('button', '', esc(o)); b.type = 'button';
+          b.setAttribute('aria-pressed', String(v === i));
+          b.addEventListener('click', function () { answer(k, i); });
+          seg.appendChild(b);
+        });
+        row.appendChild(seg);
+        box.appendChild(row);
+      });
+    }
+    function answer(k, i) {
+      S.know[k.id] = i;
+      // "I know it" ticks that chapter in the bar, unless you already said how you feel
+      if (k.ch) {
+        if (i === 2 && !S.comfort[k.ch]) { S.comfort[k.ch] = 'yes'; S.fromKnow[k.ch] = 1; }
+        else if (i < 2 && S.fromKnow[k.ch]) { delete S.comfort[k.ch]; delete S.fromKnow[k.ch]; }
+      }
+      save(); draw(); DECK.bar(); drawChecks(); drawMap();
+    }
+    draw();
+    return draw;
+  }
+
+  /* ------------------------------------------------------ the chapter checks */
+  var CHAPTERS = [
+    { id: 'hello', name: 'Welcome' },
+    { id: 'oni', name: 'Oni Blue', check: 'Oni Blue', tk: [
+      'Oni Blue is the operating system: it runs your computer, like {OS}.',
+      'It\'s made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.',
+      'You don\'t need the names to use it. They help when you search for help.'] },
+    { id: 'hypr', name: 'Hyprland', check: 'Hyprland', tk: [
+      'Hyprland places your windows: they split the screen instead of piling up.',
+      'Drag a title bar to move a window. {Super+Shift+F} makes one float.',
+      'You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.'] },
+    { id: 'dms', name: 'DMS', check: 'DMS', tk: [
+      'DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.',
+      'Tap {Super} or click the logo in the dock for the launcher. {Super+I} for settings.',
+      'Colors come from your wallpaper. Plugins like Wisp add the little things.'] },
+    { id: 'safe', name: 'Silverblue', check: 'updates and Fedora Silverblue', tk: [
+      'The system updates itself overnight and switches over when you restart.',
+      'The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).',
+      'Your files sit apart: updates and going back never touch them.'] },
+    { id: 'apps', name: 'Apps', check: 'getting apps', tk: [
+      'Bazaar is the app store. Apps from it update on their own.',
+      'Lots is already here: Files, a PDF viewer, a password manager and more.',
+      'Links ask which browser profile they belong in, when you have more than one.'] },
+    { id: 'daily', name: 'Everyday', check: 'everyday things', tk: [
+      'Everything you used before has a place here, mostly a key away.',
+      '{Super+/} lists every shortcut any time.',
+      'Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.'] },
+    { id: 'ready', name: 'Ready' }
+  ];
+  var OSNAME = { windows: 'Windows did', mac: 'macOS did', linux: 'your last distro did', 'new': 'iOS or Android does on a phone' };
+  function chName(id) { return CHAPTERS.filter(function (c) { return c.id === id; })[0]; }
+  var CHECKICON = '<svg class="ph" aria-hidden="true"><use href="#ph-check"/></svg>';
+  function drawChecks() {
+    $$('[data-check]').forEach(function (box) {
+      var c = chName(box.getAttribute('data-check'));
+      var v = S.comfort[c.id];
+      box.setAttribute('data-comfort', v || '');
+      var said = v === 'yes' ? '<b>Ticked.</b> It shows in the bar at the top.' : v === 'no' ? '<b>Saved for later.</b> It\'s marked in the bar so you can come back any time.' : '';
+      box.innerHTML =
+        '<div class="cmark" data-a="1">' + ph(CHIC[c.id] || 'check-circle') + '</div>' +
+        '<p class="eyebrow" data-a="1">' + ph(CHIC[c.id] || 'check-circle', 'eb') + esc(c.name) + ' · Quick check</p>' +
+        '<h2 tabindex="-1" data-a="1">Comfortable with <em>' + esc(c.check) + '</em> yet?</h2>' +
+        '<div class="takeaways" data-a="2">' + c.tk.map(function (t) { return '<div class="tk"><i>' + CHECKICON + '</i><span>' + fmt(t.replace('{OS}', OSNAME[curPath()])) + '</span></div>'; }).join('') + '</div>' +
+        '<div class="ask" data-a="3"><button class="bigbtn yes" type="button" data-comfort="yes">' + CHECKICON.replace('aria-hidden', 'style="animation:none" aria-hidden') + 'Yes, I\'ve got it</button>' +
+        '<button class="bigbtn no" type="button" data-comfort="no">Not yet, I\'ll come back</button></div>' +
+        '<p class="said" data-a="4" aria-live="polite">' + said + '</p>' +
+        (v === 'no' ? '<button class="ctl" type="button" data-go="' + DECK.first(c.id) + '">Go over it again now</button>' : '');
+      $$('[data-comfort]', box).forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.comfort[c.id] = b.getAttribute('data-comfort'); delete S.fromKnow[c.id]; save();
+          drawChecks(); DECK.bar(); drawMap();
+          $('[data-comfort="' + S.comfort[c.id] + '"]', box).focus({ preventScroll: true });
+          var m = $('.cmark svg', box);
+          if (m) m.style.transform = 'rotate(360deg)';
+          if (S.comfort[c.id] === 'yes') { burst($('.bigbtn.yes', box), 18); later(function () { if (DECK.cur().contains(box)) DECK.next(); }, 1000); }
+        });
+      });
+    });
+  }
+  function drawMap() {
+    var box = $('#map');
+    box.innerHTML = '';
+    CHAPTERS.forEach(function (c) {
+      if (!c.check) return;
+      var v = S.comfort[c.id];
+      var b = el('button', 'mt', '<b>' + esc(c.name) + '</b><span class="ms"><i></i>' + (v === 'yes' ? 'Comfortable' : v === 'no' ? 'Come back to this' : 'Not answered yet') + '</span>');
+      b.type = 'button'; b.setAttribute('data-comfort', v || '');
+      b.setAttribute('data-go', DECK.first(c.id));
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------------------------------------------------------------- deck */
+  /* --------------------------------------------------------------- icons */
+  // Buttons, chips and cards get a Phosphor icon by what they say. New ones are
+  // decorated as the demos draw them.
+  var CHIC = { hello: 'hand-waving', oni: 'planet', hypr: 'squares-four', dms: 'app-window', safe: 'shield-check',
+               apps: 'shopping-bag-open', daily: 'sun-horizon', ready: 'rocket-launch' };
+  var LABEL_ICON = {
+    'launcher': 'magnifying-glass', 'terminal': 'terminal-window', 'files': 'folder-open', 'close': 'x',
+    'flip split': 'arrows-clockwise', 'float': 'picture-in-picture', 'snap left': 'arrow-line-left',
+    'snap right': 'arrow-line-right', 'maximize': 'corners-out', 'restore': 'corners-in', 'fullscreen': 'arrows-out',
+    'open a dialog': 'chat-centered', 'start over': 'arrow-counter-clockwise', 'previous': 'caret-double-left',
+    'next': 'caret-double-right', 'new desktop': 'plus-square', 'overview': 'squares-four',
+    'carry the window': 'hand-grabbing', 'bar': 'rows', 'dock': 'dots-nine', 'notifications': 'bell',
+    'control center': 'sliders-horizontal', 'quick settings': 'sliders-horizontal', 'lock screen': 'lock',
+    'lock': 'lock', 'settings': 'gear-six', 'wallpaper picker': 'image', 'wallpaper': 'image',
+    'browser picker': 'browsers', 'clipboard': 'clipboard-text', 'emoji': 'smiley', 'all shortcuts': 'keyboard',
+    'screenshot': 'crop', 'a slow app': 'hourglass-medium', 'open a profile, no link': 'app-window',
+    'remember this site': 'push-pin', 'forget everything': 'eraser', 'try a laptop without support': 'prohibit',
+    'next one now': 'skip-forward', 'solid': 'square', 'see-through': 'drop-half', 'dark': 'moon', 'light': 'sun',
+    'explore': 'compass', 'quiz me': 'question', 'new to me': 'plant', 'heard of it': 'ear',
+    'i know it': 'graduation-cap', 'take it apart': 'stack', 'put it back together': 'stack-simple',
+    'copy': 'copy', 'clear the ticks': 'eraser', 'start using oni blue': 'rocket-launch',
+    'start the tour over': 'arrow-counter-clockwise', 'not yet, i\'ll come back': 'bookmark-simple',
+    'go over it again now': 'arrow-counter-clockwise',
+    // Help
+    'i\'m not sure what\'s wrong': 'question', 'an app misbehaves': 'bug',
+    'something broke after an update': 'warning-circle', 'i\'m still stuck': 'lifebuoy',
+    // Plugins
+    'window transparency': 'drop-half', 'light or dark': 'circle-half', 'title bars': 'app-window',
+    'wisp': 'sparkle', 'color picker': 'eyedropper', 'ups monitor': 'battery-charging-vertical',
+    // Apps that come with it
+    'text editor': 'note-pencil', 'calculator': 'calculator', 'image viewer': 'image', 'camera': 'camera',
+    'celluloid': 'film-slate', 'file roller': 'archive', 'akizip': 'file-zip', 'pdf viewer': 'file-pdf',
+    'artcraft launcher': 'palette', 'keepassxc': 'password', 'ghostty': 'terminal-window', 'bazaar': 'storefront',
+    'gear lever': 'package', 'warehouse': 'warehouse', 'flatseal': 'shield-check', 'disks': 'hard-drives',
+    'disk usage analyzer': 'chart-pie-slice', 'system monitor': 'activity', 'resources': 'activity',
+    // Chapters (the map, the pieces)
+    'oni blue': 'planet', 'hyprland': 'squares-four', 'dms': 'app-window', 'silverblue': 'shield-check',
+    'fedora silverblue': 'shield-check', 'apps': 'shopping-bag-open', 'everyday': 'sun-horizon'
+  };
+  var DECO_SEL = '.ctl, .seg button, .ess, .plug h4, .help-q button, .have-top b, .mt b, .bigbtn, .check button, .cmd button';
+  function decorate(root) {
+    $$(DECO_SEL, root || document).forEach(function (b) {
+      if (b.dataset.ico || $('svg.ph', b)) return;
+      var last = b.lastElementChild;
+      var label = (b.matches('.ctl, .ess') && last && last.tagName === 'SPAN' && !last.classList.contains('combo') ? last : b).textContent;
+      var name = LABEL_ICON[label.replace(/\s+/g, ' ').trim().toLowerCase()];
+      b.dataset.ico = name || '-';
+      if (name) b.insertAdjacentHTML('afterbegin', ph(name, 'deco'));
+    });
+  }
+  function eyebrowIcons() {
+    $$('.slide').forEach(function (s) {
+      var eb = $('.eyebrow', s), ic = CHIC[s.dataset.ch];
+      if (eb && ic && !$('svg.ph', eb)) eb.insertAdjacentHTML('afterbegin', ph(ic, 'eb'));
+    });
+  }
+  function initIcons() {
+    decorate(document); superize($('#stage16'));
+    var pend = false;
+    new MutationObserver(function () {
+      if (pend) return;
+      pend = true;
+      requestAnimationFrame(function () { pend = false; decorate(document); superize($('#stage16')); });
+    }).observe($('#stage16'), { childList: true, subtree: true, characterData: true });
+  }
+
+  /* -------------------------------------------------------------- search */
+  // One search box for the whole guide, on every slide: the Search button in the top
+  // bar, or / (Ctrl+K works too). Type, pick a result, and the guide goes to that slide
+  // and lights up the thing you picked.
+  var FIND = (function () {
+    var box, input, list, foot, items = [], shown = [], sel = 0, back = null, idx = null, docked = false, curIt = null, closing = null;
+    // Words people use that the slides don't, pointing at what they mean
+    var ALIAS = {
+      launcher: 'start menu app menu spotlight search apps open app',
+      'all shortcuts': 'keyboard shortcuts hotkeys keybinds cheat sheet',
+      updates: 'update upgrade rollback restore broken previous version boot menu',
+      bazaar: 'app store install software flathub get apps download',
+      wallpaper: 'background picture desktop image theme colors',
+      'quick settings': 'wifi bluetooth volume sound brightness control center action center',
+      'control center': 'wifi bluetooth volume sound brightness quick settings action center',
+      'system tray': 'wifi bluetooth volume clock battery',
+      notifications: 'alerts messages notification center',
+      'charge limit': 'battery health laptop power',
+      terminal: 'command line shell console cmd powershell',
+      'browser picker': 'browser profile chrome firefox helium links incognito private',
+      desktops: 'workspaces virtual desktops spaces',
+      'title bars': 'window buttons close minimize maximize',
+      'health check': 'help problem broken fix troubleshoot slow',
+      screenshot: 'print screen snipping capture',
+      'light or dark': 'dark mode light mode night theme'
+    };
+    var ITEM = 'h3, h4, b, button, label, li, .row, .dms-like > div, .qp';
+    // Text with a space between its parts: <kbd>Super</kbd><kbd>B</kbd>Browser → "Super + B Browser"
+    function words(e) {
+      var out = '';
+      (function walk(n) {
+        n.childNodes.forEach(function (k) {
+          if (k.nodeType === 3) out += k.nodeValue;
+          else if (k.nodeType === 1 && k.matches('kbd.sk')) out += ' Super ';
+          else if (k.nodeType === 1 && !k.matches('svg, .sr-only, [hidden]')) { out += ' '; walk(k); out += ' '; }
+        });
+      })(e);
+      return out;
+    }
+    function clean(t) { return (t || '').replace(/\s+/g, ' ').replace(/\s+([,.:;])/g, '$1').trim(); }
+    function norm(t) { return clean(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(\w)-(\w)/g, '$1$2'); }
+    function build() {
+      items = [];
+      $$('.slide').forEach(function (s) {
+        var ch = s.dataset.ch, chapter = (chName(ch) || {}).name || '';
+        var h = $('h2', s), title = clean(h ? h.textContent : s.dataset.title), lede = $('.lede', s);
+        var where = chapter + (s.dataset.title && s.dataset.title !== chapter ? ' · ' + s.dataset.title : '');
+        var me = { s: s, el: null, t: title, sub: where, hay: norm(title + ' ' + s.dataset.title + ' ' + (lede ? lede.textContent : '')), slide: true, ico: CHIC[ch] || 'presentation' };
+        Object.keys(ALIAS).forEach(function (k) { if (me.hay.indexOf(k) >= 0) me.hay += ' ' + ALIAS[k]; });
+        items.push(me);
+        if (s.classList.contains('checkslide')) return;
+        var taken = [], seen = {};
+        $$(ITEM, s).forEach(function (e) {
+          if (e.closest('.kb, .tryit, .sr-only, .launcher, .picker, .quit, [hidden]')) return;
+          var ah = e.closest('[aria-hidden="true"]');
+          if (ah && ah !== s) return;               // decoration (the slide itself is hidden until it's on)
+          if (taken.some(function (t) { return t.contains(e); })) return;
+          var t = clean(words(e));
+          if (t.length < 3 || t.length > 110 || t === title || seen[t.toLowerCase()]) return;
+          seen[t.toLowerCase()] = 1; taken.push(e);
+          var key = norm(t), extra = '';
+          Object.keys(ALIAS).forEach(function (k) { if (key.indexOf(k) >= 0) extra += ' ' + ALIAS[k]; });
+          var short = clean(words($('b', e) || e));
+          var ic = LABEL_ICON[norm(short)] || LABEL_ICON[norm(t)] || (e.matches('li, .row') ? 'keyboard' : 'arrow-elbow-down-right');
+          items.push({ s: s, el: e, t: t, sub: where, hay: key + ' ' + norm(title) + extra, ico: ic });
+        });
+      });
+    }
+    function score(it, toks) {
+      var t = norm(it.t), sc = 0;
+      for (var i = 0; i < toks.length; i++) {
+        var q = toks[i];
+        var inT = t.indexOf(q), inH = it.hay.indexOf(q);
+        if (inT < 0 && inH < 0) return -1;
+        if (inT === 0) sc += 30;
+        else if (inT > 0 && /[\s(·/+-]/.test(t.charAt(inT - 1))) sc += 18;
+        else if (inT > 0) sc += 8;
+        else sc += 3;
+      }
+      if (it.slide) sc += 6;
+      return sc - Math.min(t.length, 80) / 20;
+    }
+    function hi(text, toks) {
+      toks = toks.filter(function (q) { return q.length > 1; }).map(function (q) { return q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+      if (!toks.length) return esc(text);
+      return text.split(new RegExp('(' + toks.join('|') + ')', 'i')).map(function (part, i) { return i % 2 ? '<mark>' + esc(part) + '</mark>' : esc(part); }).join('');
+    }
+    function render() {
+      var q = norm(input.value), toks = q.split(/\s+/).filter(Boolean);
+      if (!toks.length) {
+        // Nothing typed: the start of every chapter
+        var firsts = {};
+        shown = items.filter(function (it) { if (!it.slide || firsts[it.s.dataset.ch]) return false; firsts[it.s.dataset.ch] = 1; return true; });
+        foot.firstChild.textContent = 'Jump to a part, or type what you\'re looking for.';
+      } else {
+        shown = items.map(function (it) { return { it: it, sc: score(it, toks) }; })
+          .filter(function (x) { return x.sc >= 0; })
+          .sort(function (a, b) { return b.sc - a.sc; })
+          .slice(0, 8).map(function (x) { return x.it; });
+        foot.firstChild.textContent = shown.length ? shown.length + (shown.length === 1 ? ' result' : ' results') : 'Nothing found. Try other words: "wifi", "install", "screenshot".';
+      }
+      sel = 0;
+      list.innerHTML = '';
+      shown.forEach(function (it, i) {
+        var li = el('li', 'fr' + (it.slide ? ' is-slide' : '') + (it === curIt ? ' cur' : ''),
+          '<span class="fi">' + ph(it.ico) + '</span><span class="ft"><b>' + hi(it.t, toks) + '</b><small>' + esc(it.sub) + '</small></span>' + ph('arrow-right', 'fgo'));
+        li.id = 'fr-' + i; li.setAttribute('role', 'option');
+        li.addEventListener('mousemove', function () { if (sel !== i) { sel = i; mark(); } });
+        li.addEventListener('click', function () { choose(i); });
+        list.appendChild(li);
+      });
+      mark();
+    }
+    function mark() {
+      $$('.fr', list).forEach(function (li, i) { li.setAttribute('aria-selected', String(i === sel)); });
+      input.setAttribute('aria-activedescendant', shown.length ? 'fr-' + sel : '');
+      var on = $('#fr-' + sel);
+      if (on) { var t = on.offsetTop, b = t + on.offsetHeight; if (t < list.scrollTop) list.scrollTop = t - 6; else if (b > list.scrollTop + list.clientHeight) list.scrollTop = b - list.clientHeight + 6; }
+    }
+    function open() {
+      if (box.classList.contains('in')) { input.focus(); input.select(); return; }
+      clearTimeout(closing);
+      back = document.activeElement;
+      build();
+      box.hidden = false;
+      requestAnimationFrame(function () { box.classList.add('in'); });
+      input.value = ''; render();
+      input.focus();
+    }
+    function close() {
+      if (!box.classList.contains('in')) return;
+      var wasDocked = docked;
+      box.classList.remove('in');
+      closing = setTimeout(function () { box.hidden = true; undock(); }, 260);
+      if (wasDocked) {
+        // Show where search went: the button flashes for a moment
+        var sb = $('#searchbtn');
+        sb.classList.remove('flash'); void sb.offsetWidth; sb.classList.add('flash');
+        setTimeout(function () { sb.classList.remove('flash'); }, 1300);
+        sb.focus({ preventScroll: true });
+      } else if (back && back.focus) back.focus({ preventScroll: true });
+    }
+    // After a pick the search moves to one side and stays open, so you can look at
+    // the slide and try other results. The arrows move it to the other side.
+    function dock(side) {
+      side = side || S.findSide || 'right';
+      S.findSide = side; save();
+      docked = true;
+      box.classList.add('docked');
+      box.classList.toggle('left', side === 'left');
+      box.setAttribute('aria-modal', 'false');
+      $$('.fside', box).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.side === side)); });
+    }
+    function undock() {
+      docked = false; curIt = null;
+      box.classList.remove('docked', 'left');
+      box.setAttribute('aria-modal', 'true');
+    }
+    function choose(i) {
+      var it = shown[i];
+      if (!it) return;
+      curIt = it;
+      $$('.fr', list).forEach(function (li, j) { li.classList.toggle('cur', j === i); });
+      if (!docked) dock();
+      var n = DECK.byName(it.s.dataset.name), moved = n !== DECK.idx();
+      if (moved) DECK.go(n);
+      if (!it.el) return;
+      var e = it.el;
+      setTimeout(function () {
+        // Inside a list that scrolls: bring it into view there, not the page
+        var pane = e.closest('.scrollpane');
+        if (pane) pane.scrollTop = Math.max(0, e.offsetTop - pane.offsetTop - pane.clientHeight / 3);
+        $$('.found').forEach(function (x) { x.classList.remove('found'); });
+        e.classList.add('found');
+        setTimeout(function () { e.classList.remove('found'); }, 4200);
+      }, moved ? 950 : 60);
+    }
+    function init() {
+      box = el('div', 'finder');
+      box.id = 'finder'; box.hidden = true;
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Search the guide');
+      box.innerHTML =
+        '<div class="fpanel">' +
+          '<div class="fin">' + ph('magnifying-glass') +
+            '<input id="findq" type="text" role="combobox" aria-expanded="true" aria-controls="findres" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search the guide: shortcuts, apps, updates, wallpapers…">' +
+            '<kbd class="fesc">Esc</kbd>' +
+            '<span class="fsides" role="group" aria-label="Which side">' +
+              '<button class="fside" type="button" data-side="left" aria-label="Move search to the left" title="Move to the left">' + ph('caret-left') + '</button>' +
+              '<button class="fside" type="button" data-side="right" aria-label="Move search to the right" title="Move to the right">' + ph('caret-right') + '</button>' +
+            '</span>' +
+            '<button class="fx" type="button" aria-label="Close search" title="Close (Esc)">' + ph('x') + '</button></div>' +
+          '<ul id="findres" role="listbox" aria-label="Results"></ul>' +
+          '<div class="ffoot"><span></span><span class="fkeys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open</span></div>' +
+          '<p class="fdocked">' + ph('push-pin') + '<span>Stays open while you look. Pick another, or close with ' + ph('x') + '</span></p>' +
+        '</div>';
+      $('#stage16').appendChild(box);
+      input = $('#findq'); list = $('#findres'); foot = $('.ffoot', box);
+      input.addEventListener('input', render);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); mark(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); mark(); }
+        else if (e.key === 'Enter') { e.preventDefault(); choose(sel); }
+        else if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'Tab' && !docked) { e.preventDefault(); }
+      });
+      box.addEventListener('mousedown', function (e) { if (e.target === box && !docked) close(); });
+      $('.fx', box).addEventListener('click', function () { close(); });
+      $$('.fside', box).forEach(function (b) { b.addEventListener('click', function () { dock(b.dataset.side); }); });
+      box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && e.target !== input) { e.preventDefault(); close(); } });
+      // The button in the top bar, and one on the welcome slide
+      var sb = el('button', 'bb', ph('magnifying-glass') + '<span>Search</span>');
+      sb.title = 'Search the guide (/)';
+      sb.type = 'button'; sb.id = 'searchbtn'; sb.setAttribute('aria-label', 'Search the guide'); sb.setAttribute('data-tip', 'Search the guide (/)');
+      sb.addEventListener('click', open);
+      $('.barbtns').insertBefore(sb, $('.barbtns').firstChild);
+      var hb = $('#startbtn');
+      if (hb) {
+        var hs = el('button', 'bigbtn ghostbtn', ph('magnifying-glass') + 'Looking for something?');
+        hs.type = 'button'; hs.dataset.ico = '-';
+        hs.addEventListener('click', open);
+        hb.parentNode.insertBefore(hs, hb.nextSibling);
+      }
+      document.addEventListener('keydown', function (e) {
+        var t = e.target, typing = t.closest && t.closest('input, textarea, [contenteditable], .kb, [role="application"], .vask');
+        if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+          e.preventDefault(); open();
+        }
+      });
+    }
+    return { init: init };
+  })();
+
+  /* ------------------------------------------------- what to try first */
+  // On a slide with something to play with, the thing to try first glows and a small
+  // label says what to do. It goes away the moment you touch anything on that slide,
+  // and stays away (S.tried) until you reset the guide.
+  var HINTS = {
+    hello: ['#startbtn', 'Start here', 'below'],
+    from: ['#paths .path', 'Pick one'],
+    super: ['#superbig', 'Tap it', 'below'],
+    know: ['#know > .kn:first-child .seg', 'Answer each one', 'end'],
+    pieces: ['#layers > :nth-child(2)', 'Point at a piece', 'end'],
+    tiling: ['#tdock', 'Open an app'],
+    titlebars: ['#tbctl .tbk', 'Open it'],
+    desktops: ['#wstrip > :nth-child(2)', 'Go to desktop 2'],
+    dms: ['#dmslike > :nth-child(2)', 'Pick a part', 'end'],
+    quickshell: ['#qplanes .q1', 'Point at a layer'],
+    colors: ['#walls > :nth-child(2)', 'Pick a wallpaper'],
+    plugins: ['#wispctl > :first-child', 'Press it'],
+    safe: ['#steps [data-step="1"]', 'Start here'],
+    apps: ['#want > :nth-child(3)', 'Pick one'],
+    have: ['#havetabs > :last-child', 'See more'],
+    opens: ['#files > :nth-child(2)', 'Click a file'],
+    browser: ['#bpmsgs .msg:first-child button', 'Click a link'],
+    where: ['#fromq', 'Search'],
+    keys: ['#kb .key[data-k="Super"]', 'Click Super'],
+    mouse: ['#allq', ''],
+    battery: ['#plugbtn', 'Plug it in'],
+    help: ['#helpq > :nth-child(2)', 'Pick what happened', 'end'],
+    firsts: ['#s-firsts li:first-child label', 'Tick it when done']
+  };
+  var HINT = (function () {
+    var timer = null, pill = null;
+    S.tried = S.tried || {};
+    function clear() {
+      clearTimeout(timer);
+      $$('.tryglow').forEach(function (e) { e.classList.remove('tryglow'); });
+      if (pill) {
+        var p = pill;
+        pill = null;
+        p.classList.remove('in');
+        setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 400);
+      }
+    }
+    function show(name, slide) {
+      clear();
+      var h = HINTS[name];
+      if (!h || S.tried[name]) return;
+      timer = setTimeout(function () {
+        if (!slide.classList.contains('on')) return;
+        var els = $$(h[0], slide).filter(function (e) { return e.getClientRects().length > 0; });
+        if (!els.length) return;
+        els.forEach(function (e) { e.classList.add('tryglow'); });
+        // The label sits above the first one, in stage pixels (the stage is scaled)
+        var k = $('#stage16').getBoundingClientRect().width / 1600;
+        var r = els[0].getBoundingClientRect(), sr = slide.getBoundingClientRect();
+        if (!h[1]) return;            // a glow only: no label
+        pill = el('span', 'tryit', h[1]);
+        pill.setAttribute('aria-hidden', 'true');
+        var below = h[2] === 'below' || r.top - sr.top < 110 * k;
+        pill.classList.toggle('below', below);
+        var end = h[2] === 'end';
+        pill.classList.toggle('end', end);
+        pill.style.left = ((end ? r.right - sr.left - 26 * k : r.left - sr.left + r.width / 2) / k) + 'px';
+        pill.style.top = ((below ? r.bottom - sr.top : r.top - sr.top) / k) + 'px';
+        slide.appendChild(pill);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { if (pill) pill.classList.add('in'); }); });
+      }, 1150);
+    }
+    function tried(name) {
+      if (!HINTS[name] || S.tried[name]) return;
+      S.tried[name] = 1; save(); clear();
+    }
+    document.addEventListener('pointerdown', function (e) {
+      var s = e.target.closest && e.target.closest('.slide.on');
+      if (s && e.target.closest('button, input, label, a, [role="button"], [role="application"], .key, .desk, .qp')) tried(s.dataset.name);
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      var s = e.target.closest && e.target.closest('.slide.on');
+      if (s && e.target.closest('input, [role="application"], .kb')) tried(s.dataset.name);
+    }, true);
+    return { show: show };
+  })();
+
+  /* ------------------------------------------------------------ tooltips */
+  // One quiet label for buttons that are only an icon, and anything with a title.
+  // It waits a moment, like the desktop's own; once one shows, the next comes at once.
+  var TIP = (function () {
+    var tip, cur = null, timer = null, warm = 0, flashT = null;
+    function text(e) { return e.getAttribute('data-tip') || ''; }
+    function place(e) {
+      var stage = $('#stage16'), k = stage.getBoundingClientRect().width / 1600;
+      var r = e.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      var x = (r.left - sr.left + r.width / 2) / k, top = (r.bottom - sr.top) / k + 10;
+      var up = top > 820;
+      if (up) top = (r.top - sr.top) / k - 10;
+      tip.classList.toggle('up', up);
+      var w = tip.offsetWidth;
+      x = Math.max(w / 2 + 10, Math.min(1600 - w / 2 - 10, x));
+      tip.style.left = x + 'px'; tip.style.top = top + 'px';
+    }
+    function show(e, t) {
+      clearTimeout(timer);
+      t = t || text(e);
+      if (!t) return;
+      cur = e;
+      tip.textContent = t;
+      place(e);
+      tip.classList.add('in');
+    }
+    function hide() {
+      clearTimeout(timer);
+      if (tip.classList.contains('in')) warm = Date.now();
+      tip.classList.remove('in', 'flash');
+      cur = null;
+    }
+    // A title would also show the browser's own: keep it as data-tip instead
+    function adopt(e) {
+      if (e.hasAttribute('title')) { e.setAttribute('data-tip', e.getAttribute('title')); e.removeAttribute('title'); }
+      return e.closest('[data-tip]');
+    }
+    function find(t) {
+      if (!t || !t.closest) return null;
+      var e = t.closest('[title], [data-tip], .bb.icon, .navb, .fside, .fx, .bb');
+      if (!e) return null;
+      if (!e.hasAttribute('data-tip') && !e.hasAttribute('title') && e.getAttribute('aria-label')) e.setAttribute('data-tip', e.getAttribute('aria-label'));
+      return adopt(e);
+    }
+    function flash(e, t, ms) {
+      if (!e || !e.getClientRects().length) return;
+      show(e, t);
+      tip.classList.add('flash');
+      clearTimeout(flashT);
+      flashT = setTimeout(function () { if (cur === e) hide(); }, ms || 3000);
+    }
+    function init() {
+      tip = el('div', 'tooltip');
+      tip.setAttribute('role', 'tooltip');
+      $('#stage16').appendChild(tip);
+      document.addEventListener('pointerover', function (ev) {
+        var e = find(ev.target);
+        if (e === cur) return;
+        if (!e) { if (cur && !tip.classList.contains('flash')) hide(); return; }
+        clearTimeout(timer);
+        var wait = Date.now() - warm < 700 || tip.classList.contains('in') ? 0 : 420;
+        timer = setTimeout(function () { show(e); }, wait);
+      });
+      document.addEventListener('pointerdown', function () { if (!tip.classList.contains('flash')) hide(); }, true);
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') hide(); }, true);
+      document.addEventListener('focusin', function (ev) {
+        var e = find(ev.target);
+        if (e && e.matches(':focus-visible')) show(e); else if (!tip.classList.contains('flash')) hide();
+      });
+      document.addEventListener('focusout', function () { if (!tip.classList.contains('flash')) hide(); });
+    }
+    return { init: init, flash: flash, set: function (e, t) { e.setAttribute('data-tip', t); e.removeAttribute('title'); if (cur === e) show(e, t); } };
+  })();
+
+  /* --------------------------------------------------------------- burst */
+  // A little shower of comets from a button: for the good moments.
+  function burst(from, n) {
+    if (calm() || !from) return;
+    var stage = $('#stage16'), k = stage.getBoundingClientRect().width / 1600;
+    var r = from.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    var cx = (r.left - sr.left + r.width / 2) / k, cy = (r.top - sr.top + r.height / 2) / k;
+    n = n || 14;
+    for (var i = 0; i < n; i++) {
+      var d = el('i', 'spark' + (i % 3 === 0 ? ' big' : ''));
+      var a = (i / n) * Math.PI * 2 + Math.random() * .5, dist = 70 + Math.random() * 70;
+      d.style.left = cx + 'px'; d.style.top = cy + 'px';
+      d.style.setProperty('--dx', Math.cos(a) * dist + 'px');
+      d.style.setProperty('--dy', Math.sin(a) * dist - 20 + 'px');
+      d.style.setProperty('--rot', (a * 180 / Math.PI + 90) + 'deg');
+      d.style.animationDelay = (Math.random() * 60) + 'ms';
+      stage.appendChild(d);
+      setTimeout(function (x) { return function () { if (x.parentNode) x.parentNode.removeChild(x); }; }(d), 1100);
+    }
+  }
+
+  /* ------------------------------------------------- full screen or not */
+  // "Let's begin" asks how you'd like to see the tour, then starts. Full screen hides
+  // everything else; in a window keeps your desktop in view. The button in the top
+  // bar switches any time, and so does F11.
+  var VIEW = (function () {
+    var box, host = null, then = null, back = null;
+    function isFull() { return host ? S.view === 'full' : !!document.fullscreenElement; }
+    function set(full) {
+      S.view = full ? 'full' : 'window'; save();
+      setTimeout(paint, 300);
+      if (host) host.postMessage(full ? 'fullscreen-on' : 'fullscreen-off');
+      else if (full && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+      else if (!full && document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    }
+    function close() {
+      box.classList.remove('in');
+      setTimeout(function () { box.hidden = true; }, 240);
+    }
+    // The top-bar button says what it will do, and shows the way out after you pick full screen
+    function paint() {
+      var fb = $('#fullbtn'), on = isFull();
+      if (!fb) return;
+      $('use', fb).setAttribute('href', on ? '#ph-corners-in' : '#ph-corners-out');
+      fb.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen');
+      TIP.set(fb, on ? 'Leave full screen (F11)' : 'Full screen (F11)');
+    }
+    function pick(full) {
+      set(full);
+      close();
+      if (full) setTimeout(function () {
+        var fb = $('#fullbtn');
+        fb.classList.remove('flash'); void fb.offsetWidth; fb.classList.add('flash');
+        setTimeout(function () { fb.classList.remove('flash'); }, 2600);
+        TIP.flash(fb, 'To leave full screen, click here or press F11', 3600);
+      }, 900);
+      var f = then; then = null;
+      if (f) setTimeout(f, 120);
+    }
+    function ask(f) {
+      // Nowhere to go full screen (an old browser): just start
+      if (!host && !document.documentElement.requestFullscreen) { f(); return; }
+      then = f; back = document.activeElement;
+      box.hidden = false;
+      $$('.vopt', box).forEach(function (b) { b.classList.toggle('was', !!S.view && (b.dataset.full === '1') === (S.view === 'full')); });
+      requestAnimationFrame(function () { box.classList.add('in'); });
+      $('.vopt[data-full="' + (isFull() || !S.view ? '1' : '0') + '"]', box).focus();
+    }
+    function init(h) {
+      host = h;
+      if (host) {
+        // The Welcome app tells the page when F11 changes it, and opens the way you chose last time
+        window.oniFullscreen = function (on) { S.view = on ? 'full' : 'window'; save(); paint(); };
+        if (S.view === 'full') host.postMessage('fullscreen-on');
+      }
+      box = el('div', 'vask');
+      box.hidden = true;
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'vaskt');
+      box.innerHTML =
+        '<div class="vpanel">' +
+          '<h3 id="vaskt">How would you like to see the tour?</h3>' +
+          '<p>You can switch any time with the ' + ph('corners-out') + ' button at the top, or <kbd>F11</kbd>.</p>' +
+          '<div class="vopts">' +
+            '<button class="vopt" type="button" data-full="1"><span class="vpic full"><i></i></span>' +
+              '<b>' + ph('corners-out') + 'Full screen</b><small>Just the tour, nothing else on screen. Best for a first look.</small></button>' +
+            '<button class="vopt" type="button" data-full="0"><span class="vpic win"><i></i></span>' +
+              '<b>' + ph('app-window') + 'In a window</b><small>Keep your desktop around it, to try things as you go.</small></button>' +
+          '</div>' +
+          '<button class="vcancel" type="button">Not yet</button>' +
+        '</div>';
+      $('#stage16').appendChild(box);
+      $$('.vopt', box).forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.full === '1'); }); });
+      $('.vcancel', box).addEventListener('click', function () { then = null; close(); if (back && back.focus) back.focus({ preventScroll: true }); });
+      box.addEventListener('mousedown', function (e) { if (e.target === box) $('.vcancel', box).click(); });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); $('.vcancel', box).click(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault(); e.stopPropagation();
+          var o = $$('.vopt', box), i = o.indexOf(document.activeElement);
+          o[(i + (e.key === 'ArrowRight' ? 1 : o.length - 1)) % o.length].focus();
+        } else if (e.key === 'Tab') {
+          // Keep focus in the question
+          var f = $$('button', box), j = f.indexOf(document.activeElement);
+          e.preventDefault(); f[(j + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+        }
+      });
+      // "Let's begin" asks first
+      var start = $('#s-hello [data-next]');
+      if (start) {
+        start.removeAttribute('data-next'); start.id = 'startbtn';
+        start.addEventListener('click', function () { ask(function () { DECK.next(); }); });
+      }
+      // The top-bar button keeps the choice up to date
+      document.addEventListener('fullscreenchange', function () { if (!host) { S.view = document.fullscreenElement ? 'full' : 'window'; save(); } paint(); });
+      setTimeout(paint, 0);
+    }
+    return { init: init, ask: ask, set: set, isFull: isFull };
+  })();
+
+  var DECK = (function () {
+    var slides = $$('.slide'), idx = -1, bar = $('#chapters');
+    var names = slides.map(function (s) { return s.getAttribute('data-name'); });
+    // Old links (welcome '#keys') still land on the right slide
+    var OLD = { quick: 'five', workspaces: 'desktops', hero: 'hello' }; // old links, renamed slides
+    // Where the big orbit behind the slides sits, per chapter
+    var GHOST = { hello: [0, 0, 62, -20, 50, 45], oni: [34, 4, 64, -28, 78, 18], hypr: [-36, 6, 58, 18, 22, 22], dms: [36, -6, 66, -42, 80, 70],
+                  safe: [-30, -4, 52, 30, 20, 80], apps: [32, 8, 60, -12, 70, 25], daily: [-34, 2, 62, 40, 30, 30], ready: [0, 0, 48, -60, 50, 50] };
+    function chOf(s) { return s.getAttribute('data-ch'); }
+    // A chapter you said "I know it" for, on the What you know slide
+    function known(ch) { return S.comfort[ch] === 'yes' && !!S.fromKnow[ch]; }
+    // One step back or on, jumping over chapters you know (unless you're in one: then it goes slide by slide)
+    function step(dir) {
+      var here = chOf(slides[idx]), j = idx + dir;
+      while (j > 0 && j < slides.length - 1 && chOf(slides[j]) !== here && known(chOf(slides[j]))) j += dir;
+      return j;
+    }
+    // The start of the next chapter you haven't said you know
+    function skipTarget() {
+      var here = chOf(slides[idx]);
+      for (var j = idx + 1; j < slides.length; j++) { var c = chOf(slides[j]); if (c !== here && !known(c)) return j; }
+      return -1;
+    }
+    function names_(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+    // Between the chapter you're in and slide j: the chapters you know that get jumped
+    function jumped(j) {
+      var out = [];
+      for (var k = idx + 1; k < j; k++) { var c = chOf(slides[k]); if (c !== chOf(slides[idx]) && out.indexOf(chName(c).name) < 0) out.push(chName(c).name); }
+      return out;
+    }
+    function paintNav() {
+      if (idx < 0) return;
+      var s = slides[idx], ch = chOf(s), nb = $('#nextbtn'), sb = $('#skipbtn');
+      var n = step(1), t = skipTarget();
+      nb.disabled = idx === slides.length - 1;
+      $('span', nb).textContent = s.classList.contains('checkslide') && !S.comfort[ch] ? 'Skip' : 'Next';
+      var jn = n < slides.length ? jumped(n) : [];
+      TIP.set(nb, jn.length ? 'On to ' + chName(chOf(slides[n])).name + '. You know ' + names_(jn) + (jn.length > 1 ? ', so they\'re' : ', so it\'s') + ' skipped (→)' : 'Next (→)');
+      TIP.set($('#prevbtn'), 'Back (←)');
+      // Skip to: only inside a chapter, and only when it goes further than Next does
+      var show = t > 0 && t !== n && ch !== 'hello' && ch !== 'ready';
+      sb.hidden = !show;
+      if (show) {
+        var to = chName(chOf(slides[t])).name, jt = jumped(t).filter(function (x) { return x !== chName(ch).name; });
+        $('span', sb).textContent = 'Skip to ' + to;
+        sb.dataset.to = t;
+        TIP.set(sb, 'Skips the rest of ' + chName(ch).name + (jt.length ? '. You know ' + names_(jt) + (jt.length > 1 ? ', so they\'re' : ', so it\'s') + ' skipped too' : ''));
+      }
+    }
+    function first(ch) { for (var i = 0; i < slides.length; i++) if (chOf(slides[i]) === ch) return names[i]; return names[0]; }
+
+    function buildBar() {
+      bar.innerHTML = '';
+      CHAPTERS.forEach(function (c) {
+        var mine = slides.filter(function (s) { return chOf(s) === c.id; });
+        var b = el('button', 'chap', '<span class="cl"><span class="st" aria-hidden="true"></span><b>' + esc(c.name) + '</b></span><span class="pips"></span><span class="tip"></span>');
+        b.type = 'button'; b.dataset.ch = c.id;
+        b.addEventListener('click', function (e) {
+          var pip = e.target.closest('.pip');
+          go(pip ? Number(pip.dataset.i) : slides.indexOf(mine[0]));
+        });
+        var pips = $('.pips', b);
+        mine.forEach(function (s) {
+          var p = el('span', 'pip'); p.dataset.i = slides.indexOf(s);
+          p.title = s.getAttribute('data-title');
+          pips.appendChild(p);
+        });
+        bar.appendChild(b);
+      });
+      paintBar();
+    }
+    function paintBar() {
+      var here = idx >= 0 ? chOf(slides[idx]) : 'hello';
+      $$('.chap', bar).forEach(function (b) {
+        var c = b.dataset.ch, v = S.comfort[c];
+        b.classList.toggle('here', c === here);
+        b.setAttribute('data-comfort', v || '');
+        if (c === here) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        $('.st', b).innerHTML = v === 'yes' ? CHECKICON : v === 'no' ? '…' : '';
+        var ch = chName(c);
+        $('.tip', b).textContent = ch.check ? (v === 'yes' ? 'Comfortable' : v === 'no' ? 'Come back to this' : 'Not checked yet') : ch.name;
+        b.setAttribute('aria-label', ch.name + (v === 'yes' ? ', comfortable' : v === 'no' ? ', come back to this' : ''));
+      });
+      $$('.pip', bar).forEach(function (p) {
+        var i = Number(p.dataset.i);
+        p.classList.toggle('on', i === idx);
+        p.classList.toggle('seen', !!S.seen[names[i]]);
+        p.classList.toggle('known', known(chOf(slides[i])));
+      });
+      paintNav();
+    }
+
+    function eyebrows() {
+      CHAPTERS.forEach(function (c) {
+        var mine = slides.filter(function (s) { return chOf(s) === c.id; });
+        mine.forEach(function (s, k) {
+          var eb = $('.sh .eyebrow, .lay-center > .eyebrow', s);
+          if (eb && !eb.textContent) eb.textContent = c.name + ' · ' + (k + 1) + ' of ' + mine.length;
+        });
+      });
+    }
+
+    function go(i, opts) {
+      opts = opts || {};
+      if (i < 0 || i >= slides.length || i === idx) return;
+      var prev = idx;
+      idx = i;
+      slides.forEach(function (s, k) {
+        s.classList.toggle('on', k === i);
+        s.classList.toggle('before', k < i);
+        s.inert = k !== i;
+        if (k === i) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      });
+      var s = slides[i], name = names[i], ch = chOf(s);
+      if (i) S.slide = name;   // opening on the first slide keeps the place to pick up at
+      S.seen[name] = 1; save();
+      try { history.replaceState(null, '', '#' + name); } catch (e) { /* file:// in some engines */ }
+      document.title = (i ? s.getAttribute('data-title') + ' · ' : '') + 'Welcome to Oni Blue';
+      paintBar();
+      $('#count').textContent = (i + 1) + ' / ' + slides.length;
+      $('#prevbtn').disabled = i === 0;
+      if (i > 0) $('#keyhint').classList.add('gone');
+      COLORS.visible(name === 'colors');
+      HINT.show(name, s);
+      SKY.go(i);
+      var g = GHOST[ch] || GHOST.hello, root = document.documentElement.style;
+      root.setProperty('--gx', g[0] + 'vw'); root.setProperty('--gy', g[1] + 'vh');
+      root.setProperty('--grx', g[2] + 'deg'); root.setProperty('--grz', g[3] + 'deg');
+      $('#sky').style.setProperty('--nx', g[4] + '%'); $('#sky').style.setProperty('--ny', g[5] + '%');
+      if (prev >= 0 && !opts.nofocus) {
+        var h = $('h1, h2', s);
+        if (h) setTimeout(function () { if (idx === i) h.focus({ preventScroll: true }); }, 60);
+      }
+    }
+    function next() { go(step(1)); }
+    function back() { go(step(-1)); }
+    function byName(n) { var i = names.indexOf(n); return i < 0 ? names.indexOf(OLD[n]) : i; }
+
+    // Keys: arrows, Page Up/Down, Home/End. Never while a demo, field or tab list has them.
+    document.addEventListener('keydown', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
+      var t = e.target;
+      if (t.closest && t.closest('input, textarea, select, [contenteditable], [role="application"], [role="tablist"], .kb, .picker, .pop.open, .vask')) return;
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); back(); }
+      else if (k === 'Home') { e.preventDefault(); go(0); }
+      else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+    });
+    // Anything with data-go jumps to that slide; data-next goes on
+    document.addEventListener('click', function (e) {
+      var g = e.target.closest('[data-go]');
+      if (g) { var i = byName(g.getAttribute('data-go')); if (i >= 0) go(i); return; }
+      if (e.target.closest('[data-next]')) next();
+    });
+    $('#prevbtn').addEventListener('click', back);
+    $('#nextbtn').addEventListener('click', next);
+    $('#skipbtn').addEventListener('click', function () { var t = Number($('#skipbtn').dataset.to); if (t > 0) go(t); });
+    window.addEventListener('hashchange', function () { var i = byName(location.hash.slice(1)); if (i >= 0) go(i); });
+
+    function fit() {
+      var k = Math.min(innerWidth / 1600, innerHeight / 900);
+      document.documentElement.style.setProperty('--k', k.toFixed(4));
+    }
+    window.addEventListener('resize', fit);
+
+    return {
+      init: function () {
+        fit(); buildBar(); eyebrows(); eyebrowIcons();
+        var start = byName(location.hash.slice(1));
+        go(start >= 0 ? start : 0, { nofocus: true });
+      },
+      go: go, next: next, first: first, bar: paintBar, byName: byName,
+      cur: function () { return slides[idx]; },
+      idx: function () { return idx; }
+    };
+  })();
+
+  /* ------------------------------------------------------- the deck's buttons */
+  function initDeckUI() {
+    // Coming from: pick, a little bounce, then on to the next slide
+    $$('#paths .path').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setPath(b.dataset.path);
+        b.classList.remove('picked'); void b.offsetWidth; b.classList.add('picked');
+        later(function () { if (DECK.cur().id === 's-from') DECK.next(); }, 650);
+      });
+    });
+    // Welcome back: the hello slide offers the slide you were on
+    var last = S.slide, ri = last ? DECK.byName(last) : -1;
+    if (ri > 1) {
+      var rb = $('#resumebtn');
+      rb.hidden = false;
+      rb.textContent = 'Pick up at “' + $$('.slide')[ri].getAttribute('data-title') + '”';
+      rb.addEventListener('click', function () { VIEW.ask(function () { DECK.go(ri); }); });
+      var wb = $('#welcomeback'); wb.hidden = false; wb.textContent = 'Welcome back.';
+    }
+    // Start over
+    var pop = $('#resetpop');
+    $('#resetbtn').addEventListener('click', function (e) { e.stopPropagation(); pop.classList.toggle('open'); if (pop.classList.contains('open')) $('#resetno').focus(); });
+    $('#resetno').addEventListener('click', function () { pop.classList.remove('open'); $('#resetbtn').focus(); });
+    document.addEventListener('click', function (e) { if (!pop.contains(e.target) && e.target !== $('#resetbtn')) pop.classList.remove('open'); });
+    pop.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pop.classList.remove('open'); $('#resetbtn').focus(); } });
+    $$('[data-reset]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var keep = { theme: S.theme, view: S.view };   // the window stays as it is, so its button must too
+        try { localStorage.setItem(STORE, JSON.stringify(keep)); } catch (e) { /* private mode */ }
+        location.hash = '';
+        location.reload();
+      });
+    });
+    // Full screen, and Close inside the Welcome app (it gives the page window.oniDefaults)
+    // In the Welcome app, the window itself goes full screen and closes (it listens for 'oni')
+    var host = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.oni;
+    function closeGuide() { if (host) host.postMessage('close'); else window.close(); }
+    var fb = $('#fullbtn');
+    if (!host && !document.documentElement.requestFullscreen) fb.hidden = true;
+    VIEW.init(host);
+    fb.addEventListener('click', function () {
+      VIEW.set(!VIEW.isFull());
+    });
+    if (window.oniDefaults) {
+      var cb = $('#closebtn'); cb.hidden = false;
+      cb.addEventListener('click', closeGuide);
+    }
+    $('#donebtn').addEventListener('click', function () {
+      if (window.oniDefaults) closeGuide(); else DECK.go(0);
+    });
+    // Quickshell: point at a layer
+    var Q = {
+      hypr: ['Hyprland, at the bottom', 'It draws the windows themselves and moves them around. You met it a moment ago.'],
+      qs: ['Quickshell, in the middle', 'A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.'],
+      dms: ['DMS, on top', 'The shell you actually use: the bar, launcher, dock, notifications, quick settings and settings app. Change anything in DMS Settings.'],
+      plug: ['Plugins', 'Small add-ons for DMS. Oni Blue brings a few, like Wisp, the emoji picker and the color picker. Turn them on and off in DMS Settings → Plugins.']
+    };
+    var qi = $('#qinfo'), qcur = null, qkept = 'qs';
+    function q(k) {
+      if (k === qcur) return;
+      qcur = k;
+      $$('#qplanes .qp').forEach(function (p) { p.classList.toggle('on', p.dataset.q === k); });
+      qi.innerHTML = '<h3>' + esc(Q[k][0]) + '</h3><p>' + esc(Q[k][1]) + '</p>' +
+        (k === 'qs' && curPath() === 'linux' ? '<p style="margin-top:8px">For the curious: it\'s a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.</p>' : '');
+    }
+    $$('#qplanes .qp').forEach(function (p) {
+      p.addEventListener('mouseenter', function () { q(p.dataset.q); });
+      p.addEventListener('focus', function () { qkept = p.dataset.q; q(qkept); });
+      p.addEventListener('click', function () { qkept = p.dataset.q; q(qkept); });
+    });
+    $('#qplanes').addEventListener('mouseleave', function () { q(qkept); });
+    REDRAW.push(function () { var k = qcur || 'qs'; qcur = null; q(k); });
+    q('qs');
+  }
+
   /* ----------------------------------------------------------------- go */
-  initHero();
-  applyOrder();
+  showFor();
   if (S.path) {
     $$('#paths .path').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.path === S.path)); });
-    $('#pathbtn').hidden = false;
-    $('#pathlabel').textContent = 'From ' + PATHNAME[S.path];
+    pathButton(S.path);
   }
   renderCombos(document);
+  initMarks();
   initPieces();
   FROM.init();
   TILE.init();
   initTitlebars();
   COLORS.init();
+  COLORS.follow();
   WS.init();
   initSafe();
   initApps();
@@ -2036,7 +3282,18 @@
   initBattery();
   initBrowser();
   initOpens();
-  initObservers();
+  $$('.reveal').forEach(function (r) { r.classList.add('in'); });
+  REDRAW.push(initSuper());
+  REDRAW.push(initKnow());
+  REDRAW.push(drawChecks);
+  TIP.init();
+  initDeckUI();
+  initIcons();
+  FIND.init();
+  initTilt();
+  DECK.init();
+  drawChecks();
+  drawMap();
   tickClocks();
   setInterval(tickClocks, 30000);
 })();

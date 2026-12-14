@@ -66,7 +66,7 @@ What we do instead:
 |---|---|---|
 | Window transparency (`windowTransparency`) | Bar button: solid windows, or DMS's Window opacity | Only sets DMS's `hyprlandWindowOpacity` (100, or the value it remembers in its plugin data). Never Hyprland itself |
 | Light or Dark (`oniLightDark`) | Bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
-| Title bars (`titleBars`) | Settings tab for hyprbars: Auto / On / Off per app, buttons | Writes `~/.config/hypr/hyprbars-*.txt` |
+| Title bars (`titleBars`) | Dash tab for hyprbars (`Super+Shift+T`, or Title bars in the launcher): Auto / On / Off per app, buttons | Writes `~/.config/hypr/hyprbars-*.txt` |
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
 | Oni Emoji (`oniEmoji`) | Launcher plugin, trigger `:` (`Super+.`) | Data: `unicode-emoji` + `cldr-emoji-annotation`. Recents in `~/.local/state/dms/plugins/` |
@@ -204,6 +204,13 @@ wallpaper paths with a user name, recent items).
   and that `PluginService.disablePlugin` still saves `enabled: false` before unloading.
 
 ## Title bars (hyprbars)
+
+- **The way in** (owner, 2026-11-30): the per-app panel is the `titleBars` plugin's dash
+  tab. `Super+Shift+T` (skel `binds.lua`) and the launcher entry **Title bars**
+  (`com.onitsoga.OniBlue.TitleBars.desktop`, for older accounts too) both run
+  `dms ipc call dash toggle plugin_titleBars`; DMS 2.0 names a plugin's dash tab
+  `plugin_<id>`. The guide's Title bars slide teaches exactly that: open it, pick, open
+  the app again. If the plugin's id or DMS's naming changes, change all three.
 
 - Built from `hyprland-plugins` for the exact Hyprland version in the image, in a
   throwaway stage: `build_files/build-hyprbars.sh`. A plugin loads only in the Hyprland
@@ -1250,9 +1257,142 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
   GIO's defaults; `welcome --defaults` prints it), so "What opens your files" names
   them. Without it (the page on the web), the examples name Oni Blue's own apps and no
   browser. `welcome --check` is the build and self-test check.
+- It opens in a window. **"Let's begin" asks: full screen or in a window** (owner,
+  2026-11-30), and the guide remembers the answer (`S.view`) and opens that way next
+  time. The title bar shows only in a window; F11 or the guide's own button switches any
+  time. The page posts `'close'`, `'fullscreen'` (switch), `'fullscreen-on'` and
+  `'fullscreen-off'` to the `oni` script message handler; the app calls
+  `window.oniFullscreen(bool)` back when F11 changes it.
 - The page: `system_files/usr/share/oni-blue/guide/`
-  (`index.html`, `guide.css`, `guide.js`, `icon.svg`). No build step, no network.
-  `docs/GUIDE.md` is the text version for GitHub; keep the two saying the same things.
+  (`index.html`, `guide.css`, `deck.css`, `guide.js`, `icon.svg`, `walls/`). No build
+  step, no network. `docs/GUIDE.md` is the text version for GitHub; keep the two saying
+  the same things.
+- **It's slides, never a scrolling page** (owner, 2026-11-30). Everything sits on one
+  1600 × 900 stage (`#stage16`) scaled to fit the screen, so it keeps 16:9 at any size.
+  Each slide is a `<section class="slide" id="s-NAME" data-name data-ch>`; `data-ch` is its
+  chapter in the top bar (`CHAPTERS` in `guide.js`). A slide's content must fit the stage
+  at 1600 × 900: check it with a screenshot, never let it scroll (a long list goes in a
+  `.scrollpane`). `#NAME` in the address opens that slide; old anchors map in `OLD`.
+- Flow: where you're coming from (Windows, Mac, Linux or new) → how well you know each
+  name → what Oni Blue is → its pieces → Hyprland → DMS → Silverblue → apps → everyday →
+  ready. Text for one path only uses `data-for="windows|mac|linux|new"`. Each chapter ends
+  with a check slide (`data-check`): "comfortable yet?" marks the chapter in the top bar
+  (✓ or …). It's all in `localStorage` (`oni-guide-v1`); Reset keeps only the theme.
+- `deck.css` is the slides (stage, top bar, transitions, layouts); `guide.css` is the
+  demos inside them. Motion follows `prefers-reduced-motion`.
+- **Diagrams hold still** (owner, 2026-11-30): pointing at a part lights it and changes
+  the text beside it, but nothing moves, grows or changes size, so the eye can follow
+  what lit up. Info cards next to a diagram have a fixed height. Pointing works both
+  ways: at the list or at the picture (the pieces, the Quickshell layers). Diagrams
+  people follow with their eyes don't tilt under the pointer.
+- **What to try first glows** (owner, 2026-11-30): `HINTS` in `guide.js` names, per
+  slide, the thing to click and a short label ("Open an app", "Click Super"). It glows
+  (`.tryglow`) with a small pill (`.tryit`, `'end'` puts it at the target's right end)
+  until the person uses that slide; `S.tried` remembers it, Reset clears it.
+- **Search on every slide** (owner, 2026-11-30): the Search button in the top bar, `/`
+  or Ctrl+K, and "Looking for something?" on the first slide. It searches slide titles
+  and the items on them (`FIND` in `guide.js`; `ALIAS` adds the words people use, like
+  "wifi" or "start menu"). Picking a result goes to that slide and lights the item; the
+  search then docks to one side and stays open (arrows switch sides, the X or Esc
+  closes it, and the Search button flashes to show where it went).
+- **Skip what you know** (owner, 2026-11-30): "I know it" on the What you know slide
+  ticks that chapter (`S.fromKnow`) and **Next** goes past it (`step()` in `DECK`); its
+  tooltip says what it skips. Inside a chapter, **Skip to X** beside Next jumps to the
+  next chapter you haven't said you know. The chapter bar still opens a known chapter,
+  and inside one Next goes slide by slide.
+- **Tooltips** (owner, 2026-11-30): `TIP` in `guide.js`. Any element with `data-tip`,
+  `title` or (for icon buttons) `aria-label` gets one quiet label after a short wait,
+  instantly once one has shown. `title` is moved to `data-tip` so the browser's own
+  doesn't double it. Labels that change (theme, full screen) use `TIP.set`.
+  `TIP.flash` shows one on its own: after someone picks full screen, the full-screen
+  button pulses and says how to leave (click it or F11).
+- **Lists are grouped, not boxed** (owner, 2026-11-30): rows of the same kind (the
+  checks' takeaways, What you know, notes beside a demo, the help questions, first ten
+  minutes, Where did everything go) sit on one panel with hairlines between them, like a
+  settings page, drawn the way DMS draws a grouped list: each row its own tile, 2px
+  apart, tight inner corners and rounded outer ends. The chosen row gets a tint and its
+  corners open up; never a bar down one side. A box of its own is for something that
+  stands alone (an info card, a demo). Cards whose picture
+  already has a tile (five things, plugins) have no outer box. An icon beside a title
+  sits on its line, never alone in a corner.
+- **Depth, like our DMS** (owner, 2026-11-30: "feel like our DMS"): the tokens at the
+  top of `guide.css` come from DMS 2.0's Theme and our seeded `settings.json`.
+  Surfaces have no outline: they sit one tone up (`--panel`, `--panel-2`, `--panel-3`;
+  in light mode raised surfaces are lighter than the paper) and cast DMS's elevation
+  shadows, an offset key shadow plus a soft ambient one (`--e1` resting, `--e2`
+  hovered, `--e3` floating, `--e4` the big demo screens). Hover and press are state
+  layers (`--hover`, `--press`, 8% and 12% of the text color), never an accent border;
+  picked is `--picked`. Radii are DMS's at our radius strength 38 (`--r-xs` … `--r-xl`).
+  Buttons are pills that close toward a rounded square while pressed, like DMS's;
+  segmented choices are DMS's connected button group. Floating things (tooltips,
+  popovers, search) are blurred with a hairline edge, as our DMS has blur and blur
+  borders on. Motion uses DMS's curves (`--back-out` is its expressive spatial spring,
+  `--fx` its effects curve), and slides arrive like its Depth effect. If the DMS
+  look or our `radiusStrength` changes, change these tokens, not single rules. The
+  Title bars demo draws the DMS dash on our plugin's tab (`TitleBarsTab.qml`); keep
+  them alike. In the demo the dash sits over the big window on the left so the two on
+  the right stay in view: a pick shows at once on their window as **Open X again to
+  drop its bar** (Hyprland applies the rule when a window opens, so reopening is the
+  real step). The windows behind are not dimmed, as our DMS doesn't darken behind
+  popouts.
+- **Demos hold still** (owner, 2026-11-30): nothing a demo says or does may move the
+  layout. The status line under a demo (`.live`) keeps two lines free, and the title
+  bars one is fixed at two; write messages that fit. No bouncing buttons; a dashed
+  outline or a tint says "here" instead.
+- **Choice cards are centered** (owner, 2026-11-30): where you're coming from and what
+  you want to install are cards, not pills: icon on its tile, name, line under it, all
+  centered.
+- **Brand type in the guide** (owner, 2026-11-30): headings are Outfit and text is Plus
+  Jakarta Sans, as `branding/BRAND.md` says. Both are vendored in
+  `system_files/usr/share/fonts/oni-blue-brand/` (OFL, license in
+  `/usr/share/licenses/oni-blue-brand-fonts/`), and the guide loads them by path
+  (`../../fonts/oni-blue-brand/`). The demo desktops (`.desk` and the other DMS
+  pictures) draw with DMS's own face, Google Sans Flex, from `build.sh`; on a machine
+  without it they fall back to the text face. JetBrains Mono is for code and terminals
+  only, never for labels, counts or badges. Keys (`kbd`) use the text face.
+- **One moment per slide** (owner, 2026-11-30): as a slide turns in, its heading comes
+  into focus (a short blur) and then its `<em>` word lights to the accent, the way the
+  logo's dots fade to lit blue. Keep one `<em>` per heading; reduced motion shows it
+  lit at once. The small chapter label above a heading stays gray (only its icon is
+  blue), so the heading's word is the one blue thing at the top of a slide.
+- **The logo is for the start and the end** (owner, 2026-11-30): the quick-check slides
+  show their own chapter's icon (`CHIC`), which spins on "Yes"; the logo stays on the
+  welcome, "what it is", ten minutes and the end. Mock browser windows draw a page
+  (`wbody page`: heading, picture, text), not bare bars. Slide text stays short: the
+  details live in `docs/GUIDE.md`, so move a long paragraph there instead of shrinking
+  its type.
+- **Guide colors and controls work in both themes** (2026-11-30): demo text uses tokens
+  (`--accent`, `--d-text`, `--later` for "come back later", `--spy` for private), never
+  a fixed dark-theme hex, which drops to about 1.5:1 contrast on the light theme.
+  Everything you can press shows the pointing hand, as in DMS. A pop-up that is closed
+  is `visibility: hidden`, not only see-through, so Tab never reaches it. Timers that
+  drive a demo run only while its slide is on: each tick rewrites text, and the stage's
+  observer re-scans the page on every change.
+- **Super is drawn as the key** (owner, 2026-11-30): the slide after "where you come
+  from" (`s-super`) shows the Super key. Windows and Mac get theirs (Windows logo, `⌘`);
+  another Linux is asked, and "I use both" shows both with a slash. The answer is
+  `S.superKey` (reset when the place you come from changes); `superKind()` falls back to
+  the path. Everywhere else the word never shows: `comboHTML` draws Super with
+  `superCap()`, `<kbd data-superkey>` becomes it, and `superize()` swaps the word
+  "Super" in any text on the stage for the key. "Super key" stays in words (it names the
+  key), and anything inside `kbd`, `code` or `.nosk` is left alone. Write "Super" or
+  `{Super+X}` in copy as before; the key is drawn for you. The text guide
+  (`docs/GUIDE.md`) keeps `Super` as a word.
+- **Small rewards** (owner, 2026-11-30): buttons give a little when pressed, big ones
+  catch the light on hover, icons wiggle when you point at their row, and `burst()`
+  throws comets for "Yes, I've got it", each first-ten-minutes tick, finishing that
+  list and a perfect quiz. None of it runs with reduced motion.
+- **Icons are Phosphor** (duotone, MIT), from one sprite inside `index.html` between
+  `<!--ph-->` and `<!--/ph-->`. In the page, `<svg class="ph"><use href="#ph-NAME"/></svg>`;
+  in `guide.js`, `ph('NAME')`. Buttons and chips get an icon by their label
+  (`LABEL_ICON`), chapters by `CHIC`. After using a new icon, run
+  `scripts/guide-icons.py` with Phosphor's `assets/duotone` folder to refresh the sprite.
+- **The demos follow light and dark**: their colors are the `--d-*` variables in
+  `deck.css` (dark values in `:root`, light in `:root[data-theme="light"]`), and the
+  desktops show the procession wallpaper of the same theme (`--d-wall`). A new demo uses
+  those variables, never fixed colors.
+- `walls/` holds small copies of the colorful "Any" wallpapers for the Colors slide (it
+  rotates every 5 seconds there). Their colors in `WALLS` are measured from the pictures.
 - **Opens once at a new account's first login** (owner, 2026-11-30). `/etc/skel` has
   `.local/state/oni-blue/welcome-guide-pending`; `oni-welcome-guide.service` (user,
   global, Hyprland only) runs when that file exists, after `dms.service` is ready and

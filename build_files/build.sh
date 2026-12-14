@@ -36,6 +36,9 @@ curl -fsSL -o "$FD/DMSerifDisplay-Italic.ttf" "$GF/dmserifdisplay/DMSerifDisplay
 curl -fsSL -o /usr/share/licenses/oni-blue-fonts/GoogleSansFlex-OFL.txt "$GF/googlesansflex/OFL.txt"
 curl -fsSL -o /usr/share/licenses/oni-blue-fonts/DMSerifDisplay-OFL.txt "$GF/dmserifdisplay/OFL.txt"
 fc-cache -f "$FD"
+# Brand fonts (Outfit, Plus Jakarta Sans; OFL), vendored in system_files: the welcome
+# guide's type, and any app that wants the brand's faces by name.
+fc-cache -f /usr/share/fonts/oni-blue-brand
 
 # --- Phosphor icons (MIT, phosphor-icons/web). Bold: the title bar buttons' glyphs
 # (hyprbars, build-hyprbars.sh patch 3). Duotone: the browser picker's New window and
@@ -362,6 +365,7 @@ grep -q '^setup-android' /usr/share/oni-blue/just/oni-blue.just   # the docs nam
 test -x /usr/libexec/oni-blue/wallpapers && test -s /usr/share/oni-blue/wallpapers-app/shell.qml
 python3 -c "import ast; ast.parse(open('/usr/libexec/oni-blue/wallpapers').read())"
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Wallpapers.desktop
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.TitleBars.desktop
 test -f /usr/lib/systemd/user/oni-wallpaper-next.path && test -f /usr/lib/systemd/user/oni-wallpaper-next.service
 grep -q 'ConditionPathExists=%S/oni-blue/wallpaper-next.json' /usr/lib/systemd/user/oni-wallpaper-next.service   # never runs without a pending choice
 grep -q 'oni-wallpapers-app' /usr/share/oni-blue/hypr/rules.lua

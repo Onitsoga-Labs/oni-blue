@@ -34,8 +34,11 @@ Legend: ✅ carry over · 🔧 carry over, but fixed · 🎁 already in Fedora /
   its own, or never asks (GTK, libadwaita, Chromium, Electron), gets none, so there's
   never a double bar. It decides per window, not per app: Helium's main window draws its
   own bar, but its profile picker doesn't, so the picker gets ours. X11 apps keep a bar.
-- **On / Off per app** in DMS → Title bars tab. This always wins over Auto. Ghostty ships
-  as On (it draws no bar of its own); change it there like any other app.
+- **On / Off per app** in the Title bars panel: `Super+Shift+T`, or **Title bars** in the
+  launcher (it's a tab of the DMS dash, `dms ipc call dash toggle plugin_titleBars`). It
+  lists the open windows by app; the choice is saved for that app and shows the next time
+  its window opens. This always wins over Auto. Ghostty ships as On (it draws no bar of
+  its own); change it there like any other app.
 - **Style:** 30 px bar, Inter 14, title on the left, opaque (no blur seam flicker). The
   bar, its title and the buttons all take DMS's theme colors, the way GTK apps' own
   header bars do, so they follow the wallpaper and dark or light mode. The bar is DMS's
@@ -113,6 +116,7 @@ with the old `.conf` format), so Oni Blue ships a Lua config.
 | `Super+1–0` / `Super+Shift+1–0` | Go to / move window to desktop 1–10 |
 | `Super+W` (or `Super+Y`) | Wallpaper picker |
 | `Super+Shift+W` | Next wallpaper, picked at random from this mode's folder (accounts made from 2026-11-29; older ones can add it in DMS Settings → Keybinds: `dms ipc call wallpaper next`) |
+| `Super+Shift+T` | Title bars: Auto, On or Off for each open app (accounts made from 2026-11-30; older ones open **Title bars** from the launcher, or add the key in DMS Settings → Keybinds: `dms ipc call dash toggle plugin_titleBars`) |
 | `Super+,` | Settings (same as `Super+I`) |
 | 3-finger swipe sideways | Next or previous desktop (as Spaces on a Mac) |
 | 3-finger swipe up / down | Open / close the overview of desktops and windows (as Mission Control, or `Super+Tab`) |

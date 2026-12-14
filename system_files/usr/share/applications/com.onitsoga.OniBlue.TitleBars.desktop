@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Title bars
+GenericName=Window title bars
+Comment=Show or hide the title bar for each app: Auto, On or Off
+Exec=dms ipc call dash toggle plugin_titleBars
+Icon=preferences-system-windows
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=title;bar;titlebar;window;decoration;hyprbars;buttons;close;maximize;
+StartupNotify=false
