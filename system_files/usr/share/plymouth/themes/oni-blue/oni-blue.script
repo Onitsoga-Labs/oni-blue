@@ -1,10 +1,10 @@
 # Oni Blue boot splash. Motions from branding/BRAND.md:
-#   Boot       centre opens, ticks fly out one by one, ring draws in, ticks light in
+#   Boot       centre opens, dots fly out one by one, ring draws in, dots light in
 #              turn, comets fly out and spin up, then cruise (1.4 s per turn). Then the
 #              mark slides left and ONI BLUE • DX • fades in beside it (the lockup)
 #   Shutdown   boot in reverse: spin down landing "now" on top, comets sink in,
-#              ring retracts, ticks fall back in, centre closes
-#   Password   "needs attention": brake to a stop, ticks light, prompt below
+#              ring retracts, dots fall back in, centre closes
+#   Password   "needs attention": brake to a stop, dots light, prompt below
 # Pieces come from build_files/render-plymouth.py, all on one square canvas.
 
 # --- Night background (Yoru #0A1020) ---------------------------------------
@@ -37,11 +37,12 @@ for (i = 0; i < 4; i++) {
     tick_off_img[i] = load("tick-" + i + "-off.png");
     tick_on_img[i] = load("tick-" + i + "-on.png");
 }
-# Where each tick sits, from the centre (canvas units: top, right, bottom, left)
-tick_dx[0] = 0;    tick_dy[0] = -146;
-tick_dx[1] = 146;  tick_dy[1] = 0;
-tick_dx[2] = 0;    tick_dy[2] = 146;
-tick_dx[3] = -146; tick_dy[3] = 0;
+# Where each dot ("tick") sits, from the centre, in canvas units: the ring's four
+# diagonal gaps, clockwise from top right. 108.4 = 153.3 (dot distance) x cos 45.
+tick_dx[0] = 108.4;  tick_dy[0] = -108.4;
+tick_dx[1] = 108.4;  tick_dy[1] = 108.4;
+tick_dx[2] = -108.4; tick_dy[2] = 108.4;
+tick_dx[3] = -108.4; tick_dy[3] = -108.4;
 
 center_sp = Sprite(center_img);  center_sp.SetPosition(x0, y0, 4);
 comets_sp = Sprite(comets_img);  comets_sp.SetPosition(x0, y0, 5);
@@ -56,7 +57,7 @@ global.ox = 0;           # how far the mark has slid from the centre (pixels)
 word_img = Image("wordmark.png");
 if (word_img && k < 1) word_img = word_img.Scale(Math.Int(word_img.GetWidth() * k), Math.Int(word_img.GetHeight() * k));
 word_sp = Sprite(); word_sp.SetZ(4); word_sp.SetOpacity(0);
-GAP = size * 44 / 400;   # clear space between mark and words = the ring's thickness
+GAP = size * 44 / 400;   # clear space between mark and words (BRAND.md: X, 1/8 of the mark)
 MARK_W = size * 344 / 400;
 SLIDE = 0;
 if (word_img) {
@@ -147,7 +148,7 @@ fun boot_frame() {
     place_scaled(center_sp, center_img, ease_out(t / 0.4));
     for (i = 0; i < 4; i++) {
         start = 0.3 + 0.08 * i;
-        # Ticks light in turn (top, right, bottom, left) once the ring is drawn
+        # Dots light in turn (clockwise from top right) once the ring is drawn
         on = 1.55 + 0.15 * i;
         lit = sine_in_out((t - on) / 0.12) - sine_in_out((t - on - 0.45) / 0.12);
         if (lit < global.lit_all) lit = global.lit_all;

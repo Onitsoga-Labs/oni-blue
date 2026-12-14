@@ -46,12 +46,12 @@ import math
 def P(r, a):
     t = math.radians(a); return (200 + r * math.cos(t), 200 + r * math.sin(t))
 callouts = [
-    (P(146, -50), "The ring", "From the Onitsoga badge. The family name."),
-    (P(80, -90), "Comet: now", "The version you're running."),
-    (P(146, 0), "Four ticks", "Easy, stable, fast, secure. Loosely."),
-    (P(80, 30), "Comet: before", "Ahead: the version you can roll back to."),
+    (P(153, -45), "Four dots", "Easy, stable, fast, secure. Loosely."),
+    (P(92, -90), "Comet: now", "The version you're running."),
+    (P(153, 10), "The ring", "From the Onitsoga badge. The family name."),
+    (P(92, 30), "Comet: before", "Ahead: the version you can roll back to."),
     ((200 + 26, 200 + 26), "Open center", "Your files. Updates never touch them."),
-    (P(80, 150), "Comet: next", "Trails behind: the update waiting."),
+    (P(92, 150), "Comet: next", "Trails behind: the update waiting."),
 ]
 rows = ""
 lx = 560
@@ -65,7 +65,7 @@ arrow = text(MX + MS / 2, MY + MS + 34, "The comets move clockwise. Each band of
 save("anatomy.svg", svg(1000, 560, place("oni-blue-mark-on-dark.svg", MX, MY, MS) + rows + arrow))
 
 # ---------- clear space ----------
-# X = ring thickness = 44 units = 1/8 of the mark width (344)
+# X = 44 units = 1/8 of the mark width (344), about 1.5 times the ring's thickness
 S = 344
 k = S / 344
 X = 44 * k
@@ -82,8 +82,8 @@ cs = (f'<rect x="60" y="60" width="{S + 2 * X}" height="{S + 2 * X}" fill="none"
       + text(ox + S / 2, oy + S + X / 2 + 6, "X", 18, "#E3A649", 700, "middle"))
 side = 60 + S + 2 * X + 50
 cs += (text(side, 120, "Clear space", 24, weight=700, family=HEAD)
-       + text(side, 156, "X is the thickness of the ring,", 16, "#8E9DBF")
-       + text(side, 180, "about 1/8 of the mark's width.", 16, "#8E9DBF")
+       + text(side, 156, "X is 1/8 of the mark's width,", 16, "#8E9DBF")
+       + text(side, 180, "about one and a half ring widths.", 16, "#8E9DBF")
        + text(side, 220, "Keep at least X empty on every side.", 16)
        + text(side, 244, "No text, edges or other logos inside it.", 16)
        + text(side, 290, "Placed next to the wordmark, the gap", 16, "#8E9DBF")
@@ -146,7 +146,7 @@ grad = ('<defs><linearGradient id="bad" x1="0" y1="0" x2="1" y2="1"><stop offset
         + body.replace('fill="#2B5FD0"', 'fill="url(#bad)"').replace('fill="#4F8DF5"', 'fill="url(#bad)"').replace('fill="#E4EEFF"', 'fill="url(#bad)"'))
 mirror = f'<g transform="translate(400 0) scale(-1 1)">{body}</g>'
 stretch = f'<g transform="translate(-60 0) scale(1.3 1)">{body}</g>'
-noring = re.sub(r'<circle cx="200" cy="200" r="146"[^>]*/>', "", body)
+noring = re.sub(r'<(?:path class="ring"|circle class="dot")[^>]*/>', "", body)
 mi = (tile(0, recolor, ("Don't recolor the fire", "Amber and gold are for Labs and Digital."))
       + tile(1, grad, ("Don't add gradients", "Every band is one flat color."))
       + tile(2, mirror, ("Don't flip it", "The comets always move clockwise."))

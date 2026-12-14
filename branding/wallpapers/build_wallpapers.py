@@ -24,7 +24,7 @@ YORU, AI, KIRI, WASHI, SUMI = "#0A1020", "#121D36", "#8E9DBF", "#F3ECE0", "#0F1B
 AO, ONIBI, SHIN = "#2B5FD0", "#4F8DF5", "#E4EEFF"
 # Quiet tints that are not in BRAND.md's table. They only ever sit tone on tone
 # behind the fire: cream steps for the light ground, one lifted indigo for the
-# dark ground, and a muted tick color for each so the ticks don't shout.
+# dark ground, and a muted dot color for each so the mark's dots don't shout.
 WASHI_2, WASHI_3, WASHI_4 = "#E9E0D1", "#E2D7C5", "#D8CBB6"
 AI_2 = "#1A2847"
 
@@ -110,23 +110,6 @@ def comet(c, a_head, R, w0, sweep):
     return "".join(f'<path fill="{col}" d="{rbody(c, a_head, s, R, swoosh(w), tip * w)}"/>' for col, w, s in bands)
 
 
-# ---------- the Onitsoga ring, broken at four ticks ----------
-def gapring(c, r, sw, gap, stroke):
-    q = 2 * math.pi * r / 4
-    return (f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(r)}" fill="none" stroke="{stroke}" '
-            f'stroke-width="{f(sw)}" stroke-dasharray="{f(q - gap)} {f(gap)}" stroke-dashoffset="{f(-gap / 2)}"/>')
-
-
-def ticks(c, r, length, width, stroke, angles=(-90, 0, 90, 180)):
-    out = ""
-    for a in angles:
-        x1, y1 = P(c, r - length / 2, a)
-        x2, y2 = P(c, r + length / 2, a)
-        out += (f'<line x1="{f(x1)}" y1="{f(y1)}" x2="{f(x2)}" y2="{f(y2)}" stroke="{stroke}" '
-                f'stroke-width="{f(width)}" stroke-linecap="round"/>')
-    return out
-
-
 def stars(seed, n, box, color, avoid=None):
     """A sparse, fixed scatter of small dots. avoid(x, y) -> True skips a spot."""
     rnd = random.Random(seed)
@@ -158,13 +141,25 @@ def wave(base, parts, step=16):
 
 
 def mark(c, k, t):
-    """The full mark built from the logo's own construction, at k times its 400-unit grid."""
-    T = 24 * 0.36
-    out = gapring(c, 146 * k, 44 * k, 40 * k, t["shape"]) + ticks(c, 146 * k, 20 * k, 16 * k, t["ticks"])
+    """The full mark built from the logo's own construction, at k times its 400-unit grid.
+    Same settings as build_logo.py: four round-ended arcs, a dot in each diagonal gap,
+    all scaled by K so the outer edge sits at 168."""
+    K = 168 / (146 + 28 / 2)
+    k = k * K
+    r, sw, gap = 146 * k, 28 * k, 44 * k
+    gdeg = math.degrees((gap + sw) / r)
+    out = ""
+    for g in (-45, 45, 135, 225):
+        (x0, y0), (x1, y1) = P(c, r, g + gdeg / 2), P(c, r, g + 90 - gdeg / 2)
+        out += (f'<path d="M{f(x0)},{f(y0)} A{f(r)},{f(r)} 0 0 1 {f(x1)},{f(y1)}" fill="none" '
+                f'stroke="{t["shape"]}" stroke-width="{f(sw)}" stroke-linecap="round"/>')
+        x, y = P(c, 146 * k, g)
+        out += f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(10 * k)}" fill="{t["ticks"]}"/>'
     for a in (-90, 30, 150):
-        out += comet(c, a, 80 * k, 50 * k, 112)
-    for r in (32 + 12 - T / 2, 32 - 12 + T / 2):
-        out += (f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(r * k)}" fill="none" '
+        out += comet(c, a, 88 * k, 59 * k, 112)
+    T = 24 * 0.36
+    for rr in (32 + 12 - T / 2, 32 - 12 + T / 2):
+        out += (f'<circle cx="{f(c[0])}" cy="{f(c[1])}" r="{f(rr * k)}" fill="none" '
                 f'stroke="{t["shape"]}" stroke-width="{f(T * k)}"/>')
     return out
 

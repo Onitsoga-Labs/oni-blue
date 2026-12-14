@@ -15,7 +15,7 @@ This is the single reference for the Oni Blue mark, its versions, colors, type a
 | A site that follows the visitor's dark or light mode | Both of the above in a `<picture>` | See [Dark and light mode on the web](#dark-and-light-mode-on-the-web). |
 | App launcher, dock, installer window, GitHub avatar | [`oni-blue-app-icon.svg`](logo/oni-blue-app-icon.svg) | Brings its own night tile, so it works on any ground. 48 px and up. |
 | Favicon, 16–32 px app icon sizes | [`oni-blue-app-icon-small.svg`](logo/oni-blue-app-icon-small.svg) | Simplified so it survives at tiny sizes. |
-| Tray, panel, launcher button or other small icon that the theme recolors | [`oni-blue-comets-white.svg`](logo/oni-blue-comets-white.svg) or [`-black`](logo/oni-blue-comets-black.svg) | The knockout's comets and open center, no ring or ticks, so the fire keeps its detail at bar size. One color, so the theme can tint it. Made by `build_comets.py`. The Oni Blue desktop uses these, not the small marks (owner's call, 2026-11-27). |
+| Tray, panel, launcher button or other small icon that the theme recolors | [`oni-blue-comets-white.svg`](logo/oni-blue-comets-white.svg) or [`-black`](logo/oni-blue-comets-black.svg) | The knockout's comets and open center, no ring or dots, so the fire keeps its detail at bar size. One color, so the theme can tint it. Made by `build_comets.py`. The Oni Blue desktop uses these, not the small marks (owner's call, 2026-11-27). |
 | One-color print, sticker, stamp, laser engraving | [`oni-blue-mark-black.svg`](logo/oni-blue-mark-black.svg) or [`-white`](logo/oni-blue-mark-white.svg) | The knockouts. The fire's middle band is cut out, so the background shows through. |
 | Over a photo or video | [`oni-blue-mark-white.svg`](logo/oni-blue-mark-white.svg) | Only on a dark, calm area of the image. See [Grounds](#grounds). |
 | On a solid Onibi blue background | [`oni-blue-mark-black.svg`](logo/oni-blue-mark-black.svg) | Full color sinks into blue. Black or navy only. |
@@ -42,8 +42,8 @@ The Onitsoga Labs badge is a ring with four points around an atom. Oni Blue keep
 
 | Part | What it is | What it means (loosely) |
 | --- | --- | --- |
-| **Ring** | The Onitsoga ring, broken into four arcs | The family. This is the part people know before they can read anything. |
-| **Four ticks** | Short bars in the ring's four gaps | Four of the promises: easy, stable, fast, secure. |
+| **Ring** | The Onitsoga ring, broken into four even arcs with round ends. The gaps sit on the diagonals, so it doesn't read as a life ring | The family. This is the part people know before they can read anything. |
+| **Four dots** | Round dots in the ring's four gaps, on the diagonals | Four of the promises: easy, stable, fast, secure. |
 | **Three comets** | Banded blue fireballs moving clockwise | The three versions an atomic system keeps: **now** (the one you're running, at the top), **next** (trailing behind: the update that's waiting) and **before** (ahead: the one you can roll back to). Motion also stands for modern and AI-forward. |
 | **Banded fire** | Each comet has three flat bands: deep, blue and a pale core | Onibi. A cool flame drawn with solid shapes only. |
 | **Open center** | A double ring with nothing inside | Your files. Updates move around them and never touch them. |
@@ -63,14 +63,14 @@ The meanings are a story to tell, not a promise printed on the box. Use them whe
 | `oni-blue-mark-white.svg` | One color, white, middle fire band cut out | Black or dark grounds, dark photos, one-color print on dark stock | Below 48 px or 20 mm. On mid-tone or light grounds |
 | `oni-blue-mark-black.svg` | One color, black, middle fire band cut out | White, light or Onibi blue grounds, one-color print, engraving, stamps | Below 48 px or 20 mm. On dark grounds |
 | `oni-blue-app-icon.svg` | The full mark on a rounded Ai indigo tile | App launchers, docks, installers, avatars. 48 px and up | Inline in text, where the tile looks like a button |
-| `oni-blue-small-on-dark.svg` | **Small mark**: solid comets, single center ring, no ticks | Dark grounds, 16–40 px | Above 48 px (use the full mark) |
+| `oni-blue-small-on-dark.svg` | **Small mark**: solid comets, single center ring, no dots | Dark grounds, 16–40 px | Above 48 px (use the full mark) |
 | `oni-blue-small-on-light.svg` | Small mark with a navy ring | Light grounds, 16–40 px | Above 48 px |
 | `oni-blue-small-white.svg` / `-black.svg` | Small mark in one color | Tray and panel icons, favicons in one color, embroidery, tiny print | Anywhere the full mark fits |
 | `oni-blue-app-icon-small.svg` | Small mark on the tile | Favicon, 16–32 px app icon sizes | 48 px and up |
 
 ### Why there's a small mark
 
-At small sizes, detail turns into noise. The full mark has three bands in each comet, a double ring in the middle and thin ticks. Below about 40 px those blur into gray. The small mark keeps the silhouette and drops the detail: each comet is one solid shape, the center is one ring, and the ticks become plain gaps. It's the same logo, drawn for the size it's seen at.
+At small sizes, detail turns into noise. The full mark has three bands in each comet, a double ring in the middle and small dots. Below about 40 px those blur into gray. The small mark keeps the silhouette and drops the detail: each comet is one solid shape, the center is one ring, and the dots are left out, so the gaps are plain. It's the same logo, drawn for the size it's seen at.
 
 The renders below are real pixels at 16, 24, 32, 48 and 64 px, enlarged four times so you can see them.
 
@@ -112,7 +112,7 @@ Ship the icon into the hicolor theme like this:
 
 ![Clear space around the mark](logo/guide/clear-space.svg)
 
-**X** is the thickness of the ring, which is about one eighth of the mark's width. Leave at least X of empty space on every side: no text, no edges and no other logos. Next to the wordmark, the gap between mark and words is also X. More space is always fine.
+**X** is one eighth of the mark's width, about one and a half times the ring's thickness. Leave at least X of empty space on every side: no text, no edges and no other logos. Next to the wordmark, the gap between mark and words is also X. More space is always fine.
 
 ---
 
@@ -169,7 +169,7 @@ The rules:
 
 - **Flat colors only.** No gradients, glows, drop shadows or transparency on the mark. The fire is made of solid bands so it works in print, on screens and in one color.
 - **One accent.** Onibi blue is Oni Blue's color. Amber belongs to Onitsoga Labs and gold to Onitsoga Digital, so don't bring them in.
-- **The fire is the only colored part of the mark.** The ring, ticks and center are always cream, navy, white or black.
+- **The fire is the only colored part of the mark.** The ring, dots and center are always cream, navy, white or black.
 
 ### Colors on the desktop
 
@@ -196,8 +196,8 @@ The mark has a full motion system, explored in the [Oni Blue Motion](https://cla
 
 ### Principles
 
-- **The fire moves, the frame frames.** Only the comets move all the time. The ring, ticks and center move only to enter, exit or react, never just to stay busy.
-- **Ticks fade, never flash.** A tick changes color with a fast fade (0.12 s) between the ring color and lit blue, and it gets heavier as it lights (16 to 20). The in-between colors are solid mixes, not transparency. In one-color versions a tick lights only by getting heavier.
+- **The fire moves, the frame frames.** Only the comets move all the time. The ring, dots and center move only to enter, exit or react, never just to stay busy.
+- **Dots fade, never flash.** A dot changes color with a fast fade (0.12 s) between the ring color and lit blue, and it grows by a quarter as it lights. The in-between colors are solid mixes, not transparency. In one-color versions a dot lights only by growing.
 - **Clockwise, always.** "Next" trails "now" because it's on its way in. Rollback is the one deliberate exception.
 - **Speed lives in the tails.** As the comets speed up, their tails stretch (up to about 38 % longer). At full speed they nearly close into a ring of fire. No motion blur, no fading, no transparency: every frame is still flat solid shapes.
 - **Land with "now" on top.** Anything that stops ends with a comet at 12 o'clock, so the resting mark always matches the logo. Speed curves are scaled slightly so the total turn is a multiple of 120°.
@@ -211,19 +211,19 @@ The mark has a full motion system, explored in the [Oni Blue Motion](https://cla
 | **Cycle** | Spinners, anything working when you can't tell how long it will take | 1.4 s per turn, loops | Rotation, tails | A steady, constant-speed turn. The one people will see most. |
 | **Drift** | Login and lock screens, About page, website hero | 24 s per turn, loops | Rotation, tails, center | Speed swells and eases by about a third, three times per turn. The center breathes about 4 %. |
 | **AI thinking** | The built-in assistant listening or thinking | 3.6 s per turn, loops | Rotation, tails, orbit, center | A breathing loop: the comets swing out about 7 % and back three times per turn, speed surging with them, while the center thins and thickens. Never confused with a plain spinner. |
-| **Progress** | Anything with a real percentage: downloads, installer copying, backups | As long as the task, then the finish | Ring, ticks, rotation, tails, center | The ring is the progress bar. It fills clockwise from 12 o'clock, and each tick fades lit as its quarter completes. The comets cycle meanwhile, and 100 % ends with the spin-up finish. |
-| **Spin-up finish** | Install complete, update ready, end of boot | About 4.5 s, once | Rotation, tails, ticks, center | Cruise, ramp up to 5× in 0.7 s, hold 0.2 s, brake over 1.5 s with a long ease out, land with "now" on top and settle. The ticks thump heavier and fade lit, and the center pulses once. |
-| **Boot** | Boot screen (Plymouth), installer start | Builds in about 2 s, cruises as long as boot takes, then the finish | Center, ticks, ring, orbit, rotation, tails | Built from the middle out: the center opens, the four ticks fly out of it to their places one after another, the ring draws in around them, the ticks fade lit in turn (top, right, bottom, left), and the comets fly out and spin up. At about 2.9 s the spinning mark slides left over 0.8 s and **ONI BLUE • DX •** fades in beside it, forming the horizontal lockup (skipped on screens too narrow for it). When the system is ready: the spin-up finish. |
-| **Unlock** | Lock or login screen to desktop | About 1.7 s, once | Rotation, tails, ticks, center | One quick full turn while the open center widens and its line lightens ("your files open up"), then the ticks fade lit and everything settles. |
-| **Update step** | The moment an update is applied. The versions view in Settings | 1 s move, once | Rotation, tails, ticks, center | Exactly 120° clockwise with an ease in and out: "next" moves to the top and becomes "now". Small settle, the top tick fades lit, one center pulse. |
-| **Rollback** | Rolling back to the previous version | 1.3 s move, once | Rotation, tails, ticks, center | 120° **counterclockwise**, slower and softer than an update, so "before" returns to the top. Tails shorten while moving backwards so they never lead. |
-| **Needs attention** | A wait that needs the person: a password, a choice, a failed step | Loops until handled | Rotation, tails, ticks, center | Brake to a stop in 0.4 s, the ticks fade lit and grow heavier, the center beats twice. Then ease back to cruise. No shaking, no red. |
-| **Self-repair** | Automatic repair, `ujust check-health` | About 3.5 s, once | Rotation, tails, orbit, ticks, center | The comets stop and draw in around the center. The ticks fade lit one by one, clockwise, as each check passes. Then the comets fly back out and carry on. |
-| **Sleep** | Suspend, and the screen-off moment before it | Spins down in 1.4 s, then breathes | Rotation, tails, ticks, center | The comets slow to a stop and the ticks get thinner, like a light dimming without fading. Then the center breathes once every 4 s. Nothing retracts, because nothing is lost. |
-| **Shutdown** | Shut down, restart, log out | About 2.7 s, once | Rotation, tails, orbit, ticks, ring, center | Boot in reverse. Spin down while the tails pull in, the comets sink into the center, the ring retracts, the ticks fall back into the middle one by one, and the open center closes last. |
+| **Progress** | Anything with a real percentage: downloads, installer copying, backups | As long as the task, then the finish | Ring, dots, rotation, tails, center | The ring is the progress bar. It fills clockwise from the top-left gap, and each dot fades lit as its quarter completes. The comets cycle meanwhile, and 100 % ends with the spin-up finish. |
+| **Spin-up finish** | Install complete, update ready, end of boot | About 4.5 s, once | Rotation, tails, dots, center | Cruise, ramp up to 5× in 0.7 s, hold 0.2 s, brake over 1.5 s with a long ease out, land with "now" on top and settle. The dots thump bigger and fade lit, and the center pulses once. |
+| **Boot** | Boot screen (Plymouth), installer start | Builds in about 2 s, cruises as long as boot takes, then the finish | Center, dots, ring, orbit, rotation, tails | Built from the middle out: the center opens, the four dots fly out of it to their places one after another, the ring draws in around them, the dots fade lit in turn (clockwise from top right), and the comets fly out and spin up. At about 2.9 s the spinning mark slides left over 0.8 s and **ONI BLUE • DX •** fades in beside it, forming the horizontal lockup (skipped on screens too narrow for it). When the system is ready: the spin-up finish. |
+| **Unlock** | Lock or login screen to desktop | About 1.7 s, once | Rotation, tails, dots, center | One quick full turn while the open center widens and its line lightens ("your files open up"), then the dots fade lit and everything settles. |
+| **Update step** | The moment an update is applied. The versions view in Settings | 1 s move, once | Rotation, tails, dots, center | Exactly 120° clockwise with an ease in and out: "next" moves to the top and becomes "now". Small settle, the top-right dot fades lit, one center pulse. |
+| **Rollback** | Rolling back to the previous version | 1.3 s move, once | Rotation, tails, dots, center | 120° **counterclockwise**, slower and softer than an update, so "before" returns to the top. Tails shorten while moving backwards so they never lead. |
+| **Needs attention** | A wait that needs the person: a password, a choice, a failed step | Loops until handled | Rotation, tails, dots, center | Brake to a stop in 0.4 s, the dots fade lit and grow, the center beats twice. Then ease back to cruise. No shaking, no red. |
+| **Self-repair** | Automatic repair, `ujust check-health` | About 3.5 s, once | Rotation, tails, orbit, dots, center | The comets stop and draw in around the center. The dots fade lit one by one, clockwise, as each check passes. Then the comets fly back out and carry on. |
+| **Sleep** | Suspend, and the screen-off moment before it | Spins down in 1.4 s, then breathes | Rotation, tails, dots, center | The comets slow to a stop and the dots shrink a little, like a light dimming without fading. Then the center breathes once every 4 s. Nothing retracts, because nothing is lost. |
+| **Shutdown** | Shut down, restart, log out | About 2.7 s, once | Rotation, tails, orbit, dots, ring, center | Boot in reverse. Spin down while the tails pull in, the comets sink into the center, the ring retracts, the dots fall back into the middle one by one, and the open center closes last. |
 | **Hover** | App icon, website logo, branded buttons | 0.6 s, once | Rotation, tails | A quick 120° flick with a small overshoot. |
 
-At 16–40 px, use the small mark and animate only rotation, orbit and center. The ticks and tail stretch are too small to see.
+At 16–40 px, use the small mark and animate only rotation, orbit and center. The dots and tail stretch are too small to see.
 
 ### Easing
 
@@ -234,8 +234,8 @@ At 16–40 px, use the small mark and animate only rotation, orbit and center. T
 | A single step (update, rollback) | Cubic or sine ease in-out |
 | Landing | Damped settle, about 5° and 0.5 s |
 | Hover | Back-out (overshoot then return) |
-| Tick color | Sine ease in-out, 0.12 s |
-| Ticks flying out on boot | Back-out, 0.55 s each, 0.08 s apart |
+| Dot color | Sine ease in-out, 0.12 s |
+| Dots flying out on boot | Back-out, 0.55 s each, 0.08 s apart |
 
 > **Open decision:** rollback is the only counterclockwise move. If the clockwise rule should never break, rollback can go forward two steps (240°) at a slower pace instead.
 
@@ -301,7 +301,7 @@ Every logo file is generated, so don't edit the SVGs by hand. To change the mark
 python3 branding/logo/build_logo.py && python3 branding/logo/build_guide.py
 ```
 
-The scripts need only Python 3. The current settings are center 32, center weight 24, ticks 16 × 20, double ring, tails 112° and tip 4.5, which leaves a gap of 13.7 units between each tail and the next comet. The settings were chosen in the [Oni Blue Center Tuner](https://claude.ai/artifact/B6dfd2LyLMaGKwX58X6ghn), a private page with sliders for all of them.
+The scripts need only Python 3. The ring, dots and comets were set in the [Oni Blue Ring Tuner](https://claude.ai/artifact/FbGhe8XELiLY14CXcrGaCk) (private; its source is `logo/ring-tuner.html`): four even arcs with round ends, weight 28, a clear gap of 44, the gaps on the diagonals, a dot of radius 10 in each gap, comets on an orbit of 88 with heads 59 wide, tails 112° and tip 4.5. The center is unchanged from the [Oni Blue Center Tuner](https://claude.ai/artifact/B6dfd2LyLMaGKwX58X6ghn): center 32, weight 24, double ring. `build_logo.py` keeps these tuner numbers and scales the whole mark by K = 168 / 160 = 1.05, so its outer edge stays at 168 and every lockup, guide sheet and boot splash keeps its size. The measurements below are after that scaling.
 
 ### Construction
 
@@ -309,13 +309,13 @@ Everything sits on a 400 × 400 grid centered on (200, 200). The mark files are 
 
 | Part | Measurements (grid units) |
 | --- | --- |
-| Ring | Radius 146, thickness 44, four gaps of 40 centered on the ticks |
-| Ticks | Centered on the ring at 12, 3, 6 and 9 o'clock. 20 long, 16 thick, round ends |
-| Comets | Heads on a circle of radius 80, at 12 o'clock (now), 4 o'clock (before) and 8 o'clock (next). Head width 50 |
-| Fire bands | Deep: 50 wide, 112° tail. Blue: 34 wide, 81°. Core: 17 wide, 45°. Each tail stops at a round tip instead of thinning to a hairline |
-| Center | Two rings, each 8.6 thick, spanning radius 20 to 44 |
+| Ring | Four arcs with round ends on radius 153.3, thickness 29.4. Clear gaps of 46.2 between the arc ends, centered on the diagonals |
+| Dots | Radius 10.5, centered on the ring in each gap: top right, bottom right, bottom left and top left |
+| Comets | Heads on a circle of radius 92.4, at 12 o'clock (now), 4 o'clock (before) and 8 o'clock (next). Head width 62 |
+| Fire bands | Deep: 62 wide, 112° tail. Blue: 42 wide, 81°. Core: 21 wide, 45°. Each tail stops at a round tip instead of thinning to a hairline |
+| Center | Two rings, each 9.1 thick, spanning radius 21 to 46.2 |
 | App icon tile | 400 × 400, corner radius 88, the mark scaled to 80 % |
-| Small mark | Ring gaps of 44 and no ticks. Solid comets 56 wide. One center ring of radius 30, thickness 18 |
+| Small mark | A heavier ring (34 before scaling) with clear gaps of 40 and no dots. Solid comets 59 wide. One center ring of radius 31.5, thickness 18.9 |
 
 ---
 
