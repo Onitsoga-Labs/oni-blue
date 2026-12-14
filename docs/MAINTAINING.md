@@ -5578,3 +5578,19 @@ pci.ids, rpm-ostree, mokutil, dms, launch, pkexec, systemctl and flatpak; the `u
 part needs `just`). It covers AMD, Intel, RTX 3070, GTX 1070, GTX 680, an Intel + RTX 4060
 laptop, an RTX 5090 missing from pci.ids and a Titan V, the switch plan, Secure Boot, the
 notice and its buttons, German, the recipe, the uwsm file and the Flatpak sync.
+
+## Disk space
+
+Builds and VM tests leave big files behind: VM disks (up to 40 GB each), ISOs, copies of
+the OS image for the VM (`output/vmshare/oci`, 24 GB), and podman layers (156 GB once).
+None of it is tracked by git and all of it can be rebuilt.
+
+- **`scripts/prune.sh`** lists what it would free; `--do` deletes it. It removes disk and
+  ISO images, the VM's image copies, test downloads, old logs, worktree `node_modules`,
+  and podman's untagged images, build cache and stopped containers. It refuses while a
+  build or VM runs. Run it on the host (podman lives there).
+- **It leaves tagged images.** Keep `:dev`, the installer `:dev`, the base images and the
+  latest of each name; `podman rmi` the extras (`:vmtest`, `:dev-last-repack`, old akmods tags).
+- **While working:** one disk per purpose, overwritten in place; new disk or ISO only for
+  installer or USB work; no per-attempt image tags. Details: `.claude/rules/disk-hygiene.md`.
+- **Limits:** `output/` 10 GB, podman 60 GB. Prune at the end of each round.
