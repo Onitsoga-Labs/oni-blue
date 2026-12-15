@@ -236,11 +236,11 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 | Oni Audio (`oniAudio`) | Quick settings row: speaker and volume slider; click for outputs and inputs, right-click to mute | See Oni Audio below |
 | Light or Dark (`oniLightDark`) | Quick settings tile and bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
 | Title bars (`titleBars`) | Dash tab for hyprbars: Auto / Show / Hide per window, All windows, buttons, Undo | Runs `hyprbars-toggle`, which writes `~/.config/hypr/hyprbars-*.txt` and runs `hyprctl reload`. See Title bars below |
-| Lid (`oniLid`) | What closing the lid does, per account, on battery and plugged in: Sleep or Keep running | Holds logind's lid lock; see Sleep and battery → Lid and keys |
+| Lid (`oniLid`) | What closing the lid does, per account, on battery and plugged in: Sleep or Keep running. Turns the laptop's screen off (or away, with another screen) while the lid is closed | Holds logind's lid lock; see Sleep and battery → Lid and keys |
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
 | Oni Emoji (`oniEmoji`) | Launcher plugin, trigger `:` (`Super+.`) | Data: `unicode-emoji` + `cldr-emoji-annotation`. Recents in `~/.local/state/dms/plugins/` |
-| Oni UPS (`oniUps`) | Bar widget + daemon reading NUT (`upsc ups@localhost`) | Starts off (no `upsc` polling without a UPS); the bar entry is on, so a plugin that is off shows nothing. `oni-setup-ups` sets NUT up and turns the plugin on: through `dms ipc call plugins enable\|disable oniUps` while DMS runs (DMS owns both files and could overwrite a `jq` edit; its IPC can't set the bar list, so it only checks the entry and says how to turn it on), with `jq` on the files only when DMS isn't running |
+| Oni UPS (`oniUps`) | Bar widget + daemon reading NUT (`upsc ups@localhost`), or UPower for a USB UPS with no NUT set up (charge, wall or battery, time left; no load or power use; only for the default `ups@localhost`) | `oni-setup-ups` enables `nut.target` too: each NUT service is `WantedBy=nut.target` only, so without it NUT stopped at the first restart and the widget hid itself (found 2026-12-15). `oni-ups-boot.service` finishes setups made before that, once. Starts off (no `upsc` polling without a UPS); the bar entry is on, so a plugin that is off shows nothing. `oni-setup-ups` sets NUT up and turns the plugin on: through `dms ipc call plugins enable\|disable oniUps` while DMS runs (DMS owns both files and could overwrite a `jq` edit; its IPC can't set the bar list, so it only checks the entry and says how to turn it on), with `jq` on the files only when DMS isn't running |
 | Gestures (`oniGestures`) | Settings page for touchpad swipes and pinches | See below. Writes nothing; DMS saves its choices |
 | Web apps (`oniWebApps`) | Daemon: labels web apps in the launcher by browser and profile, or hides them | See below. Changes DMS only through `SessionData`'s own per-app functions |
 | Launcher (`oniLauncher`) | Oni Blue's launcher: the keys, the gesture and its dock button open it through `oni-launcher` | See Launcher below. Runs DMS's own launcher engine; `ujust launcher oni\|dms` |
@@ -3059,10 +3059,38 @@ never fire for a desktop session anyway.
     sleeps after its idle time), a critical battery and Keep awake are untouched.
   - When the lid closes while it keeps running, it locks the screen as DMS does for Keep
     awake: only with "Lock before suspend" on and no other screen in use.
-  - The lock goes when DMS stops or the choice goes back to Sleep (Quickshell ends
-    `systemd-inhibit`). Check it: `systemd-inhibit --list` shows "Oni Blue Lid".
+  - The lock goes when DMS stops, the plugin is switched off or the choice goes back to
+    Sleep (Quickshell kills `systemd-inhibit` with its `Process`). Let go with the lid
+    closed, logind looks again within 30 s and sleeps (unless docked). Check it:
+    `systemd-inhibit --list` shows "Oni Blue Lid".
+  - **The laptop's screen** (owner, 2026-12-15: it stayed on with the lid closed). Neither
+    logind nor DMS turns it off when the computer keeps running with the lid closed, so
+    the plugin does, whatever keeps it running (Keep running, another screen, DMS's Keep
+    awake). `LidPlan.js` decides from `hyprctl -j monitors all` and the lid (UPower's
+    `LidIsClosed`, through DMS's D-Bus bridge); `node scripts/test-lid.js` tests every
+    case (CI's Offline tests run it):
+    - Closed, another screen on: the panel is disabled in memory (`hyprctl eval
+      'hl.monitor({ output = "eDP-1", disabled = true })'`), so windows and the pointer
+      move to the other screen. Opened: `hyprctl reload` brings back the person's own
+      monitor rules (DMS's `outputs.lua`) exactly. A reload while closed (DMS saves a
+      setting) brings the panel back for a moment; `configreloaded` disables it again.
+    - Closed, no other screen: the panel stays enabled (apps and the lock screen need a
+      screen) and goes dark (`hl.dsp.dpms({ action = "disable", monitor = … })`). Opened:
+      on again. DMS's idle wake turns every screen on; the plugin dims the closed one
+      again 0.4 s later (`IdleService.monitorsOff`).
+    - The other screen unplugged while closed: reload (the panel comes back), then dark.
+      Plugged in while closed: disabled.
+    - Left alone: a panel another screen mirrors (turning it off blanks the mirror), a
+      panel the person disabled in their own monitor rules, a dark panel someone else
+      turned off (a DPMS key), and desktops (no lid, nothing runs).
+    - Opening the lid while DMS's idle timer has the screens off wakes them all
+      (`IdleService.requestMonitorOn()`): opening the lid means someone's there.
+    - Switched off or DMS stops (`Component.onDestruction`): what the plugin did is
+      undone, so it's as if it was never on. After a crash (no undo), its first look
+      with the lid open turns a dark panel on and reloads for a disabled one.
+    - Names come from hyprctl and go into a line of Lua, so only `[A-Za-z0-9_-]` names.
   - On for new accounts (skel `plugin_settings.json`); older accounts switch it on in
-    DMS Settings → Plugins. Not tested on a laptop yet (2026-12-14).
+    DMS Settings → Plugins. Not tested on a laptop yet (2026-12-15).
 - Power button: sleep (`HandlePowerKey=suspend`). systemd's default, `poweroff`, lost
   unsaved work on a stray press, and on many laptops the button sits next to
   Backspace. Fedora's GNOME does the same (`power-button-action` = suspend). Holding

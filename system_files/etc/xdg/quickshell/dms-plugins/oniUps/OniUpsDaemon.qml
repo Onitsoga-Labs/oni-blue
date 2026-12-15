@@ -1,13 +1,15 @@
 import QtQuick
 import Quickshell.Io
+import Quickshell.Services.UPower
 import qs.Common
 import qs.Services
 import qs.Modules.Plugins
 
 // Oni UPS, background half. One copy runs while the plugin is on, no matter how
 // many bars or screens there are. It asks NUT (`upsc`) how the battery backup is
-// doing, tells the person when the power goes out and comes back, and shares
-// what it knows with the bar widget through a plugin global variable ("state").
+// doing (with no NUT set up, UPower, which reads a USB battery backup by itself),
+// tells the person when the power goes out and comes back, and shares what it
+// knows with the bar widget through a plugin global variable ("state").
 //
 // Reading upsc, the NUT status flags, the power-state tracking and the charge
 // history are adapted from DMS UPS Monitor by acmagn (MIT, see LICENSE here).
@@ -40,6 +42,7 @@ PluginComponent {
     property bool seen: false        // it answered at least once since the shell started
     property string message: ""
     property var ups: ({})   // the last upsc reading, key → value
+    property string source: ""   // "nut" or "upower": who answered last
     property real updated: 0
 
     // Kept in DMS plugin state (~/.local/state/dms/plugins/oniUps_state.json)
@@ -88,9 +91,38 @@ PluginComponent {
         return map;
     }
 
+    // No NUT answer? UPower (always running) reads a USB battery backup without any setup:
+    // charge, wall power or battery, time left. No load or power use. Only for the local
+    // UPS: a remote one (the Battery backup name setting) needs NUT.
+    function fromUPower() {
+        if (root.device !== "ups@localhost")
+            return null;
+        const d = UPower.devices.values.find(x => x && x.ready && x.isPresent && x.type === UPowerDeviceType.Ups);
+        if (!d)
+            return null;
+        const out = d.state === UPowerDeviceState.Discharging || d.state === UPowerDeviceState.Empty;
+        const map = {
+            "ups.status": out ? "OB DISCHRG" : (d.state === UPowerDeviceState.Charging ? "OL CHRG" : "OL"),
+            "device.model": d.model || ""
+        };
+        if (d.percentage > 0)   // 0 means unknown
+            map["battery.charge"] = String(Math.round(d.percentage * 100));
+        if (d.timeToEmpty > 0)
+            map["battery.runtime"] = String(Math.round(d.timeToEmpty));
+        return map;
+    }
+
     function handle(out, code) {
-        const map = code === 0 ? parse(out) : {};
+        let map = code === 0 ? parse(out) : {};
+        let from = "nut";
         if (code !== 0 || !map["ups.status"]) {
+            const up = fromUPower();
+            if (up) {
+                map = up;
+                from = "upower";
+            }
+        }
+        if (!map["ups.status"]) {
             const msg = out.replace(/\s+/g, " ").trim();
             // Not set up (yet): NUT isn't running or has no UPS by that name.
             const notSetUp = code === 127 || /Connection (refused|failure)|Unknown UPS|No such host/i.test(msg);
@@ -99,7 +131,7 @@ PluginComponent {
                 root.message = "";
             } else {
                 root.status = "lost";
-                root.message = code === 127 ? t("upsc is missing. Install nut-client.") : t("No signal from the battery backup. Check its USB cable.");
+                root.message = code === 127 && root.source !== "upower" ? t("upsc is missing. Install nut-client.") : t("No signal from the battery backup. Check its USB cable.");
                 if (msg)
                     console.info("oniUps: upsc", root.device, "exit", code, ":", msg);
             }
@@ -107,6 +139,7 @@ PluginComponent {
             return;
         }
         root.ups = map;
+        root.source = from;
         root.status = "ok";
         root.seen = true;
         root.message = "";
@@ -241,6 +274,7 @@ PluginComponent {
             "seen": seen,
             "message": message,
             "device": device,
+            "source": source,
             "raw": String(ups["ups.status"] || ""),
             "onBattery": status === "ok" && has("OB"),
             "charging": status === "ok" && has("CHRG"),

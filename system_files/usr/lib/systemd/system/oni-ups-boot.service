@@ -1,0 +1,16 @@
+# A UPS set up with oni-setup-ups before 2026-12-15 went unread after a restart: it
+# turned the NUT services on, but not nut.target, which starts them at boot. This
+# finishes that setup once (oni-setup-ups now does it itself). docs/MAINTAINING.md ->
+# Battery backup.
+# shortcut: kept for setups made before 2026-12-15, delete when none are left.
+[Unit]
+Description=Finish an older battery backup (UPS) setup so it starts at boot
+ConditionPathExists=/etc/systemd/system/nut.target.wants/nut-server.service
+ConditionPathExists=!/etc/systemd/system/multi-user.target.wants/nut.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl enable --now --no-block nut.target
+
+[Install]
+WantedBy=multi-user.target

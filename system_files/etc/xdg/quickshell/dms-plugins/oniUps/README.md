@@ -4,6 +4,7 @@ Oni Blue's own DMS plugin for a UPS (battery backup). It shows the UPS in the ba
 and sends calm notes when the power goes out and comes back.
 
 - **Off until a UPS is set up.** Plug one in and run `oni-setup-ups`, which turns the plugin on
+  and starts NUT at every boot (`nut.target`)
   (or turn it on in Settings → Plugins). Oni Blue
   also offers this at login when it sees a USB UPS (`oni-ups-check.service`).
 - **Bar:** a small plug icon on wall power. On battery it shows the charge and the
@@ -17,7 +18,9 @@ and sends calm notes when the power goes out and comes back.
 ## How it works
 
 - `OniUpsDaemon.qml` runs once while the plugin is on. Every 10 seconds (3 on
-  battery, 30 when no UPS answers) it runs `upsc ups@localhost` from NUT. It sends
+  battery, 30 when no UPS answers) it runs `upsc ups@localhost` from NUT. When NUT
+  doesn't answer, it reads a USB UPS from UPower instead (charge, wall power or
+  battery, time left; no load or power use), so one shows with no setup. It sends
   the notifications with `notify-send` and shares what it read with the bar
   widget through a DMS plugin global variable.
 - `OniUpsWidget.qml` is the bar pill and popout. Any number of bars and screens

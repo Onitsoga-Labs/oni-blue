@@ -331,6 +331,7 @@ systemctl --global enable oni-dms-power-late.service   # power profiles after a 
 chmod 0755 /usr/libexec/oni-blue/dms-relock
 systemctl --global enable oni-dms-relock.service   # lock screen back if DMS restarts while locked
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
+systemctl enable oni-ups-boot.service   # finishes a UPS setup made before 2026-12-15 (starts at boot)
 chmod 0755 /usr/bin/oni-launcher
 chmod 0755 /usr/libexec/oni-blue/wallpaper-any
 systemctl --global enable oni-wallpaper-any.path  # a picture put in Wallpapers/Any shows in dark and light mode
@@ -769,6 +770,10 @@ jq -e '.nightModeEnabled and .nightModeAutoEnabled and (has("nightModeTemperatur
 # One password prompt: DMS's own (a second agent would take the session first)
 ( ! rpm -q hyprpolkitagent >/dev/null )
 test -L /etc/systemd/user/graphical-session.target.wants/oni-ups-check.service
+test -L /etc/systemd/system/multi-user.target.wants/oni-ups-boot.service
+grep -q 'enable --now nut.target ' /usr/bin/oni-setup-ups   # NUT starts at boot, not only until the next restart
+grep -q 'disable --now nut.target ' /usr/bin/oni-setup-ups
+grep -q 'UPowerDeviceType.Ups' /etc/xdg/quickshell/dms-plugins/oniUps/OniUpsDaemon.qml   # a USB UPS shows with no setup
 # Old X11 apps' tray (XEmbed -> DMS's tray): the proxy, its libraries and its service
 test -x /usr/bin/xembedsniproxy; ( ! ldd /usr/bin/xembedsniproxy | grep 'not found' >/dev/null )
 test -s /usr/share/licenses/xembedsniproxy/LGPL-2.1-or-later.txt
@@ -788,6 +793,8 @@ jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")][0].enab
 test -f /etc/xdg/quickshell/dms-plugins/oniUps/plugin.json
 test -f /etc/xdg/quickshell/dms-plugins/oniLid/LidSettings.qml   # the lid, per account (docs/MAINTAINING.md -> Sleep and battery)
 grep -q 'handle-lid-switch' /etc/xdg/quickshell/dms-plugins/oniLid/LidDaemon.qml
+grep -q 'function plan' /etc/xdg/quickshell/dms-plugins/oniLid/LidPlan.js   # the laptop screen when the lid closes (scripts/test-lid.js)
+grep -q 'Component.onDestruction' /etc/xdg/quickshell/dms-plugins/oniLid/LidDaemon.qml   # switched off, the screen comes back
 test -x /usr/libexec/oni-blue/flatpak-install
 test -x /usr/libexec/oni-blue/apps-status; sh -n /usr/libexec/oni-blue/apps-status
 test -f /usr/lib/systemd/user/oni-apps-status.service; test -f /usr/lib/systemd/user/oni-apps-status.path

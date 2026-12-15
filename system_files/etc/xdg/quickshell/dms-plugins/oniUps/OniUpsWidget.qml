@@ -6,7 +6,7 @@ import qs.DCommon.Widgets
 import qs.Widgets
 
 // Oni UPS, bar half. Shows what OniUpsDaemon.qml shares in the "state" global
-// variable. Hidden until a battery backup answers; quiet on wall power, clear
+// variable. Hidden until a battery backup answers (NUT, or UPower for one on USB); quiet on wall power, clear
 // on battery.
 PluginComponent {
     id: root

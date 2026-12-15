@@ -16,7 +16,7 @@ PluginSettings {
 
     StyledText {
         width: parent.width
-        text: root.t("Shows your battery backup (UPS) in the bar and tells you when the power goes out. It stays hidden until one is set up. To set one up, plug it in and run oni-setup-ups in a terminal.")
+        text: root.t("Shows your battery backup (UPS) in the bar and tells you when the power goes out. One plugged in by USB shows up by itself. For its load and power use, and a safe shutdown before its battery runs out, run oni-setup-ups in a terminal.")
         font.pixelSize: Theme.fontSizeSmall
         color: Theme.surfaceVariantText
         wrapMode: Text.WordWrap

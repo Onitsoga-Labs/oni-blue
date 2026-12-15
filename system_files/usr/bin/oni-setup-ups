@@ -69,12 +69,13 @@ system_on() {   # runs as root
     echo "SHUTDOWNCMD \"/usr/bin/systemctl poweroff\""
   } > /etc/ups/upsmon.conf
   chgrp nut /etc/ups/ups.conf /etc/ups/upsd.users /etc/ups/upsmon.conf
-  systemctl enable --now nut-driver-enumerator.service nut-server.service nut-monitor.service
+  # nut.target is what starts them at boot (each service is WantedBy=nut.target only)
+  systemctl enable --now nut.target nut-driver-enumerator.service nut-server.service nut-monitor.service
   systemctl restart nut-driver-enumerator.service nut-server.service nut-monitor.service
 }
 
 system_off() {   # runs as root
-  systemctl disable --now nut-monitor.service nut-server.service nut-driver-enumerator.service || true
+  systemctl disable --now nut.target nut-monitor.service nut-server.service nut-driver-enumerator.service || true
 }
 
 case "${1:-}" in
