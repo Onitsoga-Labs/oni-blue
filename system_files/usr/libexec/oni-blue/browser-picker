@@ -1248,22 +1248,18 @@ def launch(browsers, bid, pid, url='', private=False):
                          tr('Get one in Bazaar, the app store: search for "browser".')])
         return 1
     cmd = list(b['cmd'])
+    # Always a new window, link or not (owner, 2026-12-14): it opens on this screen.
+    # A tab would land in the profile's last window, maybe on another workspace.
     if b['kind'] == CHROMIUM:
         if pid:
             cmd.append(f'--profile-directory={pid}')
-        if private:
-            cmd.append('--incognito')
-        elif not url:
-            cmd.append('--new-window')
+        cmd.append('--incognito' if private else '--new-window')
     elif b['kind'] == WEBKIT:
-        if private:
-            cmd.append('--incognito-mode')
-        elif not url:
-            cmd.append('--new-window')
+        cmd.append('--incognito-mode' if private else '--new-window')
     else:
         if pid:
             cmd += ['-P', pid]
-        cmd.append('--private-window' if private else '--new-window' if not url else '--new-tab')
+        cmd.append('--private-window' if private else '--new-window')
     if url and '--file-forwarding' in cmd:
         cmd += ['@@u', url, '@@']   # Flatpak shares a local file:// page with the browser
     elif url:

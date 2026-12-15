@@ -2810,6 +2810,12 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   `~/.config/mimeapps.list` already names the picker, a higher-ranked file
   (`hyprland-mimeapps.list`) decides and it does nothing, so it never loops.
   `ujust browser-picker off` turns the setting off before it hands links to the default browser.
+- **Always a new window** (owner, 2026-12-14), link or not: `--new-window` (Chromium,
+  Firefox, GNOME Web), or the private one. It opens on the screen you're on. A link used
+  to go in a tab of that profile's last window, which could be on another workspace
+  (`misc:focus_on_activate` is off, so nothing moved there). Starting Helium from the
+  launcher opens a new window too (DMS's `launcherEnterAction` is `launch`); the dock's
+  click on a running app switches to it, which is DMS's dock.
 - Keys (`Keys.onPressed` in its `shell.qml`): arrows move between profiles, their
   buttons and web apps; Enter or Space opens what's chosen; C (or the Copy button in the
   link bar) copies the link with `wl-copy` and closes. Shift+number arrives as
