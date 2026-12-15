@@ -292,9 +292,10 @@ pcall(hl.config, { misc = { background_color = "rgb(10,16,32)" } })
 -- The screen never unlocks on its own. docs/MAINTAINING.md -> Sleep and battery.
 pcall(hl.config, { misc = { allow_session_lock_restore = true } })
 -- An app that asks to come forward with a valid activation token (Wayland's proof that you
--- just used it, xdg-activation) gets focus, even on another workspace: clicking a
--- notification or its button takes you to the app. Hyprland's default only marks it urgent,
--- so notification clicks seemed to do nothing (owner, 2026-12-15). A request without a
+-- just used it, xdg-activation) gets focus, even on another workspace: a notification
+-- button like Open takes you to the app. Hyprland's default only marks it urgent, so those
+-- buttons seemed to do nothing (owner, 2026-12-15). The oniNotifyFocus plugin covers apps
+-- that can't show a token. A request without a
 -- valid token stays urgent-only, so apps can't steal focus; X11 apps send no token at all,
 -- so rules.lua keeps them out. docs/MAINTAINING.md -> Notifications.
 pcall(hl.config, { misc = { focus_on_activate = true } })

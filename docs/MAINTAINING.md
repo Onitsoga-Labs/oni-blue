@@ -236,6 +236,7 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 | Oni Audio (`oniAudio`) | Quick settings row: speaker and volume slider; click for outputs and inputs, right-click to mute | See Oni Audio below |
 | Light or Dark (`oniLightDark`) | Quick settings tile and bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
 | Title bars (`titleBars`) | Dash tab for hyprbars: Auto / Show / Hide per window, All windows, buttons, Undo | Runs `hyprbars-toggle`, which writes `~/.config/hypr/hyprbars-*.txt` and runs `hyprctl reload`. See Title bars below |
+| Notification buttons (`oniNotifyFocus`) | Brings an app forward right after you click a button on its notification, when Hyprland only marked it urgent | See Notifications |
 | Lid (`oniLid`) | What closing the lid does, per account, on battery and plugged in: Sleep or Keep running. Turns the laptop's screen off (or away, with another screen) while the lid is closed | Holds logind's lid lock; see Sleep and battery → Lid and keys |
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
@@ -3286,43 +3287,55 @@ button, by hand: in the VM, add the check's drop-in
 
 ## Notifications
 
-Owner, 2026-12-15: clicking a notification or its buttons often didn't take you to the
-app, across many apps. DMS shows notifications (Quickshell's `NotificationServer`);
-nothing of DMS is changed. What happens on a click, and what we set:
+Owner, 2026-12-15: some notification buttons did nothing (Dismiss and our own, like
+What's new, worked). DMS shows notifications (Quickshell's `NotificationServer`);
+nothing of DMS is changed. DMS shows every action as a button, the app's main
+`default` action too (labelled Open, View or the app's own word). What a click does:
 
-1. **DMS sends the click to the app** (`ActionInvoked`). A popup's body click only does
-   that when DMS's `notificationPopupBodyInvokesAction` is on (default off: the click
-   expanded long text or ran the first button instead). New accounts get it on (skel
-   `settings.json`); older accounts: DMS Settings → Notifications → Body click runs
-   default action. A card in the notification center always runs the main action.
-2. **The app asks Hyprland to come forward** (xdg-activation). It needs a token; the
-   notification server should hand one over (the `ActivationToken` signal, spec 1.2),
-   but Quickshell 0.3.2 never sends it (`NotificationAction::invoke()` only emits
-   `ActionInvoked`). GTK, Qt, Chromium, Electron and Firefox then make their own token
-   from their last input serial, which Hyprland accepts (it keeps the recent serials it
-   sent each app, `CSeatManager::serialValid`).
+1. **DMS sends it to the app** (`ActionInvoked`). This always worked. Buttons that act
+   without a window (Mark as read, Archive) and ours (they start something new, and a
+   new window gets focus) were fine.
+2. **The app asks Hyprland to come forward** (xdg-activation) for Open, Show, Reply. It
+   needs a token: the notification server should hand one over (the `ActivationToken`
+   signal, spec 1.2), but Quickshell 0.3.2 never sends it (`NotificationAction::invoke()`
+   only emits `ActionInvoked`). GTK, Qt, Chromium, Electron and Firefox then make their
+   own token from their last input serial, which Hyprland accepts (it keeps the recent
+   serials it sent each app, `CSeatManager::serialValid`).
 3. **Hyprland decides.** With a valid token it calls `CWindow::activate()`, which only
    marks the window urgent unless `misc:focus_on_activate` is on. It was off (Hyprland's
-   default): that was the main cause. `general.lua` turns it on; a request without a
-   valid token stays urgent-only (`XDGActivation.cpp`), so apps can't steal focus.
-4. **X11 apps** ask through `_NET_ACTIVE_WINDOW` with no token at all, so on would let
-   any of them (Steam, games, Wine) jump in front. `rules.lua`'s `oni-x11-no-focus-steal`
-   keeps them at urgent-only. The cost: an X11 app's notification click doesn't focus it.
-   Most apps here are Wayland (check: `hyprctl clients -j | jq '.[] | .xwayland'`).
+   default): the main cause. `general.lua` turns it on; a request without a valid token
+   stays urgent-only (`XDGActivation.cpp`), so apps can't steal focus.
+4. **X11 apps** ask through `_NET_ACTIVE_WINDOW` with no token, so on would let any of
+   them (Steam, games, Wine) jump in front. `rules.lua`'s `oni-x11-no-focus-steal` keeps
+   them urgent-only.
+5. **What's left, the Notification buttons plugin** (`oniNotifyFocus`, on for new
+   accounts; older ones: DMS Settings → Plugins): an X11 app, or an app with no input
+   of its own since login (no serial, so no valid token), still only turns urgent. The
+   plugin hears the click (`ActionInvoked`, session bus, DMS's D-Bus bridge, matched
+   to the sender through `NotificationService.allWrappers`). If a window of that app
+   turns urgent within 5 s (Hyprland's `urgent` event), it focuses it
+   (`HyprlandService.focusWindow`). The app is matched by window class against the
+   notification's `desktop-entry` and app name (`NotifyMatch.js`; `node
+   scripts/test-notify-focus.js`, in CI's Offline tests), so an unrelated app turning
+   urgent is left alone. Not while the screen is locked.
+
+The popup's body click stays DMS's default (owner, 2026-12-15): it expands long text,
+else runs the first action. `notificationPopupBodyInvokesAction` is left alone.
 
 Not ours to fix (upstream, not patched; tell the owner):
-- Quickshell doesn't send `ActivationToken`, so an app with no recent input of its own
-  (a token from an old serial still works) can't prove the click. Upstream:
-  quickshell-mirror/quickshell, `src/services/notifications`.
-- DMS does nothing for a notification with no actions (no "open the app" by
-  `desktop-entry`); the popup just closes.
+- Quickshell doesn't send `ActivationToken` (quickshell-mirror/quickshell,
+  `src/services/notifications`). With it, the plugin wouldn't be needed.
+- DMS does nothing for a notification with no actions; the popup just closes.
 - History restored after a DMS restart has no live notification behind it, so its
   buttons can't reach the app.
-- An app that already quit (or closed that notification) can't answer a click; Flatpak
-  apps using the portal are started again by the portal (`xdg-desktop-portal-gtk`).
+- An app that already quit can't answer. Flatpak apps using the portal are started
+  again by the portal (`xdg-desktop-portal-gtk`), and their new window gets focus.
+- DMS's duplicate filter (`notificationDedupeEnabled`, on) drops a notification with the
+  same app, title and text within 5 s and keeps the first; its buttons still reach the
+  app under the first one's id.
 
-Checks: `build.sh` greps the setting, the rule and the skel key. Users win: their
-`hyprland.lua` and DMS's window rules load after ours.
+Checks: `build.sh` greps the setting, the rule and the plugin. Users win: their
+`hyprland.lua` and DMS's window rules load after ours, and the plugin can be switched off.
 
 ## Steam: Big Picture full screen
 

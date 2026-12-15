@@ -1,0 +1,13 @@
+{
+  "id": "oniNotifyFocus",
+  "name": "Notification buttons",
+  "description": "A notification button that opens its app brings the app to the front, even an older X11 app or one you haven't used since you logged in.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "daemon",
+  "capabilities": ["notifications"],
+  "icon": "notifications_active",
+  "component": "./NotifyFocusDaemon.qml",
+  "requires_dms": ">=1.5.0",
+  "permissions": ["settings_read"]
+}
