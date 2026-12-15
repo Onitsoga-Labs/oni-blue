@@ -897,8 +897,14 @@ for d in google microsoft vivaldi; do test ! -e "/var/opt/$d"; done
 grep -q '^install-tailscale' /usr/share/oni-blue/just/oni-blue.just
 ( ! rpm -q tailscale )
 # Added by ujust only, never shipped (docs/MAINTAINING.md -> ujust install commands)
-for r in install-docker install-vscode channel ssh; do grep -q "^$r " /usr/share/oni-blue/just/oni-blue.just; done
+for r in install-docker install-vscode install-codecs channel ssh; do grep -q "^$r " /usr/share/oni-blue/just/oni-blue.just; done
 ( ! rpm -q moby-engine ); ( ! rpm -q code )
+( ! rpm -q libavcodec-freeworld ); ( ! grep -rqis '^\[rpmfusion-free' /etc/yum.repos.d/ )   # patented codecs: opt-in only (owner, 2026-12-15)
+test -f /usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-free-fedora-"$(rpm -E %fedora)"   # install-codecs' key
+# Photoshop, GIMP and camera RAW thumbnails (docs/MAINTAINING.md -> File previews)
+test -x /usr/libexec/oni-blue/magick-thumbnailer
+for k in psd xcf raw; do grep -q "^Exec=/usr/libexec/oni-blue/magick-thumbnailer $k %i %o %s$" /usr/share/thumbnailers/oni-$k.thumbnailer; done
+magick -list format | grep '^ *DNG .*r' >/dev/null   # LibRaw coder for camera RAW
 ( ! systemctl -q is-enabled sshd.service )   # SSH stays off until ujust ssh on (owner, 2026-12-01)
 # install-docker layers Fedora's own Docker build under these names (Fedora 45: recheck
 # them with dnf repoquery after a Fedora upgrade)

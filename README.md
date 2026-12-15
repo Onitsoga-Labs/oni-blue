@@ -755,6 +755,8 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [hyprgrass](https://github.com/horriblename/hyprgrass) by Ching Pei Yang, with [wf-touch](https://github.com/WayfireWM/wf-touch) | Touchscreen gestures: three and four fingers on the screen do what they do on the touchpad. We build it for our Hyprland (BSD-3-Clause; wf-touch MIT; parts Apache-2.0 from AOSP) |
 | [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
 | [Dux Files](https://github.com/duxlabs-dev/dux-files) | The file manager, and every app's open and save dialog, from the same COPRs |
+| [ImageMagick](https://imagemagick.org/) and [LibRaw](https://www.libraw.org/) | Photoshop, GIMP and camera RAW thumbnails in Files (Fedora packages) |
+| [RPM Fusion](https://rpmfusion.org/) | `ujust install-codecs` adds its `libavcodec-freeworld` (H.264 and HEVC) on your PC; never in the image |
 | [DMS Greeter](https://github.com/duxlabs-dev/dux-greeter) and [greetd](https://sr.ht/~kennylevinsen/greetd/) | The login screen: DMS's greeter (from the Dux COPR) on greetd, the login manager by Kenny Levinsen (Fedora) |
 | [pam-u2f](https://github.com/Yubico/pam-u2f) by Yubico and [fprintd](https://fprint.freedesktop.org/) | Security keys and fingerprints for the lock and login screens (Fedora) |
 | [xembedsniproxy](https://invent.kde.org/plasma/plasma-workspace/-/tree/master/xembed-sni-proxy) from KDE Plasma | Shows old X11 apps' tray icons (Wine, Java) in the DMS tray; we build just this part of plasma-workspace (GPL-2.0-or-later and LGPL-2.1-or-later) |

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Thumbnails for files no other thumbnailer reads: Photoshop, GIMP and camera RAW, with
+# ImageMagick (/usr/share/thumbnailers/oni-*.thumbnailer).
+#   usage: magick-thumbnailer psd|xcf|raw INPUT OUTPUT SIZE
+# The format is named, so ImageMagick never guesses from the bytes: a ".psd" that is really
+# PostScript never reaches Ghostscript. File managers run thumbnailers in a sandbox (Dux
+# Files: bwrap, no network); the limits stop a huge or broken file from eating memory.
+# docs/MAINTAINING.md -> File previews.
+set -eu
+[ $# -eq 4 ] || { echo "usage: $0 psd|xcf|raw INPUT OUTPUT SIZE" >&2; exit 2; }
+kind=$1 in=$2 out=$3 size=$4
+case $size in ''|*[!0-9]*) echo "size must be a number" >&2; exit 2 ;; esac
+case $kind in
+    psd) src="psd:$in[0]" ;;   # Photoshop keeps a flattened copy as the first image
+    xcf) src="xcf:$in" ;;
+    raw) src="dng:$in" ;;      # ImageMagick's LibRaw coder reads every camera's RAW
+    *) echo "unknown kind: $kind" >&2; exit 2 ;;
+esac
+set -- -limit memory 512MiB -limit map 1GiB -limit disk 1GiB -limit time 30 "$src"
+[ "$kind" = xcf ] && set -- "$@" -background none -layers flatten   # GIMP keeps only layers
+exec magick "$@" -auto-orient -thumbnail "${size}x${size}>" "png:$out"

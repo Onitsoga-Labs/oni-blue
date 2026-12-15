@@ -1969,6 +1969,7 @@ Every `install-NAME` command follows `install-tailscale`:
 | `install-claude-desktop` | Anthropic's repo, in the home folder, through `ai-tools` (with Claude Code) | No root, updates daily |
 | `install-1password` | `1password 1password-cli` (`downloads.1password.com/linux/rpm/stable`, signed repo and packages) | Security → Saved passwords offers it. Layered, its `/opt` files go to `/usr/lib/opt/1Password` with a link made at boot by `/usr/lib/rpm-ostree/tmpfiles.d/1password.conf`; the recipe runs that file at once. Its polkit policy names who may approve the CLI and SSH agent, a list the package fills from `/etc/passwd`, which it can't see while layering: the recipe writes a copy with every account (uid 1000-59999) to `/etc/polkit-1/actions/` (polkit 127 reads both; the copy there wins) and restarts polkit, which misses both files after `--apply-live` (DMS's password prompt comes back by itself). Run it again after adding an account. It starts `oni-1password-lock.service` at once (1Password locks with the screen; Saved passwords). It writes the repo file first, every time: a staged removal lost to a power cut (no finalize) leaves the package layered without its repo, and running the recipe again mends that. It checks the requested packages of the deployment that boots next (`deployments[0]`), not `rpm -q`, which still says yes while a removal waits for the restart. Its groups (`onepassword`, `onepassword-cli`) get ids from the user range (tested 8.12.48: 1002-1004). When Flathub's 1Password is installed too, it asks (in a terminal only) to remove that copy: its SSH agent can't reach ssh (Saved passwords → `sandbox`) |
 | `install-proton-pass` | none: `ai-tools install proton-pass`, which installs `pass-cli` with Proton's installer (`proton.me/download/pass-cli/install.sh`, into `~/.local/bin`), then the app from Proton's `.deb` into `~/.local/share/oni-blue/apps` (x86 only; ARM gets `pass-cli`) | Security → Saved passwords offers it in both cards, in a terminal. No root. `--remove` removes both (settings and the account stay). Proton's SSH agent needs a sign-in and a service; not set up. Details: Saved passwords |
+| `install-codecs` | `libavcodec-freeworld` (RPM Fusion free, signed, `gpgcheck=1` with the key from `distribution-gpg-keys`) | H.264 and HEVC, patented, opt-in (owner, 2026-12-15). The one versioned repo allowed: RPM Fusion branches with Fedora, before each release. See File previews |
 | `install-proton-pass-cli` | `ai-tools install pass-cli` alone | For a PC that wants only the command line. `--remove` also removes the app, like every ai-tools command line |
 
 Two more commands change how the system is set up:
@@ -3284,6 +3285,38 @@ button, by hand: in the VM, add the check's drop-in
 `systemctl daemon-reload`), press it from the host with
 `echo system_powerdown | socat - unix-connect:output/monitor.sock`, and look for
 `check-sleep: suspend` in `journalctl -k` and the lock screen.
+
+## File previews
+
+Dux Files (DMS's file manager) makes thumbnails with the freedesktop thumbnailers in
+`/usr/share/thumbnailers` (ffmpegthumbnailer for video, glycin for photos, papers, gsf,
+gnome-epub), each run in a bwrap sandbox with no network. It reads them when it starts
+(`dfiles restart` after a change). Ask the backend directly:
+`dfiles ipc files.thumbnail paths=/abs/file size=large` (a path with a comma is split in
+two by `dfiles ipc`); `files.list` shows `thumbnailable` per file.
+
+- **Ours** (owner, 2026-12-15): `oni-psd`, `oni-xcf` and `oni-raw.thumbnailer` run
+  `/usr/libexec/oni-blue/magick-thumbnailer KIND %i %o %s`. It names ImageMagick's coder
+  (`psd:file[0]`, `xcf:`, `dng:` = LibRaw for every camera RAW), so a file is never
+  sniffed: a `.psd` that is really PostScript is refused, never handed to Ghostscript.
+  Memory, disk and time limits on top of the sandbox. `ImageMagick` is in
+  `packages.txt` (Silverblue only had it for a braille printer). Add a format: a new
+  `KIND` case and a `.thumbnailer` with its MIME types (check them in
+  `/usr/share/mime/packages/freedesktop.org.xml`).
+- **H.264 and HEVC** (most MP4 and MOV, HEIC photos) are patented. Fedora's
+  `ffmpeg-free` has no HEVC and gets H.264 from openh264, here the empty `noopenh264`
+  stub ("libopenh264: Unable to create decoder"); libheif says "No decoding plugin …
+  HEVC". The owner chose opt-in over shipping them (2026-12-15): `ujust install-codecs`
+  layers RPM Fusion's `libavcodec-freeworld`, a full libavcodec in `/usr/lib64/ffmpeg`
+  picked up through `/etc/ld.so.conf.d`, so ffmpegthumbnailer, GStreamer's libav and
+  libheif-ffmpeg (glycin's HEIC) all get the decoders. Checked in a fedora:45 container
+  on the owner's own files (MP4, MOV, HEIC). It only needs `libavutil.so.61`, so
+  ffmpeg-free updates rarely break it; when RPM Fusion lags a soname bump, the nightly
+  update stops until it catches up. The build fails if it or an RPM Fusion repo is in
+  the image.
+- **Network folders** have their own switch, off by default (Files downloads each file):
+  Files Settings → Thumbnails on network locations (`networkThumbnails` in
+  `~/.config/dfiles/ui-settings.json`). The owner left it off for new accounts.
 
 ## Notifications
 

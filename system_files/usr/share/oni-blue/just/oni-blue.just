@@ -523,6 +523,61 @@ artcraft state:
 blender-gpu action="install":
     /usr/libexec/oni-blue/blender-gpu {{action}}
 
+# H.264 and HEVC: most MP4 and MOV videos, and HEIC photos from phones. Patented, so Fedora
+# and Oni Blue leave them out (owner, 2026-12-15: opt-in, never shipped). This adds RPM
+# Fusion's libavcodec-freeworld on this PC: ffmpeg (Files' thumbnails), GStreamer's libav
+# and libheif (HEIC) then decode them. Signed packages (gpgcheck=1, RPM Fusion's key from
+# distribution-gpg-keys). docs/MAINTAINING.md -> File previews
+# Codecs for most MP4 and MOV videos and HEIC photos (thumbnails, video apps). Add --remove to undo
+install-codecs *args:
+    #!/usr/bin/bash
+    set -euo pipefail
+    case "{{args}}" in
+      --remove)
+        # The repo file goes only once the package is gone, and only if this command wrote it
+        pkexec sh -c '/usr/libexec/oni-blue/rpm-ostree-idle && rpm-ostree uninstall libavcodec-freeworld && { grep -q "ujust install-codecs" /etc/yum.repos.d/rpmfusion-free.repo 2>/dev/null && rm -f /etc/yum.repos.d/rpmfusion-free.repo; true; }' \
+            || { echo "The codecs weren't removed (not added with this command, or another update is running: try again later)."; exit 1; }
+        echo "The codecs are removed after you restart."
+        exit 0 ;;
+      "") ;;
+      *) echo "Use: ujust install-codecs [--remove]"; exit 1 ;;
+    esac
+    echo "How it installs: libavcodec-freeworld from RPM Fusion's signed repository, added to the system (rpm-ostree)."
+    echo "Why: H.264 and HEVC are patented, so Fedora and Oni Blue can't include them. Your PC downloads them itself."
+    echo "System updates: each one installs it again, so it takes a little longer. When RPM Fusion can't be reached, or hasn't caught up with Fedora's ffmpeg yet, that night's update stops and tries again the next night."
+    echo "Adding the codecs (you'll be asked for your password once)…"
+    # Exit 3: added, but it couldn't go live (say an update is waiting): it works after a restart.
+    rc=0
+    pkexec sh -c 'repo=/etc/yum.repos.d/rpmfusion-free.repo
+        if ! rpm -q libavcodec-freeworld >/dev/null 2>&1; then
+            new=
+            if ! grep -qs "^\[rpmfusion-free\]" /etc/yum.repos.d/*.repo; then
+                new=1
+                key=file:///usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-free-fedora-\$releasever
+                printf "%s\n" "# Added by ujust install-codecs; ujust install-codecs --remove takes it away" \
+                    "[rpmfusion-free]" "name=RPM Fusion for Fedora \$releasever - Free" \
+                    "metalink=https://mirrors.rpmfusion.org/metalink?repo=free-fedora-\$releasever&arch=\$basearch" \
+                    "enabled=1" "gpgcheck=1" "gpgkey=$key" "" \
+                    "[rpmfusion-free-updates]" "name=RPM Fusion for Fedora \$releasever - Free - Updates" \
+                    "metalink=https://mirrors.rpmfusion.org/metalink?repo=free-fedora-updates-released-\$releasever&arch=\$basearch" \
+                    "enabled=1" "gpgcheck=1" "gpgkey=$key" > "$repo"
+            fi
+            /usr/libexec/oni-blue/rpm-ostree-idle || { [ -z "$new" ] || rm -f "$repo"; exit 1; }
+            rpm-ostree install --idempotent --apply-live -y libavcodec-freeworld \
+                || rpm-ostree install --idempotent -y libavcodec-freeworld \
+                || { [ -z "$new" ] || rm -f "$repo"; exit 1; }
+            ffmpeg -hide_banner -decoders 2>/dev/null | grep -q " hevc " || exit 3
+        fi' || rc=$?
+    case $rc in
+      0) ;;
+      3) echo "The codecs are added. They work after you restart."; exit 0 ;;
+      126|127) echo "Nothing changed (no password given)."; exit 1 ;;
+      *) echo "The codecs weren't added. Check the internet connection, or wait for a running update, then try again."; exit 1 ;;
+    esac
+    # Files remembers which files had no thumbnail until it restarts
+    pgrep -x dfiles >/dev/null && dfiles restart >/dev/null 2>&1 || true
+    echo "Done. MP4, MOV and HEIC files now show thumbnails in Files."
+
 # Mouse buttons and gestures. Any mouse: bind its buttons in DMS Keybinds (status shows how).
 # Logitech: Solaar from Flathub, in the tray from login, with starter gestures for the thumb
 # button (only when you have no Solaar rules). Gaming mice: Piper from Flathub.

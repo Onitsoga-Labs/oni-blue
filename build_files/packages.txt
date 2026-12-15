@@ -67,10 +67,16 @@ dux-files
 lm_sensors
 nethogs
 # File previews. Silverblue already brings the freedesktop thumbnailers (glycin for
-# photos incl. HEIC/JXL/WebP/AVIF/SVG, gst for video and audio, papers for PDF,
+# photos incl. HEIF/JXL/WebP/AVIF/SVG, gst for video and audio, papers for PDF,
 # gsf for Office, epub/mobi) plus poppler-utils, qt6-qtpdf and bubblewrap.
-# ffmpegthumbnailer is Dux Files' own video path (faster than gst).
+# ffmpegthumbnailer is Dux Files' own video path (faster than gst). H.264 and HEVC
+# (most MP4/MOV, HEIC photos) are patented: `ujust install-codecs` adds them per PC.
 ffmpegthumbnailer
+# Photoshop, GIMP and camera RAW thumbnails (oni-*.thumbnailer, magick-thumbnailer).
+# Silverblue brings ImageMagick only for a braille printer; we use it ourselves.
+ImageMagick
+# RPM Fusion's key for `ujust install-codecs` (Silverblue brings it with fedora-workstation-repositories)
+distribution-gpg-keys
 # WebP (and TIFF) for Qt apps: DMS shows .webp wallpapers and its file pickers offer
 # them. Without it, Qt here reads AVIF, JXL and HEIF (kimageformats) but not WebP.
 qt6-qtimageformats

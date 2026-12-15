@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=/usr/libexec/oni-blue/magick-thumbnailer
+Exec=/usr/libexec/oni-blue/magick-thumbnailer psd %i %o %s
+MimeType=image/vnd.adobe.photoshop;
