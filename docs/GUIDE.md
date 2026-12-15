@@ -296,7 +296,6 @@ and ready. If you remove one, it stays removed.
 | **File Roller** | Opens and makes archives: zip, 7z, tar, and opens rar too | Flathub |
 | **Akizip** | A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz | Flathub |
 | **PDF Viewer** | Reads PDFs: search, zoom, print and fill in forms. Oni Blue's own | Built in |
-| **ArtCraft launcher** | Office, photo, video, design and 3D apps to pick from (WordCraft, PhotoCraft, FilmCraft, CADCraft and more). In Bazaar, from ArtCraft's own source, or `ujust artcraft on` | ArtCraft (getartcraft.com) |
 | **Tailscale** | Your own private network between your devices. Only if you added it: `ujust install-tailscale` (no restart; brings the Trayscale app; `--remove` takes it away) | Tailscale's own repository |
 | **Docker** | Containers with Docker. Only if you added it: `ujust install-docker` (log out and back in once afterwards; `--remove` takes it away) | Fedora |
 | **VS Code** | Microsoft's code editor, with full access to your tools. Only if you added it: `ujust install-vscode` (updates with the system; `--remove` takes it away) | Microsoft's own repository |

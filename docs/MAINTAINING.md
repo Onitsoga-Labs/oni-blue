@@ -3423,8 +3423,8 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
   `flatpak-add-fedora-repos.service` still adds Fedora Flatpaks at first boot (the copy
   has no `.fedora-initialized`).
 - No Apps screen (owner, 2026-12-03): it only listed the stick's apps, which are copied
-  either way. ArtCraft was an option there from 2026-11-29 to 2026-12-02; its source is in
-  Bazaar from the start (Flatpak → Vendors' own sources). Old answer files with
+  either way. ArtCraft was an option there from 2026-11-29 to 2026-12-02, then its source
+  was in Bazaar until 2026-12-14 (Privacy defaults → ArtCraft). Old answer files with
   `artcraft` still work; the key is ignored.
 - Words on every screen are for someone who has never installed a system: short, plain,
   say what happens and what they can change later. Keep that when you add text.
@@ -4143,7 +4143,7 @@ and nothing follows them afterwards. Install without the press leaves the weathe
 | NetworkManager's connectivity check (fedoraproject.org every 5 min) | Off, unless switched on in the installer | `/usr/lib/NetworkManager/conf.d/50-oni-blue-connectivity.conf` (`enabled=false`, after Fedora's 20-) | `ujust connectivity-check on` (D-Bus property `ConnectivityCheckEnabled`, kept by NetworkManager) |
 | DMS screen time log | Off | `/etc/skel` DMS settings | DMS Settings → Digital wellbeing |
 | Launcher web search (what you typed goes to the engine you pick, on Enter only; no suggestions) | Off | `oniLauncher` plugin default (`webOn`), also `false` in `/etc/skel` plugin settings | DMS Settings → Plugins → Oni Launcher (PRIVACY tag on the row); `ujust privacy` shows it |
-| ArtCraft's source in Bazaar (Bazaar and the daily update ask getartcraft.com for its app list, so it sees your internet address; the launcher and apps download only when you install them) | On, owner's call (2026-12-02); nothing from it is installed | `/usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo`, which Flatpak adds once; a removed source stays removed | `ujust artcraft on` (`off` removes it, its apps and the source) |
+| ArtCraft's source in Bazaar (getartcraft.com saw your internet address when Bazaar or the daily update asked for its app list) | Gone (owner, 2026-12-14: its apps didn't work well enough to offer). It was on from 2026-12-02. The image no longer has `/usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo`, and `flatpak-install` deletes the source once at boot, unless an app still comes from it. `ujust privacy` lists it only then | `flatpak-install` (`retired-remote:artcraft-oci` in `/var/lib/oni-blue/flatpaks-seen`) | `ujust artcraft off` removes its apps and the source |
 | GNOME Web search suggestions (what you type in the address bar goes to DuckDuckGo) | Off | The Flatpak's GSettings keyfile in `/etc/skel/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile` (`use-search-suggestions=false`), seeded once; the person's own setting wins | GNOME Web's Settings → Search, or `ujust privacy` |
 | Night light's place (sunset times) | Time mode, 18:00 to 06:00, unless the weather answer gives a place: then setup asks the weather's own service once (Open-Meteo for a city; for "Find my city once", the same place the wizard found) and DMS works out sunset on the computer. DMS's "Use IP Location" (ip-api.com) stays off | `oni-install` (finish, `night_place`) writes `session.json` | DMS Settings → Displays → Gamma control → Location |
 | Mail and map links (the link's address, subject and text, or the place, go to the site) | None picked: a click asks which site (Gmail, Outlook / OpenStreetMap), and nothing opens on Cancel | `hyprland-mimeapps.list` → `oni-web-ask.desktop` | DMS Settings → Default apps → Mail, Maps |

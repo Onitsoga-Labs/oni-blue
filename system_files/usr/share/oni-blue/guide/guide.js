@@ -1707,7 +1707,6 @@
       { n: 'Celluloid', fh: 1, t: N('Plays videos and music. It opens nearly any format.') },
       { n: 'File Roller', fh: 1, t: N('Opens and makes archives: zip, 7z, tar, and opens rar too.') },
       { n: 'Akizip', fh: 1, t: N('A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.') },
-      { n: N('ArtCraft launcher'), src: N('In Bazaar'), t: N('Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.') },
       { n: 'Ghostty', t: N('The terminal, for typed commands.') }
     ] },
     { g: N('Disks and storage'), apps: [
@@ -2689,7 +2688,7 @@
     // Apps that come with it
     'text editor': 'note-pencil', 'calculator': 'calculator', 'image viewer': 'image', 'camera': 'camera',
     'celluloid': 'film-slate', 'file roller': 'archive', 'akizip': 'file-zip', 'pdf viewer': 'file-pdf',
-    'artcraft launcher': 'palette', 'ghostty': 'terminal-window', 'bazaar': 'storefront',
+    'ghostty': 'terminal-window', 'bazaar': 'storefront',
     'gear lever': 'package', 'flatseal': 'shield-check', 'disks': 'hard-drives',
     'disk usage analyzer': 'chart-pie-slice', 'system monitor': 'activity', 'resources': 'activity',
     // Chapters (the map, the pieces)

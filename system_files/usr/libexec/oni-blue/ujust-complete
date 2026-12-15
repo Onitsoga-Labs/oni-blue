@@ -11,7 +11,8 @@ J=/usr/share/oni-blue/just/oni-blue.just
 # The words a command's first argument takes
 choices() {
     case "$1" in
-        artcraft|browser-picker|connectivity-check|countme|dms-plugins|location) echo on off ;;
+        artcraft) echo off ;;
+        browser-picker|connectivity-check|countme|dms-plugins|location) echo on off ;;
         dictation|fastfetch|ram-saver|ssh) echo on off status ;;
         ai) echo install remove list update info ;;
         blender-gpu) echo install update remove status ;;

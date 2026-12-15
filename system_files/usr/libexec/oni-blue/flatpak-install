@@ -34,6 +34,14 @@ for app in "${RETIRED[@]}"; do
   # own apps still run on it
   /usr/libexec/oni-blue/flatpak-tidy keep flatpak uninstall --system --noninteractive "$app" || true
 done
+# ArtCraft's source (owner, 2026-12-14): Oni Blue stopped adding it, as its apps didn't work
+# well enough to offer. It comes off once, unless an app still comes from it (then
+# `ujust artcraft off` removes both). Flatpak itself never takes back a source it added.
+if ! grep -qxF "retired-remote:artcraft-oci" "$STATE"; then
+  echo "retired-remote:artcraft-oci" >> "$STATE"
+  flatpak list --system --columns=origin | grep -qx artcraft-oci \
+    || flatpak remote-delete --system artcraft-oci 2>/dev/null || true
+fi
 # Then platforms no app uses any more (a retired app's, or left behind by an app's update)
 /usr/libexec/oni-blue/flatpak-tidy
 todo=()

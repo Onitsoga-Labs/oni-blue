@@ -186,16 +186,15 @@ privacy:
         brew=$(state test -e /etc/oni-blue/homebrew-analytics-on)
     fi
     net=$(state sh -c "busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager ConnectivityCheckEnabled | grep -q true")
-    echo "What this PC shares. Each is off unless you turned it on, except ArtCraft's source in Bazaar."
+    echo "What this PC shares. Each is off unless you turned it on."
     echo
     echo "  $loc  Location for apps (GeoClue)     ujust location on|off"
     echo "  $cnt  Fedora's weekly install count   ujust countme on|off"
     echo "  $brew  Homebrew analytics              brew analytics on|off"
     echo "  $net  Wi-Fi sign-in check             ujust connectivity-check on|off"
+    # Left only on PCs that still have an ArtCraft app (flatpak-install removed the rest)
     if flatpak remotes --system --columns=name 2>/dev/null | grep -qx artcraft-oci; then
         echo "  on   ArtCraft's source in Bazaar (getartcraft.com)  ujust artcraft off"
-    else
-        echo "  off  ArtCraft's source in Bazaar      ujust artcraft on"
     fi
     # GNOME Web's search suggestions: each letter typed in its address bar goes to the search engine
     # (the Flatpak's own settings file; no line there means its default, on)
@@ -498,19 +497,14 @@ fastfetch state="status":
         *) echo "Use: ujust fastfetch on|off|status" >&2; exit 1 ;;
     esac
 
-# ArtCraft's own signed source (getartcraft.com, not Flathub) is in Bazaar from the start
-# (/usr/share/flatpak/remotes.d), so its launcher and apps are one click away there. Bazaar
-# checks the source for new apps, so getartcraft.com sees your internet address.
-# "on" adds the source back and installs the launcher; "off" removes the launcher, every
-# app from that source, and the source (it stays gone after updates).
-# ArtCraft apps: add the launcher, or remove ArtCraft's apps and source
-artcraft state="on":
+# Oni Blue offered ArtCraft's own source in Bazaar from 2026-12-02 to 2026-12-14 (owner: its
+# apps didn't work well enough). "off" removes the launcher, every app from that source,
+# and the source. "on" is gone.
+# Remove ArtCraft's apps and source
+artcraft state:
     #!/usr/bin/env bash
     set -eu
     case "{{state}}" in
-      on)  flatpak remote-add --system --if-not-exists artcraft-oci /usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo
-           flatpak install --system -y artcraft-oci ai.storyteller.artcraft-launcher
-           echo "The ArtCraft launcher is in your apps. Open it to pick the apps you want." ;;
       off) for a in $(flatpak list --system --app --columns=application,origin | awk '$2 == "artcraft-oci" { print $1 }'); do
                flatpak uninstall --system -y "$a" || true
            done
@@ -518,7 +512,7 @@ artcraft state="on":
            flatpak remote-delete --system --force artcraft-oci 2>/dev/null || true
            echo "ArtCraft's launcher and apps are gone, and nothing asks getartcraft.com any more."
            echo "Apps the launcher put in your home folder itself, if any, stay: remove them in the launcher first." ;;
-      *)   echo "Use: ujust artcraft on|off"; exit 1 ;;
+      *)   echo "Use: ujust artcraft off (Oni Blue no longer offers ArtCraft)"; exit 1 ;;
     esac
 
 # Blender that renders with an AMD or Intel graphics card: blender.org's own build in a

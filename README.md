@@ -164,7 +164,7 @@ of password manager: 1Password, Bitwarden, KeePassXC, GNOME Secrets or Proton Pa
 their command lines for AI agents), the accounts on
 this computer, and the firewall (on like Fedora's; a switch for SSH, LocalSend, Steam or your own game server, each one you can rename and edit). The Flathub apps come
 with the installer, so they're there at first start, even offline, and update by
-themselves. ArtCraft's office, media and design apps are in Bazaar from their makers' own source. Steam and the rest are one click away in Bazaar. Tailscale isn't
+themselves. Steam and the rest are one click away in Bazaar. Tailscale isn't
 in the image; `ujust install-tailscale` adds it from Tailscale's own repository.
 
 **DX adds:** Podman and toolbox containers, virtual machines (QEMU, virt-manager and
@@ -793,7 +793,6 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [QEMU](https://www.qemu.org/), [libvirt](https://libvirt.org/), [virt-manager and virt-viewer](https://virt-manager.org/), [SPICE](https://www.spice-space.org/) and [swtpm](https://github.com/stefanberger/swtpm) | Virtual machines in DX, and the window our VM tests open in |
 | [Celluloid](https://celluloid-player.github.io/), GNOME's [Image Viewer](https://apps.gnome.org/Loupe/), [Text Editor](https://apps.gnome.org/TextEditor/), [Calculator](https://apps.gnome.org/Calculator/), [Camera](https://apps.gnome.org/Snapshot/), [File Roller](https://gitlab.gnome.org/GNOME/file-roller) and [Disk Usage Analyzer](https://apps.gnome.org/Baobab/), [Akizip](https://github.com/AkiZip/AkiZip), [Impression](https://gitlab.com/adhami3310/Impression), [Flatseal](https://github.com/tchx84/Flatseal), all from [Flathub](https://flathub.org/) | Everyday apps. The installer stick carries them, with their GNOME and Freedesktop runtimes |
 | [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, inside WebKitGTK | PDF Viewer, Oni Blue's own PDF reader |
-| [ArtCraft](https://getartcraft.com/) ([launcher source](https://github.com/storytold/craft-launcher)) by the ArtCraft team | The office, media and design apps in Bazaar, from ArtCraft's own source |
 | [WebKitGTK](https://webkitgtk.org/) and [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita) | The welcome guide's window: Fedora's own web engine, so it opens before any browser |
 | [Unicode emoji data](https://unicode.org/emoji/), [CLDR](https://cldr.unicode.org/) and [wtype](https://github.com/atx/wtype) | The emoji picker: every emoji, everyday search words, and typing them in |
 | [QDirStat](https://github.com/shundhammer/qdirstat), [NUT](https://networkupstools.org/), [greenboot](https://github.com/fedora-iot/greenboot) | Disk space, battery backups, boot health |

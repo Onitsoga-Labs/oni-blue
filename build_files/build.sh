@@ -704,10 +704,10 @@ test -L /etc/systemd/system/timers.target.wants/oni-flatpak-update.timer
 ( ! grep -qx com.valvesoftware.Steam /usr/share/oni-blue/flatpaks.list )   # Steam is offered, not forced
 ( ! grep -qx org.mozilla.firefox /usr/share/oni-blue/flatpaks.list )   # No Firefox: GNOME Web is the browser; Firefox is one click in Bazaar
 ( ! grep -qx io.github.flattool.Warehouse /usr/share/oni-blue/flatpaks.list )   # retired: unmaintained, on an end-of-life runtime (flatpak-install takes it off)
-# Vendors' own Flatpak sources are in Bazaar from the start (seeded once by Flatpak; a removed one stays removed), never installed
-grep -qx 'Url=oci+https://getartcraft.com' /usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo
-for r in /usr/share/flatpak/remotes.d/*.flatpakrepo; do grep -q '^GPGKey=' "$r"; done
-( ! grep -q artcraft /usr/libexec/oni-blue/flatpak-install )
+# ArtCraft's source isn't offered any more (owner, 2026-12-14); flatpak-install takes it off PCs that had it
+test ! -e /usr/share/flatpak/remotes.d/artcraft-oci.flatpakrepo
+grep -q 'remote-delete --system artcraft-oci' /usr/libexec/oni-blue/flatpak-install
+for r in /usr/share/flatpak/remotes.d/*.flatpakrepo; do [ -e "$r" ] || continue; grep -q '^GPGKey=' "$r"; done
 # Keyboard shortcuts ship as DMS's own binds file
 grep -q 'cycle_next' /etc/skel/.config/hypr/dms/binds.lua
 # Dux Files asks for its own blur; it ships off, so turn it on (or it shows glass with no blur)
