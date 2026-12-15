@@ -27,6 +27,11 @@ hl.bind("SUPER + SHIFT + left", hl.dsp.window.move({ monitor = "l" }), { descrip
 hl.bind("SUPER + SHIFT + right", hl.dsp.window.move({ monitor = "r" }), { description = "Move window to right monitor" })
 hl.bind("SUPER + CTRL + left", hl.dsp.focus({ workspace = "e-1" }), { description = "Previous desktop" })
 hl.bind("SUPER + CTRL + right", hl.dsp.focus({ workspace = "e+1" }), { description = "Next desktop" })
+-- The overview's grid (5 across, 2 down), empty desktops too: Solaar's starter gestures press these
+hl.bind("SUPER + CTRL + SHIFT + left", hl.dsp.focus({ workspace = "r-1" }), { description = "Desktop to the left" })
+hl.bind("SUPER + CTRL + SHIFT + right", hl.dsp.focus({ workspace = "r+1" }), { description = "Desktop to the right" })
+hl.bind("SUPER + CTRL + up", hl.dsp.focus({ workspace = "r-5" }), { description = "Desktop above" })
+hl.bind("SUPER + CTRL + down", hl.dsp.focus({ workspace = "r+5" }), { description = "Desktop below" })
 hl.bind("SUPER + CTRL + D", hl.dsp.focus({ workspace = "empty" }), { description = "New desktop" })
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("dms screenshot"), { description = "Screenshot (area)" })
 hl.bind("Print", hl.dsp.exec_cmd("dms screenshot"), { description = "Screenshot (area)" })

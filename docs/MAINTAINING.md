@@ -1556,6 +1556,87 @@ software and the like? If not, build that in too." What 3D apps need, and where 
   starts nothing; the SpaceMouse starts spacenavd, which takes it, and oni's client reads
   its moves from the socket.
 
+### Mice (owner, 2026-12-14)
+
+"I want to be able to customize the way certain buttons do certain things... across mice,
+or make sure if there's a certain software that is for the particular mouse that it works
+flawlessly and doesn't collide with anything else." Owner's pick: no button-recording UI
+of our own yet. Three layers, by what the mouse sends:
+- **Buttons the mouse already sends** (left, right, middle, back `mouse:275`, forward
+  `mouse:276`, extras `mouse:277`-`279`, tilt as `mouse_left`/`mouse_right`): Hyprland binds,
+  set with `dms keybinds set hyprland mouse:N '<action>'`, so they land in DMS's
+  `binds-user.lua` and DMS Settings → Keybinds shows and edits them. `hl.dsp.send_shortcut`
+  sends a key to the app instead. DMS 2.1.2's recorder takes keys and the wheel, not
+  buttons (`KeybindEditorDialog.qml`), so the key name is typed. Nothing runs for this.
+- **Logitech HID++** (gesture button, thumb wheel modes, SmartShift, DPI, diverting any
+  button): Solaar from Flathub (`io.github.pwr_solaar.solaar`, `--device=all`). The image
+  has Fedora's `solaar-udev` (`42-logitech-unify-permissions.rules`: `uaccess` on Logitech
+  hidraw, and on `/dev/uinput`, which Steam's rule already opens). Without it hidraw is
+  root-only and Solaar sees nothing. `/etc/xdg/autostart/io.github.pwr_solaar.solaar.desktop`
+  starts it hidden in the tray from login, only while the Flatpak's export exists
+  (`TryExec`, which systemd's autostart generator honors), after DMS's tray
+  (`50-oni-after-tray.conf`). Gestures: `divert-keys` "Mouse Gesture Button" set to "Mouse
+  Gestures" (`ujust mouse logitech` runs `solaar config` per HID++ device), then rules with
+  `MouseGesture` (Solaar reads the moves from the mouse, so it works on Wayland) and
+  `KeyPress`, which Solaar sends through its own uinput keyboard, keysyms resolved with the
+  live keymap (GDK), so Mac-style key swaps still give the right key. Limits of the
+  Flatpak: `Execute` runs inside the sandbox (no `hyprctl` or `dms`), so rules press keys and
+  DMS binds those keys to actions; `Process` conditions need GNOME. Starter rules:
+  `/usr/share/oni-blue/solaar/rules.yaml`, copied once when the user has none. A click
+  opens the overview (Super+Tab); held, the moves go round DMS's overview grid, fixed at
+  `overviewRows` 2 by `overviewColumns` 5 (`persist: false`), empty desktops too: left and
+  right press Super+Ctrl+Shift+Left/Right (`r-1`, `r+1`), up and down Super+Ctrl+Up/Down
+  (`r-5`, `r+5`). Owner (2026-12-14): the gestures stop on empty desktops too, while the
+  keyboard's Super+Ctrl+Left/Right keep `e-1`/`e+1` (the desktops in use, wrapping round,
+  like Windows). The first version pressed those and skipped empty desktops left and right.
+  No custom code, so nothing wraps: left on desktop 1 and up on the top row do nothing
+  (tested), right or down past the grid opens desktop 11+, a third row in the overview.
+  The four keys are in `/etc/skel` binds; for older accounts `mouse logitech` sets them with
+  `dms keybinds set` when it copies the starter, only where the account has no bind on them
+  (Super+Ctrl+Shift+arrows and Super+Ctrl+Up/Down are in no Your Style preset; Mac's
+  Ctrl+Alt+Super+arrows are). Wrapping would need a Lua function bind; not asked for yet.
+- **Gaming mice with on-board memory**: Piper from Flathub, which talks to `ratbagd`
+  (`libratbag-ratbagd`, in the image, D-Bus activated: never at boot, no idle RAM; the
+  build checks it isn't enabled). It writes into the mouse, so nothing keeps running.
+
+**Function keys** (owner, 2026-12-14: "have the function key by default on or off"):
+Logitech keyboards keep Fn lock (Fn+Esc) only until they reconnect. Solaar's `fn-swap`
+("Swap Fx function"; true: the icons without Fn) is saved per device and set again on
+every connect, from the window or `solaar config "MX Keys" fn-swap true`. Oni Blue's
+default (owner, 2026-12-14: the icons first wherever a keyboard has them): `mouse logitech`
+sets `fn-swap true` on each device only when Solaar's `config.yaml` doesn't exist yet, so a
+later choice in Solaar stays. Apple keyboards: `hid_apple` `fnmode=3` already gives Apple's
+own the icons first. Laptops and other keyboards decide in firmware (Fn+Esc, a BIOS
+setting); a few expose it to Linux (`ideapad_laptop` `fn_lock`, `asus_wmi`
+`fnlock_default`): not handled yet.
+
+**Collisions.** Only one program may drive a Logitech device's HID++ buttons: Solaar,
+logiops (`logid`), OpenLogi and Mouser all divert the same controls and undo each other.
+`ujust mouse logitech` refuses (exit 4) while another runs or a second Solaar is on the
+host. libratbag lists MX mice too (`logitech-MX-Master-3.device`), so with both installed
+`ujust mouse gaming` says to change a Logitech mouse in Solaar only; ratbagd writes only
+when Piper saves. Solaar doesn't touch DMS: batteries still come from the kernel through
+UPower, its tray icon and notifications go through DMS. OpenLogi was the earlier plan;
+dropped (2026-12-14): its docs call it not yet stable, and its per-app profiles are
+X11-only. input-remapper not shipped: a root service that grabs every mouse, for what
+Hyprland binds already do.
+
+**Tested** 2026-12-14 on an MX Master 3 and MX Keys through a Unifying receiver: a
+`mouse:279` bind through `dms keybinds set` reached Hyprland (`hyprctl binds`) and showed in
+`dms keybinds show`. Solaar 1.1.20 from Flathub saw nothing until the `solaar-udev` rule was
+in place, then both devices; `mouse logitech` copied the starter rules, saved the gesture
+button as Mouse Gestures, started one Solaar in the tray, and a second run changed nothing;
+`fn-swap true` on the MX Keys was saved. The owner tried every gesture by hand (click,
+and left, right, up and down onto empty desktops): all work. With a process named `logid` running it refused
+(exit 4). Solaar's name match is a part of its own name ("MX Master 3 Wireless Mouse"), so
+the helper drops the kernel's "Logitech " prefix; its process is `solaar` inside bwrap, so
+the helper uses `flatpak ps` and `flatpak kill`, not `pgrep` on the app ID.
+
+**After a Solaar update:** `KeyPress`, `MouseGesture` and `solaar config ... divert-keys`
+names live in `logitech_receiver/diversion.py` and `settings_templates.py`. After a DMS
+update, check whether its recorder learned mouse buttons; then the `status` hint in
+`/usr/libexec/oni-blue/mouse` and FEATURES change.
+
 ### Work apps (owner, 2026-12-08)
 
 "Can our system handle work apps pretty effortlessly, like VMware, like remote desktop,
@@ -2528,6 +2609,16 @@ so DMS's settings always work. Where each part lives now:
 - Still ours, on purpose: Rofi's layer blur (the quit dialog, not a window), Ghostty's
   `background-blur = true` and Dux Files' own blur (each app's own setting, seeded once),
   and the GTK fix below.
+- **Ghostty's comet cursor trail has a cost** (measured 2026-12-14, Radeon 780M, one
+  3840x1600 screen at 85 Hz). Any `custom-shader` makes the focused Ghostty redraw at the
+  screen's refresh rate the whole time (`custom-shader-animation = true`, Ghostty's
+  default; `false` freezes the trail mid-move, so there is no "only while it moves"). Idle
+  and focused it used about 80 ms of CPU a second (40 without the trail, the blink), and
+  while a desktop slid into view the GPU clocked up from 800 to 1115 MHz: the slide
+  jittered on a desktop holding only a terminal. Without the trail: 10 ms, 800 MHz,
+  smooth. Blur, opacity and the title bar made no difference. The owner kept the trail on
+  by default. To turn it off: `#` before `custom-shader` in `~/.config/ghostty/config`,
+  then Ctrl+Shift+, in Ghostty.
 
 ### Frosted glass we used to set (to bring it back)
 

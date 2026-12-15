@@ -1,0 +1,29 @@
+%YAML 1.3
+# Oni Blue's starter gestures for a Logitech mouse with a gesture (thumb) button, such as
+# the MX Master. A click opens the overview; hold the button and move the mouse to go to
+# the desktop that way in the overview's grid (5 across, 2 down), empty or not: left and
+# right one desktop, up and down one row.
+# `ujust mouse logitech` copies this file once, only when you have no rules yet. Change
+# them in Solaar → Rule Editor; Oni Blue never rewrites your copy.
+# The keys are Oni Blue's (DMS Keybinds): Super+Tab overview, Super+Ctrl+Shift+Left/Right
+# and Super+Ctrl+Up/Down desktops.
+---
+- MouseGesture: []
+- KeyPress: [Super_L, Tab]
+...
+---
+- MouseGesture: Mouse Up
+- KeyPress: [Super_L, Control_L, Up]
+...
+---
+- MouseGesture: Mouse Down
+- KeyPress: [Super_L, Control_L, Down]
+...
+---
+- MouseGesture: Mouse Left
+- KeyPress: [Super_L, Control_L, Shift_L, Left]
+...
+---
+- MouseGesture: Mouse Right
+- KeyPress: [Super_L, Control_L, Shift_L, Right]
+...

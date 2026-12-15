@@ -1,0 +1,55 @@
+[Desktop Entry]
+# Solaar (Flathub) runs in the tray from login, so Logitech button and gesture rules work.
+# Only once Solaar is installed (TryExec). Turn it off: a file of the same name in
+# ~/.config/autostart with Hidden=true. docs/MAINTAINING.md -> Mice
+Type=Application
+Name=Solaar
+Name[ar]=Solaar
+Name[bg]=Solaar
+Name[de]=Solaar
+Name[eo]=Solaar
+Name[es]=Solaar
+Name[fa]=Solaar
+Name[fr]=Solaar
+Name[he]=Solaar
+Name[hu]=Solaar
+Name[it]=Solaar
+Name[ja]=Solaar
+Name[ko]=Solaar
+Name[nl]=Solaar
+Name[pl]=Solaar
+Name[pt]=Solaar
+Name[ru]=Solaar
+Name[sv]=Solaar
+Name[tr]=Solaar
+Name[uk]=Solaar
+Name[vi]=Solaar
+Name[zh_CN]=Solaar
+Name[zh_TW]=Solaar
+Comment=Logitech mouse and keyboard settings
+Comment[ar]=إعدادات فأرة ولوحة مفاتيح Logitech
+Comment[bg]=Настройки на мишка и клавиатура Logitech
+Comment[de]=Einstellungen für Logitech-Maus und -Tastatur
+Comment[eo]=Agordoj de Logitech-muso kaj -klavaro
+Comment[es]=Ajustes de ratón y teclado Logitech
+Comment[fa]=تنظیمات ماوس و صفحه‌کلید Logitech
+Comment[fr]=Réglages de la souris et du clavier Logitech
+Comment[he]=הגדרות עכבר ומקלדת של Logitech
+Comment[hu]=Logitech egér- és billentyűzetbeállítások
+Comment[it]=Impostazioni di mouse e tastiera Logitech
+Comment[ja]=Logitech のマウスとキーボードの設定
+Comment[ko]=Logitech 마우스 및 키보드 설정
+Comment[nl]=Instellingen voor Logitech-muis en -toetsenbord
+Comment[pl]=Ustawienia myszy i klawiatury Logitech
+Comment[pt]=Configurações do mouse e do teclado Logitech
+Comment[ru]=Настройки мыши и клавиатуры Logitech
+Comment[sv]=Inställningar för Logitech-mus och -tangentbord
+Comment[tr]=Logitech fare ve klavye ayarları
+Comment[uk]=Налаштування миші та клавіатури Logitech
+Comment[vi]=Cài đặt chuột và bàn phím Logitech
+Comment[zh_CN]=Logitech 鼠标和键盘设置
+Comment[zh_TW]=Logitech 滑鼠與鍵盤設定
+Exec=/var/lib/flatpak/exports/bin/io.github.pwr_solaar.solaar --window=hide
+TryExec=/var/lib/flatpak/exports/bin/io.github.pwr_solaar.solaar
+Icon=io.github.pwr_solaar.solaar
+NoDisplay=true

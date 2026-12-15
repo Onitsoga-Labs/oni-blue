@@ -523,6 +523,14 @@ artcraft state:
 blender-gpu action="install":
     /usr/libexec/oni-blue/blender-gpu {{action}}
 
+# Mouse buttons and gestures. Any mouse: bind its buttons in DMS Keybinds (status shows how).
+# Logitech: Solaar from Flathub, in the tray from login, with starter gestures for the thumb
+# button (only when you have no Solaar rules). Gaming mice: Piper from Flathub.
+# Only one Logitech tool may run: it refuses while logiops, OpenLogi or Mouser runs.
+# Mouse buttons and gestures: Solaar for Logitech, Piper for gaming mice (status, remove)
+mouse action="status" what="":
+    /usr/libexec/oni-blue/mouse {{action}} {{what}}
+
 # Boot a bootc image in a throwaway VM and open a terminal in it (DX; x86 and ARM)
 test-image image="localhost/oni-blue-check":
     bcvk ephemeral run-ssh {{image}}

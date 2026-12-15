@@ -1,0 +1,172 @@
+#!/bin/bash
+# Mouse buttons and gestures beyond what DMS sets (ujust mouse).
+#
+# Every mouse: buttons the mouse already sends (back, forward, extra side buttons) can be
+# bound to any action as Hyprland binds (dms keybinds set hyprland mouse:275 ...), which
+# show in DMS Settings → Keybinds. Nothing to install for that.
+# Logitech (HID++: MX, Lift, Ergo, M-series, G Lightspeed): Solaar from Flathub. The gesture
+# button, thumb wheel, SmartShift and DPI are hidden until something speaks Logitech's
+# protocol, and only one program may do that per mouse. The image has Fedora's
+# solaar-udev rule (access for the person at the desk) and a login entry that starts
+# Solaar in the tray once it's installed (/etc/xdg/autostart).
+# Gaming mice with on-board memory (Logitech G, Razer, SteelSeries, ASUS ROG, Roccat):
+# Piper from Flathub, which talks to ratbagd (in the image, started only when Piper asks).
+# It writes the buttons into the mouse, so nothing keeps running.
+#
+#   mouse [status]            what's connected, what's installed, what would collide
+#   mouse logitech            install Solaar, starter gestures (only if you have no rules),
+#                             gesture button on, icons first on F1-F12 (first setup only),
+#                             start it in the tray
+#   mouse gaming              install Piper
+#   mouse remove logitech|gaming   uninstall it (Solaar's settings and rules stay)
+#
+# Exit codes: 0 done, 1 failed, 2 wrong use, 4 another Logitech tool runs (stop it first).
+# Tests read ONI_MOUSE_SYSFS (/sys) and ONI_MOUSE_DRY=1 (print, don't install).
+# docs/MAINTAINING.md -> Mice
+set -euo pipefail
+
+SOLAAR=io.github.pwr_solaar.solaar
+PIPER=org.freedesktop.Piper
+SYS="${ONI_MOUSE_SYSFS:-/sys}"
+RULES="$HOME/.var/app/$SOLAAR/config/solaar/rules.yaml"
+CONFIG="$HOME/.var/app/$SOLAAR/config/solaar/config.yaml"    # Solaar's saved device settings
+STARTER=/usr/share/oni-blue/solaar/rules.yaml
+
+run() { if [ "${ONI_MOUSE_DRY:-}" = 1 ]; then echo "+ $*"; else "$@"; fi; }
+installed() { flatpak info "$1" >/dev/null 2>&1; }
+solaar_running() { flatpak ps --columns=application 2>/dev/null | grep -qx "$SOLAAR"; }
+
+# Logitech devices the kernel's HID++ driver handles (receiver, cable or Bluetooth)
+logitech_devices() {
+    local d
+    for d in "$SYS"/bus/hid/drivers/logitech-hidpp-device/*:*; do
+        [ -f "$d/uevent" ] && sed -n 's/^HID_NAME=//p' "$d/uevent"
+    done | sort -u
+}
+
+# Other programs that take Logitech's buttons: two at once fight over the same mouse
+other_logitech_tools() {
+    local p
+    for p in logid openlogi mouser; do
+        pgrep -x "$p" >/dev/null 2>&1 && echo "$p"
+    done
+    if command -v solaar >/dev/null 2>&1 && [ "$(command -v solaar)" != "/var/lib/flatpak/exports/bin/$SOLAAR" ]; then
+        echo "solaar (a second copy at $(command -v solaar))"
+    fi
+    return 0
+}
+
+status() {
+    local devs others
+    devs=$(logitech_devices)
+    echo "Any mouse: bind its buttons in DMS Settings → Keybinds, or in a terminal:"
+    echo "  dms keybinds set hyprland mouse:276 'exec dms ipc call hypr toggleOverview' --desc 'Overview'"
+    echo "  (mouse:275 is back, mouse:276 forward; the key name is typed, DMS can't record a button)"
+    echo
+    if [ -n "$devs" ]; then
+        echo "Logitech devices:"; sed 's/^/  /' <<<"$devs"
+    else
+        echo "Logitech devices: none connected"
+    fi
+    echo "Solaar (Logitech): $(installed $SOLAAR && echo installed || echo "not installed (ujust mouse logitech)")"
+    echo "Piper (gaming mice): $(installed $PIPER && echo installed || echo "not installed (ujust mouse gaming)")"
+    others=$(other_logitech_tools)
+    if [ -n "$others" ]; then
+        echo; echo "Also running, and they collide with Solaar: $others"
+    fi
+}
+
+# Each device: the gesture button as Solaar's "Mouse Gestures" (mice that have one), and on
+# a first setup only (no Solaar settings yet, $1 = first), the icons on F1-F12 without Fn
+# (keyboards that can swap). Best effort: a device that's asleep or lacks it is skipped.
+configure_devices() {
+    local dev
+    while IFS= read -r dev; do
+        [ -n "$dev" ] || continue
+        dev=${dev#Logitech }    # Solaar matches part of its own name: "MX Master 3 Wireless Mouse"
+        if run flatpak run --command=solaar "$SOLAAR" config "$dev" divert-keys "Mouse Gesture Button" "Mouse Gestures" >/dev/null 2>&1; then
+            echo "Gesture button on: $dev"
+        fi
+        if [ "${1:-}" = first ] && run flatpak run --command=solaar "$SOLAAR" config "$dev" fn-swap true >/dev/null 2>&1; then
+            echo "F1-F12 do what their icons show; hold Fn for F1-F12: $dev"
+        fi
+    done <<<"$(logitech_devices)"
+}
+
+# The keys the starter gestures press for the overview's grid, for an account made before
+# they were in /etc/skel. Only where the account has no bind of its own on that key.
+desktop_grid_keys() {
+    local have key action desc
+    have=$(dms keybinds show hyprland 2>/dev/null) || return 0
+    while IFS='|' read -r key action desc; do
+        grep -qiF "\"key\": \"$key\"" <<<"$have" ||
+            run dms keybinds set hyprland "$key" "$action" --desc "$desc" >/dev/null
+    done <<'EOF2'
+SUPER+CTRL+SHIFT+left|workspace r-1|Desktop to the left
+SUPER+CTRL+SHIFT+right|workspace r+1|Desktop to the right
+SUPER+CTRL+up|workspace r-5|Desktop above
+SUPER+CTRL+down|workspace r+5|Desktop below
+EOF2
+    return 0
+}
+
+logitech() {
+    local others
+    others=$(other_logitech_tools)
+    if [ -n "$others" ]; then
+        echo "Not installed: $others already controls Logitech devices, and two at once fight over the same buttons."
+        echo "Stop or remove it first (logiops: sudo systemctl disable --now logid), then run ujust mouse logitech again."
+        exit 4
+    fi
+    echo "How it installs: Solaar from Flathub, as an app. Fedora's rule in the image lets it reach the mouse."
+    echo "Why: Logitech's extra buttons, gestures and settings need a program that speaks Logitech's protocol."
+    echo "System updates: unchanged. Solaar updates with your apps."
+    installed $SOLAAR || run flatpak install -y --noninteractive flathub "$SOLAAR"
+    if [ ! -e "$RULES" ]; then
+        run mkdir -p "${RULES%/*}"
+        run cp "$STARTER" "$RULES"
+        desktop_grid_keys
+        echo "Starter gestures added: click the thumb button for the overview; hold it and move left, right, up or down to go to that desktop."
+    else
+        echo "Your Solaar rules stay as they are."
+    fi
+    # Solaar's window saves its whole settings file from memory: close it while the command
+    # line changes a setting, or the window would write the old value back
+    solaar_running && run flatpak kill "$SOLAAR" && sleep 1
+    configure_devices "$([ -e "$CONFIG" ] || echo first)"
+    # Start it now in the tray; from the next login /etc/xdg/autostart starts it
+    run setsid -f flatpak run "$SOLAAR" --window=hide >/dev/null 2>&1
+    echo "Done. Solaar is in the tray: click it to change buttons, gestures and settings (Rule Editor for gestures)."
+}
+
+gaming() {
+    echo "How it installs: Piper from Flathub, as an app. ratbagd in the image talks to the mouse, only while Piper asks."
+    echo "Why: gaming mice keep their buttons and lights in the mouse; Piper writes them there, then nothing keeps running."
+    echo "System updates: unchanged."
+    installed $PIPER || run flatpak install -y --noninteractive flathub "$PIPER"
+    if installed $SOLAAR && [ -n "$(logitech_devices)" ]; then
+        echo "Piper also lists your Logitech mouse. Change it in Solaar only, so the two don't overwrite each other."
+    fi
+    echo "Done. Open Piper from the launcher."
+}
+
+remove() {
+    case "${1:-}" in
+      logitech)
+        solaar_running && run flatpak kill "$SOLAAR"
+        installed $SOLAAR && run flatpak uninstall -y --noninteractive "$SOLAAR"
+        echo "Solaar is removed. Its settings and rules stay in ~/.var/app/$SOLAAR." ;;
+      gaming)
+        installed $PIPER && run flatpak uninstall -y --noninteractive "$PIPER"
+        echo "Piper is removed. What it wrote into the mouse stays there." ;;
+      *) echo "Use: ujust mouse remove logitech|gaming"; exit 2 ;;
+    esac
+}
+
+case "${1:-status}" in
+  status) status ;;
+  logitech) logitech ;;
+  gaming) gaming ;;
+  remove) remove "${2:-}" ;;
+  *) echo "Use: ujust mouse [status|logitech|gaming|remove logitech|remove gaming]"; exit 2 ;;
+esac

@@ -101,6 +101,12 @@ perl-File-MimeInfo
 # the mouse and serves apps on /run/spnav.sock. It starts only when one is plugged in
 # (70-oni-blue-spacemouse.rules). docs/MAINTAINING.md -> 3D modeling
 spacenavd
+# Mice (docs/MAINTAINING.md -> Mice). solaar-udev: Fedora's rule that lets the person at
+# the desk reach Logitech receivers and mice, for Solaar from Flathub (`ujust mouse
+# logitech`); only a udev rule. libratbag-ratbagd: what Piper from Flathub talks to for
+# gaming mice; D-Bus starts it only when Piper asks, so it uses no memory otherwise.
+solaar-udev
+libratbag-ratbagd
 # Work VPNs and sign-in (owner, 2026-12-08: work apps "if it needs any prerequisites...
 # we should be prepared for that"). NetworkManager already has OpenVPN and OpenConnect
 # (Cisco AnyConnect, GlobalProtect, Fortinet, Pulse) with their sign-in windows, but

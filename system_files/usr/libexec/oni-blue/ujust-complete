@@ -21,6 +21,7 @@ choices() {
         firewall) echo status open close off use-firewalld use-oni ;;
         graphics) echo standard nvidia nvidia-legacy secureboot ;;
         launcher) echo oni dms ;;
+        mouse) echo status logitech gaming remove ;;
         password) echo change status recovery chip chip-reset reset ;;
         passwords) echo status ssh ;;
         pin) echo status set change window off ;;
@@ -77,6 +78,8 @@ elif [ "$cmd" = ai ]; then
     esac
 elif [ "$cmd" = password ] && [ "$1" = chip ] && [ $# -eq 1 ]; then
     echo --recovery
+elif [ "$cmd" = mouse ] && [ "$1" = remove ] && [ $# -eq 1 ]; then
+    printf '%s\n' logitech gaming
 elif [ "$cmd" = passwords ] && [ "$1" = ssh ] && [ $# -eq 1 ]; then
     printf '%s\n' keyring 1password bitwarden
 fi

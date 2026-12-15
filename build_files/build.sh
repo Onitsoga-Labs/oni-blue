@@ -738,6 +738,16 @@ grep -q 'SYSTEMD_WANTS}+="spacenavd.service"' /usr/lib/udev/rules.d/70-oni-blue-
 test -x /usr/libexec/oni-blue/blender-gpu; bash -n /usr/libexec/oni-blue/blender-gpu
 test -L /etc/systemd/user/timers.target.wants/oni-blender-gpu-update.timer
 grep -q '^blender-gpu ' /usr/share/oni-blue/just/oni-blue.just
+# Mice (docs/MAINTAINING.md -> Mice): Logitech access for Solaar, ratbagd only on demand,
+# Solaar's login entry only once it's installed, starter gestures that parse
+rpm -q solaar-udev libratbag-ratbagd >/dev/null
+grep -q 'TAG+="uaccess"' /usr/lib/udev/rules.d/42-logitech-unify-permissions.rules
+test -f /usr/share/dbus-1/system-services/org.freedesktop.ratbag1.service
+( ! systemctl is-enabled ratbagd.service >/dev/null 2>&1 )
+grep -q '^TryExec=/var/lib/flatpak/exports/bin/io.github.pwr_solaar.solaar$' /etc/xdg/autostart/io.github.pwr_solaar.solaar.desktop
+python3 -c 'import sys, yaml; r = list(yaml.safe_load_all(open(sys.argv[1]))); assert len(r) == 5 and all("MouseGesture" in x[0] and "KeyPress" in x[1] for x in r)' /usr/share/oni-blue/solaar/rules.yaml
+test -x /usr/libexec/oni-blue/mouse; bash -n /usr/libexec/oni-blue/mouse
+grep -q '^mouse ' /usr/share/oni-blue/just/oni-blue.just
 # Work VPNs: an editor to create them, and every VPN type it offers has its plugin
 command -v nm-connection-editor kinit klist >/dev/null
 for v in openvpn openconnect libreswan sstp; do test -f /usr/lib/NetworkManager/VPN/nm-$v-service.name; done
