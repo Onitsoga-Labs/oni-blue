@@ -10,4 +10,12 @@ you're logged in, the lock DMS's own "Stay awake with the lid closed" takes. No 
 file is written and no password is needed. When the lid closes while it keeps running,
 the screen locks if DMS's "Lock before suspend" is on, as DMS does itself.
 
+Whenever the computer keeps running with the lid closed (Keep running, another screen,
+or DMS's Keep awake), the laptop's screen goes dark, or with another screen it's taken
+away so your windows move over. Opening the lid brings it back. `LidPlan.js` decides;
+`node scripts/test-lid.js` checks every case.
+
+Switch the plugin off and everything goes back: the lid lock is let go and the screen
+comes back as your monitor settings say.
+
 docs/MAINTAINING.md → Sleep and battery.

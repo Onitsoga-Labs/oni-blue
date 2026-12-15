@@ -30,7 +30,7 @@ PluginSettings {
     SelectionSetting {
         settingKey: "pluggedIn"
         label: root.t("Closing the lid while plugged in")
-        description: root.t("With another screen connected, closing the lid never sleeps.")
+        description: root.t("Closing the lid turns off the laptop screen. With another screen connected, the computer never sleeps and your windows move to that screen.")
         options: root.choices
         defaultValue: "sleep"
     }
