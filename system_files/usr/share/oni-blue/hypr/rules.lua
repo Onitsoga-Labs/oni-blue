@@ -66,6 +66,11 @@ hl.on("window.update_state", function(w, changes)
     if changes and changes.float then oni_fit_floating(w) end
 end)
 
+-- X11 apps ask for focus with no proof you just used them (no activation token), so they
+-- don't get it on request (general.lua turns it on for Wayland apps): a game or Steam can't
+-- jump in front of what you're doing. They still turn urgent. docs/MAINTAINING.md -> Notifications.
+hl.window_rule({ name = "oni-x11-no-focus-steal", match = { xwayland = true }, focus_on_activate = false })
+
 -- Games from Steam (Proton's steam_app_<id>, and gamescope's window): always solid, the one
 -- exception to DMS's window opacity, since a see-through game is never wanted
 -- (2026-12-03); full screen keeps the screen awake, for games that don't ask themselves

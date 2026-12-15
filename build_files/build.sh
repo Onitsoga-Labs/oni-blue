@@ -781,6 +781,10 @@ test -L /etc/systemd/user/graphical-session.target.wants/oni-xembed-tray.service
 test -L /etc/systemd/user/graphical-session.target.wants/oni-dms-power-late.service
 test -L /etc/systemd/user/dms.service.wants/oni-dms-relock.service; test -x /usr/libexec/oni-blue/dms-relock
 grep -q 'allow_session_lock_restore = true' /usr/share/oni-blue/hypr/general.lua   # the restarted DMS may take the lock back
+# Clicking a notification takes you to the app (docs/MAINTAINING.md -> Notifications)
+grep -q 'misc = { focus_on_activate = true }' /usr/share/oni-blue/hypr/general.lua
+grep -q 'name = "oni-x11-no-focus-steal", match = { xwayland = true }, focus_on_activate = false' /usr/share/oni-blue/hypr/rules.lua
+jq -e '.notificationPopupBodyInvokesAction == true' /etc/skel/.config/dms/settings.json >/dev/null
 grep -q 'name = "oni-xembed-container"' /usr/share/oni-blue/hypr/rules.lua   # its box stays invisible
 for f in /etc/xdg/uwsm/env-hyprland /usr/libexec/oni-blue/safe-mode; do grep -q '^export TERMINAL=' "$f"; done   # DMS falls back to xterm, not here
 grep -q '^close-app)' /usr/libexec/oni-blue/privacy-apps   # Close for Flatpak apps (sandbox PID)

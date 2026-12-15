@@ -3284,6 +3284,46 @@ button, by hand: in the VM, add the check's drop-in
 `echo system_powerdown | socat - unix-connect:output/monitor.sock`, and look for
 `check-sleep: suspend` in `journalctl -k` and the lock screen.
 
+## Notifications
+
+Owner, 2026-12-15: clicking a notification or its buttons often didn't take you to the
+app, across many apps. DMS shows notifications (Quickshell's `NotificationServer`);
+nothing of DMS is changed. What happens on a click, and what we set:
+
+1. **DMS sends the click to the app** (`ActionInvoked`). A popup's body click only does
+   that when DMS's `notificationPopupBodyInvokesAction` is on (default off: the click
+   expanded long text or ran the first button instead). New accounts get it on (skel
+   `settings.json`); older accounts: DMS Settings → Notifications → Body click runs
+   default action. A card in the notification center always runs the main action.
+2. **The app asks Hyprland to come forward** (xdg-activation). It needs a token; the
+   notification server should hand one over (the `ActivationToken` signal, spec 1.2),
+   but Quickshell 0.3.2 never sends it (`NotificationAction::invoke()` only emits
+   `ActionInvoked`). GTK, Qt, Chromium, Electron and Firefox then make their own token
+   from their last input serial, which Hyprland accepts (it keeps the recent serials it
+   sent each app, `CSeatManager::serialValid`).
+3. **Hyprland decides.** With a valid token it calls `CWindow::activate()`, which only
+   marks the window urgent unless `misc:focus_on_activate` is on. It was off (Hyprland's
+   default): that was the main cause. `general.lua` turns it on; a request without a
+   valid token stays urgent-only (`XDGActivation.cpp`), so apps can't steal focus.
+4. **X11 apps** ask through `_NET_ACTIVE_WINDOW` with no token at all, so on would let
+   any of them (Steam, games, Wine) jump in front. `rules.lua`'s `oni-x11-no-focus-steal`
+   keeps them at urgent-only. The cost: an X11 app's notification click doesn't focus it.
+   Most apps here are Wayland (check: `hyprctl clients -j | jq '.[] | .xwayland'`).
+
+Not ours to fix (upstream, not patched; tell the owner):
+- Quickshell doesn't send `ActivationToken`, so an app with no recent input of its own
+  (a token from an old serial still works) can't prove the click. Upstream:
+  quickshell-mirror/quickshell, `src/services/notifications`.
+- DMS does nothing for a notification with no actions (no "open the app" by
+  `desktop-entry`); the popup just closes.
+- History restored after a DMS restart has no live notification behind it, so its
+  buttons can't reach the app.
+- An app that already quit (or closed that notification) can't answer a click; Flatpak
+  apps using the portal are started again by the portal (`xdg-desktop-portal-gtk`).
+
+Checks: `build.sh` greps the setting, the rule and the skel key. Users win: their
+`hyprland.lua` and DMS's window rules load after ours.
+
 ## Steam: Big Picture full screen
 
 Hyprland takes a full-screen window out of full screen when another window opens on
