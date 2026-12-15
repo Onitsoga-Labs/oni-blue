@@ -135,7 +135,7 @@ logitech() {
     solaar_running && run flatpak kill "$SOLAAR" && sleep 1
     configure_devices "$([ -e "$CONFIG" ] || echo first)"
     # Start it now in the tray; from the next login /etc/xdg/autostart starts it
-    run setsid -f flatpak run "$SOLAAR" --window=hide >/dev/null 2>&1
+    run /usr/libexec/oni-blue/launch flatpak run "$SOLAAR" --window=hide >/dev/null 2>&1
     echo "Done. Solaar is in the tray: click it to change buttons, gestures and settings (Rule Editor for gestures)."
 }
 
