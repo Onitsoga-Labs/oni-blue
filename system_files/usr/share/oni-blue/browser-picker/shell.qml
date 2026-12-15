@@ -1,8 +1,9 @@
 // Oni Blue browser picker. Started by /usr/libexec/oni-blue/browser-picker, which
 // writes what to show (browsers, profiles, web apps, the link) to $ONI_PICKER_DATA.
 // Colors and fonts come from DMS (~/.cache/dms), so it follows the wallpaper. Its glass
-// is DMS's too, like DMS's own popups: popup transparency and Background blur (DMS
-// Settings → Theme → Surfaces), read from ~/.config/dms/settings.json (never written).
+// is DMS's too: the same see-through as your windows (DMS Settings → Hyprland → Window
+// opacity) and Background blur (Theme → Surfaces), read from ~/.config/dms/settings.json
+// (never written).
 // No gradients: flat DMS colors only.
 //
 // Keys: 1-9 pick a profile, Shift+number private, arrows move (between profiles,
@@ -212,9 +213,9 @@ ShellRoot {
 
     function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 
-    // ---- glass: DMS's own settings, so it matches DMS's popups ---------------
-    // popupTransparency (0-1, or a percent in older files; DMS's default 1 = solid)
-    // and blurEnabled. Read only: DMS's file is never written here.
+    // ---- glass: DMS's own settings, so it matches your windows ---------------
+    // hyprlandWindowOpacity (a percent; DMS's default 100 = solid, owner 2026-12-14:
+    // "it should always just match") and blurEnabled. Read only: never written here.
     FileView {
         id: dmsSettingsFile
         path: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/dms/settings.json"
@@ -224,10 +225,8 @@ ShellRoot {
         try { return JSON.parse(dmsSettingsFile.text()) } catch (e) { return {} }
     }
     readonly property real glass: {
-        let v = Number(dmsSettings.popupTransparency)
-        if (!isFinite(v) || dmsSettings.popupTransparency === undefined) return 1
-        if (v > 1) v = v / 100
-        return Math.max(0, Math.min(1, v))
+        let v = Number(dmsSettings.hyprlandWindowOpacity ?? 100)
+        return isFinite(v) ? Math.max(0, Math.min(1, v / 100)) : 1
     }
     readonly property bool glassBlur: !!dmsSettings.blurEnabled && glass < 1
 

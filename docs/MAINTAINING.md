@@ -2633,9 +2633,11 @@ so DMS's settings always work. Where each part lives now:
   opens the setting) set DMS's own key, nothing else:
   see-through → 100 (remembering the old value in its plugin data), solid → that value
   (85 the first time). `SettingsData.set` saves it and DMS rewrites `layout.lua`.
-- **Our Quickshell surfaces** (browser picker, Wisp, color picker) look like DMS's popups:
+- **Our Quickshell surfaces** (Wisp, color picker) look like DMS's popups:
   panel alpha = DMS's popup transparency (`popupTransparency`, Theme → Surfaces), blur only
-  when DMS's Background blur is on. The plugins use DMS's `WindowBlur`; the picker reads
+  when DMS's Background blur is on. The browser picker and the launcher match the windows
+  instead: alpha = Window opacity (`hyprlandWindowOpacity` / 100, 100 = solid; owner
+  2026-12-14, "it should always just match"), blur the same way. The plugins use DMS's `WindowBlur`; the picker reads
   `~/.config/dms/settings.json` (read only) and sets `BackgroundEffect.blurRegion`. Both
   are the ext-background-effect request DMS's own popups make. No layer rule blurs them.
 - **Our app windows** (Wallpapers, Security, AI Tools, System Packages, Scheduled Tasks)
