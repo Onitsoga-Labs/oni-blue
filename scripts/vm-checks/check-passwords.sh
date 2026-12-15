@@ -22,7 +22,7 @@ st() { pw status | jq -r "$1"; }
 lock() { as gdbus call --session --dest org.freedesktop.secrets --object-path /org/freedesktop/secrets \
             --method org.freedesktop.Secret.Service.Lock "['/org/freedesktop/secrets/collection/login']"; }
 item() { as secret-tool lookup oni-check "$1"; }
-wins() { as hyprctl clients -j | jq '[.[] | select(.title == "Security" and .class == "org.quickshell")]'; }
+wins() { as hyprctl clients -j | jq '[.[] | select(.title == "Security" and (.class | startswith("com.onitsoga.OniBlue.")))]'; }
 since=$(date '+%Y-%m-%d %H:%M:%S')
 
 ok "helper installed"                 "test -x $H"

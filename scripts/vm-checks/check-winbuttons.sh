@@ -13,7 +13,7 @@ P=0; F=0
 ok() { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; P=$((P+1)); else echo "FAIL  $1   ($2)"; F=$((F+1)); fi; }
 read -r SW SH < <(as hyprctl monitors -j | jq -r '.[0] | "\((.width / .scale) | floor) \((.height / .scale) | floor)"')
 click() { python3 $O/click.py "$1" "$2" "$SW" "$SH" "${@:3}"; sleep 1.2; }
-win() { as hyprctl clients -j | jq -c --arg t "$1" '[.[] | select(.title == $t and .class == "org.quickshell")][0] // empty'; }
+win() { as hyprctl clients -j | jq -c --arg t "$1" '[.[] | select(.title == $t and (.class | startswith("com.onitsoga.OniBlue.")))][0] // empty'; }
 geo() { G=$(win "$1"); X=$(jq '.at[0]' <<<"$G"); Y=$(jq '.at[1]' <<<"$G"); WW=$(jq '.size[0]' <<<"$G"); WH=$(jq '.size[1]' <<<"$G"); }
 
 for app in Wallpapers Security; do

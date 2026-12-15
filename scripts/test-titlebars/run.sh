@@ -63,7 +63,7 @@ new_home s1; t json; lua_state
 check "no Lua errors" ! grep -q '^ERROR' "$H/cmds.txt"
 check "one rules eval (order holds)" test "$(grep -c window_rule "$H/evals.log")" = 1
 check "Ghostty bar by default" test "$(eff 'com.mitchellh.ghostty | ~/code')" = bar
-check "Wallpapers no bar by default (its own buttons)" test "$(eff $'org.quickshell | Wallpapers')" = nobar
+check "Wallpapers no bar by default (its own buttons, its own app id)" test "$(eff 'com.onitsoga.OniBlue.Wallpapers | Wallpapers')" = nobar
 check "another Quickshell window plain Auto" test "$(eff 'org.quickshell | Browser picker')" = auto
 check "DMS Settings no bar" test "$(eff 'dev.duxlabs.shell | Settings')" = nobar
 check "Firefox plain Auto" test "$(eff 'org.mozilla.firefox | Mozilla Firefox')" = auto

@@ -18,13 +18,13 @@ end
 hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid)$" }, suppress_event = "maximize" })
 
 -- The Wallpapers app (Quickshell) floats in the middle, like a settings window
-hl.window_rule({ name = "oni-wallpapers-app", match = { title = "^(Wallpapers)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
+hl.window_rule({ name = "oni-wallpapers-app", match = { class = "^(com\\.onitsoga\\.OniBlue\\.Wallpapers)$" }, float = true, center = true })
 -- The Security app too: a settings window, like DMS's own
-hl.window_rule({ name = "oni-security-app", match = { title = "^(Security)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
+hl.window_rule({ name = "oni-security-app", match = { class = "^(com\\.onitsoga\\.OniBlue\\.Security)$" }, float = true, center = true })
 -- And AI Tools
-hl.window_rule({ name = "oni-ai-tools-app", match = { title = "^(AI Tools)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
+hl.window_rule({ name = "oni-ai-tools-app", match = { class = "^(com\\.onitsoga\\.OniBlue\\.AiTools)$" }, float = true, center = true })
 -- And System Packages (what was added with dnf)
-hl.window_rule({ name = "oni-packages-app", match = { title = "^(System Packages)$", class = "^(org\\.quickshell)$" }, float = true, center = true })
+hl.window_rule({ name = "oni-packages-app", match = { class = "^(com\\.onitsoga\\.OniBlue\\.Packages)$" }, float = true, center = true })
 
 -- Open and save dialogs (Dux Files' portal backend) float in the middle, like GTK's.
 -- Dux Files doesn't link its dialog to the app's window, and the dialog has the same

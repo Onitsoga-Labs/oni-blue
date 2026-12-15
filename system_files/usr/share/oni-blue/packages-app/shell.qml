@@ -1,3 +1,4 @@
+//@ pragma AppId com.onitsoga.OniBlue.Packages
 // Oni Blue: System Packages. What apps and the person added to the system with dnf
 // (dnf-door), whether each one stays after a restart, what changed when and who did it,
 // and the better way to install each kind of thing. Everything comes from

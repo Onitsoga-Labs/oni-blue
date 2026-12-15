@@ -1,3 +1,4 @@
+//@ pragma AppId com.onitsoga.OniBlue.Wallpapers
 // Oni Blue: Wallpapers. Add, sort, group and pick your own wallpapers, without
 // touching files. Opened by /usr/libexec/oni-blue/wallpapers, which does all the work
 // (this window only shows and asks): `wallpapers list` for what's there, `thumbs` for

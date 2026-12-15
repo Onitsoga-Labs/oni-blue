@@ -1,3 +1,4 @@
+//@ pragma AppId com.onitsoga.OniBlue.AiTools
 // Oni Blue: AI Tools. One window to find an AI tool by typing, then install, open or
 // remove its desktop app, its command line or its code editor with a click. The desktop app
 // comes first and its Install is the main button (it brings its command line along). Four

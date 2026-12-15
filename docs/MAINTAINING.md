@@ -926,7 +926,7 @@ The window (2026-12-07), our own Quickshell app like Security; it runs only whil
 
 | Piece | Where |
 |---|---|
-| The window | `system_files/usr/share/oni-blue/ai-tools-app/shell.qml` (`FloatingWindow`, title `AI Tools`, never translated, class `org.quickshell`). The search and the list on the left, the picked tool on the right. Floats in the middle (`oni-ai-tools-app` in `hypr/rules.lua`), no title bar (`hypr/hyprbars-defaults.txt`), its own maximize and close (`OniWindowButtons.qml`). Colors and font from DMS's cache, icons from DMS's Material Symbols font, as in Security. Words in `translations/<lang>.json` through `OniI18n.qml`; tool names and makers stay as they are |
+| The window | `system_files/usr/share/oni-blue/ai-tools-app/shell.qml` (`FloatingWindow`, title `AI Tools`, never translated, app id `com.onitsoga.OniBlue.AiTools`). The search and the list on the left, the picked tool on the right. Floats in the middle (`oni-ai-tools-app` in `hypr/rules.lua`), no title bar (`hypr/hyprbars-defaults.txt`), its own maximize and close (`OniWindowButtons.qml`). Colors and font from DMS's cache, icons from DMS's Material Symbols font, as in Security. Words in `translations/<lang>.json` through `OniI18n.qml`; tool names and makers stay as they are |
 | Launcher | `/usr/libexec/oni-blue/ai-tools-app`: focuses the open window (`hyprctl clients -j`, title and class), else `exec qs -n -p …/shell.qml` |
 | The list | `ai-tools list --json` (after `remove_old_entries`, like the terminal list): one object per row with `id` (its first form's: the command line's, else the app's or editor's), `name`, `by`, `group` (`assistants`, `coding`, `managers` or `local`), `site`, `code`, `docs`, `license`, `kind` (`open`, `source`, `mixed`, `closed`), `about` and `needs` (from `facts.json`, `ONI_AI_FACTS` for another copy; `about` and `needs` are translated, `scripts/check-translations.py` checks them), `runs` (`pc`, `cloud` or null), `bg` (the command that starts its background service, or null), `also` (old and other names for search), `logo` (its file in `ai-tools-app/logos`, or empty), `letters` and `color` (the tile for a tool with no logo, from `LOOKS`), `cli` {`id`, `name`, `cmd`, `ok` (made for this PC), `installed`, `open` (Open starts it in the terminal), `how`} or null, and `app` and `editor`, each {`id`, `name`, `ok`, `installed`, `own`, `open`, `how`} or null. A row with no form made for this PC is hidden |
 | A tool's page | Its tile, name and "AI assistant / Coding agent / Agent manager / AI models on this PC, by" its maker; what it does, its links and license; "To use it"; for an assistant the `runs` and `bg` lines; then one card per form (app, command line, editor), each with How it installs; then "What installing does to your PC". In the list each row shows one small icon per form (window, terminal, code), filled and in the accent color once installed |
@@ -2296,7 +2296,7 @@ and end with `;`.
 
 ### Our apps
 
-Our Quickshell apps (Wallpapers, Security, AI Tools, Browser picker, the start-up screen) run
+Our Quickshell apps (Wallpapers, Security, AI Tools, System Packages, Browser picker, the start-up screen) run
 outside DMS, so `I18n` isn't there. They share one helper in `/usr/share/oni-blue/i18n/`.
 
 - Words: `<app>/translations/<lang>.json` next to the app's `shell.qml`, in DMS's format.
@@ -2599,6 +2599,14 @@ so DMS's settings always work. Where each part lives now:
   when DMS's Background blur is on. The plugins use DMS's `WindowBlur`; the picker reads
   `~/.config/dms/settings.json` (read only) and sets `BackgroundEffect.blurRegion`. Both
   are the ext-background-effect request DMS's own popups make. No layer rule blurs them.
+- **Our app windows** (Wallpapers, Security, AI Tools, System Packages)
+  take DMS's Window opacity like any window. Each needs its own app id, the first line of
+  its `shell.qml`: `//@ pragma AppId com.onitsoga.OniBlue.<App>`. Without it, Quickshell
+  0.3 gives every window DMS's own id, `dev.duxlabs.shell`, and DMS's `windowrules.lua`
+  makes that class `opaque` (for its Settings windows), so they stayed solid (found
+  2026-12-14). Our float rules (`hypr/rules.lua`), no-title-bar lines
+  (`hyprbars-defaults.txt`) and the launchers' "already open" lookups match that id.
+  The build checks the pragma. A new app gets one too.
 - **Resize on any edge** is DMS's too (`hyprlandResizeOnBorder`, `hyprlandBorderGrabArea`,
   seeded once in `/etc/skel`): DMS's `layout.lua` always writes `resize_on_border`, so ours
   in `general.lua` never took effect.
@@ -4525,9 +4533,9 @@ intuitive, nothing left to guessing. It runs only while open: closing the window
 
 | Piece | Where |
 |---|---|
-| The window | `system_files/usr/share/oni-blue/security-app/shell.qml` (`FloatingWindow`, title `Security`, class `org.quickshell`; floats in the middle by the `oni-security-app` rule in `hypr/rules.lua`, like Wallpapers). Pages are `Page` items shown by `root.view`; the menu is `SideItem`s, like Wallpapers' sidebar. Words in `translations/<lang>.json` through `OniI18n.qml` (a link to `../i18n/OniI18n.qml`). Colors and font from DMS's cache (`~/.cache/dms/dms-colors.json`, `dms-typography.json`), icons from DMS's Material Symbols font |
+| The window | `system_files/usr/share/oni-blue/security-app/shell.qml` (`FloatingWindow`, title `Security`, app id `com.onitsoga.OniBlue.Security`; floats in the middle by the `oni-security-app` rule in `hypr/rules.lua`, like Wallpapers). Pages are `Page` items shown by `root.view`; the menu is `SideItem`s, like Wallpapers' sidebar. Words in `translations/<lang>.json` through `OniI18n.qml` (a link to `../i18n/OniI18n.qml`). Colors and font from DMS's cache (`~/.cache/dms/dms-colors.json`, `dms-typography.json`), icons from DMS's Material Symbols font |
 | Launcher | `/usr/libexec/oni-blue/security-app [page]` (`password`, `pin`, `finger`, `autologin`, `passwords`, `accounts`, `firewall`): focuses the open window (`hyprctl clients -j`, title and class), else `ONI_SECURITY_PAGE=page exec qs -n -p …/shell.qml`. `com.onitsoga.OniBlue.Security.desktop` runs it, icon `security-high`, keywords for firewall, password, PIN and the rest. `firewall-app` is gone (build check) |
-| Title bar | None (`org\.quickshell	nobar	Security` in `hypr/hyprbars-defaults.txt`): it draws its own maximize and close (`/usr/share/oni-blue/qml/OniWindowButtons.qml`), like Wallpapers |
+| Title bar | None (`com\.onitsoga\.OniBlue\.Security	nobar` in `hypr/hyprbars-defaults.txt`): it draws its own maximize and close (`/usr/share/oni-blue/qml/OniWindowButtons.qml`), like Wallpapers |
 | Passwords | Typed into the window (like DMS's own forms), sent on `oni-pin`'s stdin, one per line, never on a command line. One change at a time (`job()`); the answer shows as a note at the bottom (`why` maps `oni-pin`'s and `oni-auth`'s reasons). While a change runs, Escape, the close button and Super+Q don't quit (`quit()`): the note says "Wait until this finishes." above the job's own line, and after Super+Q the window comes straight back, since Quickshell can't refuse a compositor close (VM test: `scripts/vm-checks/run.sh closeback`). Quitting mid-change would kill the helper: a new recovery key would never show, and a new password would leave the keyring on the old one |
 | Testing | `scripts/test-security/run.sh [OUT]`: every page for the main account, a second admin, a standard account and the main account on a disk that isn't encrypted (`plain`), offscreen with stand-in helpers (`bin/`), no QML errors, pictures in OUT. `ONI_PIN_CMD`, `ONI_AUTH_CMD`, `ONI_DMS_CMD`, `ONI_PASSWORDS_CMD`, `ONI_FIREWALL_CMD` swap the helpers, `ONI_GREETD_CONFIG` the login screen's file, `ONI_SECURITY_PAGE` the page, `ONI_SECURITY_SHOT=<png>` saves the window and quits |
 
@@ -5098,7 +5106,7 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
     Colors and fonts from DMS's cache.
 - One window: `qs -n`. Started again while open, the helper calls the window's
   IpcHandler (`qs ipc -p … call wallpapers open '[files]'`) and focuses it with
-  `hyprctl` (title `Wallpapers`, class `org.quickshell`). Hyprland rule
+  `hyprctl` (app id `com.onitsoga.OniBlue.Wallpapers`). Hyprland rule
   `oni-wallpapers-app` floats and centers it.
 - Folders (the same as before): `Pictures/Wallpapers/Dark`, `Light`, `Any`. "Both" in the
   app is Any, with a link in Dark and in Light. The base is the XDG Pictures folder's

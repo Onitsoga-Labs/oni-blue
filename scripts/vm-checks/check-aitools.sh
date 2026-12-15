@@ -21,7 +21,7 @@ P=0; F=0
 ok() { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; P=$((P+1)); else echo "FAIL  $1   ($2)"; F=$((F+1)); fi; }
 note() { echo "      $*"; }
 shot() { as timeout 30 grim "$O/aitools-$1.png" && note "screenshot aitools-$1.png"; }
-win() { as hyprctl clients -j | jq -c 'map(select(.title == "AI Tools" and (.class | test("quickshell"; "i"))))'; }
+win() { as hyprctl clients -j | jq -c 'map(select(.title == "AI Tools" and .class == "com.onitsoga.OniBlue.AiTools"))'; }
 count() { win | jq length; }
 key() { as wtype "$@"; sleep 0.4; }
 wait_for() { local i; for i in $(seq 1 "${2:-60}"); do eval "$1" >/dev/null 2>&1 && return 0; sleep 1; done; return 1; }

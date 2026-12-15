@@ -13,7 +13,7 @@ SIG=$(ls $R/hypr | head -1)
 as() { sudo -u oni XDG_RUNTIME_DIR=$R WAYLAND_DISPLAY=$W HYPRLAND_INSTANCE_SIGNATURE=$SIG XDG_CURRENT_DESKTOP=Hyprland DBUS_SESSION_BUS_ADDRESS=unix:path=$R/bus HOME=/var/home/oni "$@"; }
 P=0; F=0
 ok() { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; P=$((P+1)); else echo "FAIL  $1   ($2)"; F=$((F+1)); fi; }
-win() { as hyprctl clients -j | jq -r --arg t "$1" '[.[] | select(.title == $t and .class == "org.quickshell")][0].address // empty'; }
+win() { as hyprctl clients -j | jq -r --arg t "$1" '[.[] | select(.title == $t and (.class | startswith("com.onitsoga.OniBlue.")))][0].address // empty'; }
 until_win() { for _ in $(seq 60); do [ -n "$(win "$1")" ] && return 0; sleep 0.25; done; return 1; }
 front() {
     as hyprctl dispatch focuswindow "title:^($1)\$" >/dev/null 2>&1; sleep 0.5
@@ -32,7 +32,7 @@ for line in s.makefile("r", errors="replace"): print(line.rstrip(), flush=True)
     sleep 0.5
 }
 # In events file $1: window $2 closed, and a Quickshell window opened after that
-back() { awk -v c="closewindow>>${2#0x}" '$0 == c { s = 1; next } s && /^openwindow>>/ && /,org\.quickshell,/ { o = 1 } END { exit !o }' "$1"; }
+back() { awk -v c="closewindow>>${2#0x}" '$0 == c { s = 1; next } s && /^openwindow>>/ && /,com\.onitsoga\.OniBlue\./ { o = 1 } END { exit !o }' "$1"; }
 closed() { grep -qx "closewindow>>${2#0x}" "$1"; }
 
 as pkill -f 'oni-blue/(security|ai-tools)-app/shell.qml' 2>/dev/null; sleep 1

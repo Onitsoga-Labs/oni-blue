@@ -230,7 +230,11 @@ test ! -e /usr/libexec/oni-blue/firewall-app   # merged into Security (2026-12-0
 command -v ss ip qs >/dev/null
 # Wallpapers and Security draw their own maximize and close (shared OniWindowButtons.qml),
 # so our title bar stays off them
-for t in Wallpapers Security "AI Tools" "System Packages"; do grep -qP "^org\\\\.quickshell\tnobar\t$t\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
+for a in Wallpapers Security AiTools Packages; do grep -qP "^com\\\\.onitsoga\\\\.OniBlue\\\\.$a\tnobar\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
+# Each app has its own app id: DMS keeps its own (dev.duxlabs.shell) opaque, so ours follow DMS's Window opacity
+for a in wallpapers-app:Wallpapers security-app:Security ai-tools-app:AiTools packages-app:Packages; do
+    head -1 "/usr/share/oni-blue/${a%%:*}/shell.qml" | grep -qx "//@ pragma AppId com.onitsoga.OniBlue.${a#*:}"
+done
 for a in wallpapers-app security-app ai-tools-app packages-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
 # Both float in the middle, like DMS's settings windows
 grep -q 'name = "oni-wallpapers-app".*float = true' /usr/share/oni-blue/hypr/rules.lua

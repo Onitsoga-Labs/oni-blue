@@ -2023,11 +2023,11 @@ def cmd_show(pid):
 
 
 def raise_window():
-    """Hyprland: bring the open Wallpapers window to the front (by title and Quickshell's class)."""
+    """Hyprland: bring the open Wallpapers window to the front (by its app id)."""
     try:
         r = subprocess.run(['hyprctl', 'clients', '-j'], capture_output=True, text=True, timeout=3)
         for c in json.loads(r.stdout or '[]'):
-            if c.get('title') == 'Wallpapers' and 'quickshell' in (c.get('class') or '').lower():
+            if c.get('class') == 'com.onitsoga.OniBlue.Wallpapers':
                 subprocess.run(['hyprctl', 'dispatch', 'focuswindow', 'address:' + c['address']],
                                capture_output=True, timeout=3)
                 return

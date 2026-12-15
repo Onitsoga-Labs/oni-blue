@@ -1,3 +1,4 @@
+//@ pragma AppId com.onitsoga.OniBlue.Security
 // Oni Blue: Security. One window with a page per job, like Wallpapers: your password (and
 // the disk's, for the main account), the PIN, fingerprints and security keys, logging in
 // automatically, saved passwords (the keyring, a password manager, SSH keys), the accounts

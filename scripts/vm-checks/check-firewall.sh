@@ -20,7 +20,7 @@ tcp() { nft get element inet oni_blue open_tcp "{ $1 }"; }
 udp() { nft get element inet oni_blue open_udp "{ $1 }"; }
 rule() { jq -e --arg id "$1" ".rules[] | select(.id == \$id) | $2" $SAVED; }
 idof() { jq -r --arg n "$1" '.rules[] | select(.name == $n) | .id' $SAVED; }
-wins() { as hyprctl clients -j | jq '[.[] | select(.title == "Security" and .class == "org.quickshell")]'; }
+wins() { as hyprctl clients -j | jq '[.[] | select(.title == "Security" and (.class | startswith("com.onitsoga.OniBlue.")))]'; }
 # pkexec as oni from oni's user manager, as the window (under DMS's session) runs it:
 # DMS's prompt comes up, the password goes in
 priv() {

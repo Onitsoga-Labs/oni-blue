@@ -13,10 +13,10 @@ dev\.duxlabs\..*|com\.danklinux\..*	nobar
 # Ghostty draws no title bar of its own on Hyprland.
 com\.mitchellh\.ghostty	bar
 # Our own Quickshell windows draw their own maximize and close at the top right, like
-# DMS's windows (OniWindowButtons.qml, owner 2026-12-02), so no bar. They share the class
-# org.quickshell, so the title tells them apart. The Title bars tab lists org.quickshell
-# windows one per title for that reason.
-org\.quickshell	nobar	Wallpapers
-org\.quickshell	nobar	Security
-org\.quickshell	nobar	AI Tools
-org\.quickshell	nobar	System Packages
+# DMS's windows (OniWindowButtons.qml, owner 2026-12-02), so no bar. Each has its own app
+# id (`//@ pragma AppId com.onitsoga.OniBlue.<App>` in its shell.qml, 2026-12-14): without
+# one, Quickshell 0.3 names them dev.duxlabs.shell, DMS's own, which DMS makes opaque.
+com\.onitsoga\.OniBlue\.Wallpapers	nobar
+com\.onitsoga\.OniBlue\.Security	nobar
+com\.onitsoga\.OniBlue\.AiTools	nobar
+com\.onitsoga\.OniBlue\.Packages	nobar
