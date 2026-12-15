@@ -780,6 +780,8 @@ jq -e '.oniUps.enabled == false' /etc/skel/.config/dms/plugin_settings.json
 jq -e '[.barConfigs[0].rightWidgets[] | objects | select(.id=="oniUps")][0].enabled == true' \
   /etc/skel/.config/dms/settings.json
 test -f /etc/xdg/quickshell/dms-plugins/oniUps/plugin.json
+test -f /etc/xdg/quickshell/dms-plugins/oniLid/LidSettings.qml   # the lid, per account (docs/MAINTAINING.md -> Sleep and battery)
+grep -q 'handle-lid-switch' /etc/xdg/quickshell/dms-plugins/oniLid/LidDaemon.qml
 test -x /usr/libexec/oni-blue/flatpak-install
 test -x /usr/libexec/oni-blue/apps-status; sh -n /usr/libexec/oni-blue/apps-status
 test -f /usr/lib/systemd/user/oni-apps-status.service; test -f /usr/lib/systemd/user/oni-apps-status.path

@@ -1,0 +1,14 @@
+{
+  "id": "oniLid",
+  "name": "Lid",
+  "description": "What closing the laptop lid does, on battery and plugged in: sleep, or keep running.",
+  "version": "1.0.0",
+  "author": "Onitsoga",
+  "type": "daemon",
+  "capabilities": ["power"],
+  "icon": "laptop",
+  "component": "./LidDaemon.qml",
+  "settings": "./LidSettings.qml",
+  "requires_dms": ">=1.5.0",
+  "permissions": ["settings_read", "settings_write"]
+}

@@ -236,6 +236,7 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 | Oni Audio (`oniAudio`) | Quick settings row: speaker and volume slider; click for outputs and inputs, right-click to mute | See Oni Audio below |
 | Light or Dark (`oniLightDark`) | Quick settings tile and bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
 | Title bars (`titleBars`) | Dash tab for hyprbars: Auto / Show / Hide per window, All windows, buttons, Undo | Runs `hyprbars-toggle`, which writes `~/.config/hypr/hyprbars-*.txt` and runs `hyprctl reload`. See Title bars below |
+| Lid (`oniLid`) | What closing the lid does, per account, on battery and plugged in: Sleep or Keep running | Holds logind's lid lock; see Sleep and battery → Lid and keys |
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
 | Oni Emoji (`oniEmoji`) | Launcher plugin, trigger `:` (`Super+.`) | Data: `unicode-emoji` + `cldr-emoji-annotation`. Recents in `~/.local/state/dms/plugins/` |
@@ -2991,6 +2992,23 @@ never fire for a desktop session anyway.
 - Lid closed: sleep, on battery and plugged in. Docked or with an external screen:
   keep running. These are systemd's defaults, written down so the build fails if
   upstream changes them.
+- Each account can change the lid (owner, 2026-12-14): DMS has no setting for it and
+  logind's file needs root, so our DMS plugin **Lid** (`oniLid`, DMS Settings → Plugins
+  → Lid) offers Sleep or Keep running, on battery and plugged in (default Sleep for
+  both). Keep running holds logind's lid lock (`systemd-inhibit
+  --what=handle-lid-switch --mode=block`) while that account is logged in. It's the lock
+  DMS's own "Stay awake with the lid closed" takes, and logind honors any one of them,
+  so nothing fights:
+  - No system file is written; the logind defaults above stay, and so does the login
+    screen (the lid sleeps there).
+  - Only the lid. The power button, DMS's idle sleep (a closed laptop left alone still
+    sleeps after its idle time), a critical battery and Keep awake are untouched.
+  - When the lid closes while it keeps running, it locks the screen as DMS does for Keep
+    awake: only with "Lock before suspend" on and no other screen in use.
+  - The lock goes when DMS stops or the choice goes back to Sleep (Quickshell ends
+    `systemd-inhibit`). Check it: `systemd-inhibit --list` shows "Oni Blue Lid".
+  - On for new accounts (skel `plugin_settings.json`); older accounts switch it on in
+    DMS Settings → Plugins. Not tested on a laptop yet (2026-12-14).
 - Power button: sleep (`HandlePowerKey=suspend`). systemd's default, `poweroff`, lost
   unsaved work on a stray press, and on many laptops the button sits next to
   Backspace. Fedora's GNOME does the same (`power-button-action` = suspend). Holding
