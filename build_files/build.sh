@@ -724,6 +724,10 @@ udevadm verify --resolve-names=never /usr/lib/udev/rules.d/70-oni-blue-serial.ru
 test -f /usr/lib/udev/rules.d/73-seat-late.rules
 [[ 70-oni-blue-serial.rules < 73-seat-late.rules ]]
 command -v fusermount >/dev/null    # AppImages (Cura, OrcaSlicer, Bambu Studio) mount with FUSE 2
+# A downloaded AppImage opened from a browser goes to Gear Lever, not a browser (packages.txt: perl-File-MimeInfo)
+cp /usr/bin/true /tmp/oni-check.AppImage
+[ "$(XDG_CURRENT_DESKTOP=Hyprland xdg-mime query filetype /tmp/oni-check.AppImage)" = application/vnd.appimage ]
+rm -f /tmp/oni-check.AppImage
 # 3D modeling (docs/MAINTAINING.md -> 3D modeling): a 3D mouse starts spacenavd when it's
 # plugged in (never at boot without one), and ujust blender-gpu sets up GPU rendering on
 # AMD and Intel in a toolbox, updated daily once added

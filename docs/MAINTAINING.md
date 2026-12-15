@@ -1362,6 +1362,14 @@ rendering things." What each kind needs, and where it comes from:
   OpenGL comes from the Mesa GL extension Flatpak installs, and they update daily.
   Several makers also ship AppImages (Gear Lever): those need FUSE 2's `fusermount`
   and `libfuse.so.2` (`fuse` and `fuse-libs`, packages.txt).
+- **Opening a downloaded AppImage from a browser** (owner, 2026-12-14). Helium, like most
+  apps, hands the file to `xdg-open`. On Hyprland, xdg-utils has no desktop of its own, so
+  `xdg-mime` reads the type with `file`, which says `application/x-pie-executable`. Nothing
+  opens that, so `xdg-open` fell through to its browser list and opened GNOME Web. The file
+  manager was fine: GIO goes by the name, `application/vnd.appimage`, which Gear Lever
+  opens. `xdg-mime` uses `mimetype` first when it's installed, and that goes by the name
+  too (`perl-File-MimeInfo`, packages.txt; the build checks it). Check after an xdg-utils
+  update: `xdg-mime query filetype` on any `.AppImage` says `application/vnd.appimage`.
 - **Printers over the network** (Bambu, Prusa Connect and PrusaLink, OctoPrint, Klipper
   with Mainsail or Fluidd): the slicer talks to the printer on the local network. The
   firewall only filters what comes in, and replies to the slicer's own connections pass.
