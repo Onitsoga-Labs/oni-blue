@@ -236,12 +236,8 @@ for a in wallpapers-app:Wallpapers security-app:Security ai-tools-app:AiTools pa
     head -1 "/usr/share/oni-blue/${a%%:*}/shell.qml" | grep -qx "//@ pragma AppId com.onitsoga.OniBlue.${a#*:}"
 done
 for a in wallpapers-app security-app ai-tools-app packages-app tasks-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
-# Both float in the middle, like DMS's settings windows
-grep -q 'name = "oni-wallpapers-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
-grep -q 'name = "oni-security-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
-grep -q 'name = "oni-ai-tools-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
-grep -q 'name = "oni-packages-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
-grep -q 'name = "oni-tasks-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
+# They tile like any window (owner, 2026-12-14): no float rule for them
+! grep -q 'OniBlue.*float = true' /usr/share/oni-blue/hypr/rules.lua || { echo "FAIL: one of our apps has a float rule; they tile" >&2; exit 1; }
 # Scheduled Tasks: commands at login, at start or on a schedule (docs/MAINTAINING.md -> Scheduled Tasks)
 test -x /usr/libexec/oni-blue/tasks-app; bash -n /usr/libexec/oni-blue/tasks-app
 /usr/libexec/oni-blue/oni-tasks --self-test

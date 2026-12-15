@@ -2643,8 +2643,7 @@ so DMS's settings always work. Where each part lives now:
   its `shell.qml`: `//@ pragma AppId com.onitsoga.OniBlue.<App>`. Without it, Quickshell
   0.3 gives every window DMS's own id, `dev.duxlabs.shell`, and DMS's `windowrules.lua`
   makes that class `opaque` (for its Settings windows), so they stayed solid (found
-  2026-12-14). Our float rules (`hypr/rules.lua`), no-title-bar lines
-  (`hyprbars-defaults.txt`) and the launchers' "already open" lookups match that id.
+  2026-12-14). Our no-title-bar lines (`hyprbars-defaults.txt`) and the launchers' "already open" lookups match that id.
   The build checks the pragma. A new app gets one too.
 - **Resize on any edge** is DMS's too (`hyprlandResizeOnBorder`, `hyprlandBorderGrabArea`,
   seeded once in `/etc/skel`): DMS's `layout.lua` always writes `resize_on_border`, so ours
@@ -4572,7 +4571,7 @@ intuitive, nothing left to guessing. It runs only while open: closing the window
 
 | Piece | Where |
 |---|---|
-| The window | `system_files/usr/share/oni-blue/security-app/shell.qml` (`FloatingWindow`, title `Security`, app id `com.onitsoga.OniBlue.Security`; floats in the middle by the `oni-security-app` rule in `hypr/rules.lua`, like Wallpapers). Pages are `Page` items shown by `root.view`; the menu is `SideItem`s, like Wallpapers' sidebar. Words in `translations/<lang>.json` through `OniI18n.qml` (a link to `../i18n/OniI18n.qml`). Colors and font from DMS's cache (`~/.cache/dms/dms-colors.json`, `dms-typography.json`), icons from DMS's Material Symbols font |
+| The window | `system_files/usr/share/oni-blue/security-app/shell.qml` (`FloatingWindow`, title `Security`, app id `com.onitsoga.OniBlue.Security`; tiles like any window, like Wallpapers). Pages are `Page` items shown by `root.view`; the menu is `SideItem`s, like Wallpapers' sidebar. Words in `translations/<lang>.json` through `OniI18n.qml` (a link to `../i18n/OniI18n.qml`). Colors and font from DMS's cache (`~/.cache/dms/dms-colors.json`, `dms-typography.json`), icons from DMS's Material Symbols font |
 | Launcher | `/usr/libexec/oni-blue/security-app [page]` (`password`, `pin`, `finger`, `autologin`, `passwords`, `accounts`, `firewall`): focuses the open window (`hyprctl clients -j`, title and class), else `ONI_SECURITY_PAGE=page exec qs -n -p …/shell.qml`. `com.onitsoga.OniBlue.Security.desktop` runs it, icon `security-high`, keywords for firewall, password, PIN and the rest. `firewall-app` is gone (build check) |
 | Title bar | None (`com\.onitsoga\.OniBlue\.Security	nobar` in `hypr/hyprbars-defaults.txt`): it draws its own maximize and close (`/usr/share/oni-blue/qml/OniWindowButtons.qml`), like Wallpapers |
 | Passwords | Typed into the window (like DMS's own forms), sent on `oni-pin`'s stdin, one per line, never on a command line. One change at a time (`job()`); the answer shows as a note at the bottom (`why` maps `oni-pin`'s and `oni-auth`'s reasons). While a change runs, Escape, the close button and Super+Q don't quit (`quit()`): the note says "Wait until this finishes." above the job's own line, and after Super+Q the window comes straight back, since Quickshell can't refuse a compositor close (VM test: `scripts/vm-checks/run.sh closeback`). Quitting mid-change would kill the helper: a new recovery key would never show, and a new password would leave the keyring on the old one |
@@ -5145,8 +5144,8 @@ touching files. "Super duper user friendly." In the launcher as **Wallpapers**.
     Colors and fonts from DMS's cache.
 - One window: `qs -n`. Started again while open, the helper calls the window's
   IpcHandler (`qs ipc -p … call wallpapers open '[files]'`) and focuses it with
-  `hyprctl` (app id `com.onitsoga.OniBlue.Wallpapers`). Hyprland rule
-  `oni-wallpapers-app` floats and centers it.
+  `hyprctl` (app id `com.onitsoga.OniBlue.Wallpapers`). It tiles
+  like any window (owner, 2026-12-14; it floated before).
 - Folders (the same as before): `Pictures/Wallpapers/Dark`, `Light`, `Any`. "Both" in the
   app is Any, with a link in Dark and in Light. The base is the XDG Pictures folder's
   `Wallpapers` if that exists, else `~/Pictures/Wallpapers` (the installer's path).

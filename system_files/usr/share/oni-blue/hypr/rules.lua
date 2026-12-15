@@ -17,16 +17,8 @@ end
 -- Fullscreen (F or double-click) still works.
 hl.window_rule({ match = { class = "^(io\\.github\\.celluloid_player\\.Celluloid)$" }, suppress_event = "maximize" })
 
--- The Wallpapers app (Quickshell) floats in the middle, like a settings window
-hl.window_rule({ name = "oni-wallpapers-app", match = { class = "^(com\\.onitsoga\\.OniBlue\\.Wallpapers)$" }, float = true, center = true })
--- The Security app too: a settings window, like DMS's own
-hl.window_rule({ name = "oni-security-app", match = { class = "^(com\\.onitsoga\\.OniBlue\\.Security)$" }, float = true, center = true })
--- And AI Tools
-hl.window_rule({ name = "oni-ai-tools-app", match = { class = "^(com\\.onitsoga\\.OniBlue\\.AiTools)$" }, float = true, center = true })
--- And System Packages (what was added with dnf)
-hl.window_rule({ name = "oni-packages-app", match = { class = "^(com\\.onitsoga\\.OniBlue\\.Packages)$" }, float = true, center = true })
--- And Scheduled Tasks (commands at login, at start or on a schedule)
-hl.window_rule({ name = "oni-tasks-app", match = { class = "^(com\\.onitsoga\\.OniBlue\\.Tasks)$" }, float = true, center = true })
+-- Our apps (Wallpapers, Security, AI Tools, System Packages, Scheduled Tasks) tile like any
+-- window: no float rule (owner, 2026-12-14)
 
 -- Open and save dialogs (Dux Files' portal backend) float in the middle, like GTK's.
 -- Dux Files doesn't link its dialog to the app's window, and the dialog has the same
