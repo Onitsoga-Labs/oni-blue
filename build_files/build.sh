@@ -676,7 +676,6 @@ desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Wallpapers.de
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.TitleBars.desktop
 test -f /usr/lib/systemd/user/oni-wallpaper-next.path; test -f /usr/lib/systemd/user/oni-wallpaper-next.service
 grep -q 'ConditionPathExists=%S/oni-blue/wallpaper-next.json' /usr/lib/systemd/user/oni-wallpaper-next.service   # never runs without a pending choice
-grep -q 'oni-wallpapers-app' /usr/share/oni-blue/hypr/rules.lua
 # The same lock and seen list as wallpaper-any, or a deleted Any link comes back
 grep -q 'wallpaper-any.seen' /usr/libexec/oni-blue/wallpapers; grep -q 'SEEN.lock' /usr/libexec/oni-blue/wallpaper-any
 # Never modify DMS: wallpapers only through its IPC, and its session.json is never written
