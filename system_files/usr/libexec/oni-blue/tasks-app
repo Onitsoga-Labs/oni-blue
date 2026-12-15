@@ -1,0 +1,8 @@
+#!/bin/bash
+# Oni Blue: open the Scheduled Tasks window (one window). Already open: bring it to the
+# front. A Quickshell app (/usr/share/oni-blue/tasks-app/shell.qml) that runs only
+# while it's open. docs/MAINTAINING.md → Scheduled Tasks.
+addr=$(hyprctl clients -j 2>/dev/null |
+    jq -r 'first(.[] | select(.class == "com.onitsoga.OniBlue.Tasks") | .address) // empty' 2>/dev/null)
+[ -n "$addr" ] && exec hyprctl eval "hl.dispatch(hl.dsp.focus({ window = \"address:$addr\" }))" >/dev/null
+exec qs -n -p /usr/share/oni-blue/tasks-app/shell.qml

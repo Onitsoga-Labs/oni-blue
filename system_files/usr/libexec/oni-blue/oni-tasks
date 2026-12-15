@@ -1,0 +1,366 @@
+#!/usr/bin/python3
+"""Oni Blue Scheduled Tasks: the helper behind the window (/usr/share/oni-blue/tasks-app).
+
+Fedora's atomic desktops have no cron: systemd timers do that job. This lists every
+timer (yours, Oni Blue's, Fedora's) and keeps the tasks the window makes, each as a
+script plus a systemd service (and a timer when it runs on a schedule):
+  as you:          ~/.config/oni-tasks/<id>.{json,sh}, ~/.config/systemd/user/oni-task-<id>.*
+  as administrator: /etc/oni-tasks/<id>.{json,sh},     /etc/systemd/system/oni-task-<id>.*
+(the window runs `pkexec oni-tasks save|delete` for those).
+
+  oni-tasks list                       JSON: {"linger", "mine": [...], "timers": [...]}
+  oni-tasks save < task.json           make or change a task (JSON on stdin)
+  oni-tasks delete user|system ID
+  oni-tasks run|on|off user|system UNIT
+  oni-tasks log user|system UNIT       the last lines of its log
+  oni-tasks --self-test
+docs/MAINTAINING.md -> Scheduled Tasks.
+"""
+import json
+import os
+import pwd
+import re
+import subprocess
+import sys
+
+PREFIX = "oni-task-"
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
+UNIT_RE = re.compile(r"^[A-Za-z0-9:_.@\\-]+\.(timer|service)$")
+
+
+def dirs(scope):
+    if scope == "system":
+        return "/etc/oni-tasks", "/etc/systemd/system"
+    home = os.environ.get("HOME") or pwd.getpwuid(os.getuid()).pw_dir
+    cfg = os.environ.get("XDG_CONFIG_HOME") or os.path.join(home, ".config")
+    return os.path.join(cfg, "oni-tasks"), os.path.join(cfg, "systemd", "user")
+
+
+def sctl(scope, *args, check=False):
+    cmd = ["systemctl"] + (["--user"] if scope == "user" else []) + list(args)
+    return subprocess.run(cmd, capture_output=True, text=True, check=check)
+
+
+def show(scope, units, props):
+    """systemctl show for many units at once: {unit: {prop: value}}"""
+    out = {}
+    if not units:
+        return out
+    r = sctl(scope, "show", "--no-pager", "--timestamp=unix", "-p", ",".join(["Id"] + props), *units)
+    for block in r.stdout.strip().split("\n\n"):
+        d = {}
+        for line in block.splitlines():   # a timer's rules come one line each: keep them all
+            if "=" in line:
+                k, v = line.split("=", 1)
+                d[k] = d[k] + "\n" + v if k in d else v
+        if d.get("Id"):
+            out[d["Id"]] = d
+    return out
+
+
+def timers(scope):
+    r = sctl(scope, "list-timers", "--all", "-o", "json", "--no-pager")
+    try:
+        return json.loads(r.stdout or "[]")
+    except ValueError:
+        return []
+
+
+SPAN_RE = re.compile(r"^(\d+)(s|min|h|d|w)$")
+
+
+def span(v):
+    """systemd's "10min", "6h" or "1d" as {"n", "unit"}; anything else as text."""
+    m = SPAN_RE.match(v.replace(" ", ""))
+    return {"n": int(m.group(1)), "unit": m.group(2)} if m else {"text": v}
+
+
+def calendar(expr):
+    """A calendar line the window can say in words, else the line itself."""
+    m = re.fullmatch(r"(?:(Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?\*-\*-(\*|\d\d) (\d\d:\d\d):00", expr)
+    if not m:
+        return {"k": "calendar", "text": expr}
+    day, mday, tm = m.groups()
+    if mday != "*":
+        return {"k": "monthly", "day": int(mday), "time": tm} if not day else {"k": "calendar", "text": expr}
+    return {"k": "weekly", "day": day, "time": tm} if day else {"k": "daily", "time": tm}
+
+
+def schedule(p):
+    """A timer's rules, each as {"k": daily|weekly|monthly|calendar|every|start, ...}."""
+    rules = [calendar(m.group(1).strip()) for m in re.finditer(r"OnCalendar=([^;]+);", p.get("TimersCalendar", ""))]
+    starts = []
+    for m in re.finditer(r"(On\w+?)USec=([^;]+);", p.get("TimersMonotonic", "")):
+        kind, val = m.group(1), m.group(2).strip()
+        if kind in ("OnUnitActive", "OnUnitInactive"):
+            rules.append(dict(k="every", **span(val)))
+        else:   # OnBoot, OnStartup, OnActive: a first run some time after start
+            starts.append(dict(k="start", **span(val)))
+    return rules or starts
+
+
+def origin(path, scope):
+    if scope == "user" and "/.config/systemd/user/" in path:
+        return "you"
+    if path.startswith("/etc/"):
+        return "admin"
+    name = os.path.basename(path)
+    return "oni" if name.startswith("oni-") else "system"
+
+
+def usec(v):
+    return int(v) // 1000000 if v else 0
+
+
+def lingering():
+    r = subprocess.run(["loginctl", "show-user", str(os.getuid()), "-p", "Linger", "--value"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() == "yes"
+
+
+def list_all():
+    mine, others = [], []
+    for scope in ("user", "system"):
+        tdir, _ = dirs(scope)
+        tasks = []
+        if os.path.isdir(tdir):
+            for f in sorted(os.listdir(tdir)):
+                if f.endswith(".json"):
+                    try:
+                        with open(os.path.join(tdir, f)) as fh:
+                            t = json.load(fh)
+                        with open(os.path.join(tdir, f[:-5] + ".sh")) as fh:
+                            t["command"] = fh.read().split("\n", 1)[1].rstrip("\n")
+                    except (OSError, ValueError, IndexError):
+                        continue
+                    t["scope"] = scope
+                    tasks.append(t)
+        tl = {t["unit"]: t for t in timers(scope)}
+        svc = [PREFIX + t["id"] + ".service" for t in tasks]
+        tim = [PREFIX + t["id"] + ".timer" for t in tasks if t["when"]["kind"] not in ("login", "boot")]
+        st = show(scope, svc + tim, ["UnitFileState", "ActiveState", "Result", "ExecMainStatus",
+                                     "ExecMainStartTimestamp"])
+        for t in tasks:
+            s = st.get(PREFIX + t["id"] + ".service", {})
+            unit = PREFIX + t["id"] + (".service" if t["when"]["kind"] in ("login", "boot") else ".timer")
+            u = st.get(unit, {})
+            t.update(unit=unit, enabled=u.get("UnitFileState") == "enabled",
+                     running=s.get("ActiveState") in ("active", "activating"),
+                     failed=s.get("Result", "success") != "success" or s.get("ExecMainStatus", "0") not in ("", "0"),
+                     next=usec(tl.get(unit, {}).get("next")),
+                     last=max(usec(tl.get(unit, {}).get("last")), int(s.get("ExecMainStartTimestamp", "@0").lstrip("@") or 0)))
+            mine.append(t)
+        rest = [u for u in tl if not u.startswith(PREFIX)]
+        props = show(scope, rest, ["Description", "UnitFileState", "FragmentPath", "TimersCalendar",
+                                   "TimersMonotonic", "Triggers"])
+        first = lambda p: (p.get("Triggers", "").split() or [""])[0]   # the service a timer starts
+        svcs = show(scope, [first(p) for p in props.values() if first(p)], ["Description", "ActiveState", "Result"])
+        for u in rest:
+            p = props.get(u, {})
+            s = svcs.get(first(p), {})
+            others.append({"unit": u, "scope": scope, "description": s.get("Description") or p.get("Description", u),
+                           "schedule": schedule(p), "by": origin(p.get("FragmentPath", ""), scope),
+                           "enabled": p.get("UnitFileState") in ("enabled", "static", "enabled-runtime"),
+                           "static": p.get("UnitFileState") == "static",
+                           "running": s.get("ActiveState") in ("active", "activating"),
+                           "failed": s.get("Result", "success") not in ("success", ""),
+                           "next": usec(tl[u].get("next")), "last": usec(tl[u].get("last"))})
+    print(json.dumps({"linger": lingering(), "mine": mine, "timers": others}))
+
+
+def esc(s):
+    """A value in a unit file: one line, % doubled (systemd's specifiers)."""
+    return " ".join(str(s).split()).replace("%", "%%")
+
+
+def calendar_ok(expr):
+    return subprocess.run(["systemd-analyze", "calendar", expr], capture_output=True).returncode == 0
+
+
+def timer_lines(when):
+    k = when["kind"]
+    if k == "every":
+        n = int(when.get("every", 0))
+        unit = when.get("unit", "min")
+        if unit not in ("min", "h") or not 1 <= n <= 100000:
+            raise ValueError("every: a number of minutes or hours")
+        return [f"OnActiveSec={n}{unit}", f"OnUnitActiveSec={n}{unit}"]
+    if k in ("daily", "weekly"):
+        tm = when.get("time", "")
+        if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", tm):
+            raise ValueError("time: HH:MM")
+        day = ""
+        if k == "weekly":
+            if when.get("day") not in DAYS:
+                raise ValueError("day: Mon to Sun")
+            day = when["day"] + " "
+        return [f"OnCalendar={day}*-*-* {tm}:00", "Persistent=true"]
+    if k == "calendar":
+        expr = " ".join(str(when.get("calendar", "")).split())
+        if not expr or "\n" in expr or not calendar_ok(expr):
+            raise ValueError("calendar: not a systemd calendar line")
+        return [f"OnCalendar={expr}", "Persistent=true"]
+    raise ValueError("when: unknown kind")
+
+
+def write(path, text, mode=0o644):
+    tmp = path + ".new"
+    with open(tmp, "w") as fh:
+        fh.write(text)
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+
+
+def save(task):
+    scope = task.get("scope")
+    if scope not in ("user", "system"):
+        raise ValueError("scope: user or system")
+    if (scope == "system") != (os.geteuid() == 0):
+        raise ValueError("a task for the administrator is saved as root (pkexec), one of yours as you")
+    name = " ".join(str(task.get("name", "")).split())[:80]
+    command = str(task.get("command", "")).strip("\n")
+    when = task.get("when") or {}
+    if not name or not command.strip():
+        raise ValueError("a name and a command are needed")
+    tid = task.get("id") or re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "task"
+    if not ID_RE.match(tid):
+        raise ValueError("id: letters, digits and -")
+    tdir, udir = dirs(scope)
+    os.makedirs(tdir, exist_ok=True)
+    os.makedirs(udir, exist_ok=True)
+    if not task.get("id"):   # a new task: never take another's name
+        base, n = tid, 2
+        while os.path.exists(os.path.join(tdir, tid + ".json")):
+            tid, n = f"{base[:37]}-{n}", n + 1
+    kind = when.get("kind")
+    tlines = None if kind in ("login", "boot") else timer_lines(when)
+    unit = PREFIX + tid
+    script = os.path.join(tdir, tid + ".sh")
+    exec_path = "%h/.config/oni-tasks/" + tid + ".sh" if scope == "user" and not os.environ.get("XDG_CONFIG_HOME") else script
+    after = ""
+    if kind == "login":
+        wanted = "graphical-session.target"
+        after = "After=graphical-session.target\n"
+    elif scope == "system":
+        wanted = "multi-user.target"
+        after = "Wants=network-online.target\nAfter=network-online.target\n"
+    else:
+        wanted = "default.target"
+    old = os.path.exists(os.path.join(udir, unit + ".timer"))
+    if old:
+        sctl(scope, "disable", "--now", unit + ".timer")
+    sctl(scope, "disable", unit + ".service")
+    write(script, "#!/bin/bash\n" + command + "\n", 0o755)
+    write(os.path.join(udir, unit + ".service"),
+          f"# Made by Scheduled Tasks (oni-tasks): change it there\n[Unit]\nDescription={esc(name)}\n{after}"
+          f"[Service]\nType=exec\nExecStart=/usr/bin/bash -l {exec_path}\n"
+          + (f"\n[Install]\nWantedBy={wanted}\n" if tlines is None else ""))
+    if tlines is None:
+        if old:
+            os.remove(os.path.join(udir, unit + ".timer"))
+    else:
+        write(os.path.join(udir, unit + ".timer"),
+              f"# Made by Scheduled Tasks (oni-tasks): change it there\n[Unit]\nDescription={esc(name)}\n"
+              f"[Timer]\n" + "\n".join(tlines) + "\n\n[Install]\nWantedBy=timers.target\n")
+    write(os.path.join(tdir, tid + ".json"), json.dumps({"id": tid, "name": name, "when": when}) + "\n")
+    sctl(scope, "daemon-reload", check=True)
+    if task.get("enabled", True):
+        if tlines is None:
+            sctl(scope, "enable", unit + ".service", check=True)
+        else:
+            sctl(scope, "enable", "--now", unit + ".timer", check=True)
+    # "When the computer starts" as you: your services start at boot, before you log in
+    if kind == "boot" and scope == "user" and not lingering():
+        subprocess.run(["loginctl", "enable-linger"], check=True)
+    print(json.dumps({"id": tid}))
+
+
+def delete(scope, tid):
+    if not ID_RE.match(tid):
+        raise ValueError("id")
+    tdir, udir = dirs(scope)
+    for ext in ("timer", "service"):
+        sctl(scope, "disable", "--now", PREFIX + tid + "." + ext)
+    for p in (os.path.join(udir, PREFIX + tid + ".timer"), os.path.join(udir, PREFIX + tid + ".service"),
+              os.path.join(tdir, tid + ".sh"), os.path.join(tdir, tid + ".json")):
+        if os.path.exists(p):
+            os.remove(p)
+    sctl(scope, "daemon-reload")
+
+
+def service_of(scope, unit):
+    if unit.endswith(".service"):
+        return unit
+    trig = show(scope, [unit], ["Triggers"]).get(unit, {}).get("Triggers", "").split()
+    return trig[0] if trig else unit[:-6] + ".service"
+
+
+def act(verb, scope, unit):
+    if scope not in ("user", "system") or not UNIT_RE.match(unit):
+        raise ValueError("scope or unit")
+    if verb == "run":
+        r = sctl(scope, "start", "--no-block", service_of(scope, unit))
+    elif verb == "on":
+        r = sctl(scope, "enable", "--now", unit)
+    elif verb == "off":
+        r = sctl(scope, "disable", "--now", unit)
+    else:
+        svc = service_of(scope, unit)
+        cmd = ["journalctl", "--no-pager", "-o", "short", "-n", "40"]
+        cmd += ["--user-unit", svc] if scope == "user" else ["-u", svc]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        sys.stdout.write(r.stdout or r.stderr)
+        return
+    if r.returncode != 0:
+        sys.stderr.write(r.stderr)
+        sys.exit(r.returncode)
+
+
+def self_test():
+    assert timer_lines({"kind": "every", "every": 15, "unit": "min"}) == ["OnActiveSec=15min", "OnUnitActiveSec=15min"]
+    assert timer_lines({"kind": "daily", "time": "08:30"})[0] == "OnCalendar=*-*-* 08:30:00"
+    assert timer_lines({"kind": "weekly", "day": "Fri", "time": "23:05"})[0] == "OnCalendar=Fri *-*-* 23:05:00"
+    for bad in ({"kind": "daily", "time": "25:00"}, {"kind": "weekly", "day": "Fry", "time": "10:00"},
+                {"kind": "every", "every": 0, "unit": "min"}, {"kind": "every", "every": 5, "unit": "s"},
+                {"kind": "calendar", "calendar": "no such day"}, {"kind": "nope"}):
+        try:
+            timer_lines(bad)
+            raise AssertionError(bad)
+        except ValueError:
+            pass
+    assert timer_lines({"kind": "calendar", "calendar": "Mon..Fri 09:00"})[0] == "OnCalendar=Mon..Fri 09:00"
+    assert esc("50%\nnow") == "50%% now"
+    assert calendar("*-*-* 00:00:00") == {"k": "daily", "time": "00:00"}
+    assert calendar("Mon *-*-* 07:30:00") == {"k": "weekly", "day": "Mon", "time": "07:30"}
+    assert calendar("*-*-01 00:00:00")["k"] == "monthly" and calendar("Mon..Fri 9:00")["k"] == "calendar"
+    assert schedule({"TimersMonotonic": "{ OnUnitActiveUSec=10min ; next_elapse=x }\n{ OnStartupUSec=2min ; n=y }"}) == [{"k": "every", "n": 10, "unit": "min"}]
+    assert schedule({"TimersMonotonic": "{ OnBootUSec=1h 30min ; n=y }"}) == [{"k": "start", "text": "1h 30min"}]
+    assert not ID_RE.match("../etc") and not UNIT_RE.match("a b.timer") and UNIT_RE.match("fstrim.timer")
+    print("oni-tasks: self-test OK")
+
+
+def main(argv):
+    try:
+        if argv[:1] == ["list"]:
+            list_all()
+        elif argv[:1] == ["save"]:
+            save(json.load(sys.stdin))
+        elif argv[:1] == ["delete"] and len(argv) == 3 and argv[1] in ("user", "system"):
+            delete(argv[1], argv[2])
+        elif argv[:1] and argv[0] in ("run", "on", "off", "log") and len(argv) == 3:
+            act(argv[0], argv[1], argv[2])
+        elif argv[:1] == ["--self-test"]:
+            self_test()
+        else:
+            sys.stderr.write(__doc__)
+            return 2
+    except (ValueError, subprocess.CalledProcessError, OSError) as e:
+        msg = e.stderr.strip() if isinstance(e, subprocess.CalledProcessError) and e.stderr else str(e)
+        sys.stderr.write(msg + "\n")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

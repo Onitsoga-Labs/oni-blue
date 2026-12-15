@@ -2294,9 +2294,48 @@ English line, in `LANGS` order. The codes are DMS's: `pt`, `zh_CN`, `zh_TW`. Key
 the search words people type in that language, plus product words as they are,
 and end with `;`.
 
+### Scheduled Tasks
+
+Owner (2026-12-14): "a cron job tool... to manage custom cron jobs, like starting up with
+the system and on a timely basis... if it can read other cron jobs and manage other cron
+jobs in a nice, user-friendly way, that's even better... full power to the user is best."
+
+Fedora's atomic desktops ship no cron (no `cronie`, no `crontab`): systemd timers do that
+job, so the app works with those. Our own Quickshell app, like System Packages:
+`/usr/libexec/oni-blue/tasks-app` opens one window (`tasks-app/shell.qml`), and
+`/usr/libexec/oni-blue/oni-tasks` does the work.
+
+- **A task** is a script plus a systemd service, and a timer when it runs on a schedule:
+  - as you: `~/.config/oni-tasks/<id>.{json,sh}` and `~/.config/systemd/user/oni-task-<id>.*`;
+  - as the administrator: `/etc/oni-tasks/<id>.{json,sh}` and
+    `/etc/systemd/system/oni-task-<id>.*`. The window runs `pkexec oni-tasks save|delete`
+    (DMS's password prompt), and the helper refuses a system task unless it's root.
+  The `.json` keeps the name and the "when" as picked; the units are written from it, so
+  edit tasks in the window. The script runs with `bash -l` (your PATH, Homebrew too).
+- **When:** "When I log in" is `WantedBy=graphical-session.target` (it can open windows
+  and send notifications). "When the computer starts" is `default.target` as you, after
+  `loginctl enable-linger` (your user services then start at boot), or `multi-user.target`
+  after `network-online.target` as root. "Every…" is `OnActiveSec` + `OnUnitActiveSec`;
+  every day or week and Custom are `OnCalendar` with `Persistent=true` (a missed run
+  happens at the next start). Custom is checked with `systemd-analyze calendar`.
+- **All timers** lists every timer, yours and the system's (`systemctl list-timers -o
+  json`, then `systemctl show` per batch), with who made it (yours in `~/.config`, an
+  administrator's in `/etc`, ONI BLUE's `oni-*`, the rest the system's) and its rules in
+  words (`schedule()` turns them into data; the window says them in the person's language).
+  Run now starts the timer's service; the switch is `enable|disable --now` (a system one
+  asks for the password through polkit); Log is the last 40 lines of its journal.
+- No cron: tasks a person adds with `cronie` (layered) aren't listed. Add it here if
+  someone asks.
+- Checks: `oni-tasks --self-test` (the build runs it): schedules, calendar words, bad input.
+  Tested 2026-12-14 on the owner's PC: the list (24 timers), save, Run now, log, change from a
+  schedule to login, delete, and the window in English. Not yet: an administrator task end
+  to end, a task at boot with linger.
+- Look at it without the desktop: `QT_QPA_PLATFORM=offscreen ONI_TASKS_VIEW=all|mine
+  ONI_TASKS_NEW=1 ONI_TASKS_SHOT=/tmp/x.png qs -p /usr/share/oni-blue/tasks-app/shell.qml`.
+
 ### Our apps
 
-Our Quickshell apps (Wallpapers, Security, AI Tools, System Packages, Browser picker, the start-up screen) run
+Our Quickshell apps (Wallpapers, Security, AI Tools, System Packages, Scheduled Tasks, Browser picker, the start-up screen) run
 outside DMS, so `I18n` isn't there. They share one helper in `/usr/share/oni-blue/i18n/`.
 
 - Words: `<app>/translations/<lang>.json` next to the app's `shell.qml`, in DMS's format.
@@ -2599,7 +2638,7 @@ so DMS's settings always work. Where each part lives now:
   when DMS's Background blur is on. The plugins use DMS's `WindowBlur`; the picker reads
   `~/.config/dms/settings.json` (read only) and sets `BackgroundEffect.blurRegion`. Both
   are the ext-background-effect request DMS's own popups make. No layer rule blurs them.
-- **Our app windows** (Wallpapers, Security, AI Tools, System Packages)
+- **Our app windows** (Wallpapers, Security, AI Tools, System Packages, Scheduled Tasks)
   take DMS's Window opacity like any window. Each needs its own app id, the first line of
   its `shell.qml`: `//@ pragma AppId com.onitsoga.OniBlue.<App>`. Without it, Quickshell
   0.3 gives every window DMS's own id, `dev.duxlabs.shell`, and DMS's `windowrules.lua`

@@ -366,6 +366,7 @@ already work. So we kept one plain `Containerfile` with small scripts in
 | **Homebrew** | CLI and AI tools that run as you | ✅ | Runs Claude Code, Codex etc. on the host |
 | **Toolbox** app | Building and testing with Fedora packages | ✅ (DX) | A Fedora container that shares your home; apps in it show in the launcher |
 | **System Packages** | What you and your apps added with `dnf` | ✅ | `sudo dnf install` works at once and stays after a restart; this lists who added what |
+| **Scheduled Tasks** | Commands at login, at start or on a schedule | ✅ | Fedora has no cron: this makes systemd timers, as you or as root, and runs or switches any timer on the PC |
 | **Gear Lever** | `.AppImage` files | ✅ | Double-click AppImage downloads to install them |
 | GNOME Software | Everything, incl. `.rpm` | ❌ | Heavy, and installing `.rpm` files on an atomic system is discouraged |
 

@@ -230,17 +230,24 @@ test ! -e /usr/libexec/oni-blue/firewall-app   # merged into Security (2026-12-0
 command -v ss ip qs >/dev/null
 # Wallpapers and Security draw their own maximize and close (shared OniWindowButtons.qml),
 # so our title bar stays off them
-for a in Wallpapers Security AiTools Packages; do grep -qP "^com\\\\.onitsoga\\\\.OniBlue\\\\.$a\tnobar\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
+for a in Wallpapers Security AiTools Packages Tasks; do grep -qP "^com\\\\.onitsoga\\\\.OniBlue\\\\.$a\tnobar\$" /usr/share/oni-blue/hypr/hyprbars-defaults.txt; done
 # Each app has its own app id: DMS keeps its own (dev.duxlabs.shell) opaque, so ours follow DMS's Window opacity
-for a in wallpapers-app:Wallpapers security-app:Security ai-tools-app:AiTools packages-app:Packages; do
+for a in wallpapers-app:Wallpapers security-app:Security ai-tools-app:AiTools packages-app:Packages tasks-app:Tasks; do
     head -1 "/usr/share/oni-blue/${a%%:*}/shell.qml" | grep -qx "//@ pragma AppId com.onitsoga.OniBlue.${a#*:}"
 done
-for a in wallpapers-app security-app ai-tools-app packages-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
+for a in wallpapers-app security-app ai-tools-app packages-app tasks-app; do test -f "/usr/share/oni-blue/$a/OniWindowButtons.qml"; grep -q 'OniWindowButtons {' "/usr/share/oni-blue/$a/shell.qml"; done
 # Both float in the middle, like DMS's settings windows
 grep -q 'name = "oni-wallpapers-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
 grep -q 'name = "oni-security-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
 grep -q 'name = "oni-ai-tools-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
 grep -q 'name = "oni-packages-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
+grep -q 'name = "oni-tasks-app".*float = true' /usr/share/oni-blue/hypr/rules.lua
+# Scheduled Tasks: commands at login, at start or on a schedule (docs/MAINTAINING.md -> Scheduled Tasks)
+test -x /usr/libexec/oni-blue/tasks-app; bash -n /usr/libexec/oni-blue/tasks-app
+/usr/libexec/oni-blue/oni-tasks --self-test
+test -s /usr/share/oni-blue/tasks-app/shell.qml
+grep -qx 'Exec=/usr/libexec/oni-blue/tasks-app' /usr/share/applications/com.onitsoga.OniBlue.Tasks.desktop
+desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Tasks.desktop
 grep -qx 'Exec=/usr/libexec/oni-blue/security-app' /usr/share/applications/com.onitsoga.OniBlue.Security.desktop
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Security.desktop
 test ! -e /usr/share/applications/com.onitsoga.OniBlue.Firewall.desktop
@@ -1160,7 +1167,7 @@ test -s /usr/share/oni-blue/startup/shell.qml; test -s /usr/share/oni-blue/mark/
 chmod 0755 /usr/share/oni-blue/i18n/oni_i18n.py
 test -s /usr/share/oni-blue/i18n/OniI18n.qml
 test -x /usr/share/oni-blue/i18n/oni-tr
-for a in startup wallpapers-app browser-picker security-app ai-tools-app packages-app; do
+for a in startup wallpapers-app browser-picker security-app ai-tools-app packages-app tasks-app; do
     test -f "/usr/share/oni-blue/$a/OniI18n.qml"
     test -s "/usr/share/oni-blue/$a/translations/de.json"
 done
