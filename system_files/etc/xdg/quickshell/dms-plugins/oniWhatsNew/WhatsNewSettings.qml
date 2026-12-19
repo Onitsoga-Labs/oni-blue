@@ -26,6 +26,6 @@ PluginSettings {
     DButton {
         text: root.t("Show what’s new")
         iconName: "new_releases"
-        onClicked: Quickshell.execDetached(["/usr/libexec/oni-blue/whats-new", "show"])
+        onClicked: Quickshell.execDetached(["/usr/libexec/oni-blue/launch", "/usr/libexec/oni-blue/whats-new", "show"])
     }
 }

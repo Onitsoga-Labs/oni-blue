@@ -726,11 +726,12 @@ Item {
         }
         if (id === "run" || id === "terminal") {
             const cmd = e.data.command;
+            // Each runs as its own unit (the launch helper), never inside DMS's protected one
             if (id === "terminal")
                 // A new line, not "; ": a command ending in & or holding a # still runs and waits
-                Quickshell.execDetached([bridge.terminal(), "-e", "sh", "-c", cmd + "\nprintf '\\n%s' \"$1\"; read _", "sh", t("Press Enter to close.")]);
+                Quickshell.execDetached(["/usr/libexec/oni-blue/launch", bridge.terminal(), "-e", "sh", "-c", cmd + "\nprintf '\\n%s' \"$1\"; read _", "sh", t("Press Enter to close.")]);
             else
-                Quickshell.execDetached(["sh", "-c", cmd]);
+                Quickshell.execDetached(["/usr/libexec/oni-blue/launch", "sh", "-c", cmd]);
             if (cfg.runHistory) {
                 runHistory = M.remember(runHistory, cmd, 30);
                 historyChanged();

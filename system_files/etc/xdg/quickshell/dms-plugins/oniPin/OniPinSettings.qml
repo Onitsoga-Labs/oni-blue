@@ -29,6 +29,6 @@ PluginSettings {
     DButton {
         text: root.t("Open Security")
         iconName: "security"
-        onClicked: Quickshell.execDetached(["/usr/libexec/oni-blue/security-app"])
+        onClicked: Quickshell.execDetached(["/usr/libexec/oni-blue/launch", "/usr/libexec/oni-blue/security-app"])
     }
 }

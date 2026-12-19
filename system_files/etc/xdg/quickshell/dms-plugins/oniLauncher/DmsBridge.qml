@@ -255,8 +255,9 @@ Item {
         ClipboardService.pasteAfterCommand([Proc.dmsBin, "cl", "copy", "--", String(text)]);
     }
 
+    // Its own unit: a browser it starts must not run inside DMS's protected one
     function openUrl(url) {
-        Quickshell.execDetached(["xdg-open", url]);
+        Quickshell.execDetached(["/usr/libexec/oni-blue/launch", "xdg-open", url]);
     }
 
     // DMS Settings → Plugins → Oni Launcher (DMS's own page for this plugin)

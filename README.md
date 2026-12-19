@@ -502,7 +502,7 @@ against on purpose.
 | Classic problem | Guard |
 |---|---|
 | New version boots but is broken | Health checks after boot. If they fail a few times, the PC rolls back to the previous version by itself |
-| System freezes when RAM runs out | Fedora's memory guard (systemd-oomd) closes the runaway app instead, plus compressed RAM swap (zram) |
+| System freezes when RAM runs out | The desktop keeps memory of its own, so the pointer moves and `Ctrl+Shift+Esc` opens the task manager. When RAM and compressed swap (zram) are both full, the kernel closes one process within seconds instead of freezing, and the rest of that app keeps running. Nothing is written to the disk |
 | Filesystem slowly degrades | Monthly filesystem checkup (Btrfs scrub) runs in the background |
 | Dying drive goes unnoticed | Disk health monitoring (SMART) warns you early |
 | Power cut during an update | Updates are atomic: you boot either the old or the new version, never a mix. A UPS is supported out of the box |
@@ -759,6 +759,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [RPM Fusion](https://rpmfusion.org/) | `ujust install-codecs` adds its `libavcodec-freeworld` (H.264 and HEVC) on your PC; never in the image |
 | [DMS Greeter](https://github.com/duxlabs-dev/dux-greeter) and [greetd](https://sr.ht/~kennylevinsen/greetd/) | The login screen: DMS's greeter (from the Dux COPR) on greetd, the login manager by Kenny Levinsen (Fedora) |
 | [pam-u2f](https://github.com/Yubico/pam-u2f) by Yubico and [fprintd](https://fprint.freedesktop.org/) | Security keys and fingerprints for the lock and login screens (Fedora) |
+| [zram-generator](https://github.com/systemd/zram-generator) from systemd and [uresourced](https://gitlab.freedesktop.org/benzea/uresourced) by Benjamin Berg | Compressed swap in RAM, and memory kept for the desktop when RAM runs out (Fedora packages; MIT and LGPL-2.1-or-later) |
 | [xembedsniproxy](https://invent.kde.org/plasma/plasma-workspace/-/tree/master/xembed-sni-proxy) from KDE Plasma | Shows old X11 apps' tray icons (Wine, Java) in the DMS tray; we build just this part of plasma-workspace (GPL-2.0-or-later and LGPL-2.1-or-later) |
 | [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) | The GTK 3 theme that makes older apps (virt-manager and others) follow dark and light mode and the DMS colors |
 | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |

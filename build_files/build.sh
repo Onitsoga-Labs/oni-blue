@@ -1149,6 +1149,45 @@ grep -q 'property bool _hasLoaded' /usr/share/quickshell/dms/Common/SessionData.
 for f in hideApp showApp setAppOverride clearAppOverride; do grep -q "function $f" /usr/share/quickshell/dms/Common/SessionData.qml; done
 # Kernel free-memory reserve (ONI-133): our value, overridable from /etc/sysctl.d
 grep -qx 'vm.min_free_kbytes = 16384' /usr/lib/sysctl.d/60-oni-blue-memory.conf
+# --- Low memory: the desktop stays usable when RAM runs out (docs/MAINTAINING.md -> Low memory)
+# Kernel: swap tuned for zram, no boosted reclaim, the thrash guard (MGLRU min_ttl), and a
+# kernel that has MGLRU on and zram's zstd built in (zram would fail without it)
+grep -qx 'vm.swappiness = 180' /usr/lib/sysctl.d/60-oni-blue-memory.conf
+grep -qx 'vm.watermark_boost_factor = 0' /usr/lib/sysctl.d/60-oni-blue-memory.conf
+grep -qxF 'w- /sys/kernel/mm/lru_gen/min_ttl_ms - - - - 1000' /usr/lib/tmpfiles.d/oni-blue-mglru.conf
+for c in /usr/lib/modules/*/config; do grep -qx 'CONFIG_LRU_GEN_ENABLED=y' "$c"; grep -qx 'CONFIG_ZRAM_BACKEND_ZSTD=y' "$c"; done
+# zram: our file over the one from Fedora's defaults package. The package stays, so its own
+# off switch (rpm-ostree override remove zram-generator-defaults) still deletes the file.
+rpm -q zram-generator zram-generator-defaults >/dev/null
+[ "$(rpm -qf --qf '%{NAME}' /usr/lib/systemd/zram-generator.conf)" = zram-generator-defaults ]
+grep -qxF 'zram-size = max(min(ram, 8192), min(ram / 2, 16384))' /usr/lib/systemd/zram-generator.conf
+grep -qx 'compression-algorithm = zstd' /usr/lib/systemd/zram-generator.conf
+# /tmp is RAM: clean files unused for 3 days, not 10. Edited in systemd's own file, so a
+# person's /etc/tmpfiles.d/tmp.conf still replaces it; stops if systemd changes the line.
+grep -qxF 'q /tmp 1777 root root 10d' /usr/lib/tmpfiles.d/tmp.conf
+sed -i 's|^q /tmp 1777 root root 10d$|q /tmp 1777 root root 3d|' /usr/lib/tmpfiles.d/tmp.conf
+grep -qxF 'q /tmp 1777 root root 3d' /usr/lib/tmpfiles.d/tmp.conf; grep -qxF 'q /var/tmp 1777 root root 30d' /usr/lib/tmpfiles.d/tmp.conf
+for l in 'x /tmp/*/SingletonCookie' 'x /tmp/.*/SingletonCookie' 'x /tmp/hsperfdata_*'; do grep -qxF "$l" /usr/lib/tmpfiles.d/oni-blue-tmp.conf; done   # what running apps still use
+# The active user's session keeps 1280M of RAM (uresourced; Fedora's 250M), capped at 10% of
+# RAM. A whole number: uresourced reads "1.25G" as 0. Without its two weights it drops the
+# whole setting. An /etc file: a person's own edit wins in the update's merge.
+grep -qx 'MemoryMin=250M' /etc/uresourced.conf
+sed -i 's/^MemoryMin=250M$/MemoryMin=1280M/' /etc/uresourced.conf
+grep -qx 'MemoryMin=1280M' /etc/uresourced.conf; grep -qx 'CPUWeight=500' /etc/uresourced.conf; grep -qx 'IOWeight=500' /etc/uresourced.conf
+systemctl -q is-enabled uresourced.service
+# The shell in session.slice with its own floor, the compositor's floor (uwsm runs it in
+# session.slice), oomd out of the session, no whole-app swap closes, one process per close
+grep -qx 'Slice=session.slice' /usr/lib/systemd/user/dms.service.d/30-oni-memory.conf
+grep -qx 'MemoryMin=384M' /usr/lib/systemd/user/dms.service.d/30-oni-memory.conf
+grep -qx 'RestartSteps=5' /usr/lib/systemd/user/dms.service.d/30-oni-memory.conf; grep -qx 'RestartMaxDelaySec=10s' /usr/lib/systemd/user/dms.service.d/30-oni-memory.conf
+grep -qx 'MemoryMin=256M' /usr/lib/systemd/user/wayland-wm@.service.d/30-oni-memory.conf
+grep -qx 'Slice=session.slice' /usr/lib/systemd/user/wayland-wm@.service
+for s in -.slice session.slice; do grep -qx 'ManagedOOMMemoryPressure=auto' "/usr/lib/systemd/user/$s.d/50-oni-oomd.conf"; done
+grep -qx 'ManagedOOMSwap=auto' /usr/lib/systemd/user/app.slice.d/50-oni-oomd.conf
+grep -qx 'DefaultOOMPolicy=continue' /usr/lib/systemd/user.conf.d/50-oni-blue.conf
+# systemd applies drop-ins by file name, last wins: Fedora's oomd files must sort before ours
+test -f /usr/lib/systemd/user/slice.d/10-oomd-per-slice-defaults.conf
+[ "$(ls /usr/lib/systemd/user/slice.d /usr/lib/systemd/user/app.slice.d /usr/lib/systemd/user/session.slice.d /usr/lib/systemd/user/-.slice.d | grep '\.conf$' | sort | tail -n1)" = 50-oni-oomd.conf ]
 # Oni Blue's fonts (DMS settings, GTK and fontconfig defaults name them)
 fc-cache -f >/dev/null
 for f in "Atkinson Hyperlegible Next" "Atkinson Hyperlegible Mono" "IBM Plex Sans Light"; do [ -n "$(fc-list "$f" family)" ]; done

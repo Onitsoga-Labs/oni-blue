@@ -3895,6 +3895,9 @@ the boot test and publishing use the repacked image. `scripts/build.sh` runs it 
     short. The fixed installer finished in that 4 GB VM in 330 s, even with no swap at all.
     Test: `VM_RAM=4G VM_ISO=<ISO> scripts/run-vm.sh --iso`; on its text console, `sudo
     /usr/libexec/oni-blue/oni-install start /dev/vda` runs the disk and copy steps alone.
+  - The thrash guard (Low memory) is off on the stick: `installer/build.sh` links
+    `/etc/tmpfiles.d/oni-blue-mglru.conf` to `/dev/null`. The copy goes through `/tmp`,
+    which is RAM, and on a small PC a slow copy beats one the kernel stops halfway.
   - The builder's work folder must be on a real disk
     (`-v …/osbuild:/var/cache/image-builder/store`). Overlay-on-overlay fails when it
     copies the OS image into the ISO.
@@ -5050,7 +5053,9 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
 - The kernel's share is fixed: about 110 MB of slab, `min_free_kbytes` and other
   reserves count as used. The kernel set `min_free_kbytes` to 66 MB (for large pages);
   Oni Blue sets 16 MB (`/usr/lib/sysctl.d/60-oni-blue-memory.conf`, ONI-133), which
-  still keeps room for network and disk drivers. A file in `/etc/sysctl.d/` wins.
+  still keeps room for network and disk drivers. A file in `/etc/sysctl.d/` named after
+  `60-oni-blue-memory.conf` (for example `99-mine.conf`) wins; `60-local.conf` loses, and a
+  file with the same name replaces all three settings in it. Low memory has the rest.
   firewalld (32 MB) is gone since 2026-12-01: our own nftables rules guard the network
   the same way, with no program running (see Firewall).
 - Screen size barely matters: 2560x1600 used 12 MB more than 1280x800 (`VM_RES`).
@@ -5161,6 +5166,100 @@ installer) turns off DMS's `frameEnabled`, `frameBlurEnabled` and `blurEnabled`,
   (`ram-saver recommend`). It never switches by itself.
 - Tests: `scripts/test-autoinstall/run.sh` (the installer's seed); in the VM, `on`, then
   change a key in DMS Settings, then `off`: that key stays yours.
+
+## Low memory
+
+Goal (owner, 2026-12-19): when RAM runs out, the desktop stays usable. The pointer moves,
+`Ctrl+Shift+Esc` opens DMS's task manager, and the program using the memory is closed
+within seconds instead of the desktop freezing for minutes. Nothing here writes to the
+disk, and every part reaches installed PCs with a normal update and restart.
+
+**What went wrong before** (the owner's PC, 30 GB of RAM, 2026-12-14 to 12-19). The 8 GB
+zram was full, much of it old files in `/tmp`, which is RAM too and which no close can
+free. With swap full, the kernel can only drop program files and read them back (MGLRU's
+`get_swappiness()` is 0 when no swap is free): 2 TiB re-read in five days, and the
+desktop stalled for minutes at a time. systemd-oomd never acted: 80% memory pressure for
+20 s never held. The kernel's OOM killer acted three times, late. Twice it picked a
+0.6 GB Electron renderer (`oom_score_adj` 300), once while two 4 GB `node` processes
+lived on. Each time systemd then stopped the whole app (`OOMPolicy=stop`).
+
+**What ships:**
+
+| Part | File | What and why |
+|---|---|---|
+| Thrash guard | `/usr/lib/tmpfiles.d/oni-blue-mglru.conf` | MGLRU `min_ttl_ms` 1000: when kswapd can't keep even the last second of use in RAM, the kernel runs its OOM killer at once. The kernel doc's value for desktops (`Documentation/admin-guide/mm/multigen_lru.rst`; 3000 risks early kills). `w-`: no error on a kernel without MGLRU. SELinux allows it (`systemd_tmpfiles_t` may write `sysfs_t`). Off on the live stick (`installer/build.sh` links it to `/dev/null`): the install copies through `/tmp`, and a slow copy beats a half-written disk |
+| Swap tuning | `/usr/lib/sysctl.d/60-oni-blue-memory.conf` | `vm.swappiness = 180`: zram is far faster than reading files back, so idle app memory goes to zram before program files are dropped (200 would mean app memory only). `vm.watermark_boost_factor = 0`: a boosted kswapd reclaims file pages only (`sc.may_swap = !nr_boost_reclaim` in `balance_pgdat`), which can trip the guard while zram still has room. Neither changes MemAvailable (ONI-133) |
+| zram | `/usr/lib/systemd/zram-generator.conf` | zstd (about 30% more in the same RAM than lzo-rle and lz4; Fedora's kernel builds it in on every arch). Size `max(min(ram, 8192), min(ram / 2, 16384))`: Fedora's up to 16 GB of RAM, then half of it, at most 16 GB (tested with the real generator: 4 GB → 3.9 GB, 16 GB → 8 GB, 32 GB → 15.6 GB, 64 GB → 16 GB). Written over the file from Fedora's `zram-generator-defaults`, its only file. The package stays, so Fedora's off switch, `rpm-ostree override remove zram-generator-defaults`, still deletes it. Removing the package from the image would turn zram back on for anyone who used that switch: rpm-ostree drops an override whose package left the image, and nobody is told. The build checks the package still owns the file Never ship a drop-in in `zram-generator.conf.d`: it would turn zram back on for someone who turned it off with an empty `/etc/systemd/zram-generator.conf` |
+| `/tmp` age | `/usr/lib/tmpfiles.d/tmp.conf` (edited by `build.sh`), `oni-blue-tmp.conf` | Files unused for 3 days (systemd's 10). Edited in systemd's own file, so a person's `/etc/tmpfiles.d/tmp.conf` still replaces it; a separately named file would beat theirs and log a duplicate line at every run. `oni-blue-tmp.conf` keeps Chromium and Electron's `SingletonCookie` (without it the next launch kills the running app: Chromium bug 40912479, fixed upstream 2026-12-12; drop the two lines once apps ship the fix) and Java's `hsperfdata_*` |
+| Session floor | `/etc/uresourced.conf` (edited by `build.sh`) | `[ActiveUser] MemoryMin=1280M` (Fedora's 250M). uresourced gives it to the active user's slices and, through `[SessionSlice]`, which follows `[ActiveUser]`, to `session.slice`; at most 10% of RAM (`MaxMemoryMin`). Whole numbers only: uresourced reads `1.25G` as 0. Keep `CPUWeight=` and `IOWeight=` under `[ActiveUser]` (the build checks them): uresourced may read a missing one as 0. An `/etc` file: a PC whose copy was never edited takes the new value in the update's merge; an edited copy keeps its own |
+| Shell | `/usr/lib/systemd/user/dms.service.d/30-oni-memory.conf` | `Slice=session.slice`, as uresourced does for gnome-shell, PipeWire, dbus and gvfs (its `00-uresourced.conf` drop-ins). `MemoryMin=384M`. `RestartSteps=5` and `RestartMaxDelaySec=10s`: each restart waits longer, from 1.23 s up to 10 s, so quick repeated kills never reach the start limit (5 starts in 10 s). The wait doesn't come back down: from the 6th automatic restart of a login each one waits 10 s, until `dms restart` (systemd resets the count only on a start by hand, and DMS sends no `RESTART_RESET=1`). A restart while locked costs two starts (`oni-dms-relock.service`, Sleep and battery), and a DMS stopped at the limit leaves a locked screen with no lock screen |
+| Compositor | `/usr/lib/systemd/user/wayland-wm@.service.d/30-oni-memory.conf` | `MemoryMin=256M` (Hyprland and Xwayland use about 200 MB). uwsm already runs it in `session.slice` |
+| oomd's reach | `/usr/lib/systemd/user/-.slice.d/50-oni-oomd.conf`, `session.slice.d/50-oni-oomd.conf`, `app.slice.d/50-oni-oomd.conf` | Fedora's `slice.d/10-oomd-per-slice-defaults.conf` watches every user slice at 80% for 20 s, the user's root slice (`user@UID.service`) and `session.slice` too. `ManagedOOMMemoryPressure=auto` there, since oomd's pick under them can land on the compositor, DMS, PipeWire or dbus; `app.slice`, `app-graphical.slice`, `background.slice`, the user's `user.slice` and `system.slice` stay watched. `ManagedOOMSwap=auto` on `app.slice` answers Fedora systemd 262.3's `app.slice.d/10-oomd-app-slice-swap-defaults.conf`: with RAM and swap over 90% it closes the whole app holding the most swap, often an idle one, and ignores `avoid` |
+| One process per close | `/usr/lib/systemd/user.conf.d/50-oni-blue.conf` | `DefaultOOMPolicy=continue`: a kernel close takes one process, not its unit (one tab, not the browser; a program run in a terminal, not every terminal window; Xwayland, not the session). Login sessions work this way since systemd 253. DMS still comes back: `dms run` exits with 128+signal when `qs` dies (dux-go `shellapp/supervise.go`), so `Restart=on-failure` applies |
+| Plugin launches | oniLauncher (Run, terminal, links), What's new, Security | Through `/usr/libexec/oni-blue/launch`, so each gets its own unit (uwsm's, with `ExitType=cgroup`) instead of running inside DMS's protected one. launch doubles every `$` first, since systemd expands `$` in a unit's command line (a Run command like `$HOME/bin/x` would vanish). In safe mode, which has no uwsm and keeps its settings folders in memory, launch starts the app in place with `setsid -f` |
+
+**Who gets closed.** The kernel picks by size plus `oom_score_adj` (one point is
+(RAM + swap) / 1000: 46 MB on 30 GB of RAM with its 15 GB of zram). Chromium and Electron
+set their renderers to 300 and everything else is at 200, so renderers go first unless
+the hog is about 4.6 GB bigger. With `DefaultOOMPolicy=continue` that costs a tab, not
+the app. Kernel 7.3 can't pick by cgroup (BPF OOM isn't merged). Kills show as
+`invoked oom-killer` in `journalctl -k`.
+
+**Not used** (checked against kernel 7.3, systemd 262 and Fedora 45, 2026-12-19):
+- `OOMScoreAdjust` on DMS or the compositor: children inherit it (`systemd-run --scope`
+  and `uwsm app` scopes run the app in place), so every app they start would rank below
+  PipeWire and dbus, and the kernel would close the session before an app hog. Another
+  distribution's -500 on its session units has the same flaw.
+- `ManagedOOMPreference=avoid`: no oomd rule watches the session any more.
+- `vm.page-cluster = 0`: next to no effect on zram on kernel 7.3 (swap-in from a
+  synchronous device skips readahead). `vm.watermark_scale_factor`: raises "used" RAM
+  (ONI-133).
+- Disk swap, zswap with a swapfile, zram writeback: they write memory to the disk (wear,
+  and plain text on unencrypted installs). Revisit zswap once virtual swap is in Fedora's
+  kernel. Recompression: zram-generator 1.2.1 never schedules it, writes a second
+  algorithm's options where the kernel rejects them, and ignores `(type=idle)`; with zstd
+  first it saves about 3%. `zram-resident-limit`: swap writes fail at the cap and reclaim churns.
+- earlyoom, nohang, lower oomd limits, OOMRules: a second killer, or faster whole-unit
+  kills; the guard already acts in seconds.
+- A smaller `/tmp` (`size=25%`): the size is a cap, not memory in use. systemd tried 10%
+  and went back to 50% after small installs broke, and the live installer copies through
+  `/tmp`.
+- cgroupify for browsers, per-app `MemoryMax`, `MemoryHigh` on `app.slice`, sched_ext,
+  realtime Hyprland (removed upstream 2026-11-04), BFQ, SysRq f (the kernel's same pick),
+  a force-kill key (`Ctrl+Shift+Esc` opens the task manager).
+
+**Limits.** No close frees `/tmp` or `/dev/shm` (both RAM): only the 3-day age does, and a
+busy AI tool can still keep days of scratch there. GPU memory (GTT) counts for no process.
+DMS's own launches that skip a scope (a terminal from its launcher, custom commands) still
+run inside `dms.service` and share its floor. Safe mode and the login screen run outside
+these units: only the kernel parts apply there. `systemd-tmpfiles-clean.timer` counts time
+awake, so a laptop that sleeps a lot cleans less often. `rpm -V systemd uresourced zram-generator-defaults`
+lists `tmp.conf`, `uresourced.conf` and `zram-generator.conf` as changed: on purpose.
+
+**Checks.** `build.sh`: every file and its settings, the two in-place edits (it stops if
+Fedora changes those lines), that Fedora's package still owns `zram-generator.conf`, `CONFIG_LRU_GEN_ENABLED` and `CONFIG_ZRAM_BACKEND_ZSTD` in every kernel, and
+that Fedora's oomd drop-ins sort before ours (systemd applies drop-ins by name, last
+wins). `self-test`: zstd, the guard, DMS's slice. In a VM after `vm-update`:
+`scripts/vm-checks/check-round.sh` (it also checks that launch hands a command over with
+its `$` intact); `oomctl dump` lists no `session.slice` and no bare
+`user@1000.service`. Then fill RAM from a terminal with data zram can't shrink:
+
+```sh
+python3 -c 'import os; a = [os.urandom(64 << 20) for _ in iter(int, 1)]'
+```
+
+Within seconds the kernel closes that `python3` (`journalctl -k`), the pointer keeps
+moving, `Ctrl+Shift+Esc` opens and the terminal stays open.
+
+**Re-check after updates:**
+- systemd: Fedora's oomd files (`slice.d/10-oomd-per-slice-defaults.conf`,
+  `app.slice.d/10-oomd-app-slice-swap-defaults.conf`) and `oomctl dump`.
+- Fedora's `zram-generator-defaults` (its changes no longer reach us; the build stops if
+  the file moves to another package) and zram-generator releases.
+- uresourced: the build stops if `MemoryMin=250M` changes; read the new file.
+- Kernel: `min_ttl` in `mm/vmscan.c`, watermark boost (an upstream RFC would remove it),
+  BPF OOM (it could let the kernel pick by cgroup).
+- Chromium and Electron: drop the `SingletonCookie` lines once apps ship the fix.
 
 ## Boot splash (Plymouth)
 

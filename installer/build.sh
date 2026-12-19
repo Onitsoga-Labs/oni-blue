@@ -77,6 +77,10 @@ systemctl --global enable oni-installer.service
 # so DMS and the start-up screen don't start behind it. "Try Oni Blue first" starts them
 # (disabled, not masked, so it can).
 systemctl --global disable dms.service oni-startup-screen.service
+# No thrash guard (oni-blue-mglru.conf) on the stick: the install copies the system through
+# /tmp, which is RAM, and on a 4 GB machine a slow copy beats a kernel close that leaves a
+# half-written disk. The installed system has it. docs/MAINTAINING.md -> Low memory.
+ln -sf /dev/null /etc/tmpfiles.d/oni-blue-mglru.conf
 
 # Nothing installs, updates or downloads in the live session
 for u in brew-setup.service oni-flatpak-install.service flatpak-add-fedora-repos.service \
@@ -246,6 +250,7 @@ systemctl -q is-enabled getty@tty1.service
 test ! -e /etc/systemd/user/graphical-session.target.wants/dms.service      # no DMS behind the installer
 test ! -e /etc/systemd/user/graphical-session.target.wants/oni-startup-screen.service
 test "$(systemctl is-enabled kmsconvt@tty1.service)" = masked
+test -f /usr/lib/tmpfiles.d/oni-blue-mglru.conf; [ "$(readlink /etc/tmpfiles.d/oni-blue-mglru.conf)" = /dev/null ]   # thrash guard off on the stick
 command -v mksquashfs xorrisofs implantisomd5 >/dev/null   # ISO tools for image-builder
 test -s /usr/share/oni-blue/installer/shell.qml
 test -s /usr/share/oni-blue/installer/OniI18n.qml          # the link to the OS image's i18n helper

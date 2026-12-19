@@ -17,6 +17,9 @@ Allowed:
 - What DMS reads from the system: `/etc/os-release` (`ID`, `LOGO`), icon themes, our own
   files at our own paths (for example `/usr/share/oni-blue/logo/`).
 - A systemd drop-in for `dms.service` that only says when or how it starts.
+  `30-oni-memory.conf` (2026-12-19) says how systemd runs it: its slice, memory floor and
+  restart pacing (docs/MAINTAINING.md → Low memory). Read as "how it starts"; the owner
+  hasn't confirmed that reading yet.
 - `DMS_SHELL_DIR=/usr/share/quickshell/dms` in that drop-in, and nothing else: DMS's own
   setting, pointing at the dms package's own unchanged folder, so DMS doesn't unpack a
   48 MB copy into RAM per user (owner approved, 2026-12-01). It was banned before because

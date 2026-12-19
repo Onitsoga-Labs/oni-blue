@@ -1,5 +1,5 @@
 #!/bin/bash
-# Test VM only. Fonts (ONI-183), Mail and Maps (ONI-155), memory reserve (ONI-133).
+# Test VM only. Fonts (ONI-183), Mail and Maps (ONI-155), memory reserve (ONI-133), low memory.
 # Run as root in the VM while oni is logged in. Writes check-round.txt and round-*.png.
 O=/mnt/oniout; R=/run/user/1000; W=$(basename "$(ls $R/wayland-? | head -1)"); SIG=$(ls $R/hypr | head -1)
 as() { sudo -u oni XDG_RUNTIME_DIR=$R WAYLAND_DISPLAY=$W HYPRLAND_INSTANCE_SIGNATURE=$SIG DBUS_SESSION_BUS_ADDRESS=unix:path=$R/bus HOME=/var/home/oni XDG_CURRENT_DESKTOP=Hyprland "$@"; }
@@ -18,6 +18,23 @@ ok "DMS mono" "$(jq -r .monoFontFamily $S)" "Atkinson Hyperlegible Mono"
 ok "DMS display" "$(jq -r .displayFontFamily $S)" "IBM Plex Sans Light"
 ok "Ghostty font" "$(grep -m1 '^font-family' /var/home/oni/.config/ghostty/config)" 'font-family = "Atkinson Hyperlegible Mono"'
 ok "min_free_kbytes" "$(sysctl -n vm.min_free_kbytes)" "16384"
+# Low memory (docs/MAINTAINING.md -> Low memory)
+ok "min_ttl_ms" "$(cat /sys/kernel/mm/lru_gen/min_ttl_ms)" "1000"
+ok "swappiness" "$(sysctl -n vm.swappiness)" "180"
+ok "watermark_boost_factor" "$(sysctl -n vm.watermark_boost_factor)" "0"
+ok "zram algorithm" "$(grep -o '\[[a-z0-9-]*\]' /sys/block/zram0/comp_algorithm)" "[zstd]"
+ok "/tmp age" "$(systemd-analyze cat-config tmpfiles.d/tmp.conf | grep '^q /tmp ')" "q /tmp 1777 root root 3d"
+ok "DMS slice" "$(as systemctl --user show -p Slice --value dms.service)" "session.slice"
+ok "DMS floor" "$(as systemctl --user show -p MemoryMin --value dms.service)" "402653184"
+ok "compositor floor" "$(as systemctl --user show -p MemoryMin --value wayland-wm@hyprland.desktop.service)" "268435456"
+ok "OOM policy" "$(as systemctl --user show -p OOMPolicy --value dms.service)" "continue"
+ok "session oomd" "$(as systemctl --user show -p ManagedOOMMemoryPressure --value session.slice)" "auto"
+ok "app swap kill" "$(as systemctl --user show -p ManagedOOMSwap --value app.slice)" "auto"
+# launch hands a command over as typed: systemd expands $ in a unit's command line
+rm -f $R/oni-launch-test; as /usr/libexec/oni-blue/launch sh -c 'printf %s "$0-${1}" > "$XDG_RUNTIME_DIR/oni-launch-test"' 'a$b' '${c}'; sleep 3
+ok "launch keeps \$" "$(cat $R/oni-launch-test 2>/dev/null)" 'a$b-${c}'
+echo "INFO session floor (1280M, at most 10% of RAM): $(cat /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/memory.min)"
+echo "INFO oomd watches: $(oomctl dump | sed -n 's/^\tPath: //p' | tr '\n' ' ')"
 ok "mailto default" "$(as xdg-mime query default x-scheme-handler/mailto)" "oni-web-ask.desktop"
 ok "geo default" "$(as xdg-mime query default x-scheme-handler/geo)" "oni-web-ask.desktop"
 ok "gmail address" "$(/usr/libexec/oni-blue/web-handler --print gmail 'mailto:a@example.org?subject=Hi')" "https://mail.google.com/mail/?extsrc=mailto&url=mailto%3Aa%40example.org%3Fsubject%3DHi"

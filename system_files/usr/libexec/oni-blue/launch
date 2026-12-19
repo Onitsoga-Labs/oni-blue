@@ -10,8 +10,13 @@ if [ "${1:-}" = "--terminal" ]; then
     shift
     set -- ghostty -e bash -c '"$@"; status=$?; echo; read -rp "Done. Press Enter to close." _; exit $status' oni-launch "$@"
 fi
+# Safe mode has no uwsm and keeps its settings folders in memory: start the app right
+# here, with that environment, and return at once
+if [ -n "${ONI_SAFE_MODE:-}" ]; then exec setsid -f "$@"; fi
+# systemd expands $ in a unit's command line ($HOME, ${x}, $$): doubled, each comes back as typed
+set -- "${@//\$/\$\$}"
 # Hyprland session: uwsm puts the app in the app slice, like the launcher does
 if command -v uwsm >/dev/null 2>&1 && uwsm check is-active >/dev/null 2>&1; then
     exec uwsm app -t service -- "$@"   # service: returns at once, app lives on
 fi
-exec systemd-run --user --collect --quiet -- "$@"
+exec systemd-run --user --collect --quiet --property=ExitType=cgroup -- "$@"

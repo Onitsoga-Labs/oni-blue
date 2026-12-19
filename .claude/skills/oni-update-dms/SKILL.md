@@ -34,7 +34,10 @@ file and system files DMS reads.
 3. Policy (`/usr/share/dms/cli-policy.json`): keys still in `core/internal/clipolicy`.
    A broken policy file turns every switch on. Keep it valid JSON.
 4. `HasUpdates` in `core/internal/plugins/manager.go` still skips the system plugin folder.
-5. `dms.service` drop-ins only say when or how it starts.
+5. `dms.service` drop-ins only say when or how it starts. For `30-oni-memory.conf`
+   (docs/MAINTAINING.md → Low memory): the unit still has `Restart=on-failure` and sets
+   no `OOMPolicy=`, and `dms run` still exits non-zero when `qs` is killed
+   (`shellapp/supervise.go` in dux-go), so a killed shell comes back.
 6. Build (it runs `rpm -V dms`), VM: Settings opens, Plugins page shows no errors,
    bar, dock, launcher, lock, notifications, Software updates.
 7. Location: `core/internal/geolocation/client.go` and the `geolocation.NewClient()` call
