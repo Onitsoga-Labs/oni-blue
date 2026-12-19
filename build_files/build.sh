@@ -1422,7 +1422,11 @@ test ! -e /usr/bin/oni-extras
 test ! -e /usr/lib/systemd/user/oni-welcome.service   # (the app picker's; the guide's is oni-welcome-guide)
 # Notification buttons and helpers start apps with launch, so the app outlives the job
 test -x /usr/libexec/oni-blue/launch
-( ! grep -rn 'setsid -f' /usr/libexec/oni-blue )
+( ! grep -rn --exclude=launch 'setsid -f' /usr/libexec/oni-blue )
+# ...and launch only in safe mode, which has no uwsm or user services: the app stays in
+# the login session with that session's settings folders (docs/MAINTAINING.md -> Low memory)
+[ "$(grep -c 'setsid -f' /usr/libexec/oni-blue/launch)" = 1 ]
+grep -qxF 'if [ -n "${ONI_SAFE_MODE:-}" ]; then exec setsid -f "$@"; fi' /usr/libexec/oni-blue/launch
 # DMS stays exactly as packaged: we change what it reads (os-release, icons), not DMS
 test -z "$(rpm -V dms | grep -v ' /etc/')"
 # RAM saver uses these DMS keys: a DMS update that renames one must fail here, not later
