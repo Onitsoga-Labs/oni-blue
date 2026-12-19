@@ -22,6 +22,9 @@ file and system files DMS reads.
 
 ## Check after a DMS update
 
+0. DMS, dux-greeter, dux-files and dux-search are pinned in `build_files/packages.txt`
+   (2026-12-19, at 2.1.2: DMS 2.2 drops Quickshell and the `/usr` shell folder). Move them
+   together. docs/MAINTAINING.md → DMS says why.
 1. Seeded settings (`system_files/etc/skel/.config/dms/settings.json`): every key still in
    `Common/settings/SettingsSpec.js`, with the same meaning. Seeded cache
    (`system_files/etc/skel/.cache/dms/cache.json`): `pluginViewFilter` and

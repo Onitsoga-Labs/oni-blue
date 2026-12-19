@@ -3,14 +3,18 @@ uwsm
 xdg-desktop-portal-hyprland
 # Hyprland's own dialogs (update notes, permission prompts)
 hyprland-guiutils
-# Shell
-dms
+# Shell. DMS and its Dux Labs companions are pinned at 2.1.2 (2026-12-19): DMS 2.2 swaps
+# Quickshell for dux-qt-runtime, ships no shell folder in /usr and broke the build. Move
+# dms, dux-greeter, dux-files and dux-search together (docs/MAINTAINING.md -> DMS).
+dms-2.1.2-1.fc45
+# DMS's search helper (a weak dependency of dms), pinned with it
+dux-search-2.1.1-1.fc45
 quickshell
 matugen
 # Login screen: greetd (Fedora) with DMS's greeter (dux-greeter, COPR duxlabs/dux-repo).
 # Replaces GDM, so the GNOME desktop could go (docs/MAINTAINING.md -> Login screen).
 greetd
-dux-greeter
+dux-greeter-1:2.1.2-1.fc45
 # Passwords keyring (Secret Service) and its unlock at login (pam_oo7 in greetd's PAM
 # file). Only GDM held these before; the GTK portal only gnome-shell.
 oo7-daemon
@@ -62,7 +66,7 @@ grim
 slurp
 brightnessctl
 # Everyday apps and tools (system packages; desktop apps come from Flathub at first boot)
-dux-files
+dux-files-2.1.2-1.fc45
 # System monitor extras: fan and temperature sensors, per-app network use
 lm_sensors
 nethogs

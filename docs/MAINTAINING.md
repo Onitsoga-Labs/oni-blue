@@ -195,6 +195,16 @@ machine. Retake it after a visible change: `scripts/readme-shots/run.sh` (all sc
 **Rule: DMS is never modified.** We change what it reads, never its code
 (`.claude/rules/dms.md`). The build fails if `rpm -V dms` shows a change.
 
+**Pinned at 2.1.2** (2026-12-19, `build_files/packages.txt`): `dms` and `dms-cli` 2.1.2,
+`dux-greeter` and `dux-files` 2.1.2, `dux-search` 2.1.1. DMS 2.2 (2026-12-17) replaces
+Quickshell with dux-qt-runtime and ships no shell folder in `/usr`: `DMS_SHELL_DIR` can't
+point at the package's copy any more, so each user's DMS would unpack about 48 MB into
+RAM, and the build's greeter colors step (`dms matugen generate --shell-dir`) fails. The
+COPR rebuilt dux-greeter and dux-files 2.1.2 on 2026-12-17 under the same version: the
+same files as before, but they now pull in dux-qt-runtime, which nothing in 2.1.2 uses.
+Lift the pin with the `oni-update-dms` skill, all four together, and settle with the
+owner what replaces `DMS_SHELL_DIR` first.
+
 DMS is also the password prompt (its `PolkitService`). Don't add another polkit agent:
 the first one to start takes the session, and DMS's prompt then never shows.
 
