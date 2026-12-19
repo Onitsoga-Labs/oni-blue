@@ -218,7 +218,7 @@ What we do instead:
 | Which plugins are on | `system_files/etc/skel/.config/dms/plugin_settings.json` | `"<id>": {"enabled": true}` for new accounts. Older accounts switch a new plugin on in Settings → Plugins |
 | Plugin policy | `system_files/usr/share/dms/cli-policy.json` | Packager policy DMS reads at `dms run`: home-folder plugins and the plugin browser are off. `ujust dms-plugins on` writes `/etc/dms/cli-policy.json`, which wins. A policy file that fails to parse turns *every* DMS policy switch on, so keep it valid JSON |
 
-**When DMS updates** (new version in the COPR):
+**When DMS updates** (a new version in the COPR reaches the image only when you move its pin, above):
 
 1. Get its source (`output/dms-src`, `output/dms-core` for the Go side) at the new tag.
 2. Check the plugin API our plugins use: `Modules/Plugins/` (PluginComponent,
