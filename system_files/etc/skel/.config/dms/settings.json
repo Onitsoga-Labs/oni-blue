@@ -243,23 +243,37 @@
           "enabled": true,
           "overflowMode": "section",
           "background": true,
-          "focusedWindowCompactMode": false,
+          "focusedWindowShowAppName": true,
           "focusedWindowShowIcon": true,
           "focusedWindowSize": 1
         }
       ],
       "centerWidgets": [
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true,
-          "showSwap": false,
-          "showInGb": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "id": "music",
@@ -403,9 +417,9 @@
   "frameRounding": 18,
   "frameBarSize": 40,
   "frameBarInsetPadding": 10,
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 38,
-  "animationDuration": 139,
+  "motionDuration": 0,
   "blurBorderEnabled": true,
   "dockConfigs": [
     {

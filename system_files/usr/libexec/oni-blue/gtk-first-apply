@@ -10,7 +10,6 @@
 set -u
 CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
 MARK="${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue/gtk-apply-pending"
-GTK_SH=/usr/share/quickshell/dms/scripts/gtk.sh
 KEY="org.gnome.desktop.interface gtk-theme"
 
 rm -f "$MARK"
@@ -25,6 +24,8 @@ for _ in $(seq 1 60); do
     sleep 2
 done
 
+# DMS's script, in the folder the running DMS unpacked its shell to (DMS names it in dms.path)
+GTK_SH="$(cat "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/dms.path" 2>/dev/null)/scripts/gtk.sh"
 [ -f "$GTK_SH" ] || exit 0
 # Set up already (by the person or DMS), or another GTK theme picked: leave it alone
 grep -qs 'dank-colors\.css' "$CFG/gtk-3.0/gtk.css" "$CFG/gtk-4.0/gtk.css" && exit 0

@@ -32,7 +32,6 @@ ok() { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; P=$((P+1)); else echo
 # Logical size: click.py maps a point onto the whole screen, so logical points work at any scale
 read -r SW SH < <(as hyprctl monitors -j | jq -r '.[0] | "\(.width / .scale | floor) \(.height / .scale | floor)"')
 click() { python3 $O/click.py "$1" "$2" "$SW" "$SH" ${3:-}; sleep 1.2; }
-layer() { as hyprctl layers -j | jq -r --arg n "$1" '[.[] | .levels[] | .[] | select(.namespace == $n)][0] // empty | "\(.x) \(.y) \(.w) \(.h)"'; }
 vol() { as pactl get-sink-volume "$1" | grep -o '[0-9]*%' | head -1 | tr -d %; }
 muted() { as pactl get-sink-mute "$1" | grep -q yes; }
 near() { local v; v=$(vol "$1"); [ -n "$v" ] && [ "$v" -ge $(($2 - 8)) ] && [ "$v" -le $(($2 + 8)) ]; }
@@ -41,7 +40,7 @@ dsource() { as pactl get-default-source; }
 
 echo "== $(date -Is) ONI-210 audio tile"
 rpm -q dms quickshell
-ok "DMS unchanged (no S, 5 or M in rpm -V)" "! rpm -V dms quickshell | grep -qE '^(S|.{2}5|.M)'"
+ok "DMS unchanged (no S, 5 or M in rpm -V)" "! rpm -V dms dms-cli dux-qt-runtime quickshell | grep -qE '^(S|.{2}5|.M)'"
 ok "plugin in the image (or pushed)" "test -f /etc/xdg/quickshell/dms-plugins/oniAudio/AudioWidget.qml"
 ok "skel: plugin on" "jq -e '.oniAudio.enabled == true' /etc/skel/.config/dms/plugin_settings.json"
 ok "skel: one sound row, DMS's audio widgets gone" \
@@ -98,7 +97,7 @@ T0=$(date '+%Y-%m-%d %H:%M:%S')
 ipc control-center hide >/dev/null; sleep 0.5
 ipc control-center open >/dev/null
 sleep 1.5
-echo "quick settings layer: $(layer dms:control-center), screen ${SW}x$SH (logical)"
+echo "open popouts: $(ipc screenshot getSurfaces), screen ${SW}x$SH (logical)"
 shot 1-open
 ok "quick settings open" "[ \"\$(ipc control-center status)\" = visible ]"
 

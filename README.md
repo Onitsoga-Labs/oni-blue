@@ -340,7 +340,7 @@ things differ there: x86 apps and Steam run through a translation layer.
 
 - **Hyprland** is the window manager: tiling, smooth animations, keyboard-driven.
 - **DMS** is the "shell" on top: the bar, launcher, notifications, settings panels and
-  theming. It's built on Quickshell and does most of what makes a desktop
+  theming. It's built on dux-qt-runtime (a Quickshell fork) and does most of what makes a desktop
   feel polished, in one maintained package.
 - We use the **stable** DMS release channel, not the bleeding-edge `-git` one.
 
@@ -754,7 +754,8 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [Hyprland](https://hyprland.org/) | The window manager, packaged in [nett00n's COPR](https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/). Title bars: hyprbars from [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins), which we build with four small patches |
 | [hyprgrass](https://github.com/horriblename/hyprgrass) by Ching Pei Yang, with [wf-touch](https://github.com/WayfireWM/wf-touch) | Touchscreen gestures: three and four fingers on the screen do what they do on the touchpad. We build it for our Hyprland (BSD-3-Clause; wf-touch MIT; parts Apache-2.0 from AOSP) |
 | [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) | The bar, launcher, notifications and settings, from [Dux Labs' COPRs](https://copr.fedorainfracloud.org/coprs/duxlabs/dms/) ([and this one](https://copr.fedorainfracloud.org/coprs/duxlabs/dux-repo/)) |
-| [Dux Files](https://github.com/duxlabs-dev/dux-files) | The file manager, and every app's open and save dialog, from the same COPRs. Its package and the login screen's bring Dux Labs' [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime) along, which DMS 2.1.2 doesn't use yet |
+| [dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime) | Dux Labs' Quickshell fork, built as a library: DMS, the login screen and Files run on it (same COPRs) |
+| [Dux Files](https://github.com/duxlabs-dev/dux-files) | The file manager, and every app's open and save dialog, from the same COPRs |
 | [ImageMagick](https://imagemagick.org/) and [LibRaw](https://www.libraw.org/) | Photoshop, GIMP and camera RAW thumbnails in Files (Fedora packages) |
 | [RPM Fusion](https://rpmfusion.org/) | `ujust install-codecs` adds its `libavcodec-freeworld` (H.264 and HEVC) on your PC; never in the image |
 | [DMS Greeter](https://github.com/duxlabs-dev/dux-greeter) and [greetd](https://sr.ht/~kennylevinsen/greetd/) | The login screen: DMS's greeter (from the Dux COPR) on greetd, the login manager by Kenny Levinsen (Fedora) |
@@ -763,7 +764,7 @@ Hyprland desktop on an image-based system that's much harder to break.
 | [xembedsniproxy](https://invent.kde.org/plasma/plasma-workspace/-/tree/master/xembed-sni-proxy) from KDE Plasma | Shows old X11 apps' tray icons (Wine, Java) in the DMS tray; we build just this part of plasma-workspace (GPL-2.0-or-later and LGPL-2.1-or-later) |
 | [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) | The GTK 3 theme that makes older apps (virt-manager and others) follow dark and light mode and the DMS colors |
 | [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) | The shell DMS grew from, and its plugin ecosystem |
-| [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What DMS and our browser picker are built with, and wallpaper colors |
+| [Quickshell](https://quickshell.org/) and [matugen](https://github.com/InioX/matugen) | What our own windows (Wallpapers, Security, the browser picker...) are built with, and wallpaper colors |
 | [DMS UPS Monitor](https://github.com/acmagn/DMS-UPS-Monitor) by acmagn | Oni UPS, our battery-backup widget, grew from it and keeps parts of its code (MIT) |
 | [Color Picker](https://github.com/bernardopg/color-picker-dms) by bernardopg | The idea behind Oni Color Picker (`Super+Shift+C`) |
 | [hyprpicker](https://github.com/hyprwm/hyprpicker) and [OKLab](https://bottosson.github.io/posts/oklab/) by Björn Ottosson | Picking a color from the screen, and the OKLCH color math |

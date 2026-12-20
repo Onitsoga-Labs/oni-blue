@@ -21,7 +21,7 @@ win() {  # demo-json: open the window with a scene (it runs the real helper and 
 close() { pkill -u oni -f 'wallpapers-app/shell.qml'; sleep 0.5; }
 
 echo "== versions"; rpm -q dms quickshell hyprland; grep -E '^(NAME|VERSION)=' /etc/os-release
-echo "== rpm -V dms quickshell (only T allowed)"; rpm -V dms quickshell; echo "rc=$?"
+echo "== rpm -V dms dms-cli dux-qt-runtime quickshell (only T allowed)"; rpm -V dms dms-cli dux-qt-runtime quickshell; echo "rc=$?"
 ok "helper --help lists group-add, group-remove, mode" "$WA --help | grep -q group-add && $WA --help | grep -q group-remove && $WA --help | grep -q 'mode dark|light'"
 ok "helper never writes DMS's session.json" "! grep -E 'write_atomic\(SESSION|open\(SESSION, .w' $WA"
 ok "next-mode watcher on" "as systemctl --user is-active oni-wallpaper-next.path"
@@ -104,5 +104,5 @@ as $WA mode "$M0" | jq -c .message
 ok "mode as at the start" "test \"\$(mode)\" = '$M0'"
 echo "groups now vs before (names and counts):"
 diff <(jq -c '[.groups[].name]' /tmp/groups.before.json) <(jq -c '[.groups[].name]' $WP/.groups.json) && echo "same group names"
-echo "== rpm -V dms quickshell at the end (only T allowed)"; rpm -V dms quickshell; echo "rc=$?"
+echo "== rpm -V dms dms-cli dux-qt-runtime quickshell at the end (only T allowed)"; rpm -V dms dms-cli dux-qt-runtime quickshell; echo "rc=$?"
 echo "== done"

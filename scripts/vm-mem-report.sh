@@ -28,9 +28,11 @@ awk '{s+=$1; a+=$3} END{printf "total: PSS %d MB, private anon %d MB, %d process
 head -60 "$tmp"
 echo "== by user (pss anon, MB)"; awk '{s[$4]+=$1; a[$4]+=$3} END{for(u in s) printf "%s %d %d\n", u, s[u]/1024, a[u]/1024}' "$tmp" | sort -k2 -rn
 
-echo "== biggest private mappings (KB) in DMS (qs) and Hyprland"
-for n in qs Hyprland; do
-  pid=$(pgrep -x -u "${uid:-1000}" "$n" | head -1); [ -n "$pid" ] || continue
+echo "== biggest private mappings (KB) in DMS's shell (dms qs) and Hyprland"
+for n in 'dms qs' Hyprland; do
+  if [ "$n" = Hyprland ]; then pid=$(pgrep -x -u "${uid:-1000}" Hyprland | head -1)
+  else pid=$(pgrep -u "${uid:-1000}" -f '^/usr/bin/dms qs -p /' | head -1); fi
+  [ -n "$pid" ] || continue
   echo "-- $n ($pid), $(ls /proc/$pid/task | wc -l) threads"
   awk '/^[0-9a-f]+-[0-9a-f]+ /{name=($6==""?"[anon]":$6)} /^Anonymous:/{a[name]+=$2} END{for(k in a) if(a[k]>1024) printf "%8d %s\n", a[k], k}' /proc/$pid/smaps | sort -rn | head -6
 done

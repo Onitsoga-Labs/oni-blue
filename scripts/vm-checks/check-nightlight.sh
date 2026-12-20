@@ -35,8 +35,8 @@ rm -f $O/check-nightlight-*.png
 
 echo; echo "== 1. Image: DMS unmodified, DDC/CI rule, i2c-dev"
 rpm -q dms quickshell
-rpm -V dms quickshell; echo "rpm -V exit $? (only T flags are fine)"
-ok "rpm -V dms: no S, 5 or M flag" "! rpm -V dms quickshell | grep -qE '^(S|.{2}5|.M)'"
+rpm -V dms dms-cli dux-qt-runtime quickshell; echo "rpm -V exit $? (only T flags are fine)"
+ok "rpm -V dms: no S, 5 or M flag" "! rpm -V dms dms-cli dux-qt-runtime quickshell | grep -qE '^(S|.{2}5|.M)'"
 if [ ! -f /usr/lib/udev/rules.d/60-oni-blue-ddc.rules ]; then
   echo "image is older than ONI-162: rule from check-nightlight-files on a /usr overlay"
   bootc usr-overlay 2>/dev/null || rpm-ostree usroverlay 2>/dev/null || true

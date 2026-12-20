@@ -2,7 +2,7 @@
 # Offline test of the Presets app's helper (/usr/libexec/oni-blue/presets, card ONI-178):
 # keys through `dms keybinds`, gestures and scrolling through DMS IPC, the person's own
 # shortcuts left alone, the ⌘ switch, the download allowlist and the first-login step.
-# Fakes dms (bin/dms writes binds-user.lua the way DMS 2.1.2 does), hyprctl and curl.
+# Fakes dms (bin/dms writes binds-user.lua the way DMS 2.1.2 and 2.2.1 do), hyprctl and curl.
 #   scripts/test-presets/run.sh
 # Inside the image, against DMS's own keybind writer:
 #   REAL_DMS=/usr/bin/dms scripts/test-presets/run.sh

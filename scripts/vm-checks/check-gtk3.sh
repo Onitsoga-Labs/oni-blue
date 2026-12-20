@@ -59,7 +59,7 @@ as gsettings reset org.gnome.desktop.interface gtk-theme
 as dms ipc call theme "${M0:-dark}"; sleep 6
 echo "mode put back: $M0"
 echo "after reset: $(gt gtk-theme)"
-echo "-- rpm -V dms quickshell"; rpm -V dms quickshell
+echo "-- rpm -V dms dms-cli dux-qt-runtime quickshell"; rpm -V dms dms-cli dux-qt-runtime quickshell
 echo "-- look at gtk3-dark.png and gtk3-light.png: dark window must be dark, light must be light"
 echo GTK3-DONE
 } > $O/check-gtk3.txt 2>&1

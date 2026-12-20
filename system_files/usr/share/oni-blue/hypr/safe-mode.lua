@@ -20,7 +20,7 @@ pcall(dofile, "/etc/skel/.config/hypr/dms/binds.lua")
 hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("ghostty"), { description = "Terminal" })
 
 hl.on("hyprland.start", function()
-    -- DMS from the dms package's own folder, as dms.service does (its drop-in)
-    hl.exec_cmd("env DMS_SHELL_DIR=/usr/share/quickshell/dms QS_DISABLE_CRASH_HANDLER=1 dms run")
+    -- DMS as dms.service starts it
+    hl.exec_cmd("env QS_DISABLE_CRASH_HANDLER=1 dms run")
     hl.exec_cmd("/usr/libexec/oni-blue/safe-mode-note")
 end)

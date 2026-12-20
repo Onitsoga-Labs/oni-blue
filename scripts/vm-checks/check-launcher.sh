@@ -32,9 +32,9 @@ echo "session: wayland=$W hypr=$HIS"
 
 echo
 echo "== 1. DMS is unchanged"
-v=$(rpm -V dms quickshell 2>&1)
+v=$(rpm -V dms dms-cli dux-qt-runtime quickshell 2>&1)
 echo "$v"
-check "rpm -V dms quickshell: nothing but timestamps" sh -c "! printf '%s\n' \"\$1\" | grep -E '^[^ ]*[S5M]' >/dev/null" _ "$v"
+check "rpm -V dms dms-cli dux-qt-runtime quickshell: nothing but timestamps" sh -c "! printf '%s\n' \"\$1\" | grep -E '^[^ ]*[S5M]' >/dev/null" _ "$v"
 
 echo
 echo "== 2. Files in the image"

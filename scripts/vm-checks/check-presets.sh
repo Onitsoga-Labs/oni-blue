@@ -25,8 +25,8 @@ desc_of() { as hyprctl binds -j | jq -r --argjson m "$1" --arg k "$2" '[.[] | se
 noerr() { [ -z "$(as hyprctl configerrors | grep -v '^$' | grep -v 'no errors')" ]; }
 
 echo "== versions"; rpm -q dms quickshell hyprland; grep -E '^(NAME|VERSION)=' /etc/os-release
-echo "== rpm -V dms quickshell (only T allowed)"; rpm -V dms quickshell; echo "rc=$?"
-ok "DMS unchanged (no S, 5 or M in rpm -V)"  "! rpm -V dms quickshell | grep -E '^..?[S5M]'"
+echo "== rpm -V dms dms-cli dux-qt-runtime quickshell (only T allowed)"; rpm -V dms dms-cli dux-qt-runtime quickshell; echo "rc=$?"
+ok "DMS unchanged (no S, 5 or M in rpm -V)"  "! rpm -V dms dms-cli dux-qt-runtime quickshell | grep -E '^..?[S5M]'"
 
 echo "== Files shipped"
 ok "plugin"                          "test -f /etc/xdg/quickshell/dms-plugins/oniPresets/PresetsTab.qml"

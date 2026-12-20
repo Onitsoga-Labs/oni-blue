@@ -2,7 +2,10 @@
 # Inside the container (render.sh runs it under dbus-run-session): one headless mutter,
 # then each scene in a fresh home.
 set -u
-rm -rf /tmp/r; cp -r /usr/share/quickshell/dms /tmp/r
+# DMS 2.2 keeps its shell inside /usr/bin/dms: DMS unpacks it (as nobody, it refuses root)
+mkdir -p -m 700 /tmp/u; chown nobody /tmp/u
+setpriv --reuid=nobody --regid=nobody --clear-groups env HOME=/tmp/u XDG_RUNTIME_DIR=/tmp/u dms doctor >/dev/null 2>&1
+rm -rf /tmp/r; cp -r /tmp/u/dms-shell/*/ /tmp/r; chmod -R u+w /tmp/r
 mkdir -p /tmp/r/oni /work/bin
 cp /plugin/TitleBarsTab.qml /tmp/r/oni/
 cp /mock/render.qml /tmp/r/render.qml
@@ -27,7 +30,7 @@ for scene in $SCENES; do
     HOME=$H XDG_CONFIG_HOME= XDG_STATE_HOME= XDG_DATA_HOME= XDG_RUNTIME_DIR=/tmp \
     PATH=/work/bin:$PATH ONI_HYPRBARS_DEFAULTS=/work/defaults.txt FAKE_CLIENTS=/mock/scenes/$scene.json \
     QT_QPA_PLATFORM=xcb SCENE=$scene OUT=/out/titlebars-$scene.png \
-        timeout 60 qs -p /tmp/r/render.qml > /tmp/log-$scene.txt 2>&1
+        timeout 60 dms qs -p /tmp/r/render.qml > /tmp/log-$scene.txt 2>&1
     grep -E "saved|render|/oni/|TitleBars|hyprbars" /tmp/log-$scene.txt | head -${LOGLINES:-15}
     echo "rendered titlebars-$scene.png"
 done

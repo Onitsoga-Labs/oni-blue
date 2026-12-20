@@ -63,7 +63,7 @@ echo "== Desktop ($U)"
 if ! loginctl show-user "$U" >/dev/null 2>&1 || ! pgrep -u "$U" -x Hyprland >/dev/null; then
     skp "Per-user checks: log in to the Hyprland session as $U first"
 else
-    t "DMS shell running"                          pgrep -u "$U" -f 'qs .*dms|quickshell'
+    t "DMS shell running"                          pgrep -u "$U" -f '^/usr/bin/dms qs -p /'
     t "DMS kept in RAM first (session.slice)"     test "$(uctl show -p Slice --value dms.service 2>/dev/null)" = session.slice
     t "Dock has the app launcher (ONI BLUE mark)"   grep -q '"launcherLogoCustomPath": "/usr/share/oni-blue/logo/' "$H/.config/dms/settings.json"
     t "Emoji picker plugin installed"              test -f /etc/xdg/quickshell/dms-plugins/oniEmoji/plugin.json

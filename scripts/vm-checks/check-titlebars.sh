@@ -65,7 +65,7 @@ wait_for() {  # class [title]
 }
 
 echo "== versions"; rpm -q dms quickshell hyprland; grep -E '^(NAME|VERSION)=' /etc/os-release
-echo "== rpm -V dms quickshell (only T allowed)"; rpm -V dms quickshell; echo "rc=$?"
+echo "== rpm -V dms dms-cli dux-qt-runtime quickshell (only T allowed)"; rpm -V dms dms-cli dux-qt-runtime quickshell; echo "rc=$?"
 echo "bar color: #$BARHEX"
 
 echo "== Screen"
@@ -103,14 +103,16 @@ X11APP=""
 for a in xterm xeyes xclock xmessage; do command -v $a >/dev/null && { X11APP=$a; break; }; done
 [ -n "$X11APP" ] && as setsid $X11APP >/dev/null 2>&1 &
 GH=$(wait_for com.mitchellh.ghostty); NA=$(wait_for zenity "GTK4 test")
-WP=$(wait_for org.quickshell Wallpapers)
+WP=$(wait_for com.onitsoga.OniBlue.Wallpapers Wallpapers)
 ZX=$(as hyprctl clients -j | jq -r '[.[] | select(.title == "X11 test")][0].address // empty')
 XA=""; [ -n "$X11APP" ] && XA=$(as hyprctl clients -j | jq -r --arg c "$X11APP" '[.[] | select((.class | ascii_downcase) == $c)][0].address // empty')
 echo "ghostty=$GH gtk4=$NA wallpapers=$WP zenity-x11=$ZX $X11APP=$XA"
-[ -n "$GH" ] && float_at $GH 40 80 760 420
-[ -n "$NA" ] && float_at $NA 840 80 760 420
+# The top row starts below the bar, gap and title bar (rules.lua fits a window higher up
+# into the middle of the screen)
+[ -n "$GH" ] && float_at $GH 40 100 760 420
+[ -n "$NA" ] && float_at $NA 840 100 760 420
 [ -n "$WP" ] && float_at $WP 40 560 760 420
-[ -n "$ZX" ] && float_at $ZX 1640 80 420 200
+[ -n "$ZX" ] && float_at $ZX 1640 100 420 200
 [ -n "$XA" ] && float_at $XA 1640 560 420 300
 sleep 1.5
 for v in GH NA WP ZX XA; do [ -n "${!v}" ] && report $v ${!v}; done
@@ -143,22 +145,22 @@ shot 4-files-two-bars 0.3
 tb set zenity auto "GTK4 test"
 ok "Auto: its own bar only"            "! has_bar $NA"
 
-echo "== S5 Shared class: a bar on Wallpapers only"
-tb set org.quickshell bar Wallpapers
+echo "== S5 By title: a bar on Wallpapers only"
+tb set com.onitsoga.OniBlue.Wallpapers bar Wallpapers
 ok "Wallpapers: bar"                      "has_bar $WP"
-ok "saved with its title"                 "grep -qP '^org\.quickshell\tbar\tWallpapers$' $HY/hyprbars-user.txt"
+ok "saved with its title"                 "grep -qP '^com\.onitsoga\.OniBlue\.Wallpapers\tbar\tWallpapers$' $HY/hyprbars-user.txt"
 focus $WP; as dms ipc call dash open plugin_titleBars; shot 5-tab-wallpapers 2; as dms ipc call dash close
-tb set org.quickshell auto Wallpapers
+tb set com.onitsoga.OniBlue.Wallpapers auto Wallpapers
 ok "back: Wallpapers none (our default)"  "! has_bar $WP"
 
 echo "== S6 Old file (two columns, as people have now)"
 printf '%s\n' '# class<TAB>bar or nobar. Missing line = Auto (a bar only if the app draws none).' \
-    "com.mitchellh.ghostty	bar" "org.quickshell	nobar" > $HY/hyprbars-user.txt
+    "com.mitchellh.ghostty	bar" "com.onitsoga.OniBlue.Wallpapers	nobar" > $HY/hyprbars-user.txt
 chown oni:oni $HY/hyprbars-user.txt
 as hyprctl reload >/dev/null; sleep 1.5
-ok "old org.quickshell line: none"        "! has_bar $WP"
+ok "old Wallpapers line: none"           "! has_bar $WP"
 ok "old Ghostty line: bar"                "has_bar $GH"
-tb set org.quickshell bar Wallpapers
+tb set com.onitsoga.OniBlue.Wallpapers bar Wallpapers
 ok "a title line beats the old app line"  "has_bar $WP"
 tb reset
 ok "reset: back to our defaults"          "! has_bar $WP && has_bar $GH"
@@ -179,9 +181,9 @@ ok "Auto again: GTK4 window none, Ghostty bar"  "! has_bar $NA && has_bar $GH"
 
 echo "== S8 Buttons: always on the right, full screen added, order"
 tb buttons close,maximize,fullscreen
-focus $GH; as timeout 30 grim -g "40,40 760 100" $O/tb-8-buttons-full.png
+focus $GH; as timeout 30 grim -g "40,50 760x100" $O/tb-8-buttons-full.png
 tb buttons close,maximize
-focus $GH; as timeout 30 grim -g "40,40 760 100" $O/tb-8-buttons-right.png
+focus $GH; as timeout 30 grim -g "40,50 760x100" $O/tb-8-buttons-right.png
 
 echo "== S9 Survives a reload (a login runs the same file)"
 tb set com.mitchellh.ghostty nobar

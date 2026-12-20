@@ -13,16 +13,39 @@ chmod 0755 /usr/libexec/oni-blue/greeter-keyboard /usr/libexec/oni-blue/safe-mod
 # has a PIN. oni-passwd: the password, disk and chip (ujust password), also a socket.
 systemctl enable oni-pin.socket oni-pin-boot.service oni-passwd.socket
 chmod 0755 /usr/libexec/oni-blue/oni-pin
+# DMS's own files, to read: since 2.2 its shell lives inside /usr/bin/dms, and DMS unpacks
+# it at start. Unpacked here the same way, by DMS (any command that looks for its shell;
+# DMS refuses root), into /tmp, which the image doesn't keep. Nothing runs from this copy:
+# the checks below read it and the greeter colors use its templates.
+mkdir -p /tmp/dms/rt /tmp/dms/cfg
+chmod 700 /tmp/dms/rt
+chown -R nobody /tmp/dms
+as_nobody() { setpriv --reuid=nobody --regid=nobody --clear-groups env HOME=/tmp/dms XDG_RUNTIME_DIR=/tmp/dms/rt "$@"; }
+as_nobody timeout 300 dms doctor >/dev/null 2>&1 || true   # unpacks first, then checks the session (none here)
+shells=(/tmp/dms/rt/dms-shell/*/shell.qml)
+[ "${#shells[@]}" = 1 ]
+test -f "${shells[0]}"
+DMS_QML=${shells[0]%/shell.qml}
+[ "$(sed 's/^v//' "$DMS_QML/VERSION")" = "$(rpm -q --qf '%{VERSION}' dms-cli)" ]
+# DMS's runtime (dux-qt-runtime) and qs use Qt's private API, so each must be built against
+# the image's Qt; upstream asks for a rebuild at every Qt update. This fails when Fedora moved
+# Qt and a COPR hasn't rebuilt yet, rather than ship a desktop that may not start
+# (docs/MAINTAINING.md -> DMS)
+for qv in "$(as_nobody dms qs --version --verbose 2>&1)" "$(quickshell --version --verbose 2>&1)"; do
+  grep -qx 'Qt: \([0-9.]*\) (built against \1)' <<<"$qv"
+done
 # The greeter's Oni Blue look until someone syncs their own (tmpfiles oni-blue-greeter.conf):
 # the colors DMS makes from a new account's wallpaper, made here the same way, as nobody
-mkdir -p /usr/share/oni-blue/greeter /tmp/greeter-colors/cfg
-chown -R nobody /tmp/greeter-colors
-setpriv --reuid=nobody --regid=nobody --clear-groups env HOME=/tmp/greeter-colors \
-  dms matugen generate --state-dir /tmp/greeter-colors --config-dir /tmp/greeter-colors/cfg \
-  --shell-dir /usr/share/quickshell/dms --kind image --mode dark --run-user-templates=false \
+mkdir -p /usr/share/oni-blue/greeter
+as_nobody dms matugen generate --state-dir /tmp/dms --config-dir /tmp/dms/cfg \
+  --shell-dir "$DMS_QML" --kind image --mode dark --run-user-templates=false \
   --value "$(jq -r .wallpaperPathDark /etc/skel/.local/state/dms/session.json)" >/dev/null
-install -m 0644 /tmp/greeter-colors/dms-colors.json /usr/share/oni-blue/greeter/colors.json
-rm -rf /tmp/greeter-colors
+install -m 0644 /tmp/dms/dms-colors.json /usr/share/oni-blue/greeter/colors.json
+# Our own windows draw their icons with DMS's icon font (Material Symbols, Apache-2.0,
+# license beside it), at our own path: DMS's copy is only in memory while it runs
+install -Dm0644 "$DMS_QML/DCommon/assets/fonts/material-design-icons/variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf" \
+  /usr/share/oni-blue/fonts/MaterialSymbolsRounded.ttf
+install -m 0644 "$DMS_QML/DCommon/assets/fonts/material-design-icons/LICENSE" /usr/share/oni-blue/fonts/LICENSE.material-symbols
 # The login screen lists Oni Blue and its safe mode only: plain Hyprland (no uwsm) is
 # hidden, and the uwsm session is called Oni Blue
 f=/usr/share/wayland-sessions/hyprland.desktop
@@ -125,12 +148,12 @@ upower_eff() { cat /etc/UPower/UPower.conf $(ls /etc/UPower/UPower.conf.d/[0-9][
 [ "$(upower_eff AllowRiskyCriticalPowerAction)" = false ]
 # New accounts' idle times and battery warnings (DMS keys, seeded once). Each timeout must
 # be one DMS Settings offers, or Power & sleep would show "Never" for it.
-PS_TAB=/usr/share/quickshell/dms/Modules/Settings/PowerSleepTab.qml
+PS_TAB=$DMS_QML/Modules/Settings/PowerSleepTab.qml
 PS_VALUES="$(sed -n 's/.*readonly property var timeoutValues: \[\([0-9, ]*\)\].*/,\1,/p' "$PS_TAB" | tr -d ' ')"
 SLEEP_KEYS="$(sed -n 's/^    keys="\(.*\)"$/\1/p' /usr/share/oni-blue/just/oni-blue.just)"   # ujust sleep-defaults
 [ -n "$PS_VALUES" ]; [ -n "$SLEEP_KEYS" ]
 for k in $SLEEP_KEYS; do
-    grep -q "^    $k: {" /usr/share/quickshell/dms/Common/settings/SettingsSpec.js
+    grep -q "^    $k: {" "$DMS_QML"/Common/settings/SettingsSpec.js
     v="$(jq -r --arg k "$k" 'if has($k) then .[$k] else error("skel has no \($k)") end' /etc/skel/.config/dms/settings.json)"
     case "$k" in *Timeout) case "$PS_VALUES" in *",$v,"*) ;; *) echo "FAIL: $k=$v isn't a DMS timeout choice ($PS_VALUES)" >&2; exit 1 ;; esac ;; esac
 done
@@ -140,7 +163,7 @@ jq -e '.lockBeforeSuspend == true and .batteryNotifyLow == true and .batteryAuto
 jq -e '.fadeToLockEnabled == false' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.batteryMonitorTimeout < .batteryLockTimeout and .acMonitorTimeout < .acLockTimeout' /etc/skel/.config/dms/settings.json >/dev/null   # dark first, then the lock
 # The docs say sleep counts from the lock: DMS restarts its idle timers when the screen locks
-grep -q 'onIsShellLockedChanged: _rearmIdleMonitors()' /usr/share/quickshell/dms/Services/IdleService.qml
+grep -q 'onIsShellLockedChanged: _rearmIdleMonitors()' "$DMS_QML"/Services/IdleService.qml
 grep -aq 'Lock before suspend' /usr/bin/dms   # lock before sleep: DMS's sleep delay inhibitor
 grep -q '^sleep-defaults ' /usr/share/oni-blue/just/oni-blue.just
 # A mouse wakes desktops (not laptops) from sleep
@@ -432,11 +455,12 @@ chmod 0755 /usr/libexec/oni-blue/boot-backdrop /usr/libexec/oni-blue/splash-fini
 # What the desktop opens first: programs, their libraries, Qt's QML and plugins, DMS,
 # fonts and our own screens. installer/build.sh adds the installer.
 {
-  for b in /usr/bin/Hyprland /usr/bin/quickshell /usr/bin/dms /usr/bin/uwsm /usr/bin/python3; do
+  # DMS's shell runs on dux-qt-runtime, a library dms loads itself (dlopen)
+  for b in /usr/bin/Hyprland /usr/bin/quickshell /usr/bin/dms /usr/lib64/libdux-qt-runtime.so.0 /usr/bin/uwsm /usr/bin/python3; do
     # dms is a static Go program and uwsm a script: ldd fails on them (no libraries to add)
     readlink -f "$b"; { ldd "$b" 2>/dev/null || true; } | awk '$3 ~ /^\// {print $3}' | xargs -r readlink -f
   done
-  find /usr/lib64/qt6/qml /usr/lib64/qt6/plugins /usr/share/quickshell/dms /usr/share/uwsm \
+  find /usr/lib64/qt6/qml /usr/lib64/qt6/plugins /usr/share/dux-qt-runtime /usr/share/uwsm \
        /usr/share/oni-blue/mark /usr/share/oni-blue/startup /usr/share/oni-blue/hypr \
        /usr/share/fonts/rsms-inter-fonts /usr/share/plymouth/themes/oni-blue -type f
 } | sort -u > /usr/share/oni-blue/preload.list
@@ -483,8 +507,8 @@ test ! -e /etc/skel/.config/kitty
 for f in 'Google Sans Flex' 'DM Serif Display' 'Fira Code' 'Phosphor-Bold' 'Phosphor-Thin' 'Phosphor-Duotone'; do
   fc-list : family | tr ',' '\n' | tr -d '\\' | grep -xF "$f" >/dev/null || { echo "FAIL: font $f missing" >&2; exit 1; }
 done
-# Every font our windows load by path (DMS's icon font: Security, AI Tools, Wallpapers,
-# browser picker). If DMS moves it, their icons turn into empty boxes.
+# Every font our windows load by path (DMS's icon font, copied at the top: Security, AI
+# Tools, Wallpapers, browser picker...). Without it their icons turn into empty boxes.
 grep -rhoE 'file:///usr/share/[^"]+\.(ttf|otf)' /usr/share/oni-blue /etc/xdg/quickshell | sort -u | sed 's#^file://##' \
   | while read -r f; do test -f "$f" || { echo "FAIL: $f is gone (a window loads that font)" >&2; exit 1; }; done
 command -v nut-scanner upsc starship micro
@@ -686,7 +710,7 @@ grep -q "dms_ipc('wallpaper', 'set'" /usr/libexec/oni-blue/wallpapers
 ( ! grep -n 'write_atomic(SESSION' /usr/libexec/oni-blue/wallpapers )
 # DMS's formats: the app accepts what DMS lists
 for e in jpg jpeg png webp gif bmp avif jxl heif exr svg; do
-    grep -q "\"$e\"" /usr/share/quickshell/dms/Common/WallpaperFormats.js || { echo "FAIL: DMS dropped .$e: update IMAGE_EXT in the wallpapers helper and wallpaper-any"; exit 1; }
+    grep -q "\"$e\"" "$DMS_QML"/Common/WallpaperFormats.js || { echo "FAIL: DMS dropped .$e: update IMAGE_EXT in the wallpapers helper and wallpaper-any"; exit 1; }
     grep -q "\*\.$e[|)]" /usr/libexec/oni-blue/wallpaper-any || { echo "FAIL: wallpaper-any doesn't link .$e pictures"; exit 1; }
 done
 grep -q 'IpcHandler' /usr/share/oni-blue/wallpapers-app/shell.qml
@@ -1107,8 +1131,9 @@ jq -e '.windowTransparency.seeThroughOpacity == 87' /etc/skel/.config/dms/plugin
 # The weather's location is the installer's privacy question, never a default
 jq -e 'has("useAutoLocation") | not' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.oniEmoji.enabled == true' /etc/skel/.config/dms/plugin_settings.json
-# Settings → Plugins lists switched-off plugins too (DMS's own cache key, seeded once)
-jq -e '.pluginViewFilter == "all" and .configVersion == 3' /etc/skel/.cache/dms/cache.json >/dev/null
+# Settings → Plugins lists switched-off plugins too (owner, 2026-11-30): DMS's own default
+# since 2.2. If DMS goes back to "enabled", seed .cache/dms/cache.json again (dms.md allows it)
+grep -q 'property string pluginViewFilter: "all"$' "$DMS_QML"/Common/CacheData.qml
 # Wisp (shortcut feedback): a system DMS plugin, on for new accounts
 test -f /etc/xdg/quickshell/dms-plugins/wisp/plugin.json
 jq -e .wisp.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
@@ -1145,9 +1170,9 @@ test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/OniWebApps.qml
 test -f /etc/xdg/quickshell/dms-plugins/oniWebApps/OniWebAppsSettings.qml
 jq -e .oniWebApps.enabled /etc/skel/.config/dms/plugin_settings.json >/dev/null
 # It waits for DMS's session file through two of DMS's inner names: a rename would stop it quietly
-grep -q 'property bool _hasLoaded' /usr/share/quickshell/dms/Common/SessionData.qml; grep -q 'property bool _parseError' /usr/share/quickshell/dms/Common/SessionData.qml
+grep -q 'property bool _hasLoaded' "$DMS_QML"/Common/SessionData.qml; grep -q 'property bool _parseError' "$DMS_QML"/Common/SessionData.qml
 # It writes only through these DMS setters, so DMS stays the only writer of session.json
-for f in hideApp showApp setAppOverride clearAppOverride; do grep -q "function $f" /usr/share/quickshell/dms/Common/SessionData.qml; done
+for f in hideApp showApp setAppOverride clearAppOverride; do grep -q "function $f" "$DMS_QML"/Common/SessionData.qml; done
 # Kernel free-memory reserve (ONI-133): our value, overridable from /etc/sysctl.d
 grep -qx 'vm.min_free_kbytes = 16384' /usr/lib/sysctl.d/60-oni-blue-memory.conf
 # --- Low memory: the desktop stays usable when RAM runs out (docs/MAINTAINING.md -> Low memory)
@@ -1268,8 +1293,8 @@ test -L /etc/systemd/user/graphical-session.target.wants/oni-gtk-first-apply.ser
 grep -q '^ConditionPathExists=%h/.local/state/oni-blue/gtk-apply-pending$' /usr/lib/systemd/user/oni-gtk-first-apply.service
 grep -q '^ConditionPathExists=!/usr/libexec/oni-blue/oni-install$' /usr/lib/systemd/user/oni-gtk-first-apply.service
 test -x /usr/libexec/oni-blue/gtk-first-apply; bash -n /usr/libexec/oni-blue/gtk-first-apply
-test -f /usr/share/quickshell/dms/scripts/gtk.sh
-grep -q 'apply)' /usr/share/quickshell/dms/scripts/gtk.sh; grep -q 'patch)' /usr/share/quickshell/dms/scripts/gtk.sh
+test -f "$DMS_QML"/scripts/gtk.sh
+grep -q 'apply)' "$DMS_QML"/scripts/gtk.sh; grep -q 'patch)' "$DMS_QML"/scripts/gtk.sh
 test -d /usr/share/themes/adw-gtk3; test -d /usr/share/themes/adw-gtk3-dark
 # The dock's launcher (left end of the dock) shows the full mark; its file must exist
 test -s "$(jq -r '.dockConfigs[0].launcherLogoCustomPath' /etc/skel/.config/dms/settings.json)"
@@ -1436,19 +1461,19 @@ test -x /usr/libexec/oni-blue/launch
 [ "$(grep -c 'setsid -f' /usr/libexec/oni-blue/launch)" = 1 ]
 grep -qxF 'if [ -n "${ONI_SAFE_MODE:-}" ]; then exec setsid -f "$@"; fi' /usr/libexec/oni-blue/launch
 # DMS stays exactly as packaged: we change what it reads (os-release, icons), not DMS
-test -z "$(rpm -V dms | grep -v ' /etc/')"
+test -z "$(rpm -V dms dms-cli dux-qt-runtime | grep -v ' /etc/')"   # the shell is inside /usr/bin/dms (dms-cli)
 # RAM saver uses these DMS keys: a DMS update that renames one must fail here, not later
 for k in frameEnabled frameBlurEnabled blurEnabled hyprlandWindowOpacity; do
-    grep -q "^    $k: {" /usr/share/quickshell/dms/Common/settings/SettingsSpec.js
+    grep -q "^    $k: {" "$DMS_QML"/Common/settings/SettingsSpec.js
 done
 /usr/libexec/oni-blue/ram-saver recommend >/dev/null
 # Software updates: check on startup and notify, on by default (owner, 2026-12-05). DMS
 # checks at startup only while it polls, and it polls for the bar widget or updaterNotify
 for k in updaterCheckOnStart updaterNotify; do
-    grep -q "^    $k: {" /usr/share/quickshell/dms/Common/settings/SettingsSpec.js
+    grep -q "^    $k: {" "$DMS_QML"/Common/settings/SettingsSpec.js
     jq -e --arg k "$k" '.[$k] == true' /etc/skel/.config/dms/settings.json >/dev/null
 done
-grep -q 'pollWanted: refCount > 0 || SettingsData.updaterNotify' /usr/share/quickshell/dms/Services/SystemUpdateService.qml
+grep -q 'pollWanted: refCount > 0 || SettingsData.updaterNotify' "$DMS_QML"/Services/SystemUpdateService.qml
 # What's new after an update: the notes are in the image (scripts/release-notes.sh, run by
 # scripts/build.sh and CI before the build), shown by our DMS plugin
 jq -e '.notes | length > 0 and all(.[]; .id and .date and .text)' /usr/share/oni-blue/release-notes.json >/dev/null
@@ -1461,7 +1486,7 @@ test -L /etc/systemd/user/graphical-session.target.wants/oni-whats-new.service
 test -L /etc/systemd/user/graphical-session.target.wants/oni-update-ready.service
 test -L /etc/systemd/user/graphical-session.target.wants/oni-update-ready.path
 # Its Restart… button opens DMS's power menu over IPC
-grep -q 'target: "powermenu"' /usr/share/quickshell/dms/DMSShellIPC.qml
+grep -q 'target: "powermenu"' "$DMS_QML"/DMSShellIPC.qml
 test -x /usr/libexec/oni-blue/whats-new
 HOME="$(mktemp -d)" /usr/libexec/oni-blue/whats-new print | grep . >/dev/null
 grep -q 'oni-blue/whats-new show' /usr/share/applications/com.onitsoga.OniBlue.WhatsNew.desktop
@@ -1514,14 +1539,16 @@ grep -qx 'distribution = fedora' /usr/share/dnf/plugins/copr.vendor.conf   # dnf
 # ujust waits for dnf's keep step (or an update) instead of failing "Transaction in progress"
 test -x /usr/libexec/oni-blue/rpm-ostree-idle; bash -n /usr/libexec/oni-blue/rpm-ostree-idle; command -v jq >/dev/null
 grep -q 'PathChanged=/var/lib/oni-blue/packages$' /usr/lib/systemd/user/oni-packages-notify.path   # the folder: see the unit
-# DMS reads its shell from the dms package's own folder on disk (48 MB less RAM per user
-# than unpacking it into /run/user, see dms.service.d/10-oni-blue.conf). Only that one
-# folder, owned by the package, unchanged (rpm -V above), same version as the program,
-# and nothing else points DMS elsewhere (no other DMS_SHELL_DIR, no ExecStart with -c).
-[ "$(grep -rh DMS_SHELL_DIR /usr/lib/systemd/user/dms.service.d)" = 'Environment=DMS_SHELL_DIR=/usr/share/quickshell/dms' ]
+# DMS runs the shell it carries (unpacked into /run/user, see dms.service.d/10-oni-blue.conf):
+# nothing points it at another folder. No DMS_SHELL_DIR in its drop-ins or anywhere the
+# user manager or a login takes its environment from, no -c/--config, no ExecStart of ours
+( ! grep -rqsE '^[^#]*DMS_SHELL_DIR' /usr/lib/systemd/user/dms.service.d /usr/lib/systemd/user.conf.d /etc/systemd /usr/lib/environment.d /etc/environment.d /etc/environment /etc/profile.d /usr/share/oni-blue/hypr /etc/xdg/uwsm /usr/libexec/oni-blue )
+( ! grep -rqsE '^[^#]*\bdms\b.*[[:space:]](-c|--config)([[:space:]=]|$)' /usr/share/oni-blue/hypr /usr/libexec/oni-blue /usr/lib/systemd/user /etc/xdg/uwsm /etc/skel/.config/hypr )
 ( ! grep -rq '^ExecStart=' /usr/lib/systemd/user/dms.service.d )   # ExecStartPre (waits) is fine
-[ "$(rpm -qf --qf '%{NAME}' /usr/share/quickshell/dms/shell.qml)" = dms ]
-[ "$(sed 's/^v//' /usr/share/quickshell/dms/VERSION)" = "$(rpm -q --qf '%{VERSION}' dms)" ]
+# If /usr/share/quickshell/dms comes back (a dms package with its shell on disk again), this
+# fails: the owner approved DMS_SHELL_DIR for that one path (53 MB less memory per user,
+# .claude/rules/dms.md, docs/MAINTAINING.md -> Idle memory). Any other path: ask the owner
+test ! -e /usr/share/quickshell/dms
 # Title bars: Auto by default; our picks (Ghostty a bar; Wallpapers and Security none, they
 # draw their own, checked above) are a system default the user's hyprbars-user.txt overrides (ONI-163)
 grep -qP '^com\\\.mitchellh\\\.ghostty\tbar$' /usr/share/oni-blue/hypr/hyprbars-defaults.txt

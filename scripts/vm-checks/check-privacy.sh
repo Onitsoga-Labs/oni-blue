@@ -23,8 +23,9 @@ stq() { st | jq -e "$1"; }
 # Wait up to $2 s (default 8) for a status condition
 until_st() { for _ in $(seq $(( ${2:-8} * 2 ))); do stq "$1" >/dev/null 2>&1 && return 0; sleep 0.5; done; return 1; }
 shot() { sleep "${2:-1.5}"; as timeout 30 grim "$O/privacy-$1.png" && echo "  screenshot privacy-$1.png"; }
-layers() { as hyprctl layers -j 2>/dev/null | jq -r '.. | .namespace? // empty' | sort -u | tr '\n' ' '; }
-popout() { ipc open >/dev/null; sleep 1.2; echo "  layers: $(layers)"; }
+# DMS 2.2 draws every popout on one shared layer (dms:popout); its list of open ones names ours
+surfaces() { as timeout 10 dms ipc call screenshot getSurfaces 2>/dev/null; }
+popout() { ipc open >/dev/null; sleep 1.2; echo "  open: $(surfaces)"; }
 closepop() { ipc close >/dev/null; sleep 1; }
 nid() { as pw-dump 2>/dev/null | jq -r --arg n "$1" '[.[] | select(.type == "PipeWire:Interface:Node" and .info.props["node.name"] == $n) | .id][0] // empty'; }
 # The source node an app's video comes from
@@ -38,8 +39,8 @@ why() { echo "  plugin sees: $(ipc streams)"; echo "  links: $(as pw-dump 2>/dev
     as journalctl --user -u wireplumber --since "$t0" --no-pager 2>/dev/null | grep -i 'camera' | tail -4 | sed 's/^/  wp: /'; }
 unmuted() { ! muted "$1"; }
 src_is() { [ "$(src "$1")" = "$2" ]; }
-has_layer() { layers | grep -q "$1"; }
-no_layer() { ! has_layer "$1"; }
+popout_open() { surfaces | jq -e '.[] | select(.name == "dms:plugins:oni-privacy")'; }
+popout_shut() { ! popout_open; }
 inactive() { ! as systemctl --user -q is-active "$1"; }
 gone() { for _ in $(seq 10); do [ -z "$(nid "$1")" ] && return 0; sleep 0.5; done; return 1; }
 
@@ -49,8 +50,8 @@ date
 
 echo
 echo "== 1. In the image"
-v=$(rpm -V dms quickshell 2>&1); printf '%s\n' "$v" | grep -E '^[^ ]*[S5M]'
-check "rpm -V dms quickshell: nothing but timestamps" sh -c "! printf '%s\n' \"\$1\" | grep -E '^[^ ]*[S5M]'" _ "$v"
+v=$(rpm -V dms dms-cli dux-qt-runtime quickshell 2>&1); printf '%s\n' "$v" | grep -E '^[^ ]*[S5M]'
+check "rpm -V dms dms-cli dux-qt-runtime quickshell: nothing but timestamps" sh -c "! printf '%s\n' \"\$1\" | grep -E '^[^ ]*[S5M]'" _ "$v"
 for f in plugin.json PrivacyDaemon.qml PrivacyWidget.qml PrivacySettings.qml; do
     check "plugin file $f" test -f /etc/xdg/quickshell/dms-plugins/oniPrivacy/$f
 done
@@ -99,11 +100,11 @@ mic oni-test-mic2
 sleep 2
 check "mute: a microphone plugged in while muted is muted too" muted oni-test-mic2
 closepop   # left open by hand, or by a run that stopped
-check "popout closed to start with" no_layer dms:plugins:oni-privacy
+check "popout closed to start with" popout_shut
 popout; shot 2-mic-muted
-check "popout opens (a DMS plugin layer)" has_layer dms:plugins:oni-privacy
+check "popout opens (DMS lists it open)" popout_open
 closepop
-check "popout closes (dms ipc call oni-privacy close)" no_layer dms:plugins:oni-privacy
+check "popout closes (dms ipc call oni-privacy close)" popout_shut
 r=$(ipc mics unmute); echo "  mics unmute: $r"
 sleep 1
 check "unmute: the test microphone hears again" unmuted oni-test-mic

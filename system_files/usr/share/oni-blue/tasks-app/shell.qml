@@ -239,7 +239,7 @@ ShellRoot {
     readonly property string mono: { try { return JSON.parse(typeFile.text()).monoFontFamily || "monospace" } catch (e) { return "monospace" } }
     FontLoader {
         id: iconFont
-        source: "file:///usr/share/quickshell/dms/DCommon/assets/fonts/material-design-icons/variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf"
+        source: "file:///usr/share/oni-blue/fonts/MaterialSymbolsRounded.ttf"
     }
     readonly property bool hasIcons: iconFont.status === FontLoader.Ready
     readonly property string icons: iconFont.name || "Material Symbols Rounded"

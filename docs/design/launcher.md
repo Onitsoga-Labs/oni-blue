@@ -91,7 +91,7 @@ Inside the launcher (DMS's keys kept, so muscle memory carries over):
 
 ## How it takes over the keys without changing DMS
 
-All three routes the rules allow are used. Nothing in `/usr/share/quickshell/dms` changes.
+All three routes the rules allow are used. Nothing of DMS changes.
 
 1. **Keyboard: our script in the seeded binds.** `system_files/etc/skel/.config/hypr/dms/binds.lua`
    (seeded once, DMS's file afterwards) calls `/usr/bin/oni-launcher` instead of

@@ -1,2 +1,3 @@
--- Kept for DMS (it looks for this require line). DMS 2.1.2 doesn't write it; Oni Blue's
--- animations are in /usr/share/oni-blue/hypr/general.lua. Your own go in hyprland.lua.
+-- Kept for DMS (it looks for this require line). DMS writes it once you change DMS
+-- Settings -> Animations; until then Oni Blue's animations in
+-- /usr/share/oni-blue/hypr/general.lua apply. Your own go in hyprland.lua.

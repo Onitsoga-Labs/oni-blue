@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """Fake `dms` for scripts/test-presets: keybinds set/remove/reset hyprland (written the
-way DMS 2.1.2 writes binds-user.lua: core/internal/keybinds/providers/hyprland.go),
+way DMS 2.1.2 and 2.2.1 write binds-user.lua: core/internal/keybinds/providers/hyprland.go),
 and the IPC targets the presets helper uses. With REAL_DMS set, keybinds go to that
 real dms binary instead (run inside the image to check against DMS itself)."""
 import json, os, re, sys

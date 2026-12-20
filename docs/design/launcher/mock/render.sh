@@ -27,7 +27,7 @@ for s in "${scenes[@]}"; do
         -v "$work:/work:ro,z" -v "$here/shell.qml:/qml/shell.qml:ro,z" -v "$out:/out:z" \
         -e QT_QPA_PLATFORM=offscreen -e LANG=C.UTF-8 -e LC_ALL=C.UTF-8 \
         -e MOCK_SCENE="$s" -e MOCK_COLORS="/work/$cfile" -e MOCK_OUT="/out/launcher-$s.png" \
-        "$image" sh -c 'magick /work/wall.png -resize 1600x1180^ -gravity center -extent 1600x1180 -blur 0x28 -modulate 88 /tmp/wall-blur.png && mkdir -p /tmp/fonts && cp "/usr/share/quickshell/dms/DCommon/assets/fonts/material-design-icons/variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf" /tmp/fonts/MaterialSymbolsRounded.ttf && timeout 60 qs -p /qml/shell.qml' 2>&1 \
+        "$image" sh -c 'magick /work/wall.png -resize 1600x1180^ -gravity center -extent 1600x1180 -blur 0x28 -modulate 88 /tmp/wall-blur.png && mkdir -p /tmp/fonts && cp /usr/share/oni-blue/fonts/MaterialSymbolsRounded.ttf /tmp/fonts/ && timeout 60 qs -p /qml/shell.qml' 2>&1 \
         | grep -E "ERROR|error|ReferenceError|TypeError" || true
     echo "rendered launcher-$s.png"
 done

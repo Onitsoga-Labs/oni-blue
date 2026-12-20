@@ -60,14 +60,16 @@ ok "the added finger unlocks the screen" "! locked"
 shot 2-unlocked 0.5
 locked && { echo oni | as dms ipc call lock unlock >/dev/null 2>&1; }
 
-# sudo: the finger instead of the password (pam_fprintd, 10 s), no password typed
+# sudo: the finger instead of the password (pam_fprintd, 10 s), no password typed. In a
+# terminal, as from a terminal window: with none, sudo goes straight to the password (pam.d/sudo)
+tsudo() { as timeout 20 python3 -c 'import os,pty,sys; sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:])))' sudo -p '' true </dev/null; }
 as sudo -k
 ( sleep 3; fp SCAN oni-finger-1 ) &
-ok "sudo takes the finger" "as timeout 20 sudo -S -p '' true </dev/null"
+ok "sudo takes the finger" tsudo
 wait
 as sudo -k
 ( sleep 3; fp SCAN some-other-finger ) &
-ok "sudo refuses a wrong finger (and no password)" "! as timeout 20 sudo -S -p '' true </dev/null"
+ok "sudo refuses a wrong finger (and no password)" "! tsudo"
 wait
 
 # Put it back: no finger, settings as they were, the real fprintd

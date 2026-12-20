@@ -25,7 +25,8 @@ Exits 1 and lists every problem when something is missing.
     python3 scripts/check-translations.py --dms DIR
 first fills in DMS's own words: a string the code translates that is in no file yet,
 but that DMS translates into every language, is added with DMS's translations. DIR is
-DMS's source or install (output/dms-src, or /usr/share/quickshell/dms in the image).
+DMS's source (output/dms-src/quickshell) or the shell DMS unpacked (on a running desktop, the folder
+named in $XDG_RUNTIME_DIR/dms.path).
 Everything else stays yours to translate.
 """
 import json

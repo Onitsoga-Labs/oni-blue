@@ -38,7 +38,7 @@ out of date.
   translation in all 22 `translations/<lang>.json`, and the layout mirrors right to left.
   `python3 scripts/check-translations.py` must pass. docs/MAINTAINING.md → Translations.
 - Use DMS's current widget names from `qs.DCommon.Widgets` (`DIcon`, `DButton`, …), not
-  the old `Dank*` ones: those log a deprecation error per plugin (2.1.2). Check
+  the old `Dank*` ones: those log a deprecation error per plugin (2.1.2 and 2.2.1). Check
   `Common/Deprecation.qml` callers in DMS's source for the full list.
 - Settings: `PluginSettings` with Toggle/Selection/Slider/StringSetting. Read values from
   `pluginData` with defaults; `pluginData` updates live.

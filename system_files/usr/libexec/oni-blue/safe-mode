@@ -13,7 +13,6 @@ mkdir -p "$d/config/hypr" "$d/state" "$d/cache"
 cp -r /etc/skel/.config/dms /etc/skel/.config/xdg-terminals.list "$d/config/" 2>/dev/null
 cp -r /etc/skel/.config/hypr/dms "$d/config/hypr/" 2>/dev/null
 cp -r /etc/skel/.local/state/dms "$d/state/" 2>/dev/null
-cp -r /etc/skel/.cache/dms "$d/cache/" 2>/dev/null
 export XDG_CONFIG_HOME="$d/config" XDG_STATE_HOME="$d/state" XDG_CACHE_HOME="$d/cache"
 export ONI_SAFE_MODE=1
 # uwsm's env-hyprland isn't read here: DMS's terminal apps need this too (else xterm)

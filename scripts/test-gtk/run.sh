@@ -2,11 +2,11 @@
 # Offline test of gtk-first-apply (ONI-167): a new account's first login turns on DMS's
 # GTK colors once, with DMS's own gtk.sh. Fakes gsettings, dms and the adw-gtk3 themes.
 #   scripts/test-gtk/run.sh [path/to/DMS/scripts/gtk.sh]
-# Default gtk.sh: DMS's source in output/dms-src, else the installed one.
+# Default gtk.sh: DMS's source in output/dms-src/quickshell, else the running DMS's (its dms.path).
 set -u
 R=$(cd "$(dirname "$0")/../.." && pwd)
-GTK=${1:-$R/output/dms-src/scripts/gtk.sh}
-[ -f "$GTK" ] || GTK=/usr/share/quickshell/dms/scripts/gtk.sh
+GTK=${1:-$R/output/dms-src/quickshell/scripts/gtk.sh}
+[ -f "$GTK" ] || GTK="$(cat "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/dms.path" 2>/dev/null)/scripts/gtk.sh"
 [ -f "$GTK" ] || { echo "no DMS gtk.sh: pass its path" >&2; exit 2; }
 S=$(mktemp -d); trap 'rm -rf "$S"' EXIT
 mkdir -p "$S/bin"
@@ -31,10 +31,12 @@ cat > "$S/bin/dms" <<'G'
 exit 0
 G
 chmod +x "$S/bin/"*
-sed "s#^GTK_SH=.*#GTK_SH=$GTK#" "$R/system_files/usr/libexec/oni-blue/gtk-first-apply" > "$S/gfa"; chmod +x "$S/gfa"
+# A running DMS: the folder it unpacked its shell to, named in dms.path (no newline, like DMS)
+mkdir -p "$S/rt" "$S/shell/scripts"; cp "$GTK" "$S/shell/scripts/gtk.sh"; printf '%s' "$S/shell" > "$S/rt/dms.path"
+cp "$R/system_files/usr/libexec/oni-blue/gtk-first-apply" "$S/gfa"
 pass=0; fail=0; ck(){ if eval "$2"; then echo "PASS $1"; pass=$((pass+1)); else echo "FAIL $1"; fail=$((fail+1)); fi; }
 newhome(){ H=$S/home-$1; rm -rf $H; mkdir -p $H/.config/gtk-3.0 $H/.config/gtk-4.0 $H/.local/state/oni-blue; echo "x" > $H/.local/state/oni-blue/gtk-apply-pending; for g in 3 4; do printf '/* BEGIN DMS OVERRIDE */\n@define-color accent_color #4F8DF5;\n/* END DMS OVERRIDE */\n' > $H/.config/gtk-$g.0/dank-colors.css; done; echo "$2" > $H/mode; echo "$3" > $H/gsettings.txt; : > $H/gsettings.log; }
-run(){ HOME=$H XDG_DATA_DIRS=$S/sys PATH=$S/bin:$PATH XDG_CONFIG_HOME= XDG_STATE_HOME= XDG_DATA_HOME= $S/gfa > $H/out.txt 2>&1; echo $? > $H/rc; }
+run(){ HOME=$H XDG_RUNTIME_DIR=$S/rt XDG_DATA_DIRS=$S/sys PATH=$S/bin:$PATH XDG_CONFIG_HOME= XDG_STATE_HOME= XDG_DATA_HOME= $S/gfa > $H/out.txt 2>&1; echo $? > $H/rc; }
 echo "== A: new account, light mode"
 newhome A light adw-gtk3-dark; run; tail -2 $H/out.txt
 ck "marker removed" '[ ! -e $H/.local/state/oni-blue/gtk-apply-pending ]'
@@ -63,9 +65,11 @@ ck "nothing touched, exit 0" '[ "$(cat $H/rc)" = 0 ] && [ ! -s $H/gsettings.log 
 echo "== F: gtk.css already set up"
 newhome F light adw-gtk3-dark; echo '@import url("dank-colors.css");' > $H/.config/gtk-4.0/gtk.css; run
 ck "nothing touched" '[ ! -s $H/gsettings.log ] && [ ! -d $H/.local/share/themes ]'
-echo "== G: no DMS script (DMS moved it)"
-sed 's#^GTK_SH=.*#GTK_SH=/nonexistent/gtk.sh#' $R/system_files/usr/libexec/oni-blue/gtk-first-apply > $S/gfa
+echo "== G: no DMS script (DMS moved it, or names no folder)"
+rm "$S/shell/scripts/gtk.sh"
 newhome G light adw-gtk3-dark; run
 ck "exits 0, nothing touched, marker gone" '[ "$(cat $H/rc)" = 0 ] && [ ! -s $H/gsettings.log ] && [ ! -e $H/.local/state/oni-blue/gtk-apply-pending ]'
+rm "$S/rt/dms.path"; newhome G2 light adw-gtk3-dark; run
+ck "no dms.path: exits 0, nothing touched" '[ "$(cat $H/rc)" = 0 ] && [ ! -s $H/gsettings.log ]'
 echo "== $pass passed, $fail failed"
 [ "$fail" = 0 ]

@@ -99,6 +99,10 @@ an hour. Now:
   keyboard): Hyprland 0.57 runs no binds for wtype's virtual keyboard. A check that edits
   `plugin_settings.json` restarts `dms.service`: DMS keeps plugin settings in memory.
   `check-i18n.sh` switches DMS's Language to German, then Arabic, for screenshots.
+- **Is a DMS popout open?** Since DMS 2.2 every popout (quick settings, a plugin's) draws
+  on one shared layer, `dms:popout`, so `hyprctl layers` can't say which one is open. Ask
+  DMS: `dms ipc call screenshot getSurfaces` lists the open ones, a plugin's as
+  `dms:plugins:<id>` (`check-privacy.sh`). Modals and the overview keep their own layers.
 - **Downloads retry.** `build-packages.sh` wraps `curl` (`--retry 4 --retry-all-errors`), and
   `build-hyprbars.sh` retries its `git clone`: a GitHub HTTP 618 stopped a build on
   2026-11-30. Release downloads are pinned with a sha256 (Bibata `BIBATA_VER`, Papirus
@@ -193,17 +197,45 @@ machine. Retake it after a visible change: `scripts/readme-shots/run.sh` (all sc
 ## DMS (Dux Modular Shell)
 
 **Rule: DMS is never modified.** We change what it reads, never its code
-(`.claude/rules/dms.md`). The build fails if `rpm -V dms` shows a change.
+(`.claude/rules/dms.md`). The build fails if `rpm -V dms dms-cli dux-qt-runtime` shows a
+change.
 
-**Pinned at 2.1.2** (2026-12-19, `build_files/packages.txt`): `dms` and `dms-cli` 2.1.2,
-`dux-greeter` and `dux-files` 2.1.2, `dux-search` 2.1.1. DMS 2.2 (2026-12-17) replaces
-Quickshell with dux-qt-runtime and ships no shell folder in `/usr`: `DMS_SHELL_DIR` can't
-point at the package's copy any more, so each user's DMS would unpack about 48 MB into
-RAM, and the build's greeter colors step (`dms matugen generate --shell-dir`) fails. The
-COPR rebuilt dux-greeter and dux-files 2.1.2 on 2026-12-17 under the same version: the
-same files as before, but they now pull in dux-qt-runtime, which nothing in 2.1.2 uses.
-Lift the pin with the `oni-update-dms` skill, all four together, and settle with the
-owner what replaces `DMS_SHELL_DIR` first.
+**Pinned at 2.2.1** (2026-12-20, `build_files/packages.txt`): `dms` and `dms-cli` 2.2.1,
+`dux-qt-runtime` 0.4.88, `dux-greeter`, `dux-files` and `dux-search` 2.2.1. Move them
+together with the `oni-update-dms` skill. How DMS 2.2 is put together:
+
+- **The shell is inside the program.** `/usr/bin/dms` (the `dms-cli` package) carries
+  DMS's QML. At each login `dms run` unpacks it to `/run/user/<uid>/dms-shell/<rev>` and
+  names that folder in `/run/user/<uid>/dms.path`. That costs about 53 MB of memory per
+  logged-in user (Idle memory). No package ships these files on disk, so nothing sets
+  `DMS_SHELL_DIR` (build.sh fails if our files or the session's environment set it:
+  `.claude/rules/dms.md` → Checks). If `/usr/share/quickshell/dms` comes back, build.sh
+  fails too: point `DMS_SHELL_DIR` at it again. The owner's approval covers that path
+  only; any other path needs the owner.
+- **dux-qt-runtime instead of Quickshell.** The shell runs as `dms qs -p <folder>`: dms
+  loads `libdux-qt-runtime.so.0`, a Quickshell fork, into itself. The greeter and Dux
+  Files load it too. It uses Qt's private API, so it must be built against the exact Qt
+  in the image: upstream asks packagers to rebuild it at every `qt6-qtbase`,
+  `qt6-qtdeclarative` or `qt6-qtwayland` update (DMS 2.2.0's release notes). Its pin
+  names the version only (`dux-qt-runtime-0.4.88`), so the COPR's rebuilds come in by
+  themselves. `quickshell` (`qs`), which stays for our own windows and greenboot's
+  check, is the same, unpinned. build.sh fails while either was built against another
+  Qt than the image's (`--version --verbose` says `Qt: 6.12.1 (built against 6.12.1)`):
+  Fedora moved Qt and a COPR hasn't rebuilt yet. Wait for the rebuild; published images
+  stay on the last good build meanwhile. If it never comes, ask the owner.
+- **The build reads DMS's files from DMS's own unpacking.** build.sh runs `dms doctor` as
+  nobody with `XDG_RUNTIME_DIR` in `/tmp` (any command that looks for the shell unpacks
+  it), and calls that folder `$DMS_QML`. It's never shipped and nothing runs from it: the
+  greeter colors use its matugen templates, our icon font is copied from it (below), and
+  the checks grep its QML. For the same files on your PC, read `dms.path`.
+- **Our windows' icon font** (Material Symbols Rounded, Apache-2.0) is copied from DMS's
+  unpacking to `/usr/share/oni-blue/fonts/` with its license, because DMS's own copy is
+  only in memory while DMS runs.
+- **A polkit rule ships in the dms package** (`/usr/share/polkit-1/rules.d/dev.duxlabs.shell.rules`):
+  a wheel user in an active local session sets the time zone, and runs
+  `dms browser-policy` (Chromium's theme color policy), without a password. It's DMS's
+  file and stays as it is; a stricter rule of our own in `/etc/polkit-1/rules.d` is the
+  owner's call (none yet).
 
 DMS is also the password prompt (its `PolkitService`). Don't add another polkit agent:
 the first one to start takes the session, and DMS's prompt then never shows.
@@ -214,16 +246,23 @@ What we do instead:
 |---|---|---|
 | Settings, seeded once | `system_files/etc/skel/.config/dms/` | Only keys DMS has. Look each key up in DMS's `Common/settings/SettingsSpec.js` first |
 | Our plugins | `system_files/etc/xdg/quickshell/dms-plugins/<id>/` | DMS's system plugin folder. They update with the OS, and DMS skips its git update check there (no "repository does not exist") |
-| Plugins page shows all | `system_files/etc/skel/.cache/dms/cache.json` | DMS's own cache: `pluginViewFilter: "all"` and its `configVersion` (3 in DMS 2.1.2; check `Common/CacheData.qml` when DMS updates). DMS's default is "enabled", which hides a plugin once it's switched off (owner approved, 2026-11-30). Accounts made earlier, or a cleared `~/.cache`, get DMS's default |
+| Plugins page shows all | nothing (DMS's default) | DMS's `pluginViewFilter` (`Common/CacheData.qml`) is "all" since DMS 2.2, so the list shows plugins that are switched off too (owner, 2026-11-30). `build.sh` fails if DMS goes back to "enabled", which hides a plugin once it's switched off: then seed `system_files/etc/skel/.cache/dms/cache.json` again with `pluginViewFilter: "all"` and DMS's `configVersion` (the rules allow that file) |
 | Which plugins are on | `system_files/etc/skel/.config/dms/plugin_settings.json` | `"<id>": {"enabled": true}` for new accounts. Older accounts switch a new plugin on in Settings → Plugins |
 | Plugin policy | `system_files/usr/share/dms/cli-policy.json` | Packager policy DMS reads at `dms run`: home-folder plugins and the plugin browser are off. `ujust dms-plugins on` writes `/etc/dms/cli-policy.json`, which wins. A policy file that fails to parse turns *every* DMS policy switch on, so keep it valid JSON |
 
 **When DMS updates** (a new version in the COPR reaches the image only when you move its pin, above):
 
-1. Get its source (`output/dms-src`, `output/dms-core` for the Go side) at the new tag.
+1. Get its source at the new tag: `output/dms-src` (QML in `quickshell/`, Go in `core/`).
+   `quickshell/DCommon` is a git submodule: clone it too, or read the unpacked shell
+   (`dms doctor` as above), which has everything the program carries.
 2. Check the plugin API our plugins use: `Modules/Plugins/` (PluginComponent,
    PluginSettings, the setting components), `Quickshell.Hyprland` events, `Theme` colors.
 3. Check every settings key in our seeded `settings.json` still exists in `SettingsSpec.js`.
+   If DMS's `settingsConfigVersion` (`Common/SettingsData.qml`) moved, move the seed with
+   DMS's own code: load `Common/settings/SettingsStore.js` with `loadScript` from DMS's
+   `quickshell/tests/qml-script.mjs` in node, run `migrateToVersion(seed, <new version>)`,
+   keep the key order and read the diff (2.2.1, 42 to 52: `animationDuration` 139 became
+   `motionDuration` 0, the fastest step; the CPU and memory widgets became `sysmon`).
 4. Check the policy keys in `core/internal/clipolicy/clipolicy.go`, and that
    `/etc/xdg/quickshell/dms-plugins` is still the system plugin folder
    (`Services/PluginService.qml`, and `HasUpdates` in `core/internal/plugins/manager.go`).
@@ -244,7 +283,7 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 |---|---|---|
 | Window transparency (`windowTransparency`) | Quick settings tile and bar button: solid windows, or DMS's Window opacity. Right-click opens DMS Settings at Window opacity | Only sets DMS's `hyprlandWindowOpacity` (100, or the value it remembers in its plugin data). Never Hyprland itself. The tile's right-click: see Oni Audio below (same `PluginInstanceHost` parent); it opens `compositor_layout` and `SettingsSearchService.navigateToSection("hyprlandWindowOpacity")` |
 | Oni Audio (`oniAudio`) | Quick settings row: speaker and volume slider; click for outputs and inputs, right-click to mute | See Oni Audio below |
-| Light or Dark (`oniLightDark`) | Quick settings tile and bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2) |
+| Light or Dark (`oniLightDark`) | Quick settings tile and bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2, 2.2.1) |
 | Title bars (`titleBars`) | Dash tab for hyprbars: Auto / Show / Hide per window, All windows, buttons, Undo | Runs `hyprbars-toggle`, which writes `~/.config/hypr/hyprbars-*.txt` and runs `hyprctl reload`. See Title bars below |
 | Notification buttons (`oniNotifyFocus`) | Brings an app forward right after you click a button on its notification, when Hyprland only marked it urgent | See Notifications |
 | Lid (`oniLid`) | What closing the lid does, per account, on battery and plugged in: Sleep or Keep running. Turns the laptop's screen off (or away, with another screen) while the lid is closed | Holds logind's lid lock; see Sleep and battery → Lid and keys |
@@ -265,8 +304,8 @@ the original MIT notice next to any code we kept.
 ### Updates never rewrite DMS settings
 
 Owner rule (2026-11-29): a choice made in DMS stays. DMS's files
-(`~/.config/dms/settings.json`, `plugin_settings.json`, `~/.local/state/dms/session.json`,
-`~/.cache/dms/cache.json`) are seeded once from `/etc/skel` when the account is made, and the installer writes the
+(`~/.config/dms/settings.json`, `plugin_settings.json`, `~/.local/state/dms/session.json`)
+are seeded once from `/etc/skel` when the account is made, and the installer writes the
 new account's choices once. Nothing at login or after an update writes them. Plugins
 change DMS only through DMS (`SettingsData.set`, `savePluginData`), and only on a click.
 The build fails if any file in `/usr/bin`, `/usr/libexec/oni-blue`, systemd, profile.d,
@@ -277,41 +316,26 @@ new accounts only.
 
 ### Known DMS and Dux Files bugs (not ours to patch)
 
-- **Super+E jumps to another workspace** (Dux Files 2.1.2). Opening a new Files window
-  on an empty workspace can switch to the workspace of a Files window that's already
-  open. In 2.1.2, `quickshell/shell.qml` → `onOpenRequested` focuses after every open. If
-  the new window isn't matched to its toplevel yet, `focusWindow` falls back to
-  `unclaimedToplevel()` and activates another Files window. A race: the owner saw it on
-  real hardware (2026-12-03), the VM didn't. Fixed upstream in
-  https://github.com/duxlabs-dev/dux-files/pull/118 (2026-11-23), not in a release yet.
-  Owner's call (2026-12-03): wait for 2.1.3, don't switch to `dux-files-git`. When 2.1.3
-  lands, check Super+E on a new workspace, then delete this bullet.
+**Settings → Network → Firewall misreads Oni Blue's firewall** (DMS 2.2, 2026-12-20).
+DMS shows that page whenever the `firewalld` program is installed
+(`core/internal/server/firewall/types.go`, `Installed()`), and it reads only firewalld
+and ufw. Oni Blue keeps firewalld installed but off (Firewall: `ujust firewall
+use-firewalld`), so the page says firewalld "is not running, so no rules apply" and
+suggests `systemctl enable --now firewalld`, while our own rules are on. Following that
+stops `oni-firewall.service` (its `Conflicts=`) and puts Fedora's zone in charge, which
+allows SSH (port 22). No DMS setting or policy key hides the page (2.2.1's
+`SettingsSpec.js`, `SettingsTabs.qml` and `clipolicy`). To see it: DMS Settings → Network
+→ Firewall on any Oni Blue. The owner's call: take firewalld out of the image (DMS then
+hides the page, and `use-firewalld` would install it first), or ask DMS for a policy key
+that hides it. No upstream issue yet. Check on each DMS update.
 
-- **Overview previews turn into icons** (DMS 2.1.2, still on dux-shell `master` on
-  2026-12-03; reported as https://github.com/duxlabs-dev/dux-shell/issues/4514). Clicking a window or a workspace in the Hyprland
-  overview runs `root.overviewOpen = false` in `Modules/WorkspaceOverlays/OverviewWidget.qml`
-  (lines 352 and 485). That sets the widget's own copy and cuts its binding to
-  `overviewScope.overviewOpen` in `HyprlandOverview.qml`. If the overview stays on screen,
-  every preview's `captureSource: overviewOpen ? … : null` is null, so only the icons show.
-  The overview fully closing and opening again brings them back. Nothing is logged.
-  Reproduce: two windows on two workspaces, open the overview, drag one to another
-  workspace, click it, open the overview again at once. The fix is upstream's: close
-  through the scope (a signal), not the widget's property. Check on each DMS update.
-
-- **Software updates offers an installed update again** (DMS 2.1.2, still on dux-shell
-  `master` on 2026-12-06). After **Install**, DMS clears its list, but its next check
-  (Refresh, or the check at startup) lists the same update until the PC restarts.
-  `parseRpmOstreeStatus` in `core/internal/server/sysupdate/backend_rpmostree.go`
-  compares rpm-ostree's `cached-update` with the booted version only. Once an update is
-  staged, rpm-ostree describes the staged deployment there on purpose: right after
-  `rpm-ostree upgrade` the record carries `deployment` (its id), and the next
-  `upgrade --check` rewrites it without that, with the staged version, and exits 0
-  ("update available"). Reproduced in the VM (2026-12-06). Pressing **Install** again is
-  harmless: "No upgrade available". The fix is upstream's: skip a cached update whose
-  `deployment` is set or whose version matches the staged deployment. Sent upstream with
-  three new test cases: https://github.com/duxlabs-dev/dux-shell/pull/4555 (2026-12-06).
-  Meanwhile "Update ready: restart to finish" and What's new's "Waiting for a
-  restart" say what's installed. Check on each DMS update, then delete this bullet.
+The 2.2.1 releases fixed the three we tracked before (checked in their source,
+2026-12-20): Super+E jumping to another workspace
+(https://github.com/duxlabs-dev/dux-files/pull/118), overview previews turning into
+icons (https://github.com/duxlabs-dev/dux-shell/issues/4514) and Software updates
+offering an installed update again (our https://github.com/duxlabs-dev/dux-shell/pull/4555).
+A new one goes here: what happens, where in DMS's source, how to reproduce, the upstream
+link, and "check on each DMS update".
 
 ### Where DMS has a setting, the default goes in DMS's setting
 
@@ -330,8 +354,10 @@ leaves it alone. Found and fixed on 2026-11-29:
 
 Still ours, with no DMS setting: window corner shape (`rounding_power`), dwindle
 `precise_mouse_move`, `hover_icon_on_border`, the 1x scale for unknown screens (DMS's
-`outputs.lua` replaces it once Displays is saved), animations (DMS 2.1.2 doesn't write
-`animations.lua`).
+`outputs.lua` replaces it once Displays is saved), animations. DMS 2.2 has an Animations
+page (`compositorAnimationPreset` and friends): it writes `animations.lua` only once you
+change something there, and that file then wins over ours. Until then the page shows
+DMS's preset while ours runs; moving our curves into DMS's keys is still to do.
 
 Default browser: the picker keeps links (owner, 2026-11-30). Browsers make themselves
 the default (a browser's "Make default", Chromium's `xdg-settings`, Firefox through GIO),
@@ -357,7 +383,8 @@ default keep their saved value (we don't rewrite them).
   `/usr/libexec/oni-blue/gtk-first-apply` at a new account's first login, while the
   `/etc/skel` marker `~/.local/state/oni-blue/gtk-apply-pending` is there. It removes
   the marker first, waits up to 3 minutes for DMS's first `dank-colors.css` (GTK 3 and
-  4), then runs DMS's own `/usr/share/quickshell/dms/scripts/gtk.sh` `apply` and
+  4), then runs DMS's own `scripts/gtk.sh` (in the folder the running DMS names in
+  `$XDG_RUNTIME_DIR/dms.path`) `apply` and
   `patch`, unchanged, and sets `gtk-theme` the way DMS's `refreshGtkTheme` does. It
   does nothing when the person already has a `dank-colors.css` import or another GTK
   theme. Accounts made before an update have no marker and stay as they are.
@@ -366,7 +393,7 @@ default keep their saved value (we don't rewrite them).
   `apply`/`patch` modes and exit codes 0, 2, 3) and `Theme.qml`
   (`applyGtkColors`, `patchGtk3colors`, `refreshGtkTheme`) with `gtk-first-apply`.
   The build checks the script is still there. Offline test:
-  `scripts/test-gtk/run.sh [path/to/gtk.sh]` (17 checks; fakes gsettings and dms).
+  `scripts/test-gtk/run.sh [path/to/gtk.sh]` (18 checks; fakes gsettings, dms and the running DMS's `dms.path`).
 
 ### Night light and the brightness slider
 
@@ -459,7 +486,7 @@ wallpaper paths with a user name, recent items).
 ### Gestures
 
 - DMS has no touchpad gesture settings for Hyprland (checked in 2.1.2 and upstream,
-  2026-11-29: "Pinch sensitivity" is niri-only), and no plugin in DMS's registry does
+  2026-11-29: "Pinch sensitivity" is niri-only; still none in 2.2.1), and no plugin in DMS's registry does
   it. So the owner asked for our own plugin; DMS itself isn't changed.
 - `oniGestures` is a daemon plugin with a settings page (DMS Settings → Plugins →
   Gestures). A plugin can't add its own item to the Settings sidebar; its page sits
@@ -1578,8 +1605,9 @@ of our own yet. Three layers, by what the mouse sends:
   `mouse:276`, extras `mouse:277`-`279`, tilt as `mouse_left`/`mouse_right`): Hyprland binds,
   set with `dms keybinds set hyprland mouse:N '<action>'`, so they land in DMS's
   `binds-user.lua` and DMS Settings → Keybinds shows and edits them. `hl.dsp.send_shortcut`
-  sends a key to the app instead. DMS 2.1.2's recorder takes keys and the wheel, not
-  buttons (`KeybindEditorDialog.qml`), so the key name is typed. Nothing runs for this.
+  sends a key to the app instead. DMS's recorder takes keys and the wheel, not buttons
+  (2.2.1 `Widgets/KeyCaptureField.qml`; its editor's new Mouse switch only marks the bind),
+  so the key name is typed. Nothing runs for this.
 - **Logitech HID++** (gesture button, thumb wheel modes, SmartShift, DPI, diverting any
   button): Solaar from Flathub (`io.github.pwr_solaar.solaar`, `--device=all`). The image
   has Fedora's `solaar-udev` (`42-logitech-unify-permissions.rules`: `uaccess` on Logitech
@@ -2049,8 +2077,13 @@ offline calculator and units (`Calc.js`), Run (`>`), a Web apps section and web 
   keyboard moves, chip order and fit, the settings phrase). Run it after
   changing `Model.js` or `Calc.js`.
 - **VM check:** `output/vmshare/check-launcher.sh` (as root in the VM).
-- **When DMS updates**, `DmsBridge.qml` holds the calls into DMS (the view also reads
-  `Theme`, `I18n` and `SettingsData`). Check in the
+- **When DMS updates**, `DmsBridge.qml` holds most calls into DMS, but the other files
+  call DMS too: grep them for `Service.`, `Data.` and `Proc.` (in 2.2.1:
+  `CompositorService` `getFocusedScreen`, `toggleOverview`, `useHyprlandFocusGrab`;
+  `PopoutService.toggleDankLauncherV2`; `PluginService` `loadPluginState`,
+  `savePluginState`, `isPluginLoaded`, `getGlobalVar`, `setGlobalVar`, `globalVars`,
+  `pluginDaemonInstances`; `Proc.runCommand`; `SettingsData` `getPluginSetting`,
+  `updateDockConfig` and the settings below). Check in the
   source: `Modals/DLauncherV2/Controller.qml` (`openSession`, `setSearchQuery`, `setMode`,
   `executeItem`, `executeAction`, `pasteSelected`, `sections`, `searchMode`,
   `activePlugin*`, `itemExecuted`); `ItemTransformers.js` (item fields `type`, `icon`,
@@ -2444,9 +2477,9 @@ dangles in the repo, so the check skips it) and `installer/translations/<lang>.j
 
 1. Write the English in the code inside `t("...")`.
 2. Add it to every `<lang>.json` in that folder, translated.
-   `python3 scripts/check-translations.py --dms output/dms-src` first adds DMS's own words
-   for strings DMS translates into every language (DMS's source: `oni-update-dms`, or
-   `/usr/share/quickshell/dms` in the image). Translate the rest.
+   `python3 scripts/check-translations.py --dms output/dms-src/quickshell` first adds DMS's own words
+   for strings DMS translates into every language (DMS's source: `oni-update-dms`, or on
+   a running desktop the folder named in `$XDG_RUNTIME_DIR/dms.path`). Translate the rest.
 3. Run `python3 scripts/check-translations.py`. It must say OK.
 
 To drop a string, delete its key from every file. The check doesn't flag unused keys.
@@ -3147,10 +3180,10 @@ never fire for a desktop session anyway.
   - `oni-dms-relock.service` (wanted by and part of `dms.service`, so it runs after every
     DMS start, automatic restarts too) runs `/usr/libexec/oni-blue/dms-relock`: if
     `hyprctl -j locked` says locked and `dms ipc call lock isLocked` says not, it calls
-    `dms ipc call lock lock`. DMS 2.1.2 tries to lock again by itself when it starts into a
-    locked session. Sometimes that works; sometimes it ends DMS's Wayland connection
-    ("Invalid argument") and the next DMS no longer knows the screen was locked. The
-    service covers that case. The screen never unlocks on its own either way.
+    `dms ipc call lock lock`. DMS tries to lock again by itself when it starts into a
+    locked session. With 2.1.2 that sometimes
+    ended DMS's Wayland connection ("Invalid argument") and the next DMS no longer knew
+    the screen was locked; not tried again with 2.2.1. The service covers that case. The screen never unlocks on its own either way.
   - Found in a test install left idle (2026-12-09): the idle lock came on, a check
     restarted DMS, and the VM sat on the "lockscreen app died" page. VM test:
     `scripts/vm-checks/run.sh relock` (lock, kill DMS, the lock screen comes back,
@@ -4174,6 +4207,12 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build-packages.sh`
   `hyprland.lua`. A notice says nothing is kept and points to `ujust reset-desktop`.
   The greeter remembers the last session, so the notice also says to pick Oni Blue
   next time. OS problems: roll back in the boot menu (greenboot does it too).
+  Since DMS 2.2, DMS starts the system's autostart entries when nothing else will
+  (`dms autostart status`): in a normal login uwsm's systemd does, but safe mode has no
+  uwsm or session target, so DMS starts the ones in `/etc/xdg/autostart` (Solaar,
+  `xdg-user-dirs`, VM guest agents), with the temporary settings. The person's own
+  `~/.config/autostart` isn't read there. Read from DMS's source
+  (`core/internal/autostart`), not yet seen in a VM.
 - **Keyring and automatic login.** `pam_oo7` is in Fedora's `/usr/lib/pam.d/greetd`
   (`-auth` and `-session`). Logins go through our `/usr/lib/pam.d/oni-greetd` (the PIN
   login, `[general] service` in `config.toml`), which ends with `substack greetd`, so
@@ -4561,7 +4600,8 @@ mode=provide` instead (`snd-dummy` works too).
 ## Firewall
 
 Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same protection,
-32-42 MB less, nothing running. firewalld stays installed, off.
+32-42 MB less, nothing running. firewalld stays installed, off. DMS 2.2's own Firewall
+page reads only firewalld, so it says no rules apply (DMS → Known DMS and Dux Files bugs).
 
 - Rules: `/usr/share/oni-blue/firewall/oni-blue.nft`, one table, `inet oni_blue`. It
   matches Fedora's `FedoraWorkstation` zone (`/usr/lib/firewalld/zones/`): incoming TCP and
@@ -5073,23 +5113,22 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
   its own allocator options (`MALLOC_CONF`), so changing them saved nothing.
   `QSG_RENDER_LOOP=basic` saved nothing. Turning off our six DMS plugins made no
   measurable difference.
-- DMS's shell files: the `dms` program carries its own copy of the shell and, by default,
-  unpacks it into `/run/user/<uid>/dms-shell/` at every start. `/run/user` is memory, so
-  that was 48 MB per logged-in user, never given back. The dms package also installs
-  the same files on disk (`/usr/share/quickshell/dms`). `DMS_SHELL_DIR` (DMS's own
-  setting, which DMS calls a supported setup, in `dms.service.d/10-oni-blue.conf`) makes
-  DMS read that copy: it sits in the page cache, shared by every user, and the system
-  frees it when apps need the room. Users' DMS settings (`~/.config/dms`,
-  `~/.local/state/dms`) don't move. DMS itself is unchanged (`rpm -V` is clean). The
-  build checks the setting names only that folder, nothing passes `-c`, and the folder
-  is the package's at the program's version. Owner approved 2026-12-01 (before, the rule
-  banned it: on 2026-11-28 it pointed DMS at a patched copy). Measured 2026-11-29, GPU
-  drawing, after a reboot each: 1060 MB used before, 1015 MB after. If a DMS update
-  stops shipping that folder, the build fails there: remove the setting, don't copy
-  files in.
-- DMS is two programs: the shell (`qs -p /usr/share/quickshell/dms`, the big one) and its
-  helper `dms run` (about 90 MB PSS, but only about 10 MB its own; the rest is its
-  program file, shared and reclaimable). DMS's process list names both after the first
+- DMS's shell files: the `dms` program carries its own copy of the shell and unpacks it
+  into `/run/user/<uid>/dms-shell/<rev>` at the first start of each login (1845 files,
+  about 53 MB in DMS 2.2.1). `/run/user` is memory, so that's 53 MB per logged-in user
+  until logout, which can only go to swap. Until DMS 2.2 the dms package also installed
+  the same files on disk (`/usr/share/quickshell/dms`), and `DMS_SHELL_DIR` in
+  `dms.service.d/10-oni-blue.conf` made DMS read that copy instead (owner approved
+  2026-12-01; measured 2026-11-29: 1060 MB used before, 1015 MB after). DMS 2.2 ships no
+  such folder, so the setting went, as planned ("remove the setting, don't copy files
+  in"). Another way, not taken: unpack DMS's files at build time into `/usr` and point
+  `DMS_SHELL_DIR` there. It saves the 53 MB per user for about 50 MB more image, but
+  needs the owner's OK and a change to `.claude/rules/dms.md`, which bans pointing DMS at
+  any folder but the package's own.
+- DMS is two programs: the shell (`dms qs -p /run/user/<uid>/dms-shell/<rev>`, the big
+  one, on dux-qt-runtime; before DMS 2.2, `qs -p`) and its helper `dms run` (about 90 MB
+  PSS, but only about 10 MB its own; the rest is its program file, shared and
+  reclaimable). DMS's process list names both after the first
   menu entry whose Exec runs `dms`, so our entries never do: "Help: Keyboard Shortcuts"
   runs `/usr/libexec/oni-blue/keyboard-help` (the build checks). Before that, DMS
   showed up there as two "Help: Keyboard Shortcuts" (owner's laptop, 2026-11-29).
@@ -5822,8 +5861,9 @@ Mono for code and the terminal, IBM Plex Sans Light for display text. All Fedora
 - DMS can't show rpm-ostree's error text; that would need a DMS change. Use
   `rpm-ostree upgrade --check` in a terminal to see the error.
 - **Restart to finish (2026-12-05).** After **Install**, DMS says "Up to date" and never
-  asks for a restart (its next check lists the same update again until the restart:
-  Known DMS and Dux Files bugs), and the nightly timer stages updates without a word. So
+  asks for a restart (DMS 2.2's restart hint, `core/internal/server/sysupdate/reboot.go`,
+  matches package names like `kernel` or `systemd`; an image update is one entry named
+  after its origin, so it never matches), and the nightly timer stages updates without a word. So
   `oni-update-ready.path` watches `/run/ostree/staged-deployment` (ostree writes it for
   every staged update, from any tool) and `whats-new ready` sends one notification per
   update, with **What's new** and **Restart…** (`dms ipc call powermenu open`, so the
