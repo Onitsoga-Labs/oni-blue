@@ -2297,9 +2297,9 @@ Owner rule (2026-11-30, `.claude/rules/i18n.md`): everything we make speaks ever
 language DMS ships, in the same change. English is the source. A string missing in a
 language shows the English one, never a blank or a key.
 
-The languages are `LANGS` in `scripts/check-translations.py`: the 22 that DMS 2.1.2 has
-in `translations/poexports/` (ar, bg, de, eo, es, fa, fr, he, hu, it, ja, ko, nl, pl, pt,
-ru, sv, tr, uk, vi, zh_CN, zh_TW). The person's language comes from DMS's Language
+The languages are `LANGS` in `scripts/check-translations.py`: the 23 that DMS 2.2.1 has
+in `translations/poexports/` (ar, bg, de, eo, es, fa, fr, he, hu, id, it, ja, ko, nl, pl,
+pt, ru, sv, tr, uk, vi, zh_CN, zh_TW; Indonesian came with DMS 2.2). The person's language comes from DMS's Language
 setting, then the system locale. A file is found as `zh_TW`, then `zh-TW`, then `zh`.
 
 ### DMS plugins
@@ -2809,7 +2809,7 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
   points both at the hidden `oni-web-ask.desktop` (`web-handler --ask`), a zenity list
   that says what goes to the site, stores nothing, and opens nothing on Cancel. A new
   provider goes in `CHOICES` and `web_address` in `web-handler`, in its own hidden
-  `.desktop` (22 languages), and in `scripts/test-web-handler/run.sh`. The dialog's words
+  `.desktop` (23 languages), and in `scripts/test-web-handler/run.sh`. The dialog's words
   are in `/usr/share/oni-blue/i18n/translations`. Not checked yet: what DMS shows while
   the hidden ask entry is the default (probably nothing picked).
 
@@ -4758,7 +4758,7 @@ DMS dash tab version is parked, not shipped, in `docs/design/firewall/dash-tab/`
 | Piece | Where |
 |---|---|
 | Reading | Every 3 s while that page is open and the window has focus, and at once when it gets focus back (nothing runs while it's behind other windows or on another workspace), as the person (no root): `/usr/libexec/oni-blue/firewall list` → `{"state": "on"\|"firewalld"\|"off", "other": bool, "rules": [...]}` (`state` from `systemctl is-active`; `rules` from the saved file, or what the first load would write; `other` is true when `firewall.d` holds other files or rules). Only output that changed replaces the lists, so an open editor keeps what was typed. `ss -Htulnp` for Listening now (program names only for the person's own programs; root's show as "System service"). `ip -j -4 addr show scope global` and the hostname for the addresses, without VM and container bridges. The chips change only when the addresses do: ip's lifetimes count down, so its text differs on every read |
-| Changing | `pkexec /usr/libexec/oni-blue/firewall rule-save\|rule-on\|rule-delete ...`, `off` (`systemctl disable --now oni-firewall.service`: stays off after restarts) and `use-oni` (on, and back from firewalld). Polkit action `com.onitsoga.oniblue.firewall` in `/usr/share/polkit-1/actions/` (`exec.path` annotation, `auth_admin_keep` for the active session, message in all 22 languages). DMS's polkit agent asks; firewall changes never take a password typed into the window (build check: pkexec). pkexec exit 126 (prompt closed) shows "Nothing changed." The result shows in the note at the bottom (`say()`), seen wherever the page is scrolled |
+| Changing | `pkexec /usr/libexec/oni-blue/firewall rule-save\|rule-on\|rule-delete ...`, `off` (`systemctl disable --now oni-firewall.service`: stays off after restarts) and `use-oni` (on, and back from firewalld). Polkit action `com.onitsoga.oniblue.firewall` in `/usr/share/polkit-1/actions/` (`exec.path` annotation, `auth_admin_keep` for the active session, message in all 23 languages). DMS's polkit agent asks; firewall changes never take a password typed into the window (build check: pkexec). pkexec exit 126 (prompt closed) shows "Nothing changed." The result shows in the note at the bottom (`say()`), seen wherever the page is scrolled |
 | Rules | One row per rule: icon, name, its `about` line, ports, protocol, **Edit** and a switch (`ruleOn`). Edit swaps the row for `RuleEditor` (name, ports, TCP / UDP / TCP and UDP, Save, Cancel, Delete that asks twice); **Add a rule** opens it empty, on TCP and UDP, and a new rule saves on. `saveRule` checks name and ports like the helper does (`normPorts`) and marks the wrong field. A default rule's name shows translated and stays the English key unless it's renamed (then `about` goes) |
 | Port state shown | Worked out in the window (`portOpen`): an on rule that covers the port opens it, else an off rule closes it, else 1025-65535 is open (the default sets in `oni-blue.nft`) |
 | Listening now | Programs on localhost are folded under "Only this computer can reach": the firewall plays no part there. Network basics the firewall always allows (DHCP, mDNS, NetBIOS 138) are hidden (`basics`). UDP at 32768 and above is skipped as client sockets (a `shortcut:` in the code). Open/Close turns over the rule that decides the port (`listenSet`), or adds one named after the program. When two rules that are on open the port, Close turns neither off and the note names them: on wins, so one off wouldn't close it |
@@ -4779,7 +4779,7 @@ DMS dash tab version is parked, not shipped, in `docs/design/firewall/dash-tab/`
 - An app changes its ports, or a new app is worth a default rule: edit
   `default-rules.json` (all `"on": false`; the build checks). It reaches existing installs
   only if they have no saved file yet; a new name or `about` line is a new string in all
-  22 `translations/<lang>.json` (`scripts/check-translations.py`). Ports from the apps'
+  23 `translations/<lang>.json` (`scripts/check-translations.py`). Ports from the apps'
   own docs: LocalSend 53317, KDE Connect / GSConnect 1714-1764, Syncthing 22000 + 21027,
   Steam Remote Play 27031-27036/udp + 27036-27037/tcp.
 - `ss` or `ip` change their output: `parseSs()` and `addrProc` in `shell.qml`.

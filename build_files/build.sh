@@ -1112,7 +1112,7 @@ PY
 grep -q 'target: "oniGestures"' /etc/xdg/quickshell/dms-plugins/oniGestures/Gestures.qml
 desktop-file-validate /usr/share/applications/com.onitsoga.OniBlue.Presets.desktop
 ref=$(jq -c keys $P/translations/de.json)
-for l in ar bg de eo es fa fr he hu it ja ko nl pl pt ru sv tr uk vi zh_CN zh_TW; do
+for l in ar bg de eo es fa fr he hu id it ja ko nl pl pt ru sv tr uk vi zh_CN zh_TW; do
     [ "$(jq -c keys $P/translations/$l.json)" = "$ref" ] || { echo "FAIL: oniPresets/translations/$l.json" >&2; exit 1; }
     jq -e 'has("Switch apps")' /etc/xdg/quickshell/dms-plugins/oniGestures/translations/$l.json >/dev/null
 done

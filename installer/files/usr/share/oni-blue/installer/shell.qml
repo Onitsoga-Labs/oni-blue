@@ -134,11 +134,11 @@ ShellRoot {
         { c: "en", n: "English" }, { c: "ar", n: "العربية" }, { c: "bg", n: "Български" },
         { c: "de", n: "Deutsch" }, { c: "eo", n: "Esperanto" }, { c: "es", n: "Español" },
         { c: "fa", n: "فارسی" }, { c: "fr", n: "Français" }, { c: "he", n: "עברית" },
-        { c: "hu", n: "Magyar" }, { c: "it", n: "Italiano" }, { c: "ja", n: "日本語" },
-        { c: "ko", n: "한국어" }, { c: "nl", n: "Nederlands" }, { c: "pl", n: "Polski" },
-        { c: "pt", n: "Português" }, { c: "ru", n: "Русский" }, { c: "sv", n: "Svenska" },
-        { c: "tr", n: "Türkçe" }, { c: "uk", n: "Українська" }, { c: "vi", n: "Tiếng Việt" },
-        { c: "zh_CN", n: "简体中文" }, { c: "zh_TW", n: "繁體中文" }
+        { c: "hu", n: "Magyar" }, { c: "id", n: "Bahasa Indonesia" }, { c: "it", n: "Italiano" },
+        { c: "ja", n: "日本語" }, { c: "ko", n: "한국어" }, { c: "nl", n: "Nederlands" },
+        { c: "pl", n: "Polski" }, { c: "pt", n: "Português" }, { c: "ru", n: "Русский" },
+        { c: "sv", n: "Svenska" }, { c: "tr", n: "Türkçe" }, { c: "uk", n: "Українська" },
+        { c: "vi", n: "Tiếng Việt" }, { c: "zh_CN", n: "简体中文" }, { c: "zh_TW", n: "繁體中文" }
     ]
     property string uiLang: ""          // "" until the person picks one with the button
     property string autoLang: "en"      // what the live system's locale gave at start

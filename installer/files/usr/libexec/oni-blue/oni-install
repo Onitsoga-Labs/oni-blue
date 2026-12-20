@@ -117,7 +117,7 @@ cmd_disks() {
 # Installer ISO.
 AUTO_FWCFG=/sys/firmware/qemu_fw_cfg/by_name/opt/oni-blue/autoinstall/raw
 # The wizard's languages besides English: DMS's (scripts/check-translations.py LANGS)
-LANGS="ar bg de eo es fa fr he hu it ja ko nl pl pt ru sv tr uk vi zh_CN zh_TW"
+LANGS="ar bg de eo es fa fr he hu id it ja ko nl pl pt ru sv tr uk vi zh_CN zh_TW"
 auto_answers() { # prints the checked answers as one JSON line; fails without valid ones
     local raw
     [ -d /sys/firmware/qemu_fw_cfg ] || modprobe -q qemu_fw_cfg 2>/dev/null || true
@@ -665,7 +665,7 @@ cmd_finish() {
         es) [ "$keymap" = latam ] && loc=es_MX || loc=es_ES ;;
         pt) [ "$keymap" = pt ] && loc=pt_PT || loc=pt_BR ;;
         ar) loc=ar_EG ;; bg) loc=bg_BG ;; eo) loc=eo ;; fa) loc=fa_IR ;; fr) loc=fr_FR ;;
-        he) loc=he_IL ;; hu) loc=hu_HU ;; it) loc=it_IT ;; ja) loc=ja_JP ;; ko) loc=ko_KR ;;
+        he) loc=he_IL ;; hu) loc=hu_HU ;; id) loc=id_ID ;; it) loc=it_IT ;; ja) loc=ja_JP ;; ko) loc=ko_KR ;;
         nl) loc=nl_NL ;; pl) loc=pl_PL ;; ru) loc=ru_RU ;; sv) loc=sv_SE ;; tr) loc=tr_TR ;;
         uk) loc=uk_UA ;; vi) loc=vi_VN ;; zh_CN) loc=zh_CN ;; zh_TW) loc=zh_TW ;;
         *) loc=en_US ;;

@@ -36,7 +36,7 @@ from pathlib import Path
 
 # The languages DMS ships besides English (translations/poexports/*.json in its source).
 # When DMS adds or drops one, change this list (oni-update-dms skill).
-LANGS = ["ar", "bg", "de", "eo", "es", "fa", "fr", "he", "hu", "it", "ja", "ko", "nl",
+LANGS = ["ar", "bg", "de", "eo", "es", "fa", "fr", "he", "hu", "id", "it", "ja", "ko", "nl",
          "pl", "pt", "ru", "sv", "tr", "uk", "vi", "zh_CN", "zh_TW"]
 ROOTS = ["system_files", "installer/files"]
 DESKTOP_KEYS = ["Name", "GenericName", "Comment", "Keywords"]

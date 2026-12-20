@@ -12,7 +12,7 @@
   // stored for later; words in index.html are found by translateDom(). Both kinds are
   // listed by scripts/guide-strings.py, which keeps the translation files in step.
   var LANGS = [['en', 'English'], ['ar', 'العربية'], ['bg', 'Български'], ['de', 'Deutsch'], ['eo', 'Esperanto'],
-    ['es', 'Español'], ['fa', 'فارسی'], ['fr', 'Français'], ['he', 'עברית'], ['hu', 'Magyar'], ['it', 'Italiano'],
+    ['es', 'Español'], ['fa', 'فارسی'], ['fr', 'Français'], ['he', 'עברית'], ['hu', 'Magyar'], ['id', 'Bahasa Indonesia'], ['it', 'Italiano'],
     ['ja', '日本語'], ['ko', '한국어'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['pt', 'Português'], ['ru', 'Русский'],
     ['sv', 'Svenska'], ['tr', 'Türkçe'], ['uk', 'Українська'], ['vi', 'Tiếng Việt'], ['zh_CN', '简体中文'], ['zh_TW', '繁體中文']];
   var RTL = { ar: 1, fa: 1, he: 1 };

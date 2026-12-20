@@ -1,0 +1,839 @@
+{
+  "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": {
+    "%1 gets a new password. Their files stay. Their PIN turns off, and their saved passwords (the keyring) start empty: the old ones are kept aside but can't be opened. Tell them the new password; they can change it here.": "%1 mendapat kata sandi baru. File mereka tetap ada. PIN mereka dimatikan, dan kata sandi tersimpan mereka (keyring) mulai kosong: yang lama disimpan terpisah tetapi tidak bisa dibuka. Beri tahu mereka kata sandi barunya; mereka bisa mengubahnya di sini."
+  },
+  "%1 hours": {
+    "%1 hours": "%1 jam"
+  },
+  "%1 is closed.": {
+    "%1 is closed.": "%1 ditutup."
+  },
+  "%1 is deleted.": {
+    "%1 is deleted.": "%1 dihapus."
+  },
+  "%1 is installed. Open it here or from the launcher.": {
+    "%1 is installed. Open it here or from the launcher.": "%1 terinstal. Buka di sini atau dari launcher."
+  },
+  "%1 is off: its ports are closed.": {
+    "%1 is off: its ports are closed.": "%1 mati: port-nya ditutup."
+  },
+  "%1 is on: other devices on your network can reach it.": {
+    "%1 is on: other devices on your network can reach it.": "%1 nyala: perangkat lain di jaringan Anda bisa menjangkaunya."
+  },
+  "%1 is open to your network.": {
+    "%1 is open to your network.": "%1 terbuka ke jaringan Anda."
+  },
+  "%1 keeps your saved passwords": {
+    "%1 keeps your saved passwords": "%1 menjaga kata sandi tersimpan Anda"
+  },
+  "1 week": {
+    "1 week": "1 minggu"
+  },
+  "1Password hands out the keys in your vaults.": {
+    "1Password hands out the keys in your vaults.": "1Password menyediakan kunci dari vault Anda."
+  },
+  "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": {
+    "1Password isn't running, so ssh and git get no keys. Open 1Password: its agent answers while it runs.": "1Password tidak berjalan, jadi ssh dan git tidak mendapat kunci. Buka 1Password: agennya menjawab selama aplikasi berjalan."
+  },
+  "A PIN needs an encrypted disk, and this one isn't encrypted.": {
+    "A PIN needs an encrypted disk, and this one isn't encrypted.": "PIN butuh disk terenkripsi, dan disk ini tidak terenkripsi."
+  },
+  "Accounts": {
+    "Accounts": "Akun"
+  },
+  "Accounts on this computer": {
+    "Accounts on this computer": "Akun di komputer ini"
+  },
+  "Add a fingerprint": {
+    "Add a fingerprint": "Tambah sidik jari"
+  },
+  "Add a rule": {
+    "Add a rule": "Tambah aturan"
+  },
+  "Add a security key": {
+    "Add a security key": "Tambah kunci keamanan"
+  },
+  "Add another finger": {
+    "Add another finger": "Tambah jari lain"
+  },
+  "Add another key": {
+    "Add another key": "Tambah kunci lain"
+  },
+  "Add or remove accounts": {
+    "Add or remove accounts": "Tambah atau hapus akun"
+  },
+  "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users.": {
+    "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users.": "Menambah dan menghapus akun, serta memilih siapa yang menjadi administrator, ada di Setelan DMS → User."
+  },
+  "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": {
+    "Adding and removing accounts, and choosing who's an administrator, is in DMS Settings → Users. New accounts never open the disk.": "Menambah dan menghapus akun, serta memilih siapa yang menjadi administrator, ada di Setelan DMS → User. Akun baru tidak pernah membuka disk."
+  },
+  "Administrator": {
+    "Administrator": "Administrator"
+  },
+  "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": {
+    "Agents can hand a secret to a command without showing it: op run, pass-cli run, gopass env.": "Agen bisa memberikan rahasia ke sebuah perintah tanpa menampilkannya: op run, pass-cli run, gopass env."
+  },
+  "All ten fingers are added.": {
+    "All ten fingers are added.": "Kesepuluh jari sudah ditambahkan."
+  },
+  "Apps and AI agents read passwords with these commands, so you don't paste them.": {
+    "Apps and AI agents read passwords with these commands, so you don't paste them.": "Aplikasi dan agen AI membaca kata sandi dengan perintah ini, jadi Anda tidak perlu menempelkannya."
+  },
+  "Apps ask it for their sign-ins instead of the keyring.": {
+    "Apps ask it for their sign-ins instead of the keyring.": "Aplikasi meminta data login mereka darinya, bukan dari keyring."
+  },
+  "Apps can't save sign-ins until it runs. Log out and back in.": {
+    "Apps can't save sign-ins until it runs. Log out and back in.": "Aplikasi tidak bisa menyimpan data login sampai ini berjalan. Keluar lalu masuk lagi."
+  },
+  "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": {
+    "Apps like Claude and VS Code keep their sign-ins in the keyring. It opens with your login password when you log in, so they sign in by themselves.": "Aplikasi seperti Claude dan VS Code menyimpan data login mereka di keyring. Keyring terbuka dengan kata sandi login Anda saat masuk, jadi aplikasi masuk sendiri."
+  },
+  "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.": {
+    "At start-up you type the disk password, then go straight to your desktop, like a phone after its PIN. The lock screen still asks for your password or PIN. Saved passwords (the keyring) open with the disk password too.": "Saat komputer menyala, Anda mengetik kata sandi disk, lalu langsung ke desktop, seperti ponsel setelah PIN. Layar kunci tetap meminta kata sandi atau PIN Anda. Kata sandi tersimpan (keyring) juga terbuka dengan kata sandi disk."
+  },
+  "Auto-login": {
+    "Auto-login": "Login otomatis"
+  },
+  "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": {
+    "Auto-login skips your password, so they stay locked until you type it: below, or when an app asks.": "Login otomatis melewati kata sandi Anda, jadi tetap terkunci sampai Anda mengetiknya: di bawah, atau saat aplikasi memintanya."
+  },
+  "Bitwarden hands out the keys in your vault.": {
+    "Bitwarden hands out the keys in your vault.": "Bitwarden menyediakan kunci dari vault Anda."
+  },
+  "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": {
+    "Bitwarden isn't running, so ssh and git get no keys. Open Bitwarden: its agent answers while it runs.": "Bitwarden tidak berjalan, jadi ssh dan git tidak mendapat kunci. Buka Bitwarden: agennya menjawab selama aplikasi berjalan."
+  },
+  "Bitwarden, unofficial. Works without the app.": {
+    "Bitwarden, unofficial. Works without the app.": "Bitwarden, tidak resmi. Berfungsi tanpa aplikasinya."
+  },
+  "Blocked by the firewall.": {
+    "Blocked by the firewall.": "Diblokir oleh firewall."
+  },
+  "Browser extension, and a Linux app on its website.": {
+    "Browser extension, and a Linux app on its website.": "Ekstensi browser, dan aplikasi Linux di situs webnya."
+  },
+  "Cancel": {
+    "Cancel": "Batal"
+  },
+  "Change password": {
+    "Change password": "Ubah kata sandi"
+  },
+  "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": {
+    "Changes ask for your password and stay after restarts and updates. In a terminal: ujust firewall.": "Perubahan meminta kata sandi Anda dan tetap ada setelah mulai ulang dan pembaruan. Di terminal: ujust firewall."
+  },
+  "Check again": {
+    "Check again": "Periksa lagi"
+  },
+  "Close": {
+    "Close": "Tutup"
+  },
+  "Couldn't change the password. Nothing changed.": {
+    "Couldn't change the password. Nothing changed.": "Tidak bisa mengubah kata sandi. Tidak ada yang berubah."
+  },
+  "Couldn't change the start-up settings. Nothing changed. Try again after updates finish.": {
+    "Couldn't change the start-up settings. Nothing changed. Try again after updates finish.": "Tidak bisa mengubah setelan saat komputer menyala. Tidak ada yang berubah. Coba lagi setelah pembaruan selesai."
+  },
+  "DMS didn't take the change. Try it in DMS Settings.": {
+    "DMS didn't take the change. Try it in DMS Settings.": "DMS tidak menerima perubahan. Coba di Setelan DMS."
+  },
+  "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": {
+    "DMS finishes this: press Apply changes in its Settings → Greeter. It asks for your password once.": "DMS menyelesaikan ini: tekan Terapkan perubahan di Setelan → Greeter. Anda diminta kata sandi sekali."
+  },
+  "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": {
+    "DMS isn't answering. Auto-login is in DMS Settings → Greeter.": "DMS tidak menjawab. Login otomatis ada di Setelan DMS → Greeter."
+  },
+  "Delete": {
+    "Delete": "Hapus"
+  },
+  "Didn't catch that. Touch again, the whole fingertip.": {
+    "Didn't catch that. Touch again, the whole fingertip.": "Tidak terbaca. Sentuh lagi, seluruh ujung jari."
+  },
+  "Don't know the older password?": {
+    "Don't know the older password?": "Tidak tahu kata sandi yang lama?"
+  },
+  "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": {
+    "Done: %1's password changed. Their PIN is off and their saved passwords start empty.": "Selesai: kata sandi %1 diubah. PIN mereka mati dan kata sandi tersimpan mereka mulai kosong."
+  },
+  "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": {
+    "Done: a new, empty keyring opens with your login password. Apps ask you to sign in again, once.": "Selesai: keyring baru yang kosong terbuka dengan kata sandi login Anda. Aplikasi meminta Anda masuk lagi, sekali."
+  },
+  "Done: the chip forgot the wrong tries.": {
+    "Done: the chip forgot the wrong tries.": "Selesai: chip melupakan percobaan yang salah."
+  },
+  "Done: your account's password changed. The disk keeps its own password, which was different.": {
+    "Done: your account's password changed. The disk keeps its own password, which was different.": "Selesai: kata sandi akun Anda diubah. Disk tetap memakai kata sandinya sendiri, yang berbeda."
+  },
+  "Done: your password changed, for the disk too.": {
+    "Done: your password changed, for the disk too.": "Selesai: kata sandi Anda diubah, untuk disk juga."
+  },
+  "Done: your password changed.": {
+    "Done: your password changed.": "Selesai: kata sandi Anda diubah."
+  },
+  "Done: your password goes through the chip from the next start.": {
+    "Done: your password goes through the chip from the next start.": "Selesai: kata sandi Anda melewati chip mulai penyalaan berikutnya."
+  },
+  "Each person sets their own PIN here. In a terminal: ujust pin.": {
+    "Each person sets their own PIN here. In a terminal: ujust pin.": "Setiap orang mengatur PIN mereka sendiri di sini. Di terminal: ujust pin."
+  },
+  "Edit": {
+    "Edit": "Ubah"
+  },
+  "Edit rule": {
+    "Edit rule": "Ubah aturan"
+  },
+  "Every port is open to everyone on your network. It stays off until you turn it on.": {
+    "Every port is open to everyone on your network. It stays off until you turn it on.": "Setiap port terbuka untuk semua orang di jaringan Anda. Tetap mati sampai Anda menyalakannya."
+  },
+  "Everyone has their own password and files.": {
+    "Everyone has their own password and files.": "Setiap orang punya kata sandi dan file sendiri."
+  },
+  "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": {
+    "Everyone has their own password, PIN and files. Only the main account's password opens the disk.": "Setiap orang punya kata sandi, PIN, dan file sendiri. Hanya kata sandi akun utama yang membuka disk."
+  },
+  "Fingerprint": {
+    "Fingerprint": "Sidik jari"
+  },
+  "Fingerprint added. It unlocks the screen now.": {
+    "Fingerprint added. It unlocks the screen now.": "Sidik jari ditambahkan. Kini bisa membuka kunci layar."
+  },
+  "Fingerprint and keys": {
+    "Fingerprint and keys": "Sidik jari dan kunci"
+  },
+  "Fingerprint and security key": {
+    "Fingerprint and security key": "Sidik jari dan kunci keamanan"
+  },
+  "Fingerprint: %1 added. It unlocks the screen.": {
+    "Fingerprint: %1 added. It unlocks the screen.": "Sidik jari: %1 ditambahkan. Bisa membuka kunci layar."
+  },
+  "Fingerprint: none added yet.": {
+    "Fingerprint: none added yet.": "Sidik jari: belum ada yang ditambahkan."
+  },
+  "Fingerprints removed.": {
+    "Fingerprints removed.": "Sidik jari dihapus."
+  },
+  "Firewall": {
+    "Firewall": "Firewall"
+  },
+  "Fix it": {
+    "Fix it": "Perbaiki"
+  },
+  "Fixed: they open with your login password now, and each time you log in.": {
+    "Fixed: they open with your login password now, and each time you log in.": "Diperbaiki: sekarang terbuka dengan kata sandi login Anda, dan setiap kali Anda masuk."
+  },
+  "For apps and AI agents": {
+    "For apps and AI agents": "Untuk aplikasi dan agen AI"
+  },
+  "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": {
+    "For the passwords you use on websites. Each one has a browser extension: add it to your browser too.": "Untuk kata sandi yang Anda pakai di situs web. Masing-masing punya ekstensi browser: tambahkan juga ke browser Anda."
+  },
+  "Forget wrong tries": {
+    "Forget wrong tries": "Lupakan percobaan salah"
+  },
+  "From Flathub, published by Bitwarden.": {
+    "From Flathub, published by Bitwarden.": "Dari Flathub, diterbitkan oleh Bitwarden."
+  },
+  "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": {
+    "From Flathub, where its SSH agent and command line can't reach other apps. Switch to 1Password's own package: your vaults stay in your account.": "Dari Flathub, tempat agen SSH dan baris perintahnya tidak bisa menjangkau aplikasi lain. Beralih ke paket 1Password sendiri: vault Anda tetap di akun Anda."
+  },
+  "From Flathub. A simpler app for the same kind of file as KeePassXC.": {
+    "From Flathub. A simpler app for the same kind of file as KeePassXC.": "Dari Flathub. Aplikasi yang lebih sederhana untuk jenis file yang sama dengan KeePassXC."
+  },
+  "From Flathub. Your passwords stay in one file on this computer, with no account.": {
+    "From Flathub. Your passwords stay in one file on this computer, with no account.": "Dari Flathub. Kata sandi Anda tetap dalam satu file di komputer ini, tanpa akun."
+  },
+  "Get it": {
+    "Get it": "Dapatkan"
+  },
+  "Give the rule a name, up to 40 characters.": {
+    "Give the rule a name, up to 40 characters.": "Beri aturan nama, maksimal 40 karakter."
+  },
+  "Got it. Lift and touch again.": {
+    "Got it. Lift and touch again.": "Oke. Angkat dan sentuh lagi."
+  },
+  "How long the PIN works after your password": {
+    "How long the PIN works after your password": "Berapa lama PIN berfungsi setelah kata sandi Anda"
+  },
+  "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": {
+    "If your password is ever lost, the recovery key opens the disk at start-up. A new one replaces the old.": "Jika kata sandi Anda hilang, kunci pemulihan membuka disk saat komputer menyala. Yang baru menggantikan yang lama."
+  },
+  "In a terminal: ujust password.": {
+    "In a terminal: ujust password.": "Di terminal: ujust password."
+  },
+  "In a terminal: ujust passwords.": {
+    "In a terminal: ujust passwords.": "Di terminal: ujust passwords."
+  },
+  "Install": {
+    "Install": "Instal"
+  },
+  "Installed": {
+    "Installed": "Terinstal"
+  },
+  "Installing %1 from Flathub. This can take a few minutes…": {
+    "Installing %1 from Flathub. This can take a few minutes…": "Menginstal %1 dari Flathub. Ini bisa memakan waktu beberapa menit…"
+  },
+  "KDE Connect": {
+    "KDE Connect": "KDE Connect"
+  },
+  "KeePassXC and GNOME Secrets files": {
+    "KeePassXC and GNOME Secrets files": "File KeePassXC dan GNOME Secrets"
+  },
+  "Keep folders the same on your devices": {
+    "Keep folders the same on your devices": "Samakan folder di semua perangkat Anda"
+  },
+  "Keyring": {
+    "Keyring": "Keyring"
+  },
+  "Like 25565, 6000-6010 or 80, 443": {
+    "Like 25565, 6000-6010 or 80, 443": "Seperti 25565, 6000-6010, atau 80, 443"
+  },
+  "Like Minecraft server": {
+    "Like Minecraft server": "Seperti server Minecraft"
+  },
+  "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": {
+    "Like a phone: after you type your password, a short PIN logs you in and unlocks the screen. Your password is still needed after a restart and every 72 hours, or the time you pick below. After 5 wrong PINs, the password again. Your password always works.": "Seperti ponsel: setelah Anda mengetik kata sandi, PIN singkat cukup untuk masuk dan membuka kunci layar. Kata sandi tetap diperlukan setelah mulai ulang dan setiap 72 jam, atau sesuai waktu yang Anda pilih di bawah. Setelah 5 kali PIN salah, kata sandi diminta lagi. Kata sandi Anda selalu bisa dipakai."
+  },
+  "Link your phone to this computer": {
+    "Link your phone to this computer": "Tautkan ponsel Anda ke komputer ini"
+  },
+  "Listening now": {
+    "Listening now": "Sedang mendengarkan"
+  },
+  "LocalSend": {
+    "LocalSend": "LocalSend"
+  },
+  "Log in automatically": {
+    "Log in automatically": "Masuk otomatis"
+  },
+  "Log in from another computer when the SSH server is on": {
+    "Log in from another computer when the SSH server is on": "Masuk dari komputer lain saat server SSH nyala"
+  },
+  "Main account: opens the disk": {
+    "Main account: opens the disk": "Akun utama: membuka disk"
+  },
+  "Main account: your password opens the disk": {
+    "Main account: your password opens the disk": "Akun utama: kata sandi Anda membuka disk"
+  },
+  "Make a recovery key first, above: with the chip, it's the only way into the disk if the chip is ever reset.": {
+    "Make a recovery key first, above: with the chip, it's the only way into the disk if the chip is ever reset.": "Buat kunci pemulihan dulu, di atas: dengan chip, hanya kunci ini yang bisa membuka disk jika suatu saat chip direset."
+  },
+  "Make them open with your login password": {
+    "Make them open with your login password": "Atur agar terbuka dengan kata sandi login Anda"
+  },
+  "Maximize": {
+    "Maximize": "Maximize"
+  },
+  "Name": {
+    "Name": "Nama"
+  },
+  "New PIN, 4 to 12 digits (empty: keep it)": {
+    "New PIN, 4 to 12 digits (empty: keep it)": "PIN baru, 4 sampai 12 digit (kosong: tetap yang lama)"
+  },
+  "New password": {
+    "New password": "Kata sandi baru"
+  },
+  "New password, at least %1 characters": {
+    "New password, at least %1 characters": "Kata sandi baru, minimal %1 karakter"
+  },
+  "New recovery key": {
+    "New recovery key": "Kunci pemulihan baru"
+  },
+  "New rule": {
+    "New rule": "Aturan baru"
+  },
+  "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": {
+    "No fingerprint reader found. Some readers need a driver ONI BLUE doesn't have yet.": "Pembaca sidik jari tidak ditemukan. Beberapa pembaca butuh driver yang belum dimiliki ONI BLUE."
+  },
+  "No key answered. Plug it in, press Add, then touch it when it blinks.": {
+    "No key answered. Plug it in, press Add, then touch it when it blinks.": "Tidak ada kunci yang menjawab. Colokkan, tekan Tambah, lalu sentuh saat berkedip."
+  },
+  "Nothing changed.": {
+    "Nothing changed.": "Tidak ada yang berubah."
+  },
+  "Nothing is listening right now.": {
+    "Nothing is listening right now.": "Tidak ada yang sedang mendengarkan saat ini."
+  },
+  "Off: the login screen asks for your password or PIN.": {
+    "Off: the login screen asks for your password or PIN.": "Mati: layar login meminta kata sandi atau PIN Anda."
+  },
+  "On: from the next start, you go straight to your desktop.": {
+    "On: from the next start, you go straight to your desktop.": "Nyala: mulai penyalaan berikutnya, Anda langsung masuk ke desktop."
+  },
+  "On: other devices on your network can reach the rule's ports. Off: they're closed.": {
+    "On: other devices on your network can reach the rule's ports. Off: they're closed.": "Nyala: perangkat lain di jaringan Anda bisa menjangkau port aturan ini. Mati: port ditutup."
+  },
+  "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": {
+    "One more step: DMS applies it. In DMS Settings → Greeter, press Apply changes. It asks for your password once.": "Satu langkah lagi: DMS menerapkannya. Di Setelan DMS → Greeter, tekan Terapkan perubahan. Anda diminta kata sandi sekali."
+  },
+  "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": {
+    "One password logs you in and unlocks the disk at start-up, through this computer's security chip, which stops anyone guessing it.": "Satu kata sandi untuk masuk dan membuka disk saat komputer menyala, lewat chip keamanan komputer ini, yang mencegah orang menebaknya."
+  },
+  "One password logs you in and unlocks the disk at start-up.": {
+    "One password logs you in and unlocks the disk at start-up.": "Satu kata sandi untuk masuk dan membuka disk saat komputer menyala."
+  },
+  "Only the main account (%1) can log in automatically.": {
+    "Only the main account (%1) can log in automatically.": "Hanya akun utama (%1) yang bisa masuk otomatis."
+  },
+  "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": {
+    "Only the main account (%1) can log in automatically: its password opens the disk at start-up, so nothing is skipped.": "Hanya akun utama (%1) yang bisa masuk otomatis: kata sandinya membuka disk saat komputer menyala, jadi tidak ada yang dilewati."
+  },
+  "Only the main account, whose password opens the disk, can do that.": {
+    "Only the main account, whose password opens the disk, can do that.": "Hanya akun utama, yang kata sandinya membuka disk, yang bisa melakukannya."
+  },
+  "Only this computer can reach (%1)": {
+    "Only this computer can reach (%1)": "Hanya komputer ini yang bisa menjangkau (%1)"
+  },
+  "Open": {
+    "Open": "Buka"
+  },
+  "Open %1": {
+    "Open %1": "Buka %1"
+  },
+  "Open DMS Settings → Greeter": {
+    "Open DMS Settings → Greeter": "Buka Setelan DMS → Greeter"
+  },
+  "Open DMS Settings → Users": {
+    "Open DMS Settings → Users": "Buka Setelan DMS → User"
+  },
+  "Open them": {
+    "Open them": "Buka"
+  },
+  "Other devices on your network can reach it.": {
+    "Other devices on your network can reach it.": "Perangkat lain di jaringan Anda bisa menjangkaunya."
+  },
+  "Other password managers": {
+    "Other password managers": "Pengelola kata sandi lain"
+  },
+  "PIN": {
+    "PIN": "PIN"
+  },
+  "PIN changed. It works now.": {
+    "PIN changed. It works now.": "PIN diubah. Sekarang berfungsi."
+  },
+  "PIN is off. You log in and unlock with your password.": {
+    "PIN is off. You log in and unlock with your password.": "PIN mati. Anda masuk dan membuka kunci dengan kata sandi."
+  },
+  "PIN is on. It works now.": {
+    "PIN is on. It works now.": "PIN nyala. Sekarang berfungsi."
+  },
+  "PIN, 4 to 12 digits": {
+    "PIN, 4 to 12 digits": "PIN, 4 sampai 12 digit"
+  },
+  "PIN: off. You log in and unlock with your password.": {
+    "PIN: off. You log in and unlock with your password.": "PIN: mati. Anda masuk dan membuka kunci dengan kata sandi."
+  },
+  "PIN: on. It works now, until %1.": {
+    "PIN: on. It works now, until %1.": "PIN: nyala. Sekarang berfungsi, sampai %1."
+  },
+  "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": {
+    "PIN: on. Too many wrong PINs: type your password once, then the PIN works again.": "PIN: nyala. Terlalu banyak PIN salah: ketik kata sandi Anda sekali, lalu PIN berfungsi lagi."
+  },
+  "PIN: on. Type your password once (log in or unlock), then the PIN works.": {
+    "PIN: on. Type your password once (log in or unlock), then the PIN works.": "PIN: nyala. Ketik kata sandi Anda sekali (masuk atau buka kunci), lalu PIN berfungsi."
+  },
+  "Password": {
+    "Password": "Kata sandi"
+  },
+  "Password manager": {
+    "Password manager": "Pengelola kata sandi"
+  },
+  "Pick how long the PIN works.": {
+    "Pick how long the PIN works.": "Pilih berapa lama PIN berfungsi."
+  },
+  "Port %1": {
+    "Port %1": "Port %1"
+  },
+  "Ports": {
+    "Ports": "Port"
+  },
+  "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": {
+    "Ports: a number from 1 to 65535, a range like 6000-6010, or several with commas.": "Port: angka dari 1 sampai 65535, rentang seperti 6000-6010, atau beberapa dengan koma."
+  },
+  "Programs on this computer waiting for connections. Start a server and it shows up here.": {
+    "Programs on this computer waiting for connections. Start a server and it shows up here.": "Program di komputer ini yang menunggu koneksi. Jalankan server dan akan muncul di sini."
+  },
+  "Protocol. Not sure? Pick TCP and UDP.": {
+    "Protocol. Not sure? Pick TCP and UDP.": "Protokol. Tidak yakin? Pilih TCP dan UDP."
+  },
+  "Ready": {
+    "Ready": "Siap"
+  },
+  "Recovery key": {
+    "Recovery key": "Kunci pemulihan"
+  },
+  "Recovery key, only if your password doesn't open the disk": {
+    "Recovery key, only if your password doesn't open the disk": "Kunci pemulihan, hanya jika kata sandi Anda tidak membuka disk"
+  },
+  "Remote Play and game transfers between your computers": {
+    "Remote Play and game transfers between your computers": "Remote Play dan transfer game antar komputer Anda"
+  },
+  "Remove fingerprints": {
+    "Remove fingerprints": "Hapus sidik jari"
+  },
+  "Remove security keys": {
+    "Remove security keys": "Hapus kunci keamanan"
+  },
+  "Reset password": {
+    "Reset password": "Reset kata sandi"
+  },
+  "Restore": {
+    "Restore": "Pulihkan"
+  },
+  "Rules": {
+    "Rules": "Aturan"
+  },
+  "SSH": {
+    "SSH": "SSH"
+  },
+  "SSH keys": {
+    "SSH keys": "Kunci SSH"
+  },
+  "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": {
+    "SSH keys: %1. New terminals use it; apps already open keep the old one until you log out.": "Kunci SSH: %1. Terminal baru memakainya; aplikasi yang sudah terbuka tetap memakai yang lama sampai Anda keluar."
+  },
+  "Save": {
+    "Save": "Simpan"
+  },
+  "Saved passwords": {
+    "Saved passwords": "Kata sandi tersimpan"
+  },
+  "Saved.": {
+    "Saved.": "Tersimpan."
+  },
+  "Saved: %1.": {
+    "Saved: %1.": "Tersimpan: %1."
+  },
+  "Security": {
+    "Security": "Keamanan"
+  },
+  "Security chip": {
+    "Security chip": "Chip keamanan"
+  },
+  "Security key": {
+    "Security key": "Kunci keamanan"
+  },
+  "Security key added. It unlocks the screen now.": {
+    "Security key added. It unlocks the screen now.": "Kunci keamanan ditambahkan. Kini bisa membuka kunci layar."
+  },
+  "Security key: %1 added. It unlocks the screen.": {
+    "Security key: %1 added. It unlocks the screen.": "Kunci keamanan: %1 ditambahkan. Bisa membuka kunci layar."
+  },
+  "Security key: none added yet.": {
+    "Security key: none added yet.": "Kunci keamanan: belum ada yang ditambahkan."
+  },
+  "Security keys aren't supported on this system.": {
+    "Security keys aren't supported on this system.": "Kunci keamanan tidak didukung di sistem ini."
+  },
+  "Security keys removed.": {
+    "Security keys removed.": "Kunci keamanan dihapus."
+  },
+  "Send files to phones and computers nearby": {
+    "Send files to phones and computers nearby": "Kirim file ke ponsel dan komputer di sekitar"
+  },
+  "Set up the chip again": {
+    "Set up the chip again": "Siapkan chip lagi"
+  },
+  "Several rules open %1: %2. Turn them off to close it.": {
+    "Several rules open %1: %2. Turn them off to close it.": "Beberapa aturan membuka %1: %2. Matikan semuanya untuk menutupnya."
+  },
+  "Show a website from this computer": {
+    "Show a website from this computer": "Tampilkan situs web dari komputer ini"
+  },
+  "Something went wrong. Nothing changed.": {
+    "Something went wrong. Nothing changed.": "Terjadi kesalahan. Tidak ada yang berubah."
+  },
+  "Standard account": {
+    "Standard account": "Akun standar"
+  },
+  "Start over": {
+    "Start over": "Mulai dari awal"
+  },
+  "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": {
+    "Start over: a new, empty keyring opens with your login password (type it above). Apps ask you to sign in again, once. The old one is kept aside, never deleted.": "Mulai dari awal: keyring baru yang kosong terbuka dengan kata sandi login Anda (ketik di atas). Aplikasi meminta Anda masuk lagi, sekali. Yang lama disimpan terpisah, tidak pernah dihapus."
+  },
+  "Steam": {
+    "Steam": "Steam"
+  },
+  "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": {
+    "Sure? The sign-ins saved in the old keyring stay in a file, but nobody can read them without the older password.": "Yakin? Data login yang tersimpan di keyring lama tetap ada dalam satu file, tetapi tidak ada yang bisa membacanya tanpa kata sandi yang lama."
+  },
+  "Switch": {
+    "Switch": "Beralih"
+  },
+  "Switch to 1Password's package": {
+    "Switch to 1Password's package": "Beralih ke paket 1Password"
+  },
+  "Syncthing": {
+    "Syncthing": "Syncthing"
+  },
+  "System service": {
+    "System service": "Layanan sistem"
+  },
+  "TCP and UDP": {
+    "TCP and UDP": "TCP dan UDP"
+  },
+  "That account's password can't be reset here.": {
+    "That account's password can't be reset here.": "Kata sandi akun itu tidak bisa direset di sini."
+  },
+  "That didn't work. In a terminal, ujust firewall shows why.": {
+    "That didn't work. In a terminal, ujust firewall shows why.": "Gagal. Di terminal, ujust firewall menunjukkan alasannya."
+  },
+  "That needs an administrator's account.": {
+    "That needs an administrator's account.": "Itu butuh akun administrator."
+  },
+  "That password doesn't open the disk.": {
+    "That password doesn't open the disk.": "Kata sandi itu tidak membuka disk."
+  },
+  "That password isn't right.": {
+    "That password isn't right.": "Kata sandi itu salah."
+  },
+  "That recovery key doesn't open the disk.": {
+    "That recovery key doesn't open the disk.": "Kunci pemulihan itu tidak membuka disk."
+  },
+  "That's not the password they open with.": {
+    "That's not the password they open with.": "Itu bukan kata sandi untuk membukanya."
+  },
+  "That's not your login password.": {
+    "That's not your login password.": "Itu bukan kata sandi login Anda."
+  },
+  "The PIN again": {
+    "The PIN again": "PIN sekali lagi"
+  },
+  "The PIN must be 4 to 12 digits.": {
+    "The PIN must be 4 to 12 digits.": "PIN harus 4 sampai 12 digit."
+  },
+  "The Unix password store": {
+    "The Unix password store": "Penyimpan kata sandi Unix"
+  },
+  "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": {
+    "The chip lets only your password open the disk, and stops anyone guessing it. After a new motherboard, or if the chip was reset, set it up again.": "Chip hanya membiarkan kata sandi Anda membuka disk, dan mencegah orang menebaknya. Setelah ganti motherboard, atau jika chip direset, siapkan lagi."
+  },
+  "The chip's lockout password isn't on this computer, or the chip refused it.": {
+    "The chip's lockout password isn't on this computer, or the chip refused it.": "Kata sandi lockout chip tidak ada di komputer ini, atau chip menolaknya."
+  },
+  "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": {
+    "The finger wasn't added. Try again, and lift and touch the reader each time it asks.": "Jari tidak ditambahkan. Coba lagi, dan angkat lalu sentuh pembaca setiap kali diminta."
+  },
+  "The firewall is off": {
+    "The firewall is off": "Firewall mati"
+  },
+  "The firewall is off.": {
+    "The firewall is off.": "Firewall mati."
+  },
+  "The firewall is on": {
+    "The firewall is on": "Firewall nyala"
+  },
+  "The firewall is on.": {
+    "The firewall is on.": "Firewall nyala."
+  },
+  "The firewall's state couldn't be read.": {
+    "The firewall's state couldn't be read.": "Status firewall tidak bisa dibaca."
+  },
+  "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": {
+    "The keyring hands out the keys in ~/.ssh. A key with a passphrase asks for it the first time.": "Keyring menyediakan kunci dari ~/.ssh. Kunci dengan passphrase memintanya saat pertama kali."
+  },
+  "The keyring isn't running": {
+    "The keyring isn't running": "Keyring tidak berjalan"
+  },
+  "The keyring isn't running. Log out and back in, then try again.": {
+    "The keyring isn't running. Log out and back in, then try again.": "Keyring tidak berjalan. Keluar lalu masuk lagi, kemudian coba lagi."
+  },
+  "The keyring's state couldn't be read.": {
+    "The keyring's state couldn't be read.": "Status keyring tidak bisa dibaca."
+  },
+  "The new password again": {
+    "The new password again": "Kata sandi baru sekali lagi"
+  },
+  "The older password": {
+    "The older password": "Kata sandi yang lama"
+  },
+  "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": {
+    "The security chip isn't answering: at start-up, use your recovery key, then set the chip up again below.": "Chip keamanan tidak menjawab: saat komputer menyala, pakai kunci pemulihan Anda, lalu siapkan chip lagi di bawah."
+  },
+  "The two PINs don't match.": {
+    "The two PINs don't match.": "Kedua PIN tidak cocok."
+  },
+  "The two passwords don't match.": {
+    "The two passwords don't match.": "Kedua kata sandi tidak cocok."
+  },
+  "Their new password": {
+    "Their new password": "Kata sandi baru mereka"
+  },
+  "Their new password again": {
+    "Their new password again": "Kata sandi baru mereka sekali lagi"
+  },
+  "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": {
+    "These listen on localhost, so other devices can't reach them, firewall or not. To test one from another device, start it on 0.0.0.0.": "Ini mendengarkan di localhost, jadi perangkat lain tidak bisa menjangkaunya, dengan atau tanpa firewall. Untuk menguji dari perangkat lain, jalankan di 0.0.0.0."
+  },
+  "These work in your browser, through their extension. Get it from their website.": {
+    "These work in your browser, through their extension. Get it from their website.": "Ini berfungsi di browser Anda, lewat ekstensinya. Dapatkan dari situs web mereka."
+  },
+  "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": {
+    "They didn't open with your login password, so apps like Claude ask for an older one. That happens when your password changed somewhere they couldn't follow. Fix it below.": "Tidak terbuka dengan kata sandi login Anda, jadi aplikasi seperti Claude meminta kata sandi yang lama. Itu terjadi saat kata sandi Anda berubah di tempat yang tidak bisa mereka ikuti. Perbaiki di bawah."
+  },
+  "They open with an older password": {
+    "They open with an older password": "Terbuka dengan kata sandi yang lama"
+  },
+  "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": {
+    "They opened with your login password. When you change it on the Password page, or with passwd in a terminal, they follow.": "Terbuka dengan kata sandi login Anda. Saat Anda mengubahnya di halaman Kata sandi, atau dengan passwd di terminal, kata sandi tersimpan ikut berubah."
+  },
+  "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": {
+    "They stay on this computer. For the login screen too, turn them on in Settings → Greeter. Keep \"Use system PAM authentication\" in Settings → Lock Screen off: when it's on, DMS leaves fingerprints and keys out.": "Tetap di komputer ini. Untuk layar login juga, nyalakan di Setelan → Greeter. Biarkan \"Gunakan autentikasi PAM sistem\" di Setelan → Layar kunci tetap mati: saat nyala, DMS tidak memakai sidik jari dan kunci."
+  },
+  "They're open. Apps can sign in now.": {
+    "They're open. Apps can sign in now.": "Terbuka. Aplikasi sekarang bisa masuk."
+  },
+  "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": {
+    "This computer has a security chip the disk doesn't use yet. With it, wrong guesses at start-up are stopped, and the password can be shorter.": "Komputer ini punya chip keamanan yang belum dipakai disk. Dengannya, tebakan salah saat komputer menyala dicegah, dan kata sandi bisa lebih pendek."
+  },
+  "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": {
+    "This computer has no TPM 2.0 chip, or it's off in the firmware settings.": "Komputer ini tidak punya chip TPM 2.0, atau mati di setelan firmware."
+  },
+  "This computer on your network": {
+    "This computer on your network": "Komputer ini di jaringan Anda"
+  },
+  "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": {
+    "This computer's disk isn't encrypted, so the PIN is off. Log in with your password. (Encryption is picked when ONI BLUE is installed.)": "Disk komputer ini tidak terenkripsi, jadi PIN mati. Masuk dengan kata sandi Anda. (Enkripsi dipilih saat ONI BLUE diinstal.)"
+  },
+  "This computer's keyring": {
+    "This computer's keyring": "Keyring komputer ini"
+  },
+  "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": {
+    "This disk isn't encrypted: anyone who turns on this computer gets your desktop.": "Disk ini tidak terenkripsi: siapa pun yang menyalakan komputer ini mendapat desktop Anda."
+  },
+  "This rule can't be deleted: without it, its ports above 1024 would be open to your network. Off keeps them closed.": {
+    "This rule can't be deleted: without it, its ports above 1024 would be open to your network. Off keeps them closed.": "Aturan ini tidak bisa dihapus: tanpanya, port di atas 1024 akan terbuka ke jaringan Anda. Jika dimatikan, port tetap tertutup."
+  },
+  "Time ran out, so nothing was added. Try again.": {
+    "Time ran out, so nothing was added. Try again.": "Waktu habis, jadi tidak ada yang ditambahkan. Coba lagi."
+  },
+  "To test from another device on the same network, use one of these addresses with the port, like %1.": {
+    "To test from another device on the same network, use one of these addresses with the port, like %1.": "Untuk menguji dari perangkat lain di jaringan yang sama, pakai salah satu alamat ini beserta port, seperti %1."
+  },
+  "Touch the reader, lift, and touch again until it's done.": {
+    "Touch the reader, lift, and touch again until it's done.": "Sentuh pembaca, angkat, dan sentuh lagi sampai selesai."
+  },
+  "Touch your security key when it blinks.": {
+    "Touch your security key when it blinks.": "Sentuh kunci keamanan Anda saat berkedip."
+  },
+  "Turn off": {
+    "Turn off": "Matikan"
+  },
+  "Turn off PIN": {
+    "Turn off PIN": "Matikan PIN"
+  },
+  "Turn on": {
+    "Turn on": "Nyalakan"
+  },
+  "Turn on PIN": {
+    "Turn on PIN": "Nyalakan PIN"
+  },
+  "Type a new password.": {
+    "Type a new password.": "Ketik kata sandi baru."
+  },
+  "Type the older password they open with, then your login password. From then on they open when you log in.": {
+    "Type the older password they open with, then your login password. From then on they open when you log in.": "Ketik kata sandi lama yang biasa membukanya, lalu kata sandi login Anda. Setelah itu, kata sandi tersimpan terbuka saat Anda masuk."
+  },
+  "Type your password in the window that opened.": {
+    "Type your password in the window that opened.": "Ketik kata sandi Anda di window yang terbuka."
+  },
+  "Use ONI BLUE's firewall": {
+    "Use ONI BLUE's firewall": "Gunakan firewall ONI BLUE"
+  },
+  "Use the security chip": {
+    "Use the security chip": "Gunakan chip keamanan"
+  },
+  "Wait until this finishes.": {
+    "Wait until this finishes.": "Tunggu hingga selesai."
+  },
+  "Web server": {
+    "Web server": "Server web"
+  },
+  "Which app hands your keys to ssh and git.": {
+    "Which app hands your keys to ssh and git.": "Aplikasi yang memberikan kunci Anda ke ssh dan git."
+  },
+  "Who on your network may connect to this computer.": {
+    "Who on your network may connect to this computer.": "Siapa saja di jaringan Anda yang boleh terhubung ke komputer ini."
+  },
+  "With 1Password or Bitwarden installed, you can pick it here instead.": {
+    "With 1Password or Bitwarden installed, you can pick it here instead.": "Jika 1Password atau Bitwarden terinstal, Anda bisa memilihnya di sini."
+  },
+  "With this disk the password needs at least %1 characters.": {
+    "With this disk the password needs at least %1 characters.": "Dengan disk ini, kata sandi minimal %1 karakter."
+  },
+  "Working on it. This can take a minute…": {
+    "Working on it. This can take a minute…": "Sedang diproses. Ini mungkin butuh semenit…"
+  },
+  "Works through its browser extension.": {
+    "Works through its browser extension.": "Berfungsi lewat ekstensi browsernya."
+  },
+  "Yes, delete it": {
+    "Yes, delete it": "Ya, hapus"
+  },
+  "Yes, start over": {
+    "Yes, start over": "Ya, mulai dari awal"
+  },
+  "You": {
+    "You": "Anda"
+  },
+  "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": {
+    "You also have rules of your own in /etc/oni-blue/firewall.d. This page leaves them as they are.": "Anda juga punya aturan sendiri di /etc/oni-blue/firewall.d. Halaman ini membiarkannya apa adanya."
+  },
+  "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": {
+    "You switched to Fedora's firewalld. Change it with firewall-cmd, or go back to ONI BLUE's firewall.": "Anda beralih ke firewalld milik Fedora. Ubah dengan firewall-cmd, atau kembali ke firewall ONI BLUE."
+  },
+  "Your login password": {
+    "Your login password": "Kata sandi login Anda"
+  },
+  "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": {
+    "Your new recovery key. The old one no longer works. Write it down or take a photo, and keep it away from this computer:": "Kunci pemulihan baru Anda. Kunci yang lama tidak berlaku lagi. Tulis atau foto, lalu simpan jauh dari komputer ini:"
+  },
+  "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": {
+    "Your password changed, but your saved passwords still open with an older one. Fix it on the Saved passwords page.": "Kata sandi Anda berubah, tetapi kata sandi tersimpan Anda masih terbuka dengan yang lama. Perbaiki di halaman Kata sandi tersimpan."
+  },
+  "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": {
+    "Your password logs you in. It never changes the disk: at start-up, the disk opens with the main account's password (%1).": "Kata sandi Anda dipakai untuk masuk. Kata sandi ini tidak pernah mengubah disk: saat komputer menyala, disk dibuka dengan kata sandi akun utama (%1)."
+  },
+  "Your password logs you in. The disk isn't encrypted.": {
+    "Your password logs you in. The disk isn't encrypted.": "Kata sandi Anda dipakai untuk masuk. Disk tidak dienkripsi."
+  },
+  "Your password now": {
+    "Your password now": "Kata sandi Anda sekarang"
+  },
+  "Your password, to confirm it's you": {
+    "Your password, to confirm it's you": "Kata sandi Anda, untuk memastikan ini Anda"
+  },
+  "Your recovery key opens the disk too.": {
+    "Your recovery key opens the disk too.": "Kunci pemulihan Anda juga membuka disk."
+  },
+  "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": {
+    "Your rules below decide which ports other computers on your network can reach. Ports no rule names follow Fedora Workstation: 1025 to 65535 open, for games and apps you run, and 1 to 1024 closed. Your own connections out are never blocked.": "Aturan Anda di bawah menentukan port mana yang bisa dijangkau komputer lain di jaringan Anda. Port yang tidak disebut aturan mengikuti Fedora Workstation: 1025 sampai 65535 terbuka, untuk game dan aplikasi yang Anda jalankan, dan 1 sampai 1024 tertutup. Koneksi keluar Anda tidak pernah diblokir."
+  },
+  "Your saved passwords are locked": {
+    "Your saved passwords are locked": "Kata sandi tersimpan Anda terkunci"
+  },
+  "Your saved passwords are open": {
+    "Your saved passwords are open": "Kata sandi tersimpan Anda terbuka"
+  },
+  "firewalld decides.": {
+    "firewalld decides.": "firewalld yang menentukan."
+  },
+  "firewalld is in charge": {
+    "firewalld is in charge": "firewalld yang mengatur"
+  },
+  "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": {
+    "ssh and git can't reach 1Password's agent. This 1Password is from Flathub, which keeps its agent inside its sandbox, even when 1Password says it's set up. Switch to 1Password's own package to use it.": "ssh dan git tidak bisa menjangkau agen 1Password. 1Password ini dari Flathub, yang menyimpan agennya di dalam sandbox, meski 1Password bilang sudah disiapkan. Beralih ke paket resmi 1Password untuk memakainya."
+  },
+  "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": {
+    "ssh and git can't reach 1Password's agent: it's off. In 1Password, Settings → Developer → Use the SSH agent.": "ssh dan git tidak bisa menjangkau agen 1Password: agennya mati. Di 1Password, Settings → Developer → Use the SSH agent."
+  },
+  "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": {
+    "ssh and git can't reach Bitwarden's agent: it's off. In Bitwarden, Settings → Enable SSH agent.": "ssh dan git tidak bisa menjangkau agen Bitwarden: agennya mati. Di Bitwarden, Settings → Enable SSH agent."
+  },
+  "From 1Password's own repository, with its SSH agent and command line. It's added to the system, so system updates take a little longer. Installs in a terminal.": {
+    "From 1Password's own repository, with its SSH agent and command line. It's added to the system, so system updates take a little longer. Installs in a terminal.": "Dari repositori resmi 1Password, lengkap dengan agen SSH dan baris perintahnya. Ini ditambahkan ke sistem, jadi pembaruan sistem sedikit lebih lama. Diinstal di terminal."
+  },
+  "From Proton's own download, with its command line, into your home folder. System updates stay the same. Installs in a terminal.": {
+    "From Proton's own download, with its command line, into your home folder. System updates stay the same. Installs in a terminal.": "Dari unduhan resmi Proton, lengkap dengan baris perintahnya, ke folder home Anda. Pembaruan sistem tidak berubah. Diinstal di terminal."
+  }
+}

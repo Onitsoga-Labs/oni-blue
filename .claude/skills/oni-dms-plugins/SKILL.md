@@ -35,7 +35,7 @@ out of date.
   `plugin_settings.json`, and run `hyprctl reload` from the settings page (Gestures).
 - Use `Theme` colors so it follows the wallpaper. Plain short UI text.
 - Every string a person sees goes through `t("...")` (`I18n.trFor("<id>", s)`), with its
-  translation in all 22 `translations/<lang>.json`, and the layout mirrors right to left.
+  translation in all 23 `translations/<lang>.json`, and the layout mirrors right to left.
   `python3 scripts/check-translations.py` must pass. docs/MAINTAINING.md → Translations.
 - Use DMS's current widget names from `qs.DCommon.Widgets` (`DIcon`, `DButton`, …), not
   the old `Dank*` ones: those log a deprecation error per plugin (2.1.2 and 2.2.1). Check

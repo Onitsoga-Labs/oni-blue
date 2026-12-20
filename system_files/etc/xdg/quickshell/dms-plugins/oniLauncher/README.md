@@ -28,7 +28,7 @@ clipboard, settings, power and DMS plugins, and draws its own view on top. It ad
 | `LauncherWindow.qml`, `LauncherPanel.qml`, `PreviewPane.qml` and the small parts | The view. |
 | `Model.js`, `Calc.js` | Pure logic. Tests: `bun scripts/test-launcher.js`. |
 | `Glyph.qml`, `Icons.js` | Phosphor duotone icons (Material without the font). |
-| `translations/<lang>.json` | Our words in DMS's 22 languages (`I18n.trFor("oniLauncher", …)`). |
+| `translations/<lang>.json` | Our words in DMS's 23 languages (`I18n.trFor("oniLauncher", …)`). |
 
 ## How it opens
 

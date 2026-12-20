@@ -25,8 +25,8 @@ import tempfile
 GUIDE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'system_files', 'usr', 'share', 'oni-blue', 'guide')
 OUT = os.path.join(GUIDE, 'translations')
 # DMS's languages (translations/poexports in DMS's source). Change with oni-update-dms.
-LANGS = ['ar', 'bg', 'de', 'eo', 'es', 'fa', 'fr', 'he', 'hu', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ru',
-         'sv', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW']
+LANGS = ['ar', 'bg', 'de', 'eo', 'es', 'fa', 'fr', 'he', 'hu', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt',
+         'ru', 'sv', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW']
 JS_CALL = re.compile(r"\b[TN]\('((?:[^'\\]|\\.)*)'")
 
 

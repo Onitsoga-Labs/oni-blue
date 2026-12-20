@@ -11,14 +11,16 @@ as() { sudo -u oni XDG_RUNTIME_DIR=$R WAYLAND_DISPLAY=$W HYPRLAND_INSTANCE_SIGNA
 exec > $O/check-i18n.txt 2>&1
 PASS=0; FAILS=0
 ok() { if eval "$2" >/dev/null 2>&1; then echo "PASS  $1"; PASS=$((PASS+1)); else echo "FAIL  $1"; FAILS=$((FAILS+1)); fi; }
-LANGS="ar bg de eo es fa fr he hu it ja ko nl pl pt ru sv tr uk vi zh_CN zh_TW"
+LANGS="ar bg de eo es fa fr he hu id it ja ko nl pl pt ru sv tr uk vi zh_CN zh_TW"
 
 echo "== Files in the image"
 miss=""; for l in $LANGS; do [ -s /usr/share/oni-blue/i18n/translations/$l.json ] || miss="$miss $l"; done
-ok "shared helper text in 22 languages${miss:+ (missing:$miss)}" "[ -z '$miss' ]"
+ok "shared helper text in 23 languages${miss:+ (missing:$miss)}" "[ -z '$miss' ]"
 for d in /etc/xdg/quickshell/dms-plugins/*/; do
+    # A plugin that shows no words of its own (oniNotifyFocus only listens) has nothing to translate
+    [ -d $d/translations ] || grep -rqE 'trFor|I18n\.tr|\bt\("' $d || continue
     n=$(ls $d/translations/*.json 2>/dev/null | wc -l)
-    ok "plugin $(basename $d): $n of 22 languages" "[ $n -ge 22 ]"
+    ok "plugin $(basename $d): $n of 23 languages" "[ $n -ge 23 ]"
 done
 for f in /usr/share/applications/com.onitsoga.OniBlue.*.desktop; do
     ok "$(basename $f): Name in German and Arabic" "grep -q '^Name\[de\]=' $f && grep -q '^Name\[ar\]=' $f"

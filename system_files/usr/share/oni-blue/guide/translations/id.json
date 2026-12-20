@@ -1,0 +1,3560 @@
+{
+  "# Another way to keep CLI tools in a container, away from the system.": {
+    "# Another way to keep CLI tools in a container, away from the system.": "# Cara lain menyimpan alat CLI di container, terpisah dari sistem."
+  },
+  "# Checks updates, disks, space and services.": {
+    "# Checks updates, disks, space and services.": "# Memeriksa pembaruan, disk, ruang, dan layanan."
+  },
+  "# System Packages lists it. Desktop apps are better from Bazaar,": {
+    "# System Packages lists it. Desktop apps are better from Bazaar,": "# Paket Sistem mencantumkannya. Aplikasi desktop lebih baik dari Bazaar,"
+  },
+  "# Frees up space safely.": {
+    "# Frees up space safely.": "# Membebaskan ruang dengan aman."
+  },
+  "# Homebrew runs as you, so leave out sudo.": {
+    "# Homebrew runs as you, so leave out sudo.": "# Homebrew berjalan sebagai Anda, jadi jangan pakai sudo."
+  },
+  "# Homebrew: the place for command-line tools. No restart needed.": {
+    "# Homebrew: the place for command-line tools. No restart needed.": "# Homebrew: tempat untuk alat command-line. Tanpa perlu mulai ulang."
+  },
+  "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": {
+    "# ID=fedora may say \"unsupported\": use its Fedora steps or a toolbox.": "# ID=fedora mungkin menyebut \"unsupported\": pakai langkah Fedora-nya atau toolbox."
+  },
+  "# Logs you out.": {
+    "# Logs you out.": "# Mengeluarkan Anda dari sesi."
+  },
+  "# Makes a Fedora container that matches this release.": {
+    "# Makes a Fedora container that matches this release.": "# Membuat container Fedora yang cocok dengan rilis ini."
+  },
+  "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": {
+    "# Node.js, npm, uv, pip and a C/C++ compiler are built in.": "# Node.js, npm, uv, pip, dan compiler C/C++ sudah bawaan."
+  },
+  "# Not installed. Ghostty is the terminal: Super+T opens it.": {
+    "# Not installed. Ghostty is the terminal: Super+T opens it.": "# Tidak terinstal. Ghostty adalah terminalnya: Super+T membukanya."
+  },
+  "# dnf adds the package at once, and it stays after a restart.": {
+    "# dnf adds the package at once, and it stays after a restart.": "# dnf menambahkan paket seketika, dan tetap ada setelah mulai ulang."
+  },
+  "# Nothing is shared unless you chose it.": {
+    "# Nothing is shared unless you chose it.": "# Tidak ada yang dibagikan kecuali Anda memilihnya."
+  },
+  "# ONI BLUE's helper commands. Try ujust check-health.": {
+    "# ONI BLUE's helper commands. Try ujust check-health.": "# Perintah bantu ONI BLUE. Coba ujust check-health."
+  },
+  "# Scripts that support Fedora read ID_LIKE. One that checks only": {
+    "# Scripts that support Fedora read ID_LIKE. One that checks only": "# Skrip yang mendukung Fedora membaca ID_LIKE. Yang hanya memeriksa"
+  },
+  "# Shows the system version you're running, the previous one kept": {
+    "# Shows the system version you're running, the previous one kept": "# Menampilkan versi sistem yang Anda jalankan, versi sebelumnya yang disimpan"
+  },
+  "# Shows what this computer shares, and how to change each one.": {
+    "# Shows what this computer shares, and how to change each one.": "# Menampilkan apa yang dibagikan komputer ini, dan cara mengubah masing-masing."
+  },
+  "# Starts the app as a systemd unit. Use this form in your binds.": {
+    "# Starts the app as a systemd unit. Use this form in your binds.": "# Memulai aplikasi sebagai unit systemd. Pakai bentuk ini di bind Anda."
+  },
+  "# Steps inside your toolbox container.": {
+    "# Steps inside your toolbox container.": "# Langkah di dalam container toolbox Anda."
+  },
+  "# Still there. Terminals start fish, and bash stays the login shell.": {
+    "# Still there. Terminals start fish, and bash stays the login shell.": "# Masih ada. Terminal memulai fish, dan bash tetap login shell."
+  },
+  "# The default editor.": {
+    "# The default editor.": "# Editor standar."
+  },
+  "# The main terminal. Super+T opens it.": {
+    "# The main terminal. Super+T opens it.": "# Terminal utama. Super+T membukanya."
+  },
+  "# The system files are read-only, so most sudo habits don't apply.": {
+    "# The system files are read-only, so most sudo habits don't apply.": "# File sistem hanya-baca, jadi kebanyakan kebiasaan sudo tidak berlaku."
+  },
+  "# Things that need root come from the system: ujust or rpm-ostree.": {
+    "# Things that need root come from the system: ujust or rpm-ostree.": "# Hal yang butuh root datang dari sistem: ujust atau rpm-ostree."
+  },
+  "# This demo knows a few commands. Type help to see them.": {
+    "# This demo knows a few commands. Type help to see them.": "# Demo ini mengenal beberapa perintah. Ketik help untuk melihatnya."
+  },
+  "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": {
+    "# Try: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,": "# Coba: rpm-ostree status, cat /etc/os-release, sudo dnf install htop,"
+  },
+  "# Type a command you'd use on another distro. Type help for ideas.": {
+    "# Type a command you'd use on another distro. Type help for ideas.": "# Ketik perintah yang biasa Anda pakai di distro lain. Ketik help untuk ide."
+  },
+  "# Type help for the commands this demo knows.": {
+    "# Type help for the commands this demo knows.": "# Ketik help untuk perintah yang dikenal demo ini."
+  },
+  "# brew install htop, toolbox create, toolbox enter, ujust check-health,": {
+    "# brew install htop, toolbox create, toolbox enter, ujust check-health,": "# brew install htop, toolbox create, toolbox enter, ujust check-health,"
+  },
+  "# cat runs bat here.": {
+    "# cat runs bat here.": "# cat menjalankan bat di sini."
+  },
+  "# in the boot menu, and an update waiting for your next restart.": {
+    "# in the boot menu, and an update waiting for your next restart.": "# di menu boot, dan pembaruan yang menunggu mulai ulang berikutnya."
+  },
+  "# ls, ll and lt run eza here.": {
+    "# ls, ll and lt run eza here.": "# ls, ll, dan lt menjalankan eza di sini."
+  },
+  "# npm install -g and uv tool install put commands in ~/.local/bin.": {
+    "# npm install -g and uv tool install put commands in ~/.local/bin.": "# npm install -g dan uv tool install menaruh perintah di ~/.local/bin."
+  },
+  "# rpm-ostree install layers an RPM onto the image. It works, but it": {
+    "# rpm-ostree install layers an RPM onto the image. It works, but it": "# rpm-ostree install menambahkan RPM sebagai lapisan di atas image. Bisa, tetapi"
+  },
+  "# slows updates, so it's the last resort. Updates come on their own.": {
+    "# slows updates, so it's the last resort. Updates come on their own.": "# memperlambat pembaruan, jadi ini pilihan terakhir. Pembaruan datang sendiri."
+  },
+  "# toolbox create, then toolbox enter.": {
+    "# toolbox create, then toolbox enter.": "# toolbox create, lalu toolbox enter."
+  },
+  "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": {
+    "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear": "# ujust clean-system, ujust privacy, uwsm app -- ghostty, uwsm stop, ls, cd, micro, clear"
+  },
+  "# and CLI tools from brew or a toolbox.": {
+    "# and CLI tools from brew or a toolbox.": "# dan alat CLI dari brew atau toolbox."
+  },
+  "# zoxide: cd jumps to folders you use often.": {
+    "# zoxide: cd jumps to folders you use often.": "# zoxide: cd melompat ke folder yang sering Anda pakai."
+  },
+  "%1 and %2": {
+    "%1 and %2": "%1 dan %2"
+  },
+  "%1 has a title bar now. It changed at once.": {
+    "%1 has a title bar now. It changed at once.": "%1 kini punya title bar. Perubahannya langsung berlaku."
+  },
+  "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": {
+    "%1 has no title bar now. Close it with Super+Q, or drag it with Super held.": "%1 kini tanpa title bar. Tutup dengan Super+Q, atau seret sambil menahan Super."
+  },
+  "%1 keys do something now": {
+    "%1 keys do something now": "Tombol %1 kini berfungsi"
+  },
+  "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": {
+    "%1 now has two title bars, its own and ours. That's why Auto leaves it alone.": "%1 kini punya dua title bar, miliknya dan milik kami. Itu sebabnya Otomatis membiarkannya."
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 dari %2"
+  },
+  "%1 opens in": {
+    "%1 opens in": "%1 terbuka di"
+  },
+  "%1 results": {
+    "%1 results": "%1 hasil"
+  },
+  "%1 wallpaper": {
+    "%1 wallpaper": "Wallpaper %1"
+  },
+  "%1 · %2 of %3": {
+    "%1 · %2 of %3": "%1 · %2 dari %3"
+  },
+  "%1 · Quick check": {
+    "%1 · Quick check": "%1 · Pemeriksaan cepat"
+  },
+  "%1, come back to this": {
+    "%1, come back to this": "%1, pelajari lagi nanti"
+  },
+  "%1, comfortable": {
+    "%1, comfortable": "%1, sudah lancar"
+  },
+  "%1: back to Auto": {
+    "%1: back to Auto": "%1: kembali ke Otomatis"
+  },
+  "%1: title bar hidden": {
+    "%1: title bar hidden": "%1: title bar disembunyikan"
+  },
+  "%1: title bar shown": {
+    "%1: title bar shown": "%1: title bar ditampilkan"
+  },
+  "**Bazaar**": {
+    "**Bazaar**": "**Bazaar**"
+  },
+  "**Files**, {Super+E}": {
+    "**Files**, {Super+E}": "**File**, {Super+E}"
+  },
+  "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": {
+    "**GNOME Web** comes with ONI BLUE. Want Firefox, Chrome or Brave? Get it in Bazaar": "**GNOME Web** hadir bersama ONI BLUE. Mau Firefox, Chrome, atau Brave? Dapatkan di Bazaar"
+  },
+  "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": {
+    "**System monitor** (built into DMS), {Ctrl+Shift+Esc}": "**Pemantau sistem** (bawaan DMS), {Ctrl+Shift+Esc}"
+  },
+  ".exe programs don't run directly": {
+    ".exe programs don't run directly": "Program .exe tidak berjalan langsung"
+  },
+  "0 of 0": {
+    "0 of 0": "0 dari 0"
+  },
+  "1 key does something now": {
+    "1 key does something now": "1 tombol kini berfungsi"
+  },
+  "1 result": {
+    "1 result": "1 hasil"
+  },
+  "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": {
+    "1–3 open · Shift+number private · R remember · C copy · S settings · Esc cancel": "1–3 buka · Shift+angka pribadi · R ingat · C salin · S setelan · Esc batal"
+  },
+  "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": {
+    "<b>%1 windows:</b> the newest one split the window you were in. Nothing hides behind anything.": "<b>%1 window:</b> yang terbaru membagi window tempat Anda berada. Tidak ada yang tersembunyi di balik yang lain."
+  },
+  "<b>%1</b> chip.": {
+    "<b>%1</b> chip.": "Chip <b>%1</b>."
+  },
+  "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": {
+    "<b>All windows</b> sets every window at once: Auto, <b>On for all</b> or <b>Off</b>. Apps you set one by one keep your choice. Try one app instead.": "<b>Semua window</b> mengatur semua window sekaligus: Otomatis, <b>Nyala untuk semua</b>, atau <b>Mati</b>. Aplikasi yang Anda atur satu per satu tetap memakai pilihan Anda. Coba satu aplikasi saja."
+  },
+  "<b>Charging</b> to %1%…": {
+    "<b>Charging</b> to %1%…": "<b>Mengisi daya</b> ke %1%…"
+  },
+  "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": {
+    "<b>DMS Settings → Battery</b>, in the <b>Protection</b> card. It asks for your password once to apply, then shows “Charge limit applied”.": "<b>Setelan DMS → Baterai</b>, di kartu <b>Proteksi</b>. Kata sandi Anda diminta sekali untuk menerapkannya, lalu muncul “Batas pengecasan diterapkan”."
+  },
+  "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": {
+    "<b>Floating.</b> Drag it around by its title bar. Press {Super+Shift+F} again to tile it.": "<b>Mengambang.</b> Seret lewat title bar-nya. Tekan {Super+Shift+F} lagi untuk mengembalikannya ke tile."
+  },
+  "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": {
+    "<b>Free, and yours.</b> No account to make, no ads, nothing sent anywhere unless you choose it.": "<b>Gratis, dan milik Anda.</b> Tanpa akun, tanpa iklan, tidak ada yang dikirim ke mana pun kecuali Anda memilihnya."
+  },
+  "<b>Full at 100%.</b> No limit on this laptop.": {
+    "<b>Full at 100%.</b> No limit on this laptop.": "<b>Penuh di 100%.</b> Tanpa batas di laptop ini."
+  },
+  "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": {
+    "<b>Fullscreen:</b> even the bar steps aside. Press {Super+F} again to come back.": "<b>Layar penuh:</b> bahkan bar menyingkir. Tekan {Super+F} lagi untuk kembali."
+  },
+  "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": {
+    "<b>Holding at %1%.</b> Plugged in, not charging. The battery rests.": "<b>Bertahan di %1%.</b> Tersambung ke listrik, tidak mengisi daya. Baterai beristirahat."
+  },
+  "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": {
+    "<b>It's</b> rpm-ostree: a read-only image, updated whole. <code>dnf install</code> adds packages on top and keeps them, but apps are better from Flathub and CLI tools from Homebrew or a toolbox.": "<b>Ini</b> rpm-ostree: image hanya-baca, diperbarui utuh. <code>dnf install</code> menambah paket di atasnya dan menyimpannya, tetapi aplikasi lebih baik dari Flathub dan alat CLI dari Homebrew atau toolbox."
+  },
+  "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": {
+    "<b>Like</b> Windows Update and System Restore, built in and automatic. It never restarts your computer for you.": "<b>Seperti</b> Windows Update dan System Restore, bawaan dan otomatis. Komputer Anda tidak pernah dimulai ulang tanpa Anda."
+  },
+  "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": {
+    "<b>Like</b> a phone update: the whole system is swapped at once, and the old one is kept just in case.": "<b>Seperti</b> pembaruan ponsel: seluruh sistem diganti sekaligus, dan yang lama disimpan untuk berjaga-jaga."
+  },
+  "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": {
+    "<b>Like</b> macOS's sealed system volume: apps can't change it. And the version before is always one restart away.": "<b>Seperti</b> sealed system volume macOS: aplikasi tidak bisa mengubahnya. Dan versi sebelumnya selalu bisa dipakai lagi dengan sekali mulai ulang."
+  },
+  "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": {
+    "<b>Maximized.</b> The bar stays. {Super+Down} restores it.": "<b>Dimaksimalkan.</b> Bar tetap ada. {Super+Down} mengembalikannya."
+  },
+  "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": {
+    "<b>Not charging.</b> It's above the %1% limit, so it stays at %2%. It only goes down as you use it on battery.": "<b>Tidak mengisi daya.</b> Di atas batas %1%, jadi tetap di %2%. Hanya turun saat Anda memakai baterai."
+  },
+  "<b>Remembered:</b> %1 opened straight in %2, no question.": {
+    "<b>Remembered:</b> %1 opened straight in %2, no question.": "<b>Diingat:</b> %1 langsung terbuka di %2, tanpa pertanyaan."
+  },
+  "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": {
+    "<b>Rolling back covers the system, never your files.</b> Updates and rollbacks don't touch your home folder. Keep backups of your files, as on any computer.": "<b>Rollback hanya untuk sistem, tidak pernah file Anda.</b> Pembaruan dan rollback tidak menyentuh folder home Anda. Tetap buat cadangan file Anda, seperti di komputer mana pun."
+  },
+  "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": {
+    "<b>Same job as</b> KWin or Mutter, but tiling, like i3 or sway, with smooth animations. It runs your desktops (workspaces) too.": "<b>Tugas sama dengan</b> KWin atau Mutter, tetapi tiling, seperti i3 atau sway, dengan animasi halus. Ia juga menjalankan desktop (workspace) Anda."
+  },
+  "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": {
+    "<b>Same job as</b> the part of Windows that moves, snaps and stacks windows. Think Snap Layouts, done for you every time.": "<b>Tugas sama dengan</b> bagian Windows yang memindahkan, melengketkan, dan menumpuk window. Bayangkan Snap Layouts, dikerjakan untuk Anda setiap saat."
+  },
+  "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": {
+    "<b>Same job as</b> the part of macOS that moves windows, plus Spaces and Mission Control. Think Split View, done for you every time.": "<b>Tugas sama dengan</b> bagian macOS yang memindah window, plus Spaces dan Mission Control. Bayangkan Split View, dikerjakan untuk Anda setiap saat."
+  },
+  "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": {
+    "<b>Saved for later.</b> It's marked in the bar so you can come back any time.": "<b>Disimpan untuk nanti.</b> Ditandai di bar agar Anda bisa kembali kapan saja."
+  },
+  "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": {
+    "<b>Think of</b> split-screen on a tablet, done for you every time you open an app.": "<b>Bayangkan</b> split-screen di tablet, dikerjakan untuk Anda setiap kali membuka aplikasi."
+  },
+  "<b>Ticked.</b> It shows in the bar at the top.": {
+    "<b>Ticked.</b> It shows in the bar at the top.": "<b>Dicentang.</b> Muncul di bar di atas."
+  },
+  "<b>Two windows:</b> the screen splits in two.": {
+    "<b>Two windows:</b> the screen splits in two.": "<b>Dua window:</b> layar terbagi dua."
+  },
+  "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": {
+    "<b>Update ready.</b> It installs the next time you restart. Your current version stays in the boot menu.": "<b>Pembaruan siap.</b> Diinstal saat Anda memulai ulang nanti. Versi Anda saat ini tetap ada di menu boot."
+  },
+  "<i style=\"background:var(--accent)\"></i>held": {
+    "<i style=\"background:var(--accent)\"></i>held": "<i style=\"background:var(--accent)\"></i>ditahan"
+  },
+  "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": {
+    "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>does something with what you hold": "<i style=\"box-shadow:inset 0 0 0 2px var(--accent)\"></i>melakukan sesuatu dengan yang Anda tahan"
+  },
+  "<i></i>Easy": {
+    "<i></i>Easy": "<i></i>Mudah"
+  },
+  "<i></i>Light": {
+    "<i></i>Light": "<i></i>Ringan"
+  },
+  "<i></i>Safe": {
+    "<i></i>Safe": "<i></i>Aman"
+  },
+  "<i></i>Steady": {
+    "<i></i>Steady": "<i></i>Stabil"
+  },
+  "<kbd>C</kbd> copied %1. Nothing opened.": {
+    "<kbd>C</kbd> copied %1. Nothing opened.": "<kbd>C</kbd> menyalin %1. Tidak ada yang terbuka."
+  },
+  "<kbd>R</kbd>: this site will remember the profile you pick.": {
+    "<kbd>R</kbd>: this site will remember the profile you pick.": "<kbd>R</kbd>: situs ini akan mengingat profil yang Anda pilih."
+  },
+  "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": {
+    "<kbd>←</kbd><kbd>→</kbd> or the bar at the top to move around": "<kbd>←</kbd><kbd>→</kbd> atau bar di atas untuk berpindah"
+  },
+  "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": {
+    "<kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open": "<kbd>↑</kbd><kbd>↓</kbd> pindah <kbd>Enter</kbd> buka"
+  },
+  "<small>Bottom</small>Hyprland": {
+    "<small>Bottom</small>Hyprland": "<small>Bawah</small>Hyprland"
+  },
+  "<small>Downloads at night</small>Next": {
+    "<small>Downloads at night</small>Next": "<small>Mengunduh malam hari</small>Berikutnya"
+  },
+  "<small>Kept, just in case</small>Before": {
+    "<small>Kept, just in case</small>Before": "<small>Disimpan, berjaga-jaga</small>Sebelum"
+  },
+  "<small>Middle</small>Quickshell": {
+    "<small>Middle</small>Quickshell": "<small>Tengah</small>Quickshell"
+  },
+  "<small>Sealed, read-only</small>Now": {
+    "<small>Sealed, read-only</small>Now": "<small>Tersegel, hanya-baca</small>Sekarang"
+  },
+  "<small>Top</small>DMS": {
+    "<small>Top</small>DMS": "<small>Atas</small>DMS"
+  },
+  "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": {
+    "<span class=\"sr-only\">ONI BLUE. </span>Welcome to your <em>new desktop</em>": "<span class=\"sr-only\">ONI BLUE. </span>Selamat datang di <em>desktop baru</em> Anda"
+  },
+  "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": {
+    "A Fedora container where `dnf` works, apart from the system. Open the Toolbox app, or type `toolbox enter`.": "Container Fedora tempat `dnf` berfungsi, terpisah dari sistem. Buka aplikasi Toolbox, atau ketik `toolbox enter`."
+  },
+  "A Mac": {
+    "A Mac": "Mac"
+  },
+  "A battery that lasts <em>years</em> longer": {
+    "A battery that lasts <em>years</em> longer": "Baterai yang awet <em>bertahun-tahun</em> lebih lama"
+  },
+  "A desktop shortcut. Change it in DMS Settings → Keybinds.": {
+    "A desktop shortcut. Change it in DMS Settings → Keybinds.": "Pintasan desktop. Ubah di Setelan DMS → Tetapan Tombol."
+  },
+  "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": {
+    "A distro: Fedora Silverblue with Hyprland and DMS, set up for you": "Distro: Fedora Silverblue dengan Hyprland dan DMS, sudah diatur untuk Anda"
+  },
+  "A fine start. Super+/ shows the list whenever you need it.": {
+    "A fine start. Super+/ shows the list whenever you need it.": "Awal yang baik. Super+/ menampilkan daftarnya kapan pun Anda perlu."
+  },
+  "A fresh start": {
+    "A fresh start": "Awal yang baru"
+  },
+  "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": {
+    "A full shell in one: bar, launcher, notifications and settings, written for Quickshell": "Satu shell lengkap: bar, launcher, notifikasi, dan setelan, ditulis untuk Quickshell"
+  },
+  "A keyboard that <em>explains</em> itself": {
+    "A keyboard that <em>explains</em> itself": "Keyboard yang <em>menjelaskan</em> dirinya sendiri"
+  },
+  "A lean desktop that leaves your computer's power for your apps.": {
+    "A lean desktop that leaves your computer's power for your apps.": "Desktop ramping yang menyisakan daya komputer Anda untuk aplikasi."
+  },
+  "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": {
+    "A maximized window stays put. Click its <b>+</b> again, or press {Super+Down}, to put it back in its tile.": "Window yang dimaksimalkan tetap di tempat. Klik <b>+</b>-nya lagi, atau tekan {Super+Down}, untuk mengembalikannya ke tile."
+  },
+  "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": {
+    "A modern look for 7-Zip: makes and opens 7z, zip and tar, and opens rar, gz, bz2 and xz.": "Tampilan modern untuk 7-Zip: membuat dan membuka 7z, zip, dan tar, dan membuka rar, gz, bz2, dan xz."
+  },
+  "A new wallpaper every 15 minutes": {
+    "A new wallpaper every 15 minutes": "Wallpaper baru setiap 15 menit"
+  },
+  "A picture of what fills your disk.": {
+    "A picture of what fills your disk.": "Gambaran isi disk Anda."
+  },
+  "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": {
+    "A private network between your own devices. `ujust install-tailscale` adds it and the Trayscale app, at once, with no restart. `ujust install-tailscale --remove` takes it away.": "Jaringan pribadi antar perangkat Anda sendiri. `ujust install-tailscale` menambahkannya beserta aplikasi Trayscale, seketika, tanpa mulai ulang. `ujust install-tailscale --remove` menghapusnya."
+  },
+  "A quick-settings panel": {
+    "A quick-settings panel": "Panel setelan cepat"
+  },
+  "A second window splits the screen in two. A third splits one half again.": {
+    "A second window splits the screen in two. A third splits one half again.": "Window kedua membagi layar jadi dua. Window ketiga membagi salah satu bagiannya lagi."
+  },
+  "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": {
+    "A short tour, one screen at a time. Every picture here is a toy: click it, drag it, press keys. Nothing you do here changes your computer.": "Tur singkat, satu layar demi satu layar. Semua gambar di sini hanya mainan: klik, seret, tekan tombolnya. Apa pun yang Anda lakukan di sini tidak mengubah komputer Anda."
+  },
+  "A slow app": {
+    "A slow app": "Aplikasi yang lambat"
+  },
+  "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": {
+    "A standard account uses apps and gets updates. Changes to the system ask for an admin's password.": "Akun standar bisa memakai aplikasi dan menerima pembaruan. Perubahan pada sistem meminta kata sandi admin."
+  },
+  "A sum, right in the launcher.": {
+    "A sum, right in the launcher.": "Hitung langsung di launcher."
+  },
+  "A tiling Wayland compositor, like sway, with animations": {
+    "A tiling Wayland compositor, like sway, with animations": "Compositor Wayland bergaya tiling, seperti sway, dengan animasi"
+  },
+  "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": {
+    "A toolkit for building the things around windows: bars, menus, pop-ups. DMS is built with it. On your desktop it just runs; you never open it.": "Toolkit untuk membangun hal-hal di sekitar window: bar, menu, pop-up. DMS dibangun dengannya. Di desktop Anda, Quickshell berjalan begitu saja; Anda tidak pernah membukanya."
+  },
+  "AI coding tools": {
+    "AI coding tools": "Alat pemrograman AI"
+  },
+  "Action Center / quick settings": {
+    "Action Center / quick settings": "Pusat Aksi / setelan cepat"
+  },
+  "Activity Monitor": {
+    "Activity Monitor": "Activity Monitor"
+  },
+  "Add or drop a key.": {
+    "Add or drop a key.": "Tambah atau hapus tombol."
+  },
+  "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": {
+    "Add your own in the <b>Wallpapers</b> app: Dark, Light or Both.": "Tambahkan sendiri di aplikasi <b>Wallpaper</b>: Gelap, Terang, atau Keduanya."
+  },
+  "Add your own wallpapers and sort them into Dark, Light or Both.": {
+    "Add your own wallpapers and sort them into Dark, Light or Both.": "Tambahkan wallpaper Anda sendiri dan kelompokkan ke Gelap, Terang, atau Keduanya."
+  },
+  "After the color picker": {
+    "After the color picker": "Setelah pemilih warna"
+  },
+  "Again": {
+    "Again": "Lagi"
+  },
+  "All": {
+    "All": "Semua"
+  },
+  "All done. Enjoy ONI BLUE.": {
+    "All done. Enjoy ONI BLUE.": "Selesai. Selamat menikmati ONI BLUE."
+  },
+  "All shortcuts": {
+    "All shortcuts": "Semua pintasan"
+  },
+  "All ten desktops have something on them.": {
+    "All ten desktops have something on them.": "Kesepuluh desktop sudah terisi."
+  },
+  "All windows": {
+    "All windows": "Semua window"
+  },
+  "Already here": {
+    "Already here": "Sudah tersedia"
+  },
+  "Already on your <em>computer</em>": {
+    "Already on your <em>computer</em>": "Sudah ada di <em>komputer</em> Anda"
+  },
+  "Alt+Tab, Alt+F4, Ctrl+Alt+Del": {
+    "Alt+Tab, Alt+F4, Ctrl+Alt+Del": "Alt+Tab, Alt+F4, Ctrl+Alt+Del"
+  },
+  "An AppImage": {
+    "An AppImage": "AppImage"
+  },
+  "An app misbehaves": {
+    "An app misbehaves": "Aplikasi bermasalah"
+  },
+  "An app shortcut: it works inside apps.": {
+    "An app shortcut: it works inside apps.": "Pintasan aplikasi: berfungsi di dalam aplikasi."
+  },
+  "An app that's only offered as an AppImage": {
+    "An app that's only offered as an AppImage": "Aplikasi yang hanya tersedia sebagai AppImage"
+  },
+  "An update arrives": {
+    "An update arrives": "Pembaruan tiba"
+  },
+  "And <em>Quickshell</em>?": {
+    "And <em>Quickshell</em>?": "Lalu <em>Quickshell</em>?"
+  },
+  "Another Linux": {
+    "Another Linux": "Linux lain"
+  },
+  "Answer each one": {
+    "Answer each one": "Jawab satu per satu"
+  },
+  "App Store": {
+    "App Store": "App Store"
+  },
+  "Apply": {
+    "Apply": "Terapkan"
+  },
+  "Apps": {
+    "Apps": "Aplikasi"
+  },
+  "Apps ask before they use your files, camera or microphone.": {
+    "Apps ask before they use your files, camera or microphone.": "Aplikasi meminta izin dulu sebelum memakai file, kamera, atau mikrofon Anda."
+  },
+  "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": {
+    "Apps start as systemd units. Start apps with `uwsm app -- <app>` in your binds. Log out with `uwsm stop`.": "Aplikasi berjalan sebagai unit systemd. Mulai aplikasi dengan `uwsm app -- <app>` di bind Anda. Keluar dengan `uwsm stop`."
+  },
+  "Apps update while you use them. They never need a full restart, only a restart of that app.": {
+    "Apps update while you use them. They never need a full restart, only a restart of that app.": "Aplikasi diperbarui saat Anda memakainya. Tidak perlu memulai ulang semuanya, cukup aplikasi itu saja."
+  },
+  "Archive tools": {
+    "Archive tools": "Alat arsip"
+  },
+  "Archives open in %1.": {
+    "Archives open in %1.": "Arsip dibuka di %1."
+  },
+  "ArtCraft launcher": {
+    "ArtCraft launcher": "Launcher ArtCraft"
+  },
+  "Ask for help": {
+    "Ask for help": "Minta bantuan"
+  },
+  "Asks first, every time": {
+    "Asks first, every time": "Selalu bertanya dulu"
+  },
+  "Aurora peaks": {
+    "Aurora peaks": "Puncak aurora"
+  },
+  "Auto": {
+    "Auto": "Otomatis"
+  },
+  "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": {
+    "Auto, Show or Hide for each app, and the buttons you want. See the title bar slide.": "Otomatis, Tampilkan, atau Sembunyikan untuk tiap aplikasi, beserta tombol yang Anda mau. Lihat slide title bar."
+  },
+  "Auto: a title bar only if the app doesn't draw its own.": {
+    "Auto: a title bar only if the app doesn't draw its own.": "Otomatis: title bar hanya jika aplikasi tidak punya title bar sendiri."
+  },
+  "Automatic": {
+    "Automatic": "Otomatis"
+  },
+  "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": {
+    "Automatic tiling, plus {Super+Left} {Super+Right} {Super+Up}": "Tiling otomatis, plus {Super+Left} {Super+Right} {Super+Up}"
+  },
+  "Automatic. It never restarts your computer for you": {
+    "Automatic. It never restarts your computer for you": "Otomatis. Tidak pernah memulai ulang komputer tanpa Anda"
+  },
+  "Back": {
+    "Back": "Kembali"
+  },
+  "Back in the tiles.": {
+    "Back in the tiles.": "Kembali ke tile."
+  },
+  "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": {
+    "Back on <b>Version %1</b>, exactly as it was. Your files were never touched.": "Kembali ke <b>Versi %1</b>, persis seperti semula. File Anda tidak pernah tersentuh."
+  },
+  "Back to a laptop with support": {
+    "Back to a laptop with support": "Kembali ke laptop dengan dukungan"
+  },
+  "Back to desktop %1.": {
+    "Back to desktop %1.": "Kembali ke desktop %1."
+  },
+  "Back to the start": {
+    "Back to the start": "Kembali ke awal"
+  },
+  "Bar": {
+    "Bar": "Bar"
+  },
+  "Bar or no bar, these always work": {
+    "Bar or no bar, these always work": "Dengan atau tanpa bar, ini selalu berfungsi"
+  },
+  "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": {
+    "Batteries wear out fastest at 100%. A <b>charge limit</b> stops charging early, at 80% for example. Drag the limit, press Apply and plug in.": "Baterai paling cepat aus di 100%. <b>Batas pengisian</b> menghentikan pengisian lebih awal, misalnya di 80%. Seret batasnya, tekan Terapkan, lalu colokkan."
+  },
+  "Battery": {
+    "Battery": "Baterai"
+  },
+  "Battery at %1 percent": {
+    "Battery at %1 percent": "Baterai %1 persen"
+  },
+  "Battery backup": {
+    "Battery backup": "Baterai cadangan"
+  },
+  "Bazaar is the app store. Apps from it update on their own.": {
+    "Bazaar is the app store. Apps from it update on their own.": "Bazaar adalah toko aplikasi. Aplikasi dari sana diperbarui otomatis."
+  },
+  "Bazaar loft": {
+    "Bazaar loft": "Loteng bazar"
+  },
+  "Before<small id=\"vbefore\">Version 1</small>": {
+    "Before<small id=\"vbefore\">Version 1</small>": "Sebelum<small id=\"vbefore\">Versi 1</small>"
+  },
+  "Best: %1": {
+    "Best: %1": "Terbaik: %1"
+  },
+  "Blocked. The system files are read-only, so apps can't damage them.": {
+    "Blocked. The system files are read-only, so apps can't damage them.": "Diblokir. File sistem bersifat hanya-baca, jadi aplikasi tidak bisa merusaknya."
+  },
+  "Boot menu": {
+    "Boot menu": "Menu boot"
+  },
+  "Browser": {
+    "Browser": "Browser"
+  },
+  "Browser Profiles": {
+    "Browser Profiles": "Profil Browser"
+  },
+  "Browser picker": {
+    "Browser picker": "Pemilih browser"
+  },
+  "Browser profile picker": {
+    "Browser profile picker": "Pemilih profil browser"
+  },
+  "Browsers, chat, office, games, creative apps": {
+    "Browsers, chat, office, games, creative apps": "Browser, obrolan, perkantoran, game, aplikasi kreatif"
+  },
+  "Built in": {
+    "Built in": "Bawaan"
+  },
+  "Burns cool. Never goes out.": {
+    "Burns cool. Never goes out.": "Menyala dingin. Tidak pernah padam."
+  },
+  "Calculator": {
+    "Calculator": "Kalkulator"
+  },
+  "Camera": {
+    "Camera": "Kamera"
+  },
+  "Cancel": {
+    "Cancel": "Batal"
+  },
+  "Cancelled.": {
+    "Cancelled.": "Dibatalkan."
+  },
+  "Cancelled. Nothing opened.": {
+    "Cancelled. Nothing opened.": "Dibatalkan. Tidak ada yang dibuka."
+  },
+  "Carry a window": {
+    "Carry a window": "Bawa window"
+  },
+  "Carry is off. Numbers below just jump.": {
+    "Carry is off. Numbers below just jump.": "Bawa nonaktif. Angka di bawah hanya berpindah."
+  },
+  "Carry is on: pick a desktop number below and the window you're in goes there with you.": {
+    "Carry is on: pick a desktop number below and the window you're in goes there with you.": "Bawa aktif: pilih nomor desktop di bawah dan window yang sedang Anda pakai ikut pindah ke sana."
+  },
+  "Carry the window": {
+    "Carry the window": "Bawa window"
+  },
+  "Categories": {
+    "Categories": "Kategori"
+  },
+  "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Your Style</b> app changes your keys, gestures and scrolling later.": {
+    "Change it any time with the button at the top. The installer's <b>Your style</b> screen asked this too; the <b>Your Style</b> app changes your keys, gestures and scrolling later.": "Ubah kapan saja dengan tombol di atas. Layar <b>Gaya Anda</b> di penginstal juga menanyakan ini; aplikasi <b>Gaya Anda</b> bisa mengubah tombol, gestur, dan scrolling Anda nanti."
+  },
+  "Change the gestures": {
+    "Change the gestures": "Ubah gestur"
+  },
+  "Change the wallpaper": {
+    "Change the wallpaper": "Ganti wallpaper"
+  },
+  "Changed": {
+    "Changed": "Diubah"
+  },
+  "Chapters": {
+    "Chapters": "Bab"
+  },
+  "Charge limit": {
+    "Charge limit": "Batas pengecasan"
+  },
+  "Charge limit applied": {
+    "Charge limit applied": "Batas pengisian diterapkan"
+  },
+  "Charge limit is not supported on this hardware.": {
+    "Charge limit is not supported on this hardware.": "Batas pengisian tidak didukung di perangkat keras ini."
+  },
+  "Chat": {
+    "Chat": "Obrolan"
+  },
+  "Check": {
+    "Check": "Periksa"
+  },
+  "Chips narrow it down": {
+    "Chips narrow it down": "Chip mempersempit hasil"
+  },
+  "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": {
+    "Chips under the search box sort your apps; the rest wait under <b>More ▾</b>. Scroll over them or press {Ctrl+Tab}; {Ctrl+1} to {Ctrl+9} jump to one.": "Chip di bawah kotak cari mengelompokkan aplikasi Anda; sisanya menunggu di bawah <b>Lainnya ▾</b>. Scroll di atasnya atau tekan {Ctrl+Tab}; {Ctrl+1} sampai {Ctrl+9} melompat ke salah satunya."
+  },
+  "Choose a browser profile": {
+    "Choose a browser profile": "Pilih profil browser"
+  },
+  "Choose a version to start": {
+    "Choose a version to start": "Pilih versi untuk dimulai"
+  },
+  "Choose the previous version in the boot menu": {
+    "Choose the previous version in the boot menu": "Pilih versi sebelumnya di menu boot"
+  },
+  "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": {
+    "Choose what touchpad swipes and pinches do. Starts out like a Mac trackpad.": "Pilih fungsi usapan dan cubitan touchpad. Awalnya seperti trackpad Mac."
+  },
+  "Choose which apps get a title bar": {
+    "Choose which apps get a title bar": "Pilih aplikasi mana yang mendapat title bar"
+  },
+  "Choosing a browser profile": {
+    "Choosing a browser profile": "Memilih profil browser"
+  },
+  "Choosing a wallpaper": {
+    "Choosing a wallpaper": "Memilih wallpaper"
+  },
+  "Class group": {
+    "Class group": "Grup kelas"
+  },
+  "Clear the ticks": {
+    "Clear the ticks": "Hapus centang"
+  },
+  "Click Super": {
+    "Click Super": "Klik Super"
+  },
+  "Click a file": {
+    "Click a file": "Klik file"
+  },
+  "Click a file to see which app opens it.": {
+    "Click a file to see which app opens it.": "Klik file untuk melihat aplikasi yang membukanya."
+  },
+  "Click a held key again to let go.": {
+    "Click a held key again to let go.": "Klik tombol yang ditahan sekali lagi untuk melepasnya."
+  },
+  "Click a link": {
+    "Click a link": "Klik tautan"
+  },
+  "Click a link in the chat.": {
+    "Click a link in the chat.": "Klik tautan di obrolan."
+  },
+  "Click a window": {
+    "Click a window": "Klik sebuah window"
+  },
+  "Click a window first.": {
+    "Click a window first.": "Klik window dulu."
+  },
+  "Click any window on the desktop. On your desktop, Esc cancels.": {
+    "Click any window on the desktop. On your desktop, Esc cancels.": "Klik window mana saja di desktop. Di desktop Anda, Esc membatalkan."
+  },
+  "Click it, or any key. Lit keys do something.": {
+    "Click it, or any key. Lit keys do something.": "Klik, atau tombol apa saja. Tombol yang menyala berfungsi."
+  },
+  "Click the keys: hold-keys first, then the key.": {
+    "Click the keys: hold-keys first, then the key.": "Klik tombolnya: tombol tahan dulu, lalu tombol utamanya."
+  },
+  "Click the logo or <b>Super+Space</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": {
+    "Click the logo or <b>Super+Space</b> in the buttons to open the launcher. Or press <kbd>T</kbd> with the desktop selected.": "Klik logo atau <b>Super+Space</b> di tombol untuk membuka launcher. Atau tekan <kbd>T</kbd> dengan desktop terpilih."
+  },
+  "Click the logo to open apps": {
+    "Click the logo to open apps": "Klik logo untuk membuka aplikasi"
+  },
+  "Clipboard": {
+    "Clipboard": "Clipboard"
+  },
+  "Clipboard history": {
+    "Clipboard history": "Riwayat clipboard"
+  },
+  "Close": {
+    "Close": "Tutup"
+  },
+  "Close (Esc)": {
+    "Close (Esc)": "Tutup (Esc)"
+  },
+  "Close a window": {
+    "Close a window": "Tutup window"
+  },
+  "Close it and open it again": {
+    "Close it and open it again": "Tutup lalu buka lagi"
+  },
+  "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": {
+    "Close it with {Super+Q}, then open it from the launcher. Apps update separately from the system, so this is usually all it takes.": "Tutup dengan {Super+Q}, lalu buka dari launcher. Aplikasi diperbarui terpisah dari sistem, jadi biasanya cukup begini."
+  },
+  "Close search": {
+    "Close search": "Tutup pencarian"
+  },
+  "Close the guide": {
+    "Close the guide": "Tutup panduan"
+  },
+  "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": {
+    "Close the lid or press the power button to sleep. Left alone on battery, the screen goes dark after 3 minutes, locks at 5 and sleeps 10 minutes later. Change the times in <b>DMS Settings → Power &amp; sleep</b>.": "Tutup laptop atau tekan tombol daya untuk tidur. Jika dibiarkan saat memakai baterai, layar gelap setelah 3 menit, terkunci pada menit ke-5, dan tidur 10 menit kemudian. Ubah waktunya di <b>Setelan DMS → Daya &amp; tidur</b>."
+  },
+  "Close window (terminals ask first)": {
+    "Close window (terminals ask first)": "Tutup window (terminal bertanya dulu)"
+  },
+  "Closed. The others grow to fill the space.": {
+    "Closed. The others grow to fill the space.": "Ditutup. Yang lain melebar mengisi ruang."
+  },
+  "Coastal tram": {
+    "Coastal tram": "Trem pesisir"
+  },
+  "Color picker": {
+    "Color picker": "Pemilih warna"
+  },
+  "Colors": {
+    "Colors": "Warna"
+  },
+  "Colors come from your wallpaper. Plugins like Wisp add the little things.": {
+    "Colors come from your wallpaper. Plugins like Wisp add the little things.": "Warna berasal dari wallpaper Anda. Plugin seperti Wisp menambahkan hal-hal kecil."
+  },
+  "Colors follow your <em>wallpaper</em>": {
+    "Colors follow your <em>wallpaper</em>": "Warna mengikuti <em>wallpaper</em> Anda"
+  },
+  "Colors picked from this wallpaper:": {
+    "Colors picked from this wallpaper:": "Warna yang diambil dari wallpaper ini:"
+  },
+  "Come back to this": {
+    "Come back to this": "Kembali ke sini nanti"
+  },
+  "Comfortable": {
+    "Comfortable": "Nyaman"
+  },
+  "Comfortable with <em>%1</em> yet?": {
+    "Comfortable with <em>%1</em> yet?": "Sudah nyaman dengan <em>%1</em>?"
+  },
+  "Coming from": {
+    "Coming from": "Berasal dari"
+  },
+  "Coming from Windows. Click to change": {
+    "Coming from Windows. Click to change": "Berasal dari Windows. Klik untuk mengubah"
+  },
+  "Coming from a Mac. Click to change": {
+    "Coming from a Mac. Click to change": "Berasal dari Mac. Klik untuk mengubah"
+  },
+  "Coming from a Mac?": {
+    "Coming from a Mac?": "Berasal dari Mac?"
+  },
+  "Coming from another Linux. Click to change": {
+    "Coming from another Linux. Click to change": "Berasal dari Linux lain. Klik untuk mengubah"
+  },
+  "Command": {
+    "Command": "Perintah"
+  },
+  "Command key": {
+    "Command key": "Tombol Command"
+  },
+  "Command-line and developer tools": {
+    "Command-line and developer tools": "Alat command line dan pengembang"
+  },
+  "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": {
+    "Command-line tools that run as you: `brew install <name>`. When something needs root, `brew` tells you the system way.": "Alat command line yang berjalan sebagai Anda: `brew install <name>`. Saat butuh root, `brew` memberi tahu cara lewat sistem."
+  },
+  "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": {
+    "Containers with Docker. `ujust install-docker` adds Fedora's own Docker build; log out and back in once afterwards. `ujust install-docker --remove` takes it away.": "Container dengan Docker. `ujust install-docker` menambahkan build Docker milik Fedora; keluar lalu masuk lagi satu kali setelahnya. `ujust install-docker --remove` menghapusnya."
+  },
+  "Control Center": {
+    "Control Center": "Pusat Kontrol"
+  },
+  "Control center": {
+    "Control center": "Pusat kontrol"
+  },
+  "Copied": {
+    "Copied": "Disalin"
+  },
+  "Copy": {
+    "Copy": "Salin"
+  },
+  "Copy (inside apps, as on Windows)": {
+    "Copy (inside apps, as on Windows)": "Salin (di dalam aplikasi, seperti di Windows)"
+  },
+  "Copy and paste are the same": {
+    "Copy and paste are the same": "Salin dan paste sama saja"
+  },
+  "Copy and paste use Ctrl, not ⌘": {
+    "Copy and paste use Ctrl, not ⌘": "Salin dan paste memakai Ctrl, bukan ⌘"
+  },
+  "Copy, in a terminal": {
+    "Copy, in a terminal": "Salin, di terminal"
+  },
+  "Crimson peaks": {
+    "Crimson peaks": "Puncak merah tua"
+  },
+  "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": {
+    "DMS (Dux Modular Shell) is the <b>shell</b>: the bar, launcher, dock, notifications, quick settings, lock screen and settings. Pick a part.": "DMS (Dux Modular Shell) adalah <b>shell</b>: bar, launcher, dock, notifikasi, setelan cepat, layar kunci, dan setelan. Pilih satu bagian."
+  },
+  "DMS Settings": {
+    "DMS Settings": "Pengaturan DMS"
+  },
+  "DMS Settings → Battery": {
+    "DMS Settings → Battery": "Setelan DMS → Baterai"
+  },
+  "DMS Settings → Plugins": {
+    "DMS Settings → Plugins": "Setelan DMS → Plugin"
+  },
+  "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": {
+    "DMS is built with Quickshell, a toolkit for making desktops. You never need to touch it. If DMS is the house you live in, Quickshell is the bricks it's made of.": "DMS dibangun dengan Quickshell, toolkit untuk membuat desktop. Anda tidak perlu menyentuhnya. Jika DMS adalah rumah yang Anda tinggali, Quickshell adalah batu batanya."
+  },
+  "DMS is everything <em>around</em> your windows": {
+    "DMS is everything <em>around</em> your windows": "DMS adalah semua yang ada <em>di sekitar</em> window Anda"
+  },
+  "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": {
+    "DMS is the bar, launcher, dock, quick settings and settings: everything around your windows.": "DMS adalah bar, launcher, dock, setelan cepat, dan setelan: semua yang ada di sekitar window Anda."
+  },
+  "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": {
+    "DMS picks the colors of the bar, menus, buttons and many apps from your wallpaper. Change it with {Super+W} and everything follows. Pick one.": "DMS memilih warna bar, menu, tombol, dan banyak aplikasi dari wallpaper Anda. Ganti dengan {Super+W} dan semuanya ikut berubah. Pilih satu."
+  },
+  "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with ONI BLUE.": {
+    "DMS takes plugins: small add-ons that live in the bar or pop up when you need them. These come with ONI BLUE.": "DMS menerima plugin: add-on kecil yang berada di bar atau muncul saat dibutuhkan. Ini yang disertakan ONI BLUE."
+  },
+  "DMS, on top": {
+    "DMS, on top": "DMS, di atas"
+  },
+  "Dark": {
+    "Dark": "Gelap"
+  },
+  "Dark mode": {
+    "Dark mode": "Mode gelap"
+  },
+  "Default": {
+    "Default": "Standar"
+  },
+  "Depends on the laptop": {
+    "Depends on the laptop": "Tergantung laptopnya"
+  },
+  "Desktop %1, %2 windows": {
+    "Desktop %1, %2 windows": "Desktop %1, %2 window"
+  },
+  "Desktop %1, 1 window": {
+    "Desktop %1, 1 window": "Desktop %1, 1 window"
+  },
+  "Desktop %1, empty": {
+    "Desktop %1, empty": "Desktop %1, kosong"
+  },
+  "Desktop <b>%1</b>, empty and ready.": {
+    "Desktop <b>%1</b>, empty and ready.": "Desktop <b>%1</b>, kosong dan siap."
+  },
+  "Desktop <b>%1</b>: %2.": {
+    "Desktop <b>%1</b>: %2.": "Desktop <b>%1</b>: %2."
+  },
+  "Desktop apps": {
+    "Desktop apps": "Aplikasi desktop"
+  },
+  "Desktops": {
+    "Desktops": "Desktop"
+  },
+  "Desktops 1 to 10": {
+    "Desktops 1 to 10": "Desktop 1 sampai 10"
+  },
+  "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": {
+    "Desktops demo. Press 1 to 0 to jump, Shift and a number to move the window there, left and right arrows for the previous and next desktop, D for a new desktop, O for the overview.": "Demo desktop. Tekan 1 sampai 0 untuk melompat, Shift dan angka untuk memindahkan window ke sana, panah kiri dan kanan untuk desktop sebelumnya dan berikutnya, D untuk desktop baru, O untuk overview."
+  },
+  "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": {
+    "Desktops: {Super+1} … {Super+0}, or swipe sideways with three fingers": "Desktop: {Super+1} … {Super+0}, atau usap ke samping dengan tiga jari"
+  },
+  "Dialogs already float.": {
+    "Dialogs already float.": "Dialog sudah mengambang."
+  },
+  "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": {
+    "Dialogs and small pop-ups <b>float on their own</b>. Click OK to close it.": "Dialog dan pop-up kecil <b>mengambang sendiri</b>. Klik OK untuk menutupnya."
+  },
+  "Dictation": {
+    "Dictation": "Dikte"
+  },
+  "Disk Usage Analyzer": {
+    "Disk Usage Analyzer": "Disk Usage Analyzer"
+  },
+  "Disks": {
+    "Disks": "Disk"
+  },
+  "Disks and storage": {
+    "Disks and storage": "Disk dan penyimpanan"
+  },
+  "Display mode (next profile)": {
+    "Display mode (next profile)": "Mode display (profil berikutnya)"
+  },
+  "Dock": {
+    "Dock": "Dock"
+  },
+  "Docs": {
+    "Docs": "Dokumen"
+  },
+  "Documents": {
+    "Documents": "Dokumen"
+  },
+  "Done": {
+    "Done": "Selesai"
+  },
+  "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": {
+    "Downloading <b>Version %1</b> in the background. Nothing changes while you work.": "Mengunduh <b>Versi %1</b> di latar belakang. Tidak ada yang berubah saat Anda bekerja."
+  },
+  "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": {
+    "Drag a title bar onto another window to swap sides. Drag the gap between windows to resize.": "Seret title bar ke window lain untuk bertukar sisi. Seret celah di antara window untuk mengubah ukuran."
+  },
+  "Drag a title bar to move a window. {Super+Shift+F} makes one float.": {
+    "Drag a title bar to move a window. {Super+Shift+F} makes one float.": "Seret title bar untuk memindahkan window. {Super+Shift+F} membuatnya mengambang."
+  },
+  "Drag to resize": {
+    "Drag to resize": "Seret untuk mengubah ukuran"
+  },
+  "Dropped on no window, so it went back. Drop it on another window to move it there.": {
+    "Dropped on no window, so it went back. Drop it on another window to move it there.": "Dilepas di luar window mana pun, jadi kembali. Lepaskan di window lain untuk memindahkannya ke sana."
+  },
+  "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like ONI BLUE's launcher.": {
+    "Dux Modular Shell: the bar, dock, notifications, quick settings, lock screen and settings. Built with Quickshell. Plugins add more, like ONI BLUE's launcher.": "Dux Modular Shell: bar, dock, notifikasi, setelan cepat, layar kunci, dan setelan. Dibangun dengan Quickshell. Plugin menambah fitur lain, seperti launcher ONI BLUE."
+  },
+  "Each app keeps its menus in its own window": {
+    "Each app keeps its menus in its own window": "Setiap aplikasi menyimpan menunya di window-nya sendiri"
+  },
+  "Each new window takes half of the space. Nothing hides.": {
+    "Each new window takes half of the space. Nothing hides.": "Setiap window baru mengambil setengah ruang. Tidak ada yang tersembunyi."
+  },
+  "Edge / Chrome": {
+    "Edge / Chrome": "Edge / Chrome"
+  },
+  "Elsewhere": {
+    "Elsewhere": "Di tempat lain"
+  },
+  "Emoji": {
+    "Emoji": "Emoji"
+  },
+  "Emoji & Symbols (Ctrl+⌘+Space)": {
+    "Emoji & Symbols (Ctrl+⌘+Space)": "Emoji & Simbol (Ctrl+⌘+Space)"
+  },
+  "Emoji panel": {
+    "Emoji panel": "Panel emoji"
+  },
+  "Empty desktop. Open something with {Super+T} or the launcher.": {
+    "Empty desktop. Open something with {Super+T} or the launcher.": "Desktop kosong. Buka sesuatu dengan {Super+T} atau launcher."
+  },
+  "Enter copies the answer": {
+    "Enter copies the answer": "Enter menyalin jawabannya"
+  },
+  "Enter your PIN or password to unlock": {
+    "Enter your PIN or password to unlock": "Masukkan PIN atau kata sandi untuk membuka kunci"
+  },
+  "Every browser, every profile": {
+    "Every browser, every profile": "Semua browser, semua profil"
+  },
+  "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has ONI BLUE.": {
+    "Every computer needs an operating system: the program that starts it, shows your apps and keeps everything running. Phones have iOS or Android. This computer has ONI BLUE.": "Setiap komputer butuh sistem operasi: program yang menyalakannya, menampilkan aplikasi Anda, dan menjaga semuanya tetap berjalan. Ponsel punya iOS atau Android. Komputer ini punya ONI BLUE."
+  },
+  "Every feature": {
+    "Every feature": "Semua fitur"
+  },
+  "Every link asks where it <em>belongs</em>": {
+    "Every link asks where it <em>belongs</em>": "Setiap tautan bertanya ke mana <em>tujuannya</em>"
+  },
+  "Every link asks which browser and profile it opens in.": {
+    "Every link asks which browser and profile it opens in.": "Setiap tautan menanyakan akan dibuka di browser dan profil mana."
+  },
+  "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": {
+    "Every link asks which browser and profile it opens in. {Super+B} opens it any time.": "Setiap tautan menanyakan akan dibuka di browser dan profil mana. {Super+B} membukanya kapan saja."
+  },
+  "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": {
+    "Every link asks which browser and profile to open it in. No browser yet? Get one from Bazaar, the app store.": "Setiap tautan menanyakan akan dibuka di browser dan profil mana. Belum punya browser? Ambil dari Bazaar, toko aplikasi."
+  },
+  "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": {
+    "Every link asks which browser and profile to open it in: %1. Press R there and that site always opens in the profile you pick.": "Setiap tautan menanyakan akan dibuka di browser dan profil mana: %1. Tekan R di sana, dan situs itu selalu terbuka di profil yang Anda pilih."
+  },
+  "Every one. You know your way around.": {
+    "Every one. You know your way around.": "Semuanya. Anda sudah paham seluk-beluknya."
+  },
+  "Every shortcut": {
+    "Every shortcut": "Setiap pintasan"
+  },
+  "Every update can be undone": {
+    "Every update can be undone": "Setiap pembaruan bisa dibatalkan"
+  },
+  "Everyday": {
+    "Everyday": "Sehari-hari"
+  },
+  "Everything around your windows": {
+    "Everything around your windows": "Semua di sekitar window Anda"
+  },
+  "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": {
+    "Everything works with a mouse, touchpad or touch screen. Shortcuts are there when you want to go faster: {Super+/} lists them all.": "Semuanya bisa dilakukan dengan mouse, touchpad, atau layar sentuh. Pintasan ada saat Anda ingin lebih cepat: {Super+/} menampilkan semuanya."
+  },
+  "Everything works with the mouse. Shortcuts are extras, never a test.": {
+    "Everything works with the mouse. Shortcuts are extras, never a test.": "Semuanya bisa dilakukan dengan mouse. Pintasan hanya tambahan, bukan ujian."
+  },
+  "Everything you used before has a place here, mostly a key away. The Your Style app makes keys work like the computer you know.": {
+    "Everything you used before has a place here, mostly a key away. The Your Style app makes keys work like the computer you know.": "Semua yang biasa Anda pakai punya tempat di sini, umumnya cukup satu tombol. Aplikasi Gaya Anda membuat tombol bekerja seperti komputer yang Anda kenal."
+  },
+  "Explore": {
+    "Explore": "Jelajahi"
+  },
+  "Favorite apps at the bottom": {
+    "Favorite apps at the bottom": "Aplikasi favorit di bawah"
+  },
+  "Fedora Silverblue": {
+    "Fedora Silverblue": "Fedora Silverblue"
+  },
+  "Fedora Silverblue: a system that <em>can't break</em> itself": {
+    "Fedora Silverblue: a system that <em>can't break</em> itself": "Fedora Silverblue: sistem yang <em>tidak bisa merusak</em> dirinya sendiri"
+  },
+  "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": {
+    "Fedora, image-based with rpm-ostree. Flatpaks for apps, toolbox or brew for the rest": "Fedora, berbasis image dengan rpm-ostree. Flatpak untuk aplikasi, toolbox atau brew untuk sisanya"
+  },
+  "File Explorer": {
+    "File Explorer": "File Explorer"
+  },
+  "Files": {
+    "Files": "File"
+  },
+  "Filter shortcuts": {
+    "Filter shortcuts": "Saring pintasan"
+  },
+  "Filter: screenshot, desktop, lock…": {
+    "Filter: screenshot, desktop, lock…": "Saring: tangkapan layar, desktop, kunci…"
+  },
+  "Finder": {
+    "Finder": "Finder"
+  },
+  "First ten minutes": {
+    "First ten minutes": "Sepuluh menit pertama"
+  },
+  "First: where are you <em>coming from?</em>": {
+    "First: where are you <em>coming from?</em>": "Pertama: Anda <em>berasal dari mana?</em>"
+  },
+  "Five things": {
+    "Five things": "Lima hal"
+  },
+  "Flatpak and Flathub": {
+    "Flatpak and Flathub": "Flatpak dan Flathub"
+  },
+  "Flip a split from side-by-side to top-and-bottom": {
+    "Flip a split from side-by-side to top-and-bottom": "Ubah split dari berdampingan menjadi atas-bawah"
+  },
+  "Flip and snap": {
+    "Flip and snap": "Balik dan snap"
+  },
+  "Flip needs two windows side by side or stacked. Open another one.": {
+    "Flip needs two windows side by side or stacked. Open another one.": "Membalik butuh dua window yang berdampingan atau bertumpuk. Buka satu lagi."
+  },
+  "Flip split": {
+    "Flip split": "Balik split"
+  },
+  "Flip that split with {Super+J}": {
+    "Flip that split with {Super+J}": "Balik split itu dengan {Super+J}"
+  },
+  "Flip the split direction": {
+    "Flip the split direction": "Balik arah split"
+  },
+  "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": {
+    "Flipped: <b>side-by-side</b> became <b>top-and-bottom</b>.": "Dibalik: <b>berdampingan</b> menjadi <b>atas-bawah</b>."
+  },
+  "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": {
+    "Flipped: <b>top-and-bottom</b> became <b>side-by-side</b>.": "Dibalik: <b>atas-bawah</b> menjadi <b>berdampingan</b>."
+  },
+  "Float": {
+    "Float": "Ngambang"
+  },
+  "Float window (press again to tile it)": {
+    "Float window (press again to tile it)": "Buat window mengambang (tekan lagi untuk kembali ke tile)"
+  },
+  "Folders open in %1.": {
+    "Folders open in %1.": "Folder dibuka di %1."
+  },
+  "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": {
+    "For apps that come as an AppImage. It adds them to the launcher and keeps them updated.": "Untuk aplikasi yang berupa AppImage. Menambahkannya ke launcher dan menjaganya tetap mutakhir."
+  },
+  "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": {
+    "For the curious: it's a QtQuick (QML) shell toolkit, and DMS is a full shell written for it.": "Bagi yang penasaran: ini toolkit shell QtQuick (QML), dan DMS adalah shell lengkap yang ditulis untuknya."
+  },
+  "Forget everything": {
+    "Forget everything": "Lupakan semuanya"
+  },
+  "Forgotten. Every link asks again.": {
+    "Forgotten. Every link asks again.": "Dilupakan. Setiap tautan bertanya lagi."
+  },
+  "Format a drive, check its health": {
+    "Format a drive, check its health": "Format drive, periksa kesehatannya"
+  },
+  "Format a drive, check its health, or make a disk image.": {
+    "Format a drive, check its health, or make a disk image.": "Format drive, periksa kesehatannya, atau buat image disk."
+  },
+  "From Windows": {
+    "From Windows": "Dari Windows"
+  },
+  "From a Mac": {
+    "From a Mac": "Dari Mac"
+  },
+  "From another Linux": {
+    "From another Linux": "Dari Linux lain"
+  },
+  "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": {
+    "From here on, every shortcut shows it that way, like {Super+T} for a terminal.": "Mulai sekarang, setiap pintasan ditampilkan seperti itu, misalnya {Super+T} untuk terminal."
+  },
+  "From the launcher": {
+    "From the launcher": "Dari launcher"
+  },
+  "Full screen": {
+    "Full screen": "Layar penuh"
+  },
+  "Full screen (F11)": {
+    "Full screen (F11)": "Layar penuh (F11)"
+  },
+  "Fullscreen": {
+    "Fullscreen": "Layar Penuh"
+  },
+  "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": {
+    "GNOME Web, Firefox, Chrome, Brave and any browser you add, found on their own. Each profile gets a card with its name, color and photo.": "GNOME Web, Firefox, Chrome, Brave, dan browser apa pun yang Anda tambahkan, ditemukan otomatis. Setiap profil mendapat kartu dengan nama, warna, dan fotonya."
+  },
+  "Gestures": {
+    "Gestures": "Gestur"
+  },
+  "Get an app you like from **Bazaar**": {
+    "Get an app you like from **Bazaar**": "Ambil aplikasi yang Anda suka dari **Bazaar**"
+  },
+  "Get and manage apps": {
+    "Get and manage apps": "Dapatkan dan kelola aplikasi"
+  },
+  "Get apps from Bazaar": {
+    "Get apps from Bazaar": "Dapatkan aplikasi dari Bazaar"
+  },
+  "Getting apps": {
+    "Getting apps": "Mendapatkan aplikasi"
+  },
+  "Give them their own account": {
+    "Give them their own account": "Beri mereka akun sendiri"
+  },
+  "Glowing grotto": {
+    "Glowing grotto": "Gua bercahaya"
+  },
+  "Go back one version": {
+    "Go back one version": "Kembali satu versi"
+  },
+  "Go over it again now": {
+    "Go over it again now": "Ulangi sekarang"
+  },
+  "Go to desktop %1": {
+    "Go to desktop %1": "Ke desktop %1"
+  },
+  "Go to desktop 1 to 10 (Super+1 … Super+0)": {
+    "Go to desktop 1 to 10 (Super+1 … Super+0)": "Ke desktop 1 sampai 10 (Super+1 … Super+0)"
+  },
+  "Go to desktop 2": {
+    "Go to desktop 2": "Ke desktop 2"
+  },
+  "Go to the next desktop": {
+    "Go to the next desktop": "Ke desktop berikutnya"
+  },
+  "Groups": {
+    "Groups": "Grup"
+  },
+  "Have you met <em>these</em> before?": {
+    "Have you met <em>these</em> before?": "Sudah kenal <em>ini</em>?"
+  },
+  "Heard of it": {
+    "Heard of it": "Pernah dengar"
+  },
+  "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": {
+    "Here's how you feel about each part. Click one to go back to it. Open this guide again any time: <b>Welcome to ONI BLUE</b> in the launcher.": "Begini perasaan Anda terhadap tiap bagian. Klik salah satu untuk kembali ke sana. Buka panduan ini lagi kapan saja: <b>Selamat datang di ONI BLUE</b> di launcher."
+  },
+  "Here's the plan for Monday:": {
+    "Here's the plan for Monday:": "Ini rencana untuk hari Senin:"
+  },
+  "Hide": {
+    "Hide": "Sembunyikan"
+  },
+  "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": {
+    "Hold Shift as the PC starts and pick the previous version. If it can't start, it goes back by itself. Your files stay.": "Tahan Shift saat PC menyala dan pilih versi sebelumnya. Jika gagal menyala, PC kembali sendiri. File Anda tetap aman."
+  },
+  "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": {
+    "Hold Super and drag to move a window. Swipe with three fingers. And the full list, if you like lists.": "Tahan Super dan seret untuk memindahkan window. Usap dengan tiga jari. Dan daftar lengkapnya, jika Anda suka daftar."
+  },
+  "Hold it with another key for a shortcut.": {
+    "Hold it with another key for a shortcut.": "Tahan bersama tombol lain untuk membuat pintasan."
+  },
+  "Homebrew or a toolbox": {
+    "Homebrew or a toolbox": "Homebrew atau toolbox"
+  },
+  "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": {
+    "Homebrew, for tools that run as you: `brew install <name>`. To build and test with Fedora packages, open the Toolbox app. Apps you install in a toolbox show in the launcher, and you can pin them to the dock.": "Homebrew, untuk alat yang berjalan sebagai Anda: `brew install <name>`. Untuk membangun dan menguji dengan paket Fedora, buka aplikasi Toolbox. Aplikasi yang Anda instal di toolbox muncul di launcher, dan bisa di-pin ke dock."
+  },
+  "Homework is up:": {
+    "Homework is up:": "Ada PR baru:"
+  },
+  "How would you like to see the tour?": {
+    "How would you like to see the tour?": "Bagaimana Anda ingin melihat tur?"
+  },
+  "Hyprland <em>arranges</em> your windows": {
+    "Hyprland <em>arranges</em> your windows": "Hyprland <em>mengatur</em> window Anda"
+  },
+  "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": {
+    "Hyprland is the <b>window manager</b>: it draws every window, decides where it goes and animates it. The big difference you'll notice: windows don't pile up.": "Hyprland adalah <b>window manager</b>: menggambar setiap window, menentukan letaknya, dan menganimasikannya. Perbedaan besar yang akan Anda lihat: window tidak bertumpuk."
+  },
+  "Hyprland places your windows: they split the screen instead of piling up.": {
+    "Hyprland places your windows: they split the screen instead of piling up.": "Hyprland menempatkan window Anda: mereka membagi layar, bukan bertumpuk."
+  },
+  "Hyprland uses its Lua config": {
+    "Hyprland uses its Lua config": "Hyprland memakai konfigurasi Lua"
+  },
+  "Hyprland, at the bottom": {
+    "Hyprland, at the bottom": "Hyprland, di bawah"
+  },
+  "I know it": {
+    "I know it": "Sudah tahu"
+  },
+  "I use both": {
+    "I use both": "Saya pakai keduanya"
+  },
+  "I'm not sure what's wrong": {
+    "I'm not sure what's wrong": "Saya tidak yakin apa yang salah"
+  },
+  "I'm still stuck": {
+    "I'm still stuck": "Saya masih buntu"
+  },
+  "If you added it": {
+    "If you added it": "Jika Anda menambahkannya"
+  },
+  "If you remember <em>five</em> things": {
+    "If you remember <em>five</em> things": "Jika Anda ingat <em>lima</em> hal"
+  },
+  "Image Viewer": {
+    "Image Viewer": "Image Viewer"
+  },
+  "Images open in %1.": {
+    "Images open in %1.": "Gambar dibuka di %1."
+  },
+  "In Bazaar": {
+    "In Bazaar": "Di Bazaar"
+  },
+  "In a window": {
+    "In a window": "Di window"
+  },
+  "In the terminal": {
+    "In the terminal": "Di terminal"
+  },
+  "Internet": {
+    "Internet": "Internet"
+  },
+  "It changes at once": {
+    "It changes at once": "Langsung berubah"
+  },
+  "It checks updates, disks, space and services. To free up space safely:": {
+    "It checks updates, disks, space and services. To free up space safely:": "Memeriksa pembaruan, disk, ruang, dan layanan. Untuk mengosongkan ruang dengan aman:"
+  },
+  "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": {
+    "It couldn't start properly, so <b>your PC went back to Version %1 by itself</b>. Your files were never touched.": "Sistem tidak bisa mulai dengan benar, jadi <b>PC Anda kembali ke Versi %1 sendiri</b>. File Anda tidak pernah tersentuh."
+  },
+  "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job Windows did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Tugasnya sama seperti Windows dulu: menyalakan komputer, menampilkan aplikasi, dan menjaga semuanya tetap berjalan. Gratis, tidak memata-matai Anda, dan terbuat dari bagian terbuka yang bisa diperiksa siapa saja."
+  },
+  "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": {
+    "It does the job macOS did: it starts your computer, shows your apps and keeps everything running. It's free, it doesn't watch what you do, and it's made of open pieces anyone can check.": "Tugasnya sama seperti macOS dulu: menyalakan komputer, menampilkan aplikasi, dan menjaga semuanya tetap berjalan. Gratis, tidak memata-matai Anda, dan terbuat dari bagian terbuka yang bisa diperiksa siapa saja."
+  },
+  "It downloads in the background, overnight. Nothing changes while you work.": {
+    "It downloads in the background, overnight. Nothing changes while you work.": "Diunduh di latar belakang, semalaman. Tidak ada yang berubah saat Anda bekerja."
+  },
+  "It draws the windows themselves and moves them around. You met it a moment ago.": {
+    "It draws the windows themselves and moves them around. You met it a moment ago.": "Hyprland menggambar window itu sendiri dan memindahkannya. Anda baru saja mengenalnya."
+  },
+  "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": {
+    "It draws your windows, tiles them as you open them and animates them. It also runs your desktops: up to ten, one key away.": "Hyprland menggambar window Anda, menatanya sebagai tile saat dibuka, dan menganimasikannya. Hyprland juga menjalankan desktop Anda: sampai sepuluh, cukup satu tombol."
+  },
+  "It installs and updates AppImages.": {
+    "It installs and updates AppImages.": "Menginstal dan memperbarui AppImage."
+  },
+  "It installs the next time you restart.": {
+    "It installs the next time you restart.": "Diinstal saat Anda memulai ulang berikutnya."
+  },
+  "It reports itself as ONI BLUE, built on Fedora": {
+    "It reports itself as ONI BLUE, built on Fedora": "Menyebut dirinya ONI BLUE, dibangun di atas Fedora"
+  },
+  "It splits as you open": {
+    "It splits as you open": "Terbagi saat Anda membuka window"
+  },
+  "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": {
+    "It starts on <b>This window</b>, the one you used last. <b>Click a window</b> picks another.": "Awalnya di <b>Window ini</b>, yang terakhir Anda pakai. <b>Klik window</b> memilih yang lain."
+  },
+  "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": {
+    "It starts on This window: %1, the one you used last. Pick Auto, Show or Hide.": "Awalnya di Window ini: %1, yang terakhir Anda pakai. Pilih Otomatis, Tampilkan, atau Sembunyikan."
+  },
+  "It will always open there now.": {
+    "It will always open there now.": "Mulai sekarang selalu terbuka di sana."
+  },
+  "It works the moment you save. No need to log out.": {
+    "It works the moment you save. No need to log out.": "Berfungsi begitu Anda menyimpan. Tidak perlu keluar dulu."
+  },
+  "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": {
+    "It works where the laptop's firmware has a charge threshold. Where it doesn't, DMS says it's not supported on this hardware.": "Berfungsi jika firmware laptop punya ambang pengisian. Jika tidak, DMS menyatakan tidak didukung di perangkat keras ini."
+  },
+  "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": {
+    "It's a Linux system, set up for you: Fedora Silverblue underneath, Hyprland and DMS on top, with apps, drivers and updates already working together.": "Ini sistem Linux yang sudah disiapkan untuk Anda: Fedora Silverblue di bawah, Hyprland dan DMS di atas, dengan aplikasi, driver, dan pembaruan yang sudah bekerja bersama."
+  },
+  "It's already as far left as it goes.": {
+    "It's already as far left as it goes.": "Sudah sejauh mungkin ke kiri."
+  },
+  "It's already as far right as it goes.": {
+    "It's already as far right as it goes.": "Sudah sejauh mungkin ke kanan."
+  },
+  "It's free. Give it a job in DMS Settings → Keybinds.": {
+    "It's free. Give it a job in DMS Settings → Keybinds.": "Masih kosong. Beri tugas di Setelan DMS → Tetapan Tombol."
+  },
+  "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": {
+    "It's made of pieces: Hyprland for windows, DMS around them, Fedora Silverblue underneath.": "Terdiri dari beberapa bagian: Hyprland untuk window, DMS di sekitarnya, Fedora Silverblue di bawahnya."
+  },
+  "It's:": {
+    "It's:": "Ini:"
+  },
+  "Jump": {
+    "Jump": "Lompat"
+  },
+  "Jump to a part, or type what you're looking for.": {
+    "Jump to a part, or type what you're looking for.": "Lompat ke satu bagian, atau ketik yang Anda cari."
+  },
+  "Jump to desktop 2 with {Super+2}, and back with {Super+1}": {
+    "Jump to desktop 2 with {Super+2}, and back with {Super+1}": "Lompat ke desktop 2 dengan {Super+2}, dan kembali dengan {Super+1}"
+  },
+  "Just the tour, nothing else on screen. Best for a first look.": {
+    "Just the tour, nothing else on screen. Best for a first look.": "Hanya tur, tanpa yang lain di layar. Paling pas untuk pertama kali."
+  },
+  "Keep going.": {
+    "Keep going.": "Lanjutkan."
+  },
+  "Keep my progress": {
+    "Keep my progress": "Simpan kemajuan saya"
+  },
+  "Keep your desktop around it, to try things as you go.": {
+    "Keep your desktop around it, to try things as you go.": "Tetap tampilkan desktop Anda di sekitarnya, untuk mencoba sambil jalan."
+  },
+  "Keyboard": {
+    "Keyboard": "Keyboard"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Pintasan keyboard"
+  },
+  "Keyboard. Click keys, or select it and press real keys.": {
+    "Keyboard. Click keys, or select it and press real keys.": "Keyboard. Klik tombolnya, atau pilih lalu tekan tombol sungguhan."
+  },
+  "Keys, touchpad and scrolling like Windows": {
+    "Keys, touchpad and scrolling like Windows": "Tombol, touchpad, dan scrolling seperti Windows"
+  },
+  "Keys, touchpad and scrolling like a Mac": {
+    "Keys, touchpad and scrolling like a Mac": "Tombol, touchpad, dan scrolling seperti Mac"
+  },
+  "Language": {
+    "Language": "Bahasa"
+  },
+  "Language: %1": {
+    "Language: %1": "Bahasa: %1"
+  },
+  "Launch A shows the overview, Launch B the launcher": {
+    "Launch A shows the overview, Launch B the launcher": "Launch A menampilkan overview, Launch B launcher"
+  },
+  "Launcher": {
+    "Launcher": "Launcher"
+  },
+  "Launcher settings": {
+    "Launcher settings": "Setelan launcher"
+  },
+  "Launchpad": {
+    "Launchpad": "Launchpad"
+  },
+  "Leave full screen": {
+    "Leave full screen": "Keluar dari layar penuh"
+  },
+  "Leave full screen (F11)": {
+    "Leave full screen (F11)": "Keluar dari layar penuh (F11)"
+  },
+  "Let an app change a system file": {
+    "Let an app change a system file": "Biarkan aplikasi mengubah file sistem"
+  },
+  "Let's begin": {
+    "Let's begin": "Mulai"
+  },
+  "Light": {
+    "Light": "Terang"
+  },
+  "Light and dark, each with its own wallpapers": {
+    "Light and dark, each with its own wallpapers": "Terang dan gelap, masing-masing dengan wallpaper sendiri"
+  },
+  "Light mode": {
+    "Light mode": "Mode terang"
+  },
+  "Light or dark": {
+    "Light or dark": "Terang atau gelap"
+  },
+  "Like…": {
+    "Like…": "Seperti…"
+  },
+  "Lock": {
+    "Lock": "Kunci"
+  },
+  "Lock screen": {
+    "Lock screen": "Layar kunci"
+  },
+  "Lock the screen": {
+    "Lock the screen": "Kunci layar"
+  },
+  "Lock, log out or power": {
+    "Lock, log out or power": "Kunci, keluar, atau matikan"
+  },
+  "Look up the thing you reach for.": {
+    "Look up the thing you reach for.": "Cari hal yang biasa Anda pakai."
+  },
+  "Looking for something?": {
+    "Looking for something?": "Mencari sesuatu?"
+  },
+  "Lots is already here: Files, a PDF viewer, a terminal and more.": {
+    "Lots is already here: Files, a PDF viewer, a terminal and more.": "Banyak sudah tersedia: File, penampil PDF, terminal, dan lainnya."
+  },
+  "Mac": {
+    "Mac": "Mac"
+  },
+  "Made of <em>four</em> pieces": {
+    "Made of <em>four</em> pieces": "Terdiri dari <em>empat</em> bagian"
+  },
+  "Make a window float": {
+    "Make a window float": "Buat window mengambang"
+  },
+  "Make a window fullscreen": {
+    "Make a window fullscreen": "Buat window layar penuh"
+  },
+  "Make it work like the computer you <em>know</em>": {
+    "Make it work like the computer you <em>know</em>": "Buat bekerja seperti komputer yang <em>Anda kenal</em>"
+  },
+  "Make it yours": {
+    "Make it yours": "Jadikan milik Anda"
+  },
+  "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": {
+    "Make shortcuts, touchpad gestures and scrolling work like Windows, Mac or GNOME. Pick each one on its own.": "Buat pintasan, gestur touchpad, dan scrolling bekerja seperti Windows, Mac, atau GNOME. Pilih satu per satu."
+  },
+  "Maximize": {
+    "Maximize": "Maximize"
+  },
+  "Maximize a window": {
+    "Maximize a window": "Maximize window"
+  },
+  "Media": {
+    "Media": "Media"
+  },
+  "Meet %1": {
+    "Meet %1": "Kenali %1"
+  },
+  "Meet DMS": {
+    "Meet DMS": "Kenali DMS"
+  },
+  "Meet Hyprland": {
+    "Meet Hyprland": "Kenali Hyprland"
+  },
+  "Meet Silverblue": {
+    "Meet Silverblue": "Kenali Silverblue"
+  },
+  "Meet your <em>Super key</em>": {
+    "Meet your <em>Super key</em>": "Kenali <em>tombol Super</em> Anda"
+  },
+  "Microsoft Store": {
+    "Microsoft Store": "Microsoft Store"
+  },
+  "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": {
+    "Microsoft's code editor, with full access to your tools. `ujust install-vscode` adds it, and it updates with the system. `ujust install-vscode --remove` takes it away.": "Editor kode Microsoft, dengan akses penuh ke alat Anda. `ujust install-vscode` menambahkannya, dan editor ini diperbarui bersama sistem. `ujust install-vscode --remove` menghapusnya."
+  },
+  "Mission Control": {
+    "Mission Control": "Mission Control"
+  },
+  "Mode": {
+    "Mode": "Mode"
+  },
+  "More": {
+    "More": "Lainnya"
+  },
+  "More help": {
+    "More help": "Bantuan lainnya"
+  },
+  "More than apps": {
+    "More than apps": "Lebih dari sekadar aplikasi"
+  },
+  "Most Windows keys work here too. Search for the thing you reach for.": {
+    "Most Windows keys work here too. Search for the thing you reach for.": "Sebagian besar tombol Windows juga berfungsi di sini. Cari hal yang biasa Anda pakai."
+  },
+  "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": {
+    "Most popular apps have a Linux version in Bazaar. Many others work as web apps. Steam runs most Windows games on its own.": "Sebagian besar aplikasi populer punya versi Linux di Bazaar. Banyak lainnya berfungsi sebagai aplikasi web. Steam menjalankan sebagian besar game Windows dengan sendirinya."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's <b>⌘ Command</b>, beside the space bar.": "Sebagian besar pintasan diawali satu tombol bernama <b>Super</b>. Di keyboard Anda, itu <b>⌘ Command</b>, di samping tombol spasi."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the <b>Windows key</b> on a PC, <b>⌘ Command</b> on a Mac.": "Sebagian besar pintasan diawali satu tombol bernama <b>Super</b>. Di keyboard Anda, itu <b>tombol Windows</b> di PC, <b>⌘ Command</b> di Mac."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": {
+    "Most shortcuts start with one key, called <b>Super</b>. On your keyboard it's the one with the <b>Windows logo</b>.": "Sebagian besar pintasan diawali satu tombol bernama <b>Super</b>. Di keyboard Anda, itu tombol dengan <b>logo Windows</b>."
+  },
+  "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": {
+    "Most shortcuts start with one key, called <b>Super</b>. Which one is it on your keyboard?": "Sebagian besar pintasan diawali satu tombol bernama <b>Super</b>. Yang mana itu di keyboard Anda?"
+  },
+  "Mouse wheel": {
+    "Mouse wheel": "Roda mouse"
+  },
+  "Mouse, touchpad and <em>every</em> shortcut": {
+    "Mouse, touchpad and <em>every</em> shortcut": "Mouse, touchpad, dan <em>semua</em> pintasan"
+  },
+  "Move": {
+    "Move": "Pindahkan"
+  },
+  "Move a window": {
+    "Move a window": "Pindahkan window"
+  },
+  "Move search to the left": {
+    "Move search to the left": "Pindahkan pencarian ke kiri"
+  },
+  "Move search to the right": {
+    "Move search to the right": "Pindahkan pencarian ke kanan"
+  },
+  "Move the window to desktop %1": {
+    "Move the window to desktop %1": "Pindahkan window ke desktop %1"
+  },
+  "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": {
+    "Move the window to desktop 1 to 10 (Super+Shift+1 … 0)": "Pindahkan window ke desktop 1 sampai 10 (Super+Shift+1 … 0)"
+  },
+  "Move to the left": {
+    "Move to the left": "Pindah ke kiri"
+  },
+  "Move to the right": {
+    "Move to the right": "Pindah ke kanan"
+  },
+  "Move window to the left monitor": {
+    "Move window to the left monitor": "Pindahkan window ke monitor kiri"
+  },
+  "Move window to the right monitor": {
+    "Move window to the right monitor": "Pindahkan window ke monitor kanan"
+  },
+  "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>bottom</b> side of %1. Drop it near another edge to pick a different side.": "Dipindahkan ke sisi <b>bawah</b> %1. Lepaskan dekat tepi lain untuk memilih sisi lain."
+  },
+  "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>left</b> side of %1. Drop it near another edge to pick a different side.": "Dipindahkan ke sisi <b>kiri</b> %1. Lepaskan dekat tepi lain untuk memilih sisi lain."
+  },
+  "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>right</b> side of %1. Drop it near another edge to pick a different side.": "Dipindahkan ke sisi <b>kanan</b> %1. Lepaskan dekat tepi lain untuk memilih sisi lain."
+  },
+  "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": {
+    "Moved: it took the <b>top</b> side of %1. Drop it near another edge to pick a different side.": "Dipindahkan ke sisi <b>atas</b> %1. Lepaskan dekat tepi lain untuk memilih sisi lain."
+  },
+  "Mum": {
+    "Mum": "Ibu"
+  },
+  "Music plays in %1.": {
+    "Music plays in %1.": "Musik diputar di %1."
+  },
+  "Natural": {
+    "Natural": "Alami"
+  },
+  "New desktop": {
+    "New desktop": "Desktop baru"
+  },
+  "New tab": {
+    "New tab": "Tab baru"
+  },
+  "New to all of it": {
+    "New to all of it": "Semuanya baru bagi saya"
+  },
+  "New to all of it. Click to change": {
+    "New to all of it. Click to change": "Semuanya baru. Klik untuk mengubah"
+  },
+  "New to me": {
+    "New to me": "Baru bagi saya"
+  },
+  "New window": {
+    "New window": "Window baru"
+  },
+  "New windows land on top. You dig for the one you want.": {
+    "New windows land on top. You dig for the one you want.": "Window baru muncul di atas. Anda harus mencari-cari yang Anda mau."
+  },
+  "Next": {
+    "Next": "Selanjutnya"
+  },
+  "Next chip": {
+    "Next chip": "Chip berikutnya"
+  },
+  "Next desktop": {
+    "Next desktop": "Desktop berikutnya"
+  },
+  "Next one now": {
+    "Next one now": "Ganti sekarang"
+  },
+  "Next or previous desktop": {
+    "Next or previous desktop": "Desktop berikutnya atau sebelumnya"
+  },
+  "Next wallpaper (random)": {
+    "Next wallpaper (random)": "Wallpaper berikutnya (acak)"
+  },
+  "Next window": {
+    "Next window": "Window berikutnya"
+  },
+  "Next<small id=\"vnext\">nothing yet</small>": {
+    "Next<small id=\"vnext\">nothing yet</small>": "Selanjutnya<small id=\"vnext\">belum ada</small>"
+  },
+  "Nicely done. The rest will come with use.": {
+    "Nicely done. The rest will come with use.": "Bagus. Sisanya akan menyusul seiring pemakaian."
+  },
+  "`sudo dnf install` works, and the package stays": {
+    "`sudo dnf install` works, and the package stays": "`sudo dnf install` berfungsi, dan paketnya tetap ada"
+  },
+  "No more desktops in use in that direction.": {
+    "No more desktops in use in that direction.": "Tidak ada desktop lagi yang dipakai ke arah itu."
+  },
+  "No need to open the app again. <b>Undo</b> puts it back.": {
+    "No need to open the app again. <b>Undo</b> puts it back.": "Tidak perlu membuka aplikasi lagi. <b>Urungkan</b> mengembalikannya."
+  },
+  "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": {
+    "No wrong answers, and you never have to set these up. Say <b>I know it</b> and that chapter gets a tick and is skipped. The bar at the top still takes you there.": "Tidak ada jawaban yang salah, dan Anda tidak wajib mengaturnya. Pilih <b>Sudah tahu</b>, maka bab itu diberi centang dan dilewati. Bar di atas tetap membawa Anda ke sana."
+  },
+  "Not answered yet": {
+    "Not answered yet": "Belum dijawab"
+  },
+  "Not checked yet": {
+    "Not checked yet": "Belum diperiksa"
+  },
+  "Not remembering.": {
+    "Not remembering.": "Tidak diingat."
+  },
+  "Not saved yet. Nothing changes until you press Save.": {
+    "Not saved yet. Nothing changes until you press Save.": "Belum disimpan. Tidak ada yang berubah sampai Anda menekan Simpan."
+  },
+  "Not this one: try again, or <b>Show me</b>.": {
+    "Not this one: try again, or <b>Show me</b>.": "Bukan yang itu: coba lagi, atau <b>Tunjukkan</b>."
+  },
+  "Not yet": {
+    "Not yet": "Belum"
+  },
+  "Not yet, I'll come back": {
+    "Not yet, I'll come back": "Belum, nanti saya kembali"
+  },
+  "Notes and plain text files": {
+    "Notes and plain text files": "Catatan dan file teks biasa"
+  },
+  "Notes and plain text files.": {
+    "Notes and plain text files.": "Catatan dan file teks biasa."
+  },
+  "Nothing found. Try another word.": {
+    "Nothing found. Try another word.": "Tidak ada yang ditemukan. Coba kata lain."
+  },
+  "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": {
+    "Nothing found. Try other words: “wifi”, “install”, “screenshot”.": "Tidak ada yang ditemukan. Coba kata lain: “wifi”, “instal”, “tangkapan layar”."
+  },
+  "Nothing here by default": {
+    "Nothing here by default": "Bawaannya kosong"
+  },
+  "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": {
+    "Nothing is shared unless you chose it. To see what you picked, and how to change each one, run:": "Tidak ada yang dibagikan kecuali Anda memilihnya. Untuk melihat pilihan Anda dan cara mengubahnya, jalankan:"
+  },
+  "Nothing matches.": {
+    "Nothing matches.": "Tidak ada yang cocok."
+  },
+  "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": {
+    "Nothing matches. Try “settings”, “files” or “screenshot”. Or press {Super+/} on your desktop for every shortcut.": "Tidak ada yang cocok. Coba “setelan”, “file” atau “tangkapan layar”. Atau tekan {Super+/} di desktop Anda untuk semua pintasan."
+  },
+  "Nothing on this mix yet": {
+    "Nothing on this mix yet": "Belum ada di campuran ini"
+  },
+  "Nothing to close. Open something first.": {
+    "Nothing to close. Open something first.": "Tidak ada yang bisa ditutup. Buka sesuatu dulu."
+  },
+  "Notification Center": {
+    "Notification Center": "Pusat Notifikasi"
+  },
+  "Notifications": {
+    "Notifications": "Notifikasi"
+  },
+  "Now<small id=\"vnow\">Version 2</small>": {
+    "Now<small id=\"vnow\">Version 2</small>": "Sekarang<small id=\"vnow\">Versi 2</small>"
+  },
+  "ONI BLUE (Version 2, previous)": {
+    "ONI BLUE (Version 2, previous)": "ONI BLUE (Versi 2, sebelumnya)"
+  },
+  "ONI BLUE (Version 3)": {
+    "ONI BLUE (Version 3)": "ONI BLUE (Versi 3)"
+  },
+  "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": {
+    "ONI BLUE comes with these, ready even offline. The ones marked <span class=\"src fh\">Flathub</span> update on their own once you're online. Remove one and it stays removed.": "ONI BLUE hadir dengan ini, siap dipakai bahkan saat offline. Yang bertanda <span class=\"src fh\">Flathub</span> diperbarui sendiri setelah Anda online. Yang Anda hapus tetap terhapus."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like Windows did.": {
+    "ONI BLUE is the operating system: it runs your computer, like Windows did.": "ONI BLUE adalah sistem operasi, yang menjalankan komputer Anda seperti Windows dulu."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": {
+    "ONI BLUE is the operating system: it runs your computer, like iOS or Android does on a phone.": "ONI BLUE adalah sistem operasi, yang menjalankan komputer Anda seperti iOS atau Android menjalankan ponsel."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like macOS did.": {
+    "ONI BLUE is the operating system: it runs your computer, like macOS did.": "ONI BLUE adalah sistem operasi, yang menjalankan komputer Anda seperti macOS dulu."
+  },
+  "ONI BLUE is the operating system: it runs your computer, like your last distro did.": {
+    "ONI BLUE is the operating system: it runs your computer, like your last distro did.": "ONI BLUE adalah sistem operasi, yang menjalankan komputer Anda seperti distro Anda sebelumnya."
+  },
+  "ONI BLUE is what <em>runs</em> your computer": {
+    "ONI BLUE is what <em>runs</em> your computer": "ONI BLUE yang <em>menjalankan</em> komputer Anda"
+  },
+  "ONI BLUE's own": {
+    "ONI BLUE's own": "Milik ONI BLUE sendiri"
+  },
+  "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": {
+    "ONI BLUE's own shortcuts: the Windows ones, plus a few extras. Super+/ shows them all.": "Pintasan bawaan ONI BLUE: pintasan Windows, ditambah beberapa pintasan lain. Super+/ menampilkan semuanya."
+  },
+  "Off": {
+    "Off": "Mati"
+  },
+  "Off: the bar shows the real level.": {
+    "Off: the bar shows the real level.": "Mati: bar menampilkan level sebenarnya."
+  },
+  "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": {
+    "Office, photo, video, design and 3D apps to pick from: WordCraft, PhotoCraft, FilmCraft, CADCraft and more. Add or remove it: `ujust artcraft on` or `ujust artcraft off`.": "Aplikasi kantor, foto, video, desain, dan 3D untuk dipilih: WordCraft, PhotoCraft, FilmCraft, CADCraft dan lainnya. Tambah atau hapus: `ujust artcraft on` atau `ujust artcraft off`."
+  },
+  "On <b>Auto</b>, ONI BLUE adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": {
+    "On <b>Auto</b>, ONI BLUE adds a slim bar only to windows that don't draw their own. When it guesses wrong, set that app yourself:": "Pada <b>Otomatis</b>, ONI BLUE menambahkan bar tipis hanya ke window yang tidak menggambar sendiri. Jika salah menebak, atur sendiri aplikasi itu:"
+  },
+  "On ONI BLUE": {
+    "On ONI BLUE": "Di ONI BLUE"
+  },
+  "On ONI BLUE: windows share the screen": {
+    "On ONI BLUE: windows share the screen": "Di ONI BLUE: window berbagi layar"
+  },
+  "On Windows": {
+    "On Windows": "Di Windows"
+  },
+  "On Windows: windows pile up": {
+    "On Windows: windows pile up": "Di Windows: window bertumpuk"
+  },
+  "On a Mac": {
+    "On a Mac": "Di Mac"
+  },
+  "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": {
+    "On a Mac keyboard, ⌘ is your Super key. Search for the thing you reach for.": "Di keyboard Mac, ⌘ adalah tombol Super Anda. Cari hal yang biasa Anda pakai."
+  },
+  "On a Mac: windows pile up": {
+    "On a Mac: windows pile up": "Di Mac: window bertumpuk"
+  },
+  "On a phone": {
+    "On a phone": "Di ponsel"
+  },
+  "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": {
+    "On a touchpad, swipe sideways with three fingers. With a mouse, hold {Super} and turn the scroll wheel.": "Di touchpad, usap ke samping dengan tiga jari. Dengan mouse, tahan {Super} dan putar roda mouse."
+  },
+  "On battery.": {
+    "On battery.": "Memakai baterai."
+  },
+  "On battery. Running low: plug it in.": {
+    "On battery. Running low: plug it in.": "Memakai baterai. Hampir habis: colokkan pengisi daya."
+  },
+  "On for all": {
+    "On for all": "Nyala untuk semua"
+  },
+  "On its own, a key just types. Hold Super, Ctrl or Alt first.": {
+    "On its own, a key just types. Hold Super, Ctrl or Alt first.": "Jika ditekan sendiri, tombol hanya mengetik. Tahan Super, Ctrl, atau Alt lebih dulu."
+  },
+  "On most computers: windows pile up": {
+    "On most computers: windows pile up": "Di kebanyakan komputer: window bertumpuk"
+  },
+  "On most desktops: windows pile up": {
+    "On most desktops: windows pile up": "Di kebanyakan desktop: window bertumpuk"
+  },
+  "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": {
+    "On your desktop it works at once. {Super+/} shows your shortcuts as they are now.": "Di desktop Anda, ini langsung bekerja. {Super+/} menampilkan pintasan Anda sebagaimana adanya sekarang."
+  },
+  "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": {
+    "On your desktop, <kbd>S</kbd> (or the gear) opens the picker's settings: when links ask, a default profile, web apps and more.": "Di desktop Anda, <kbd>S</kbd> (atau ikon roda gigi) membuka setelan pemilih: kapan tautan bertanya, profil standar, aplikasi web, dan lainnya."
+  },
+  "On your desktop, Enter copies the answer.": {
+    "On your desktop, Enter copies the answer.": "Di desktop Anda, Enter menyalin jawabannya."
+  },
+  "On your desktop, Enter opens <b>%1</b>.": {
+    "On your desktop, Enter opens <b>%1</b>.": "Di desktop Anda, Enter membuka <b>%1</b>."
+  },
+  "On: a battery held at the limit reads as 100%.": {
+    "On: a battery held at the limit reads as 100%.": "Nyala: baterai yang ditahan pada batas terbaca 100%."
+  },
+  "One box to <em>find</em> anything": {
+    "One box to <em>find</em> anything": "Satu kotak untuk <em>menemukan</em> apa saja"
+  },
+  "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Your Style** app": {
+    "One by one in DMS Settings → Plugins → Gestures, or a whole style in the **Your Style** app": "Satu per satu di Setelan DMS → Plugin → Gestur, atau satu gaya penuh di aplikasi **Gaya Anda**"
+  },
+  "One settings app for all of it": {
+    "One settings app for all of it": "Satu aplikasi setelan untuk semuanya"
+  },
+  "One window fills the screen.": {
+    "One window fills the screen.": "Satu window memenuhi layar."
+  },
+  "One window fills the screen. Open a second one, then drag one by its title bar.": {
+    "One window fills the screen. Open a second one, then drag one by its title bar.": "Satu window memenuhi layar. Buka yang kedua, lalu seret salah satunya lewat title bar-nya."
+  },
+  "Open %1": {
+    "Open %1": "Buka %1"
+  },
+  "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": {
+    "Open **Your Style** from the launcher and pick the style you know: Windows, Mac or GNOME": "Buka **Gaya Anda** dari launcher dan pilih gaya yang Anda kenal: Windows, Mac, atau GNOME"
+  },
+  "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": {
+    "Open DMS Settings → Users & accounts (your picture at the top of its menu), then click Add user.": "Buka Setelan DMS → User & akun (foto Anda di bagian atas menunya), lalu klik Tambahkan user."
+  },
+  "Open Files": {
+    "Open Files": "Buka File"
+  },
+  "Open Settings": {
+    "Open Settings": "Buka Setelan"
+  },
+  "Open Title bars": {
+    "Open Title bars": "Buka Title bar"
+  },
+  "Open a dialog": {
+    "Open a dialog": "Buka dialog"
+  },
+  "Open a new, empty desktop": {
+    "Open a new, empty desktop": "Buka desktop baru yang kosong"
+  },
+  "Open a profile, no link": {
+    "Open a profile, no link": "Buka profil, tanpa tautan"
+  },
+  "Open a terminal": {
+    "Open a terminal": "Buka terminal"
+  },
+  "Open a terminal with {Super+T} and run:": {
+    "Open a terminal with {Super+T} and run:": "Buka terminal dengan {Super+T} dan jalankan:"
+  },
+  "Open a terminal with {Super+T}, then a second one to see the split": {
+    "Open a terminal with {Super+T}, then a second one to see the split": "Buka terminal dengan {Super+T}, lalu satu lagi untuk melihat pembagiannya"
+  },
+  "Open an app": {
+    "Open an app": "Buka aplikasi"
+  },
+  "Open an issue and say what you see. Include what you tried.": {
+    "Open an issue and say what you see. Include what you tried.": "Buat issue dan ceritakan apa yang Anda lihat. Sertakan apa yang sudah Anda coba."
+  },
+  "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": {
+    "Open apps from the launcher (the logo at the bottom), drag windows by their title bars, use the buttons. Keys are optional.": "Buka aplikasi dari launcher (logo di bawah), seret window lewat title bar-nya, gunakan tombol-tombolnya. Pintasan keyboard opsional."
+  },
+  "Open it": {
+    "Open it": "Buka"
+  },
+  "Open link": {
+    "Open link": "Buka tautan"
+  },
+  "Open or close the overview of desktops and windows": {
+    "Open or close the overview of desktops and windows": "Buka atau tutup overview desktop dan window"
+  },
+  "Open quick settings": {
+    "Open quick settings": "Buka setelan cepat"
+  },
+  "Open quick settings with {Super+A}": {
+    "Open quick settings with {Super+A}": "Buka setelan cepat dengan {Super+A}"
+  },
+  "Open the clipboard history": {
+    "Open the clipboard history": "Buka riwayat clipboard"
+  },
+  "Open the launcher": {
+    "Open the launcher": "Buka launcher"
+  },
+  "Open the launcher, like the Start menu": {
+    "Open the launcher, like the Start menu": "Buka launcher, seperti menu Start"
+  },
+  "Open the power menu": {
+    "Open the power menu": "Buka menu daya"
+  },
+  "Open the task manager": {
+    "Open the task manager": "Buka pengelola tugas"
+  },
+  "Opened %1 in <b>%2</b>, in a private window.": {
+    "Opened %1 in <b>%2</b>, in a private window.": "%1 dibuka di <b>%2</b>, dalam window privat."
+  },
+  "Opened %1 in <b>%2</b>.": {
+    "Opened %1 in <b>%2</b>.": "%1 dibuka di <b>%2</b>."
+  },
+  "Opened a new window in <b>%1</b>, in a private window.": {
+    "Opened a new window in <b>%1</b>, in a private window.": "Window privat baru dibuka di <b>%1</b>."
+  },
+  "Opened a new window in <b>%1</b>.": {
+    "Opened a new window in <b>%1</b>.": "Window baru dibuka di <b>%1</b>."
+  },
+  "Opened from the launcher.": {
+    "Opened from the launcher.": "Dibuka dari launcher."
+  },
+  "Opened with {Super+Shift+T}.": {
+    "Opened with {Super+Shift+T}.": "Dibuka dengan {Super+Shift+T}."
+  },
+  "Opening %1": {
+    "Opening %1": "Membuka %1"
+  },
+  "Opens and makes archives: zip, 7z, tar, and opens rar too.": {
+    "Opens and makes archives: zip, 7z, tar, and opens rar too.": "Membuka dan membuat arsip: zip, 7z, tar, dan juga membuka rar."
+  },
+  "Opens photos and pictures.": {
+    "Opens photos and pictures.": "Membuka foto dan gambar."
+  },
+  "Other open windows": {
+    "Other open windows": "Window terbuka lainnya"
+  },
+  "Out of fullscreen.": {
+    "Out of fullscreen.": "Keluar dari layar penuh."
+  },
+  "Overview": {
+    "Overview": "Overview"
+  },
+  "Overview of desktops and windows": {
+    "Overview of desktops and windows": "Overview desktop dan window"
+  },
+  "Overview of windows and desktops": {
+    "Overview of windows and desktops": "Overview window dan desktop"
+  },
+  "PDF Viewer": {
+    "PDF Viewer": "Penampil PDF"
+  },
+  "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": {
+    "PDFs open in %1. Pick another in DMS Settings → Default apps → PDF reader.": "PDF dibuka di %1. Pilih yang lain di Setelan DMS → Aplikasi bawaan → Pembaca PDF."
+  },
+  "Part of the system": {
+    "Part of the system": "Bagian dari sistem"
+  },
+  "Parts of DMS": {
+    "Parts of DMS": "Bagian-bagian DMS"
+  },
+  "Paste (inside apps, as on Windows)": {
+    "Paste (inside apps, as on Windows)": "Paste (di dalam aplikasi, seperti di Windows)"
+  },
+  "Paste, in a terminal": {
+    "Paste, in a terminal": "Paste, di terminal"
+  },
+  "Path": {
+    "Path": "Path"
+  },
+  "Perfect": {
+    "Perfect": "Sempurna"
+  },
+  "Personal": {
+    "Personal": "Pribadi"
+  },
+  "Personalize → Background": {
+    "Personalize → Background": "Personalisasi → Latar Belakang"
+  },
+  "Pick %1": {
+    "Pick %1": "Pilih %1"
+  },
+  "Pick Auto, Show or Hide": {
+    "Pick Auto, Show or Hide": "Pilih Otomatis, Tampilkan atau Sembunyikan"
+  },
+  "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": {
+    "Pick a browser in DMS Settings → Default apps, and links still ask, with that browser first. Its settings (the gear, or <kbd>S</kbd>) can send links straight there, or <b>Never ask</b>.": "Pilih browser di Setelan DMS → Aplikasi bawaan, dan tautan tetap bertanya, dengan browser itu di urutan pertama. Setelannya (ikon roda gigi, atau <kbd>S</kbd>) bisa mengirim tautan langsung ke sana, atau <b>Jangan pernah tanya</b>."
+  },
+  "Pick a color from the screen": {
+    "Pick a color from the screen": "Pilih warna dari layar"
+  },
+  "Pick a part": {
+    "Pick a part": "Pilih satu bagian"
+  },
+  "Pick a piece": {
+    "Pick a piece": "Pilih satu bagian"
+  },
+  "Pick a style above.": {
+    "Pick a style above.": "Pilih gaya di atas."
+  },
+  "Pick a wallpaper": {
+    "Pick a wallpaper": "Pilih wallpaper"
+  },
+  "Pick a wallpaper with {Super+W}": {
+    "Pick a wallpaper with {Super+W}": "Pilih wallpaper dengan {Super+W}"
+  },
+  "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": {
+    "Pick any color on the screen with {Super+Shift+C}, like PowerToys.": "Pilih warna apa saja di layar dengan {Super+Shift+C}, seperti PowerToys."
+  },
+  "Pick one": {
+    "Pick one": "Pilih satu"
+  },
+  "Pick up at “%1”": {
+    "Pick up at “%1”": "Lanjutkan di “%1”"
+  },
+  "Pick up where I left off": {
+    "Pick up where I left off": "Lanjutkan dari terakhir kali"
+  },
+  "Pick what happened": {
+    "Pick what happened": "Pilih apa yang terjadi"
+  },
+  "Pick what's happening. Each one has a next step.": {
+    "Pick what's happening. Each one has a next step.": "Pilih apa yang terjadi. Masing-masing punya langkah berikutnya."
+  },
+  "Picked %1. Now choose Auto, Show or Hide for it.": {
+    "Picked %1. Now choose Auto, Show or Hide for it.": "%1 dipilih. Sekarang pilih Otomatis, Tampilkan atau Sembunyikan untuknya."
+  },
+  "Pictures/Screenshots": {
+    "Pictures/Screenshots": "Pictures/Screenshots"
+  },
+  "Pinch in or spread out": {
+    "Pinch in or spread out": "Cubit ke dalam atau renggangkan"
+  },
+  "Pinch in with your thumb and three fingers": {
+    "Pinch in with your thumb and three fingers": "Cubit ke dalam dengan ibu jari dan tiga jari"
+  },
+  "Pinned taskbar apps": {
+    "Pinned taskbar apps": "Aplikasi yang di-pin di taskbar"
+  },
+  "Places your windows": {
+    "Places your windows": "Menempatkan window Anda"
+  },
+  "Plays videos and music": {
+    "Plays videos and music": "Memutar video dan musik"
+  },
+  "Plays videos and music. It opens nearly any format.": {
+    "Plays videos and music. It opens nearly any format.": "Memutar video dan musik. Bisa membuka hampir semua format."
+  },
+  "Plug in": {
+    "Plug in": "Colokkan"
+  },
+  "Plug it in": {
+    "Plug it in": "Colokkan pengisi daya"
+  },
+  "Plugins": {
+    "Plugins": "Plugin"
+  },
+  "Plugins add the <em>little</em> things": {
+    "Plugins add the <em>little</em> things": "Plugin menambahkan hal-hal <em>kecil</em>"
+  },
+  "Plugins<br><small>The launcher, Your Style, Wisp…</small>": {
+    "Plugins<br><small>The launcher, Your Style, Wisp…</small>": "Plugin<br><small>Launcher, Gaya Anda, Wisp…</small>"
+  },
+  "Point at a layer": {
+    "Point at a layer": "Arahkan ke satu lapisan"
+  },
+  "Point at a piece": {
+    "Point at a piece": "Arahkan ke satu bagian"
+  },
+  "Power menu": {
+    "Power menu": "Menu daya"
+  },
+  "PowerToys Color Picker": {
+    "PowerToys Color Picker": "PowerToys Color Picker"
+  },
+  "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": {
+    "Press <kbd>R</kbd> and that site always opens in that profile. <kbd>Shift</kbd> with a number opens a private window. <kbd>C</kbd> copies the link.": "Tekan <kbd>R</kbd> dan situs itu selalu terbuka di profil tersebut. <kbd>Shift</kbd> dengan angka membuka window privat. <kbd>C</kbd> menyalin tautan."
+  },
+  "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": {
+    "Press <kbd>Shift</kbd>+<kbd>T</kbd> with the desktop selected, or use the buttons. On your desktop it's {Super+Shift+T}.": "Tekan <kbd>Shift</kbd>+<kbd>T</kbd> dengan desktop terpilih, atau gunakan tombolnya. Di desktop Anda, ini {Super+Shift+T}."
+  },
+  "Press Super+Q again to quit": {
+    "Press Super+Q again to quit": "Tekan Super+Q lagi untuk keluar"
+  },
+  "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": {
+    "Press a shortcut that opens an app and a glowing pill says what's opening, then fades when the window appears. A slow app never feels like a missed key.": "Tekan pintasan yang membuka aplikasi, dan pil bercahaya menunjukkan apa yang sedang dibuka, lalu memudar saat window muncul. Aplikasi yang lambat tidak lagi terasa seperti tombol yang terlewat."
+  },
+  "Press and release {Super}, or click the ONI BLUE logo at the left end of the dock": {
+    "Press and release {Super}, or click the ONI BLUE logo at the left end of the dock": "Tekan dan lepas {Super}, atau klik logo ONI BLUE di ujung kiri dock"
+  },
+  "Press it": {
+    "Press it": "Tekan"
+  },
+  "Press {Super+.}, search by name, and Enter types it and copies it.": {
+    "Press {Super+.}, search by name, and Enter types it and copies it.": "Tekan {Super+.}, cari berdasarkan nama, dan Enter mengetiknya sekaligus menyalinnya."
+  },
+  "Press {Super+/} and skim the shortcuts": {
+    "Press {Super+/} and skim the shortcuts": "Tekan {Super+/} dan lihat sekilas pintasannya"
+  },
+  "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": {
+    "Press {Super+/} any time for the full list. It reads your current setup, so it also shows shortcuts you changed. Change any of them in <b>DMS Settings → Keybinds</b>.": "Tekan {Super+/} kapan saja untuk daftar lengkap. Daftar ini membaca setelan Anda saat ini, jadi pintasan yang Anda ubah juga muncul. Ubah yang mana saja di <b>Setelan DMS → Tetapan Tombol</b>."
+  },
+  "Press {Super+Space} and open an app from the launcher": {
+    "Press {Super+Space} and open an app from the launcher": "Tekan {Super+Space} dan buka aplikasi dari launcher"
+  },
+  "Press {Super+Space} and type. The launcher finds apps, files, settings and more": {
+    "Press {Super+Space} and type. The launcher finds apps, files, settings and more": "Tekan {Super+Space} dan ketik. Launcher menemukan aplikasi, file, setelan dan lainnya"
+  },
+  "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": {
+    "Press {Super+Space} or click the logo in the dock for the launcher. {Super+I} for settings.": "Tekan {Super+Space} atau klik logo di dock untuk launcher. {Super+I} untuk setelan."
+  },
+  "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": {
+    "Press {Super+Space} or click the logo in the dock. Type to find apps, web apps, files and settings.": "Tekan {Super+Space} atau klik logo di dock. Ketik untuk menemukan aplikasi, aplikasi web, file, dan setelan."
+  },
+  "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Press {Super+Space}. Type to find apps, web apps, files and settings. Type = to do sums. {Super+R} runs a command, {Super+.} finds an emoji.": "Tekan {Super+Space}. Ketik untuk menemukan aplikasi, aplikasi web, file, dan setelan. Ketik = untuk berhitung. {Super+R} menjalankan perintah, {Super+.} mencari emoji."
+  },
+  "Previous": {
+    "Previous": "Sebelumnya"
+  },
+  "Previous desktop": {
+    "Previous desktop": "Desktop sebelumnya"
+  },
+  "Previous window": {
+    "Previous window": "Window sebelumnya"
+  },
+  "Private": {
+    "Private": "Pribadi"
+  },
+  "Procession": {
+    "Procession": "Prosesi"
+  },
+  "Projecting to a second screen": {
+    "Projecting to a second screen": "Memproyeksikan ke layar kedua"
+  },
+  "Protection": {
+    "Protection": "Proteksi"
+  },
+  "Pull-down quick settings": {
+    "Pull-down quick settings": "Setelan cepat tarik-turun"
+  },
+  "Put it back together": {
+    "Put it back together": "Satukan kembali"
+  },
+  "Question %1 of %2": {
+    "Question %1 of %2": "Pertanyaan %1 dari %2"
+  },
+  "Quick Settings / Action Center": {
+    "Quick Settings / Action Center": "Setelan Cepat / Pusat Aksi"
+  },
+  "Quick settings": {
+    "Quick settings": "Setelan cepat"
+  },
+  "Quickshell": {
+    "Quickshell": "Quickshell"
+  },
+  "Quickshell, in the middle": {
+    "Quickshell, in the middle": "Quickshell, di tengah"
+  },
+  "Quit?": {
+    "Quit?": "Keluar?"
+  },
+  "Quiz me": {
+    "Quiz me": "Uji saya"
+  },
+  "R": {
+    "R": "B"
+  },
+  "Read-only, every time. Your own files live in your home folder, which you can change freely.": {
+    "Read-only, every time. Your own files live in your home folder, which you can change freely.": "Hanya-baca, setiap saat. File Anda sendiri ada di folder home Anda, yang bebas Anda ubah."
+  },
+  "Reads PDFs: search, zoom, print and fill in forms.": {
+    "Reads PDFs: search, zoom, print and fill in forms.": "Membaca PDF: cari, zoom, cetak, dan isi formulir."
+  },
+  "Ready": {
+    "Ready": "Siap"
+  },
+  "Remember this site": {
+    "Remember this site": "Ingat situs ini"
+  },
+  "Report a problem": {
+    "Report a problem": "Laporkan masalah"
+  },
+  "Resize": {
+    "Resize": "Ubah ukuran"
+  },
+  "Resize a window": {
+    "Resize a window": "Ubah ukuran window"
+  },
+  "Resized. On your desktop, drag any edge between windows the same way.": {
+    "Resized. On your desktop, drag any edge between windows the same way.": "Ukuran diubah. Di desktop Anda, seret tepi mana pun di antara window dengan cara yang sama."
+  },
+  "Restart": {
+    "Restart": "Mulai lagi"
+  },
+  "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": {
+    "Restart and choose the older entry in the boot menu (hold Shift while the PC starts to see it).": "Mulai ulang dan pilih entri yang lebih lama di menu boot (tahan Shift saat PC menyala untuk melihatnya)."
+  },
+  "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": {
+    "Restart and choose the previous version in the boot menu (hold Shift while the PC starts to see it). Your files are never touched.": "Mulai ulang dan pilih versi sebelumnya di menu boot (tahan Shift saat PC menyala untuk melihatnya). File Anda tidak pernah disentuh."
+  },
+  "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": {
+    "Restart and hold Shift: the boot menu lists both versions. Pick the previous one.": "Mulai ulang dan tahan Shift: menu boot menampilkan kedua versi. Pilih yang sebelumnya."
+  },
+  "Restarting into Version %1…": {
+    "Restarting into Version %1…": "Memulai ulang ke Versi %1…"
+  },
+  "Restarting…": {
+    "Restarting…": "Memulai ulang…"
+  },
+  "Restore": {
+    "Restore": "Pulihkan"
+  },
+  "Restored to its tile.": {
+    "Restored to its tile.": "Kembali ke tile-nya."
+  },
+  "Results": {
+    "Results": "Hasil"
+  },
+  "Right-click": {
+    "Right-click": "Klik kanan"
+  },
+  "Right:": {
+    "Right:": "Kanan:"
+  },
+  "Rollback covers the system only. Use a backup app for your files": {
+    "Rollback covers the system only. Use a backup app for your files": "Rollback hanya mencakup sistem. Gunakan aplikasi pencadangan untuk file Anda"
+  },
+  "Run a command (launcher)": {
+    "Run a command (launcher)": "Jalankan perintah (launcher)"
+  },
+  "Run a health check": {
+    "Run a health check": "Jalankan pemeriksaan kesehatan"
+  },
+  "Run dialog": {
+    "Run dialog": "Dialog Run"
+  },
+  "Sakura teaboat": {
+    "Sakura teaboat": "Perahu teh sakura"
+  },
+  "Save": {
+    "Save": "Simpan"
+  },
+  "Save (inside apps)": {
+    "Save (inside apps)": "Simpan (di dalam aplikasi)"
+  },
+  "Save changes?": {
+    "Save changes?": "Simpan perubahan?"
+  },
+  "Saved. It works now.": {
+    "Saved. It works now.": "Tersimpan. Langsung berlaku."
+  },
+  "Says what's opening when you press a shortcut. ONI BLUE's own.": {
+    "Says what's opening when you press a shortcut. ONI BLUE's own.": "Menunjukkan apa yang dibuka saat Anda menekan pintasan. Milik ONI BLUE sendiri."
+  },
+  "Scale battery level to charge limit": {
+    "Scale battery level to charge limit": "Sesuaikan daya baterai dengan batas pengecasan"
+  },
+  "School": {
+    "School": "Sekolah"
+  },
+  "Score": {
+    "Score": "Skor"
+  },
+  "Screenshot": {
+    "Screenshot": "Tangkapan layar"
+  },
+  "Screenshot (⌘+Shift+4)": {
+    "Screenshot (⌘+Shift+4)": "Tangkapan layar (⌘+Shift+4)"
+  },
+  "Screenshot of a window": {
+    "Screenshot of a window": "Tangkapan layar window"
+  },
+  "Screenshot of an area": {
+    "Screenshot of an area": "Tangkapan layar area"
+  },
+  "Screenshot of the whole screen": {
+    "Screenshot of the whole screen": "Tangkapan layar seluruh layar"
+  },
+  "Screenshot saved": {
+    "Screenshot saved": "Tangkapan layar disimpan"
+  },
+  "Screenshots": {
+    "Screenshots": "Tangkapan layar"
+  },
+  "Scrolling": {
+    "Scrolling": "Ber-scrolling"
+  },
+  "Search": {
+    "Search": "Cari"
+  },
+  "Search (Win+S)": {
+    "Search (Win+S)": "Cari (Win+S)"
+  },
+  "Search apps, files and settings": {
+    "Search apps, files and settings": "Cari aplikasi, file, dan setelan"
+  },
+  "Search emoji by name": {
+    "Search emoji by name": "Cari emoji berdasarkan nama"
+  },
+  "Search the guide": {
+    "Search the guide": "Cari di panduan"
+  },
+  "Search the guide (/)": {
+    "Search the guide (/)": "Cari di panduan (/)"
+  },
+  "Search the guide: shortcuts, apps, updates, wallpapers…": {
+    "Search the guide: shortcuts, apps, updates, wallpapers…": "Cari di panduan: pintasan, aplikasi, pembaruan, wallpaper…"
+  },
+  "Search: settings, screenshot, store…": {
+    "Search: settings, screenshot, store…": "Cari: setelan, tangkapan layar, toko…"
+  },
+  "Search…": {
+    "Search…": "Cari…"
+  },
+  "See and change what each app may use: your files, camera, microphone, the internet.": {
+    "See and change what each app may use: your files, camera, microphone, the internet.": "Lihat dan ubah apa yang boleh dipakai tiap aplikasi: file, kamera, mikrofon, internet."
+  },
+  "See every privacy choice": {
+    "See every privacy choice": "Lihat semua pilihan privasi"
+  },
+  "See every window and desktop at once": {
+    "See every window and desktop at once": "Lihat semua window dan desktop sekaligus"
+  },
+  "See everything": {
+    "See everything": "Lihat semuanya"
+  },
+  "See everything at once with {Super+Tab}": {
+    "See everything at once with {Super+Tab}": "Lihat semuanya sekaligus dengan {Super+Tab}"
+  },
+  "See how it works": {
+    "See how it works": "Lihat cara kerjanya"
+  },
+  "See more": {
+    "See more": "Lihat selengkapnya"
+  },
+  "See title bars": {
+    "See title bars": "Lihat title bar"
+  },
+  "See-through": {
+    "See-through": "Tembus pandang"
+  },
+  "Select and copy": {
+    "Select and copy": "Pilih dan salin"
+  },
+  "Set up with %1": {
+    "Set up with %1": "Atur dengan %1"
+  },
+  "Settings": {
+    "Settings": "Setelan"
+  },
+  "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": {
+    "Settings: <b>DMS Settings → Plugins → Wisp</b>. Apps only or every shortcut, top, center or bottom, size, the keys, and how long to wait.": "Setelan: <b>Setelan DMS → Plugin → Wisp</b>. Hanya aplikasi atau semua pintasan, atas, tengah atau bawah, ukuran, tombolnya, dan berapa lama menunggu."
+  },
+  "Shortcuts are optional": {
+    "Shortcuts are optional": "Pintasan bersifat opsional"
+  },
+  "Shortcuts you set yourself are kept. <b>Back to ONI BLUE's defaults</b> undoes only what Your Style changed.": {
+    "Shortcuts you set yourself are kept. <b>Back to ONI BLUE's defaults</b> undoes only what Your Style changed.": "Pintasan yang Anda atur sendiri tetap dipertahankan. <b>Kembali ke bawaan ONI BLUE</b> hanya membatalkan apa yang diubah Gaya Anda."
+  },
+  "Show": {
+    "Show": "Tampilkan"
+  },
+  "Show desktop": {
+    "Show desktop": "Tampilkan desktop"
+  },
+  "Show every keyboard shortcut": {
+    "Show every keyboard shortcut": "Tampilkan semua pintasan keyboard"
+  },
+  "Show me": {
+    "Show me": "Tunjukkan"
+  },
+  "Show or hide the title bar on a window, and pick its buttons": {
+    "Show or hide the title bar on a window, and pick its buttons": "Tampilkan atau sembunyikan title bar pada window, dan pilih tombolnya"
+  },
+  "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": {
+    "Show or hide the title bar on a window, and pick its buttons. {Super+Shift+T}.": "Tampilkan atau sembunyikan title bar pada window, dan pilih tombolnya. {Super+Shift+T}."
+  },
+  "Show the desktop": {
+    "Show the desktop": "Tampilkan desktop"
+  },
+  "Show the desktop (again: back)": {
+    "Show the desktop (again: back)": "Tampilkan desktop (lagi: kembali)"
+  },
+  "Show the desktop (press again to go back)": {
+    "Show the desktop (press again to go back)": "Tampilkan desktop (tekan lagi untuk kembali)"
+  },
+  "Show your notifications": {
+    "Show your notifications": "Tampilkan notifikasi Anda"
+  },
+  "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": {
+    "Shows a battery backup (UPS) in the bar. Hidden until one is set up.": "Menampilkan baterai cadangan (UPS) di bar. Tersembunyi sampai UPS disiapkan."
+  },
+  "Six windows is plenty for a screen this small. Close one with {Super+Q}.": {
+    "Six windows is plenty for a screen this small. Close one with {Super+Q}.": "Enam window sudah cukup untuk layar sekecil ini. Tutup satu dengan {Super+Q}."
+  },
+  "Skip": {
+    "Skip": "Lewati"
+  },
+  "Skip to %1": {
+    "Skip to %1": "Lompat ke %1"
+  },
+  "Skips the rest of %1": {
+    "Skips the rest of %1": "Melewati sisa %1"
+  },
+  "Sleep": {
+    "Sleep": "Tidur"
+  },
+  "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": {
+    "Small add-ons for DMS. ONI BLUE brings several, like its launcher, Your Style, Title bars, Wisp and the color picker. Turn them on and off in DMS Settings → Plugins.": "Add-on kecil untuk DMS. ONI BLUE menyertakan beberapa, seperti launcher-nya, Gaya Anda, Title bar, Wisp, dan pemilih warna. Nyalakan atau matikan di Setelan DMS → Plugin."
+  },
+  "Snap": {
+    "Snap": "Lengketkan"
+  },
+  "Snap Layouts": {
+    "Snap Layouts": "Snap Layouts"
+  },
+  "Snap a window to the left": {
+    "Snap a window to the left": "Snap window ke kiri"
+  },
+  "Snap left": {
+    "Snap left": "Snap ke kiri"
+  },
+  "Snap right": {
+    "Snap right": "Snap ke kanan"
+  },
+  "Snap window left": {
+    "Snap window left": "Lengketkan window ke kiri"
+  },
+  "Snap window right": {
+    "Snap window right": "Lengketkan window ke kanan"
+  },
+  "Snapped left: it traded places with its neighbor.": {
+    "Snapped left: it traded places with its neighbor.": "Di-snap ke kiri: bertukar tempat dengan tetangganya."
+  },
+  "Snapped right: it traded places with its neighbor.": {
+    "Snapped right: it traded places with its neighbor.": "Di-snap ke kanan: bertukar tempat dengan tetangganya."
+  },
+  "Snapping works on tiled windows. Click one first.": {
+    "Snapping works on tiled windows. Click one first.": "Snap berfungsi pada window yang di-tile. Klik salah satu dulu."
+  },
+  "Snipping Tool": {
+    "Snipping Tool": "Snipping Tool"
+  },
+  "Solid": {
+    "Solid": "Solid"
+  },
+  "Solid or see-through": {
+    "Solid or see-through": "Solid atau tembus pandang"
+  },
+  "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": {
+    "Solid windows, or see-through at your DMS Window opacity, from a button in the bar.": "Window solid, atau tembus pandang sesuai Opasitas window DMS Anda, dari tombol di bar."
+  },
+  "Someone else wants to use this PC": {
+    "Someone else wants to use this PC": "Orang lain ingin memakai PC ini"
+  },
+  "Something broke after an update": {
+    "Something broke after an update": "Ada yang rusak setelah pembaruan"
+  },
+  "Something's wrong? Go back": {
+    "Something's wrong? Go back": "Ada yang salah? Kembali"
+  },
+  "Spaces": {
+    "Spaces": "Spaces"
+  },
+  "Special keys": {
+    "Special keys": "Tombol khusus"
+  },
+  "Sped up here: a new one every 5 seconds.": {
+    "Sped up here: a new one every 5 seconds.": "Dipercepat di sini: yang baru setiap 5 detik."
+  },
+  "Spin the comets": {
+    "Spin the comets": "Putar komet"
+  },
+  "Split-screen on a tablet, done for you": {
+    "Split-screen on a tablet, done for you": "Layar terbagi seperti di tablet, diatur otomatis"
+  },
+  "Spotlight (⌘+Space)": {
+    "Spotlight (⌘+Space)": "Spotlight (⌘+Space)"
+  },
+  "Spotlight and Launchpad": {
+    "Spotlight and Launchpad": "Spotlight dan Launchpad"
+  },
+  "Spotlight, the Dock, Finder": {
+    "Spotlight, the Dock, Finder": "Spotlight, Dock, Finder"
+  },
+  "Start from the very beginning": {
+    "Start from the very beginning": "Mulai dari awal sekali"
+  },
+  "Start here": {
+    "Start here": "Mulai di sini"
+  },
+  "Start menu": {
+    "Start menu": "Menu Start"
+  },
+  "Start menu, taskbar, File Explorer": {
+    "Start menu, taskbar, File Explorer": "Menu Start, taskbar, File Explorer"
+  },
+  "Start over": {
+    "Start over": "Mulai dari awal"
+  },
+  "Start the tour over": {
+    "Start the tour over": "Ulangi tur dari awal"
+  },
+  "Start the tour over?": {
+    "Start the tour over?": "Ulangi tur dari awal?"
+  },
+  "Start using ONI BLUE": {
+    "Start using ONI BLUE": "Mulai memakai ONI BLUE"
+  },
+  "Start with Super": {
+    "Start with Super": "Mulai dengan Super"
+  },
+  "Stays open while you look. Pick another, or close with %1": {
+    "Stays open while you look. Pick another, or close with %1": "Tetap terbuka selagi Anda melihat. Pilih yang lain, atau tutup dengan %1"
+  },
+  "Still blocked. Updates can't damage them either: each update is a complete new copy.": {
+    "Still blocked. Updates can't damage them either: each update is a complete new copy.": "Masih diblokir. Pembaruan juga tidak bisa merusaknya: setiap pembaruan adalah salinan baru yang lengkap."
+  },
+  "Still on <b>Version %1</b>. Nothing changed.": {
+    "Still on <b>Version %1</b>. Nothing changed.": "Masih di <b>Versi %1</b>. Tidak ada yang berubah."
+  },
+  "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": {
+    "Stuck? {Super+T} opens a terminal: `ujust check-health` checks everything.": "Buntu? {Super+T} membuka terminal: `ujust check-health` memeriksa semuanya."
+  },
+  "Sums and unit conversion": {
+    "Sums and unit conversion": "Hitungan dan konversi satuan"
+  },
+  "Sums, plus a scientific mode and unit conversion.": {
+    "Sums, plus a scientific mode and unit conversion.": "Hitungan, plus mode ilmiah dan konversi satuan."
+  },
+  "Super + drag": {
+    "Super + drag": "Super + seret"
+  },
+  "Super + right-drag": {
+    "Super + right-drag": "Super + seret dengan klik kanan"
+  },
+  "Super + scroll wheel": {
+    "Super + scroll wheel": "Super + roda mouse"
+  },
+  "Super, %1. Tap it": {
+    "Super, %1. Tap it": "Super, %1. Ketuk"
+  },
+  "Super: %1": {
+    "Super: %1": "Super: %1"
+  },
+  "Swipe or scroll": {
+    "Swipe or scroll": "Usap atau scroll"
+  },
+  "Swiped.": {
+    "Swiped.": "Diusap."
+  },
+  "Switch apps": {
+    "Switch apps": "Ganti aplikasi"
+  },
+  "Switch between dark and light": {
+    "Switch between dark and light": "Beralih antara gelap dan terang"
+  },
+  "Switch between frosted and solid": {
+    "Switch between frosted and solid": "Beralih antara tembus pandang dan solid"
+  },
+  "Switch desktops": {
+    "Switch desktops": "Ganti desktop"
+  },
+  "Switch desktops on a touchpad": {
+    "Switch desktops on a touchpad": "Beralih desktop di touchpad"
+  },
+  "Switch to another wallpaper": {
+    "Switch to another wallpaper": "Beralih ke wallpaper lain"
+  },
+  "Switch to the next window": {
+    "Switch to the next window": "Beralih ke window berikutnya"
+  },
+  "Switches DMS between light and dark mode, from a button in the bar.": {
+    "Switches DMS between light and dark mode, from a button in the bar.": "Mengalihkan DMS antara mode terang dan gelap, dari tombol di bar."
+  },
+  "System": {
+    "System": "Sistem"
+  },
+  "System Restore": {
+    "System Restore": "System Restore"
+  },
+  "System Settings": {
+    "System Settings": "Pengaturan Sistem"
+  },
+  "System services and drivers": {
+    "System services and drivers": "Layanan dan driver sistem"
+  },
+  "System tray (clock, Wi-Fi, volume)": {
+    "System tray (clock, Wi-Fi, volume)": "Baki sistem (jam, Wi-Fi, volume)"
+  },
+  "Take a screenshot of an area": {
+    "Take a screenshot of an area": "Ambil tangkapan layar area"
+  },
+  "Take it apart": {
+    "Take it apart": "Bongkar"
+  },
+  "Take your time.": {
+    "Take your time.": "Santai saja."
+  },
+  "Takes photos and videos": {
+    "Takes photos and videos": "Mengambil foto dan video"
+  },
+  "Takes photos and videos with your webcam.": {
+    "Takes photos and videos with your webcam.": "Mengambil foto dan video dengan webcam Anda."
+  },
+  "Talk, and your words are typed where the cursor is": {
+    "Talk, and your words are typed where the cursor is": "Bicaralah, dan kata-kata Anda diketik di tempat kursor berada"
+  },
+  "Tap it": {
+    "Tap it": "Ketuk"
+  },
+  "Task Manager": {
+    "Task Manager": "Task Manager"
+  },
+  "Task View / virtual desktops": {
+    "Task View / virtual desktops": "Task View / desktop virtual"
+  },
+  "Task manager (system monitor)": {
+    "Task manager (system monitor)": "Pengelola tugas (pemantau sistem)"
+  },
+  "Taskbar": {
+    "Taskbar": "Taskbar"
+  },
+  "Taskbar and system tray": {
+    "Taskbar and system tray": "Taskbar dan baki sistem"
+  },
+  "Ten desktops, <em>one key</em> away": {
+    "Ten desktops, <em>one key</em> away": "Sepuluh desktop, cukup <em>satu tombol</em>"
+  },
+  "Terminal": {
+    "Terminal": "Terminal"
+  },
+  "Terminal (Ghostty)": {
+    "Terminal (Ghostty)": "Terminal (Ghostty)"
+  },
+  "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": {
+    "Terminals ask first, so you never lose work by accident. Press {Super+Q} again to quit.": "Terminal bertanya dulu, jadi Anda tidak pernah kehilangan pekerjaan secara tidak sengaja. Tekan {Super+Q} lagi untuk keluar."
+  },
+  "Text Editor": {
+    "Text Editor": "Editor Teks"
+  },
+  "Text files open in %1.": {
+    "Text files open in %1.": "File teks dibuka di %1."
+  },
+  "That one does nothing by default.": {
+    "That one does nothing by default.": "Yang itu bawaannya tidak melakukan apa-apa."
+  },
+  "That one: %1.": {
+    "That one: %1.": "Yang itu: %1."
+  },
+  "That window is already on desktop %1.": {
+    "That window is already on desktop %1.": "Window itu sudah ada di desktop %1."
+  },
+  "That's Super. Hold it and press another key for a shortcut: {Super+T} opens a terminal, {Super+Space} the launcher.": {
+    "That's Super. Hold it and press another key for a shortcut: {Super+T} opens a terminal, {Super+Space} the launcher.": "Itu Super. Tahan dan tekan tombol lain untuk pintasan: {Super+T} membuka terminal, {Super+Space} launcher."
+  },
+  "The **Your Style** app has GNOME keys: Super+A for apps, Super+V for notifications, Super+Page Up and Page Down for desktops. Change any of them in DMS Settings → Keybinds.": {
+    "The **Your Style** app has GNOME keys: Super+A for apps, Super+V for notifications, Super+Page Up and Page Down for desktops. Change any of them in DMS Settings → Keybinds.": "Aplikasi **Gaya Anda** punya tombol GNOME: Super+A untuk aplikasi, Super+V untuk notifikasi, Super+Page Up dan Page Down untuk desktop. Ubah yang mana saja di Setelan DMS → Tetapan Tombol."
+  },
+  "The **Your Style** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": {
+    "The **Your Style** app: pick Mac. It can also make ⌘C and ⌘V work in apps, and put ⌘ next to the space bar": "Aplikasi **Gaya Anda**: pilih Mac. Aplikasi ini juga bisa membuat ⌘C dan ⌘V berfungsi di aplikasi, dan menaruh ⌘ di sebelah tombol spasi"
+  },
+  "The **Your Style** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": {
+    "The **Your Style** app: pick Windows. Win+S search, Win+; emoji and three-finger app switching come with it": "Aplikasi **Gaya Anda**: pilih Windows. Pencarian Win+S, emoji Win+;, dan peralihan aplikasi tiga jari sudah termasuk"
+  },
+  "The <b>Your Style</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": {
+    "The <b>Your Style</b> app sets shortcuts, touchpad gestures and scrolling the way your hands expect: like Windows, a Mac or GNOME. Pick each one on its own. Nothing changes until you press <b>Save</b>.": "Aplikasi <b>Gaya Anda</b> mengatur pintasan, gestur touchpad, dan scrolling sesuai kebiasaan tangan Anda: seperti Windows, Mac, atau GNOME. Pilih masing-masing secara terpisah. Tidak ada yang berubah sampai Anda menekan <b>Simpan</b>."
+  },
+  "The Calculator key opens the launcher's calculator": {
+    "The Calculator key opens the launcher's calculator": "Tombol Kalkulator membuka kalkulator di launcher"
+  },
+  "The Copilot key opens the launcher": {
+    "The Copilot key opens the launcher": "Tombol Copilot membuka launcher"
+  },
+  "The Display key switches the display mode": {
+    "The Display key switches the display mode": "Tombol Display mengganti mode display"
+  },
+  "The Dock": {
+    "The Dock": "Dock"
+  },
+  "The Explorer or My Computer key opens Files": {
+    "The Explorer or My Computer key opens Files": "Tombol Explorer atau My Computer membuka File"
+  },
+  "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": {
+    "The Linux system underneath: the drivers and the core programs. It updates in one piece and keeps the version before.": "Sistem Linux di bawahnya: driver dan program inti. Diperbarui dalam satu kesatuan dan menyimpan versi sebelumnya."
+  },
+  "The ONI BLUE logo in the dock opens all your apps. Or press {Super+Space}.": {
+    "The ONI BLUE logo in the dock opens all your apps. Or press {Super+Space}.": "Logo ONI BLUE di dock membuka semua aplikasi Anda. Atau tekan {Super+Space}."
+  },
+  "The Search key opens the launcher": {
+    "The Search key opens the launcher": "Tombol Search membuka launcher"
+  },
+  "The Settings app": {
+    "The Settings app": "Aplikasi Setelan"
+  },
+  "The Super key": {
+    "The Super key": "Tombol Super"
+  },
+  "The Super key on your keyboard": {
+    "The Super key on your keyboard": "Tombol Super di keyboard Anda"
+  },
+  "The Tools key opens Settings": {
+    "The Tools key opens Settings": "Tombol Tools membuka Setelan"
+  },
+  "The app store. Apps come from Flathub and update daily on their own.": {
+    "The app store. Apps come from Flathub and update daily on their own.": "Toko aplikasi. Aplikasi datang dari Flathub dan diperbarui setiap hari secara otomatis."
+  },
+  "The app store. Search for an app, install it, and it updates by itself.": {
+    "The app store. Search for an app, install it, and it updates by itself.": "Toko aplikasi. Cari aplikasi, instal, dan aplikasi itu diperbarui sendiri."
+  },
+  "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": {
+    "The bar across the top: desktops on the left, the clock in the middle, Wi-Fi, sound and the rest on the right.": "Bar di bagian atas: desktop di kiri, jam di tengah, Wi-Fi, suara dan lainnya di kanan."
+  },
+  "The bar at the top of the screen": {
+    "The bar at the top of the screen": "Bar di bagian atas layar"
+  },
+  "The bar, launcher and settings around your windows": {
+    "The bar, launcher and settings around your windows": "Bar, launcher, dan setelan di sekitar window Anda"
+  },
+  "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": {
+    "The base is a read-only image, and dnf adds packages on top of it: a package works at once and is still there after a restart. **System Packages** lists what you and your apps added. Each one makes updates a little slower, so get apps from Flathub and put CLI tools in Homebrew (`brew`) or a toolbox.": "Basisnya adalah image hanya-baca, dan dnf menambahkan paket di atasnya: paket langsung berfungsi dan tetap ada setelah dimulai ulang. **Paket Sistem** mencantumkan apa yang Anda dan aplikasi Anda tambahkan. Setiap paket membuat pembaruan sedikit lebih lambat, jadi ambil aplikasi dari Flathub dan taruh alat CLI di Homebrew (`brew`) atau toolbox."
+  },
+  "The chips that don't fit wait under <b>More</b>.": {
+    "The chips that don't fit wait under <b>More</b>.": "Chip yang tidak muat menunggu di bawah <b>Lainnya</b>."
+  },
+  "The dock at the bottom of the screen. The ONI BLUE logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": {
+    "The dock at the bottom of the screen. The ONI BLUE logo at its left end opens the launcher. Switch apps with {Alt+Tab} or {Super+Tab}": "Dock di bagian bawah layar. Logo ONI BLUE di ujung kirinya membuka launcher. Beralih aplikasi dengan {Alt+Tab} atau {Super+Tab}"
+  },
+  "The dock at the bottom. The ONI BLUE logo at its left end opens the launcher too.": {
+    "The dock at the bottom. The ONI BLUE logo at its left end opens the launcher too.": "Dock di bagian bawah. Logo ONI BLUE di ujung kirinya juga membuka launcher."
+  },
+  "The engine under the hood": {
+    "The engine under the hood": "Mesin di balik layar"
+  },
+  "The essentials": {
+    "The essentials": "Yang esensial"
+  },
+  "The foundation": {
+    "The foundation": "Fondasinya"
+  },
+  "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": {
+    "The gear opens its settings: which chips show, and their order. Web search stays off until you turn it on there. It speaks your desktop’s language.": "Ikon roda gigi membuka setelannya: chip mana yang tampil, dan urutannya. Pencarian web tetap mati sampai Anda menyalakannya di sana. Bahasanya mengikuti desktop Anda."
+  },
+  "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": {
+    "The gear opens the launcher's settings: which chips show, and their order. Typing <b>launcher settings</b> gets there too.": "Ikon roda gigi membuka setelan launcher: chip mana yang tampil, dan urutannya. Mengetik <b>setelan launcher</b> juga membawa ke sana."
+  },
+  "The home screen, the status bar and the pull-down settings on a phone": {
+    "The home screen, the status bar and the pull-down settings on a phone": "Layar utama, bilah status, dan setelan tarik-turun di ponsel"
+  },
+  "The keyboard light keys make it brighter or dimmer": {
+    "The keyboard light keys make it brighter or dimmer": "Tombol lampu keyboard membuatnya lebih terang atau lebih redup"
+  },
+  "The launcher": {
+    "The launcher": "Launcher"
+  },
+  "The launcher's own settings, found by name.": {
+    "The launcher's own settings, found by name.": "Setelan milik launcher sendiri, ditemukan lewat nama."
+  },
+  "The launcher. Press {Super+Space} on your desktop to get the real one. Pick an app.": {
+    "The launcher. Press {Super+Space} on your desktop to get the real one. Pick an app.": "Launcher. Tekan {Super+Space} di desktop Anda untuk yang asli. Pilih aplikasi."
+  },
+  "The list of all apps": {
+    "The list of all apps": "Daftar semua aplikasi"
+  },
+  "The menu bar": {
+    "The menu bar": "Bilah menu"
+  },
+  "The menu bar's app menus": {
+    "The menu bar's app menus": "Menu aplikasi di bilah menu"
+  },
+  "The menu bar, Dock, Spotlight and Control Center together": {
+    "The menu bar, Dock, Spotlight and Control Center together": "Bilah menu, Dock, Spotlight, dan Pusat Kontrol sekaligus"
+  },
+  "The mouse works too": {
+    "The mouse works too": "Mouse juga bisa dipakai"
+  },
+  "The new copy of the system takes over. The previous one stays on disk.": {
+    "The new copy of the system takes over. The previous one stays on disk.": "Salinan sistem yang baru mengambil alih. Yang sebelumnya tetap ada di disk."
+  },
+  "The next site you open will always go to the profile you pick. Click a link.": {
+    "The next site you open will always go to the profile you pick. Click a link.": "Situs berikutnya yang Anda buka akan selalu masuk ke profil yang Anda pilih. Klik tautan."
+  },
+  "The part of Windows that moves and snaps windows": {
+    "The part of Windows that moves and snaps windows": "Bagian Windows yang memindahkan dan men-snap window"
+  },
+  "The part of Windows you never see, with System Restore built in": {
+    "The part of Windows you never see, with System Restore built in": "Bagian Windows yang tidak pernah Anda lihat, dengan System Restore bawaan"
+  },
+  "The part of macOS that moves windows, plus Spaces": {
+    "The part of macOS that moves windows, plus Spaces": "Bagian macOS yang memindahkan window, plus Spaces"
+  },
+  "The part of macOS you never see, sealed so apps can't change it": {
+    "The part of macOS you never see, sealed so apps can't change it": "Bagian macOS yang tidak pernah Anda lihat, disegel agar aplikasi tidak bisa mengubahnya"
+  },
+  "The part that arranges your windows": {
+    "The part that arranges your windows": "Bagian yang mengatur window Anda"
+  },
+  "The parts that work differently from a classic distro. Try a few commands.": {
+    "The parts that work differently from a classic distro. Try a few commands.": "Bagian yang bekerja berbeda dari distro klasik. Coba beberapa perintah."
+  },
+  "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": {
+    "The picker asks which profile. Click a card, or press <kbd>1</kbd> to <kbd>3</kbd>. <kbd>C</kbd> copies the link instead.": "Pemilih menanyakan profil mana. Klik kartu, atau tekan <kbd>1</kbd> sampai <kbd>3</kbd>. <kbd>C</kbd> menyalin tautannya."
+  },
+  "The pieces": {
+    "The pieces": "Bagian-bagiannya"
+  },
+  "The recipe I told you about:": {
+    "The recipe I told you about:": "Resep yang saya ceritakan tadi:"
+  },
+  "The same in detail: find the biggest files and folders.": {
+    "The same in detail: find the biggest files and folders.": "Hal yang sama secara rinci: temukan file dan folder terbesar."
+  },
+  "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": {
+    "The same tab moves the buttons left or right, and sets <b>All windows</b> at once.": "Tab yang sama menggeser tombol ke kiri atau kanan, dan mengatur <b>Semua window</b> sekaligus."
+  },
+  "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": {
+    "The same: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}": "Sama saja: {Alt+Tab}, {Alt+F4}, {Ctrl+Alt+Del}"
+  },
+  "The session runs under uwsm": {
+    "The session runs under uwsm": "Sesi berjalan di bawah uwsm"
+  },
+  "The shell is fish": {
+    "The shell is fish": "Shell-nya fish"
+  },
+  "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": {
+    "The shell you actually use: the bar, dock, notifications, quick settings and settings app. Change anything in DMS Settings.": "Shell yang benar-benar Anda pakai: bar, dock, notifikasi, setelan cepat, dan aplikasi setelan. Ubah apa saja di Setelan DMS."
+  },
+  "The status bar on a phone": {
+    "The status bar on a phone": "Bilah status di ponsel"
+  },
+  "The strip on top of a window with its name and the close button. Changes work at once.": {
+    "The strip on top of a window with its name and the close button. Changes work at once.": "Bilah di atas window yang berisi nama dan tombol tutupnya. Perubahan langsung berlaku."
+  },
+  "The system underneath, which updates in one piece": {
+    "The system underneath, which updates in one piece": "Sistem di bawahnya, yang diperbarui dalam satu kesatuan"
+  },
+  "The system updates itself in the background and switches over on your next restart.": {
+    "The system updates itself in the background and switches over on your next restart.": "Sistem memperbarui dirinya di latar belakang dan beralih saat Anda memulai ulang berikutnya."
+  },
+  "The system updates itself overnight. A notification says when a restart will finish the update. After the restart, another shows what changed.": {
+    "The system updates itself overnight. A notification says when a restart will finish the update. After the restart, another shows what changed.": "Sistem memperbarui dirinya semalaman. Notifikasi memberi tahu kapan mulai ulang akan menyelesaikan pembaruan. Setelah mulai ulang, notifikasi lain menunjukkan apa yang berubah."
+  },
+  "The taskbar, Start menu, Action Center and lock screen together": {
+    "The taskbar, Start menu, Action Center and lock screen together": "Taskbar, menu Start, Pusat Aksi, dan layar kunci sekaligus"
+  },
+  "The terminal is Ghostty": {
+    "The terminal is Ghostty": "Terminalnya adalah Ghostty"
+  },
+  "The terminal, for typed commands.": {
+    "The terminal, for typed commands.": "Terminal, untuk perintah yang diketik."
+  },
+  "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": {
+    "The three comets in the logo tell the story: the version you run <b>now</b>, the <b>next</b> one waiting, and the one from <b>before</b>.": "Tiga komet di logo menceritakannya: versi yang Anda jalankan <b>sekarang</b>, yang <b>berikutnya</b> menunggu, dan yang <b>sebelumnya</b>."
+  },
+  "The top bar: the clock in the middle, Wi-Fi and volume on the right": {
+    "The top bar: the clock in the middle, Wi-Fi and volume on the right": "Bar atas: jam di tengah, Wi-Fi dan volume di kanan"
+  },
+  "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": {
+    "The version before is always kept. Pick it in the boot menu (hold Shift as the PC starts).": "Versi sebelumnya selalu disimpan. Pilih di menu boot (tahan Shift saat PC menyala)."
+  },
+  "The wheel moves from chip to chip.": {
+    "The wheel moves from chip to chip.": "Roda berpindah dari chip ke chip."
+  },
+  "The whole operating system: everything below, set up to work together.": {
+    "The whole operating system: everything below, set up to work together.": "Seluruh sistem operasi: semua di bawah ini, diatur agar bekerja bersama."
+  },
+  "The whole thing": {
+    "The whole thing": "Semuanya"
+  },
+  "These shortcuts change. All others stay as they are.": {
+    "These shortcuts change. All others stay as they are.": "Pintasan ini berubah. Yang lain tetap seperti semula."
+  },
+  "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": {
+    "They're built nightly and come in the background. They apply on restart, and the last version stays in the boot menu. `rpm-ostree status` shows what you're running.": "Dibuat setiap malam dan datang di latar belakang. Berlaku setelah dimulai ulang, dan versi sebelumnya tetap ada di menu boot. `rpm-ostree status` menampilkan versi yang Anda jalankan."
+  },
+  "They're lit. Click one.": {
+    "They're lit. Click one.": "Tombolnya menyala. Klik salah satu."
+  },
+  "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": {
+    "Things that run as root come from the system, not Homebrew. Look for a ujust command first, like `ujust install-tailscale`. If there isn't one, `sudo dnf install <name>` adds a Fedora package. It works at once and stays after a restart, and each package you add makes updates a little slower.": "Hal yang berjalan sebagai root datang dari sistem, bukan Homebrew. Cari perintah ujust dulu, misalnya `ujust install-tailscale`. Jika tidak ada, `sudo dnf install <name>` menambahkan paket Fedora. Langsung berfungsi dan tetap ada setelah dimulai ulang, tetapi setiap paket yang Anda tambah membuat pembaruan sedikit lebih lambat."
+  },
+  "Think of…": {
+    "Think of…": "Anggap saja…"
+  },
+  "This app always has a title bar.": {
+    "This app always has a title bar.": "Aplikasi ini selalu punya title bar."
+  },
+  "This app never has a title bar.": {
+    "This app never has a title bar.": "Aplikasi ini tidak pernah punya title bar."
+  },
+  "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": {
+    "This clears where you come from, your answers, the ticks in the bar and your first-ten-minutes list.": "Ini menghapus asal Anda, jawaban Anda, centang di bar, dan daftar sepuluh menit pertama Anda."
+  },
+  "This desktop has no window to carry. Pick one that does.": {
+    "This desktop has no window to carry. Pick one that does.": "Desktop ini tidak punya window untuk dibawa. Pilih yang punya."
+  },
+  "This guide as text": {
+    "This guide as text": "Panduan ini sebagai teks"
+  },
+  "This guide. Open it again from the launcher any time.": {
+    "This guide. Open it again from the launcher any time.": "Panduan ini. Buka lagi dari launcher kapan saja."
+  },
+  "This window": {
+    "This window": "Window ini"
+  },
+  "Three fingers left or right": {
+    "Three fingers left or right": "Tiga jari ke kiri atau kanan"
+  },
+  "Three fingers sideways": {
+    "Three fingers sideways": "Tiga jari ke samping"
+  },
+  "Three fingers up or down": {
+    "Three fingers up or down": "Tiga jari ke atas atau bawah"
+  },
+  "Tick it when done": {
+    "Tick it when done": "Centang jika selesai"
+  },
+  "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": {
+    "Tiling demo. Press T for a terminal, E for Files, Q to close, J to flip the split, F for fullscreen, Shift+F to float, arrow keys to snap and maximize.": "Demo tiling. Tekan T untuk terminal, E untuk File, Q untuk menutup, J untuk membalik split, F untuk layar penuh, Shift+F untuk mengambang, tombol panah untuk snap dan maximize."
+  },
+  "Tiling windows": {
+    "Tiling windows": "Window tiling"
+  },
+  "Time Machine": {
+    "Time Machine": "Time Machine"
+  },
+  "Title bars": {
+    "Title bars": "Title bar"
+  },
+  "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": {
+    "Title bars demo. Press Shift+T to open the Title bars tab, Escape to close it.": "Demo title bar. Tekan Shift+T untuk membuka tab Title bar, Escape untuk menutupnya."
+  },
+  "Title bars only where they're <em>needed</em>": {
+    "Title bars only where they're <em>needed</em>": "Title bar hanya saat <em>diperlukan</em>"
+  },
+  "Title bars: Auto, Show or Hide for each app": {
+    "Title bars: Auto, Show or Hide for each app": "Title bar: Otomatis, Tampilkan, atau Sembunyikan untuk tiap aplikasi"
+  },
+  "To leave full screen, click here or press F11": {
+    "To leave full screen, click here or press F11": "Untuk keluar dari layar penuh, klik di sini atau tekan F11"
+  },
+  "Touchpad": {
+    "Touchpad": "Touchpad"
+  },
+  "Touchpad gestures": {
+    "Touchpad gestures": "Gestur touchpad"
+  },
+  "Traditional": {
+    "Traditional": "Tradisional"
+  },
+  "Try a laptop without support": {
+    "Try a laptop without support": "Coba laptop tanpa dukungan"
+  },
+  "Try it: windows <em>split</em> the screen": {
+    "Try it: windows <em>split</em> the screen": "Coba: window <em>membagi</em> layar"
+  },
+  "Try these on your real desktop. Tick them off as you go. This guide remembers.": {
+    "Try these on your real desktop. Tick them off as you go. This guide remembers.": "Coba ini di desktop Anda sendiri. Centang satu per satu. Panduan ini mengingatnya."
+  },
+  "Try: fire, moon, heart": {
+    "Try: fire, moon, heart": "Coba: api, bulan, hati"
+  },
+  "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": {
+    "Turn on <b>Use ⌘ in apps, like a Mac</b>, and ⌘C and ⌘V copy and paste. On a PC keyboard, <b>Put ⌘ next to the space bar</b> swaps the keys.": "Nyalakan <b>Pakai ⌘ di aplikasi, seperti Mac</b>, lalu ⌘C dan ⌘V bisa menyalin dan paste. Di keyboard PC, <b>Taruh ⌘ di sebelah spasi</b> menukar tombolnya."
+  },
+  "Two title bars": {
+    "Two title bars": "Dua title bar"
+  },
+  "Two-finger click": {
+    "Two-finger click": "Klik dua jari"
+  },
+  "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": {
+    "Type <b>=</b> for sums and unit conversions. {Super+R} runs a command, {Super+.} finds an emoji.": "Ketik <b>=</b> untuk perhitungan dan konversi satuan. {Super+R} menjalankan perintah, {Super+.} mencari emoji."
+  },
+  "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": {
+    "Type <b>presets</b> in the launcher. The installer's <b>Your style</b> screen set it up once; change it here any time.": "Ketik <b>presets</b> di launcher. Layar <b>Gaya Anda</b> di penginstal sudah mengaturnya sekali; ubah di sini kapan saja."
+  },
+  "Type = in the launcher, or press the Calculator key": {
+    "Type = in the launcher, or press the Calculator key": "Ketik = di launcher, atau tekan tombol Kalkulator"
+  },
+  "Type an emoji": {
+    "Type an emoji": "Ketik emoji"
+  },
+  "Type in the box, or click a chip.": {
+    "Type in the box, or click a chip.": "Ketik di kotak, atau klik salah satu chip."
+  },
+  "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": {
+    "Underneath it all is Fedora Silverblue. It's <b>image-based</b> (also called atomic or immutable): the system is one sealed piece that apps can't change, and every update is a whole new copy.": "Di balik semuanya ada Fedora Silverblue. Sistemnya <b>berbasis image</b> (disebut juga atomic atau immutable): sistem adalah satu bagian tertutup yang tidak bisa diubah aplikasi, dan setiap pembaruan adalah salinan baru yang utuh."
+  },
+  "Undo": {
+    "Undo": "Urungkan"
+  },
+  "Undo (inside apps)": {
+    "Undo (inside apps)": "Urungkan (di dalam aplikasi)"
+  },
+  "Undone: %1 is back as it was.": {
+    "Undone: %1 is back as it was.": "Diurungkan: %1 kembali seperti semula."
+  },
+  "Unplug": {
+    "Unplug": "Cabut"
+  },
+  "Unsaved changes": {
+    "Unsaved changes": "Perubahan belum disimpan"
+  },
+  "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": {
+    "Up to 10 desktops (workspaces): your browser on one, chat on another, a game on a third. Drag sideways on the desktop, like a three-finger swipe.": "Hingga 10 desktop (workspace): browser di satu, obrolan di yang lain, game di yang ketiga. Seret ke samping di desktop, seperti usapan tiga jari."
+  },
+  "Update ready": {
+    "Update ready": "Pembaruan siap"
+  },
+  "Updates and undo": {
+    "Updates and undo": "Pembaruan dan pembatalan"
+  },
+  "Updates are whole images": {
+    "Updates are whole images": "Pembaruan berupa image utuh"
+  },
+  "Updates arrive whole, and the version before is always kept.": {
+    "Updates arrive whole, and the version before is always kept.": "Pembaruan datang utuh, dan versi sebelumnya selalu disimpan."
+  },
+  "Updates come at night": {
+    "Updates come at night": "Pembaruan datang di malam hari"
+  },
+  "Used to GNOME?": {
+    "Used to GNOME?": "Terbiasa dengan GNOME?"
+  },
+  "Utilities": {
+    "Utilities": "Utilitas"
+  },
+  "VPNs like Tailscale, drivers, anything that runs as root": {
+    "VPNs like Tailscale, drivers, anything that runs as root": "VPN seperti Tailscale, driver, apa pun yang berjalan sebagai root"
+  },
+  "Version %1": {
+    "Version %1": "Versi %1"
+  },
+  "Version %1 didn't start properly…": {
+    "Version %1 didn't start properly…": "Versi %1 tidak berjalan dengan benar…"
+  },
+  "Version %1, downloading": {
+    "Version %1, downloading": "Versi %1, mengunduh"
+  },
+  "Version %1, previous": {
+    "Version %1, previous": "Versi %1, sebelumnya"
+  },
+  "Version %1, ready": {
+    "Version %1, ready": "Versi %1, siap"
+  },
+  "Videos play in %1.": {
+    "Videos play in %1.": "Video diputar di %1."
+  },
+  "Voice typing (Win+H)": {
+    "Voice typing (Win+H)": "Pengetikan suara (Win+H)"
+  },
+  "Walk through an <em>update</em>": {
+    "Walk through an <em>update</em>": "Lihat cara kerja <em>pembaruan</em>"
+  },
+  "Wallpaper": {
+    "Wallpaper": "Wallpaper"
+  },
+  "Wallpaper picker": {
+    "Wallpaper picker": "Pemilih wallpaper"
+  },
+  "Wallpaper settings": {
+    "Wallpaper settings": "Setelan wallpaper"
+  },
+  "Wallpapers": {
+    "Wallpapers": "Wallpaper"
+  },
+  "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": {
+    "Want a different app? Pick it in <b>DMS Settings → Default apps</b>, or right-click the file → <b>Open with</b> → <b>Always use</b>. Your choice wins over ours.": "Ingin aplikasi lain? Pilih di <b>Setelan DMS → Aplikasi bawaan</b>, atau klik kanan file → <b>Buka dengan</b> → <b>Selalu gunakan</b>. Pilihan Anda menang atas pilihan kami."
+  },
+  "Want it floating?": {
+    "Want it floating?": "Ingin mengambang?"
+  },
+  "We'll compare everything to what you already know.": {
+    "We'll compare everything to what you already know.": "Kami akan membandingkan semuanya dengan yang sudah Anda kenal."
+  },
+  "Weather": {
+    "Weather": "Cuaca"
+  },
+  "Web": {
+    "Web": "Web"
+  },
+  "Web app · Chrome, Personal": {
+    "Web app · Chrome, Personal": "Aplikasi web · Chrome, Pribadi"
+  },
+  "Web app · Chrome, Work": {
+    "Web app · Chrome, Work": "Aplikasi web · Chrome, Kerja"
+  },
+  "Web apps": {
+    "Web apps": "Aplikasi web"
+  },
+  "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": {
+    "Web apps you install from your browser say which browser and profile they open, like “Gmail · Work”.": "Aplikasi web yang Anda instal dari browser menyebutkan browser dan profil yang dibukanya, seperti “Gmail · Kerja”."
+  },
+  "Web browser": {
+    "Web browser": "Browser web"
+  },
+  "Welcome": {
+    "Welcome": "Selamat Datang"
+  },
+  "Welcome back.": {
+    "Welcome back.": "Selamat datang kembali."
+  },
+  "Welcome to ONI BLUE": {
+    "Welcome to ONI BLUE": "Selamat datang di ONI BLUE"
+  },
+  "What DMS is built with (you never have to touch it)": {
+    "What DMS is built with (you never have to touch it)": "Bahan pembuat DMS (Anda tidak perlu menyentuhnya)"
+  },
+  "What ONI BLUE is": {
+    "What ONI BLUE is": "Apa itu ONI BLUE"
+  },
+  "What do you want to <em>install?</em>": {
+    "What do you want to <em>install?</em>": "Apa yang ingin <em>Anda instal?</em>"
+  },
+  "What does this computer share?": {
+    "What does this computer share?": "Apa yang dibagikan komputer ini?"
+  },
+  "What if it can't start?": {
+    "What if it can't start?": "Bagaimana jika tidak bisa dimulai?"
+  },
+  "What it is": {
+    "What it is": "Apa itu"
+  },
+  "What opens files": {
+    "What opens files": "Yang membuka file"
+  },
+  "What opens your <em>files</em>": {
+    "What opens your <em>files</em>": "Yang membuka <em>file</em> Anda"
+  },
+  "What you know": {
+    "What you know": "Yang Anda ketahui"
+  },
+  "What you want": {
+    "What you want": "Yang Anda inginkan"
+  },
+  "What's happening": {
+    "What's happening": "Yang sedang terjadi"
+  },
+  "When something's <em>wrong</em>": {
+    "When something's <em>wrong</em>": "Saat ada yang <em>salah</em>"
+  },
+  "When something's wrong": {
+    "When something's wrong": "Saat ada yang salah"
+  },
+  "Where did everything <em>go?</em>": {
+    "Where did everything <em>go?</em>": "Ke mana <em>semuanya pergi?</em>"
+  },
+  "Where it is": {
+    "Where it is": "Di mana letaknya"
+  },
+  "Where it lives": {
+    "Where it lives": "Tempatnya"
+  },
+  "Where most apps come from": {
+    "Where most apps come from": "Dari mana sebagian besar aplikasi berasal"
+  },
+  "Where things are": {
+    "Where things are": "Di mana letak berbagai hal"
+  },
+  "Where you come from": {
+    "Where you come from": "Asal Anda"
+  },
+  "Which chips show, and their order": {
+    "Which chips show, and their order": "Chip mana yang tampil, dan urutannya"
+  },
+  "Which keys?": {
+    "Which keys?": "Tombol yang mana?"
+  },
+  "Which side": {
+    "Which side": "Sisi mana"
+  },
+  "Window transparency": {
+    "Window transparency": "Transparansi window"
+  },
+  "Windows": {
+    "Windows": "Window"
+  },
+  "Windows Update": {
+    "Windows Update": "Windows Update"
+  },
+  "Windows as a whole": {
+    "Windows as a whole": "Window secara keseluruhan"
+  },
+  "Windows key": {
+    "Windows key": "Tombol Windows"
+  },
+  "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": {
+    "Windows start a little see-through. The <b>Window transparency</b> button in the top bar makes them solid; the sun and moon beside it switch light and dark.": "Awalnya window agak tembus pandang. Tombol <b>Transparansi window</b> di bar atas membuatnya solid; matahari dan bulan di sebelahnya beralih antara terang dan gelap."
+  },
+  "Wisp: a little light that says “on it”": {
+    "Wisp: a little light that says “on it”": "Wisp: cahaya kecil yang berkata “sedang diproses”"
+  },
+  "With one window there's nowhere else to go. Open another one, then drag again.": {
+    "With one window there's nowhere else to go. Open another one, then drag again.": "Dengan satu window, tidak ada tempat lain untuk dituju. Buka yang lain, lalu seret lagi."
+  },
+  "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": {
+    "With starship, zoxide (`cd` jumps to folders you use often), eza and bat. `micro` is the default editor. bash is still there.": "Dengan starship, zoxide (`cd` melompat ke folder yang sering Anda pakai), eza, dan bat. `micro` adalah editor standar. bash masih tersedia."
+  },
+  "With your thumb and three fingers: all apps, or an empty desktop": {
+    "With your thumb and three fingers: all apps, or an empty desktop": "Dengan jempol dan tiga jari: semua aplikasi, atau desktop kosong"
+  },
+  "Work": {
+    "Work": "Kerja"
+  },
+  "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. ONI BLUE asks first. Click a link in the chat.": {
+    "Work, personal, school. Most of us have several browser profiles, and links land in whichever was open last. ONI BLUE asks first. Click a link in the chat.": "Kerja, pribadi, sekolah. Kebanyakan dari kita punya beberapa profil browser, dan tautan masuk ke yang terakhir dibuka. ONI BLUE bertanya dulu. Klik tautan di obrolan."
+  },
+  "Writes an installer (.iso file) to a USB stick.": {
+    "Writes an installer (.iso file) to a USB stick.": "Menulis penginstal (file .iso) ke flash disk USB."
+  },
+  "Yes, I've got it": {
+    "Yes, I've got it": "Ya, saya paham"
+  },
+  "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": {
+    "You can switch any time with the %1 button at the top, or <kbd>F11</kbd>.": "Anda bisa beralih kapan saja dengan tombol %1 di atas, atau <kbd>F11</kbd>."
+  },
+  "You don't need the names to use it. They help when you search for help.": {
+    "You don't need the names to use it. They help when you search for help.": "Anda tidak perlu tahu namanya untuk memakainya. Namanya berguna saat Anda mencari bantuan."
+  },
+  "You don't need these names to use ONI BLUE. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": {
+    "You don't need these names to use ONI BLUE. They help when you search for help, or when someone says “that's a Hyprland thing”. Point at a piece.": "Anda tidak perlu nama-nama ini untuk memakai ONI BLUE. Namanya berguna saat Anda mencari bantuan, atau saat seseorang berkata “itu urusan Hyprland”. Arahkan ke salah satu bagian."
+  },
+  "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": {
+    "You have ten desktops: {Super+1} to {Super+0}, or swipe with three fingers.": "Anda punya sepuluh desktop: {Super+1} sampai {Super+0}, atau usap dengan tiga jari."
+  },
+  "You know dnf and a terminal": {
+    "You know dnf and a terminal": "Anda tahu dnf dan terminal"
+  },
+  "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": {
+    "You never need these: everything also works with the mouse. Click {Super} and every key that does something with it lights up. Click a lit key.": "Anda tidak wajib memakainya: semuanya juga bisa dengan mouse. Klik {Super}, dan setiap tombol yang berfungsi bersamanya menyala. Klik tombol yang menyala."
+  },
+  "You're <em>ready</em>": {
+    "You're <em>ready</em>": "Anda <em>siap</em>"
+  },
+  "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": {
+    "You're on <b>Version %1</b>. Version %2 stays in the boot menu, just in case. Your files didn't move.": "Anda memakai <b>Versi %1</b>. Versi %2 tetap ada di menu boot, untuk berjaga-jaga. File Anda tidak berpindah."
+  },
+  "You're on desktop <b>%1</b>.": {
+    "You're on desktop <b>%1</b>.": "Anda berada di desktop <b>%1</b>."
+  },
+  "You're on desktop <b>1</b>.": {
+    "You're on desktop <b>1</b>.": "Anda berada di desktop <b>1</b>."
+  },
+  "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": {
+    "You're running <b>Version %1</b>. Your files sit in the open center, apart from the system. Press step 1.": "Anda menjalankan <b>Versi %1</b>. File Anda berada di tengah yang terbuka, terpisah dari sistem. Tekan langkah 1."
+  },
+  "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": {
+    "You're running <b>Version 2</b>. Your files sit in the middle, apart from the system. Press step 1.": "Anda menjalankan <b>Versi 2</b>. File Anda berada di tengah, terpisah dari sistem. Tekan langkah 1."
+  },
+  "Your Style": {
+    "Your Style": "Gaya Anda"
+  },
+  "Your call": {
+    "Your call": "Pilihan Anda"
+  },
+  "Your files": {
+    "Your files": "File Anda"
+  },
+  "Your files and folders. Drives and USB sticks show up here too.": {
+    "Your files and folders. Drives and USB sticks show up here too.": "File dan folder Anda. Drive dan flash disk USB juga tampil di sini."
+  },
+  "Your files sit apart: updates and going back never touch them.": {
+    "Your files sit apart: updates and going back never touch them.": "File Anda terpisah: pembaruan dan kembali ke versi lama tidak pernah menyentuhnya."
+  },
+  "Your files<small>Separate. Never touched.</small>": {
+    "Your files<small>Separate. Never touched.</small>": "File Anda<small>Terpisah. Tidak pernah disentuh.</small>"
+  },
+  "Your first <em>ten minutes</em>": {
+    "Your first <em>ten minutes</em>": "<em>Sepuluh menit</em> pertama Anda"
+  },
+  "Your map": {
+    "Your map": "Peta Anda"
+  },
+  "Your own keys stay": {
+    "Your own keys stay": "Pintasan Anda sendiri tetap ada"
+  },
+  "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": {
+    "`/etc/os-release` says `ID=oni-blue` and `ID_LIKE=\"fedora\"`, like Bluefin. Install scripts that support Fedora read `ID_LIKE`. One that checks only `ID=fedora` may say \"unsupported\", so use its Fedora instructions or a toolbox.": "`/etc/os-release` berisi `ID=oni-blue` dan `ID_LIKE=\"fedora\"`, seperti Bluefin. Skrip instalasi yang mendukung Fedora membaca `ID_LIKE`. Skrip yang hanya memeriksa `ID=fedora` mungkin menyebut \"unsupported\", jadi gunakan petunjuk Fedora-nya atau toolbox."
+  },
+  "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": {
+    "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar and more), `xz` and `zstd`.": "`7z` (7-Zip), `zip`, `unzip`, `unar` (rar dan lainnya), `xz`, dan `zstd`."
+  },
+  "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": {
+    "`~/.config/hypr/hyprland.lua`, not the old `.conf` format. DMS owns the files in `~/.config/hypr/dms/`: shortcuts, colors, monitors and window rules. Edit those in DMS Settings, not by hand, or DMS will overwrite them. Put your own tweaks in `binds-user.lua` and your own files.": "`~/.config/hypr/hyprland.lua`, bukan format `.conf` yang lama. DMS mengelola file di `~/.config/hypr/dms/`: pintasan, warna, monitor, dan aturan window. Ubah lewat Setelan DMS, bukan secara manual, atau DMS akan menimpanya. Taruh penyesuaian Anda sendiri di `binds-user.lua` dan file Anda sendiri."
+  },
+  "a web link": {
+    "a web link": "tautan web"
+  },
+  "blue heart": {
+    "blue heart": "hati biru"
+  },
+  "brew, containers": {
+    "brew, containers": "brew, container"
+  },
+  "comet": {
+    "comet": "komet"
+  },
+  "current": {
+    "current": "saat ini"
+  },
+  "desktops demo": {
+    "desktops demo": "demo desktop"
+  },
+  "everyday things": {
+    "everyday things": "hal sehari-hari"
+  },
+  "fire": {
+    "fire": "api"
+  },
+  "fish · a demo terminal that explains, never runs": {
+    "fish · a demo terminal that explains, never runs": "fish · terminal demo yang menjelaskan, tidak pernah menjalankan"
+  },
+  "getting apps": {
+    "getting apps": "mendapatkan aplikasi"
+  },
+  "heart": {
+    "heart": "hati"
+  },
+  "hyprlock or swaylock": {
+    "hyprlock or swaylock": "hyprlock atau swaylock"
+  },
+  "iOS or Android on a phone": {
+    "iOS or Android on a phone": "iOS atau Android di ponsel"
+  },
+  "launcher settings": {
+    "launcher settings": "setelan launcher"
+  },
+  "limit": {
+    "limit": "batas"
+  },
+  "macOS as a whole": {
+    "macOS as a whole": "macOS secara keseluruhan"
+  },
+  "mako or swaync": {
+    "mako or swaync": "mako atau swaync"
+  },
+  "moon": {
+    "moon": "bulan"
+  },
+  "nothing waiting": {
+    "nothing waiting": "tidak ada yang menunggu"
+  },
+  "nothing yet": {
+    "nothing yet": "belum ada"
+  },
+  "overnight": {
+    "overnight": "semalam"
+  },
+  "private": {
+    "private": "privat"
+  },
+  "rocket": {
+    "rocket": "roket"
+  },
+  "rofi or fuzzel": {
+    "rofi or fuzzel": "rofi atau fuzzel"
+  },
+  "slide": {
+    "slide": "slide"
+  },
+  "sparkles": {
+    "sparkles": "kilauan"
+  },
+  "star": {
+    "star": "bintang"
+  },
+  "swww or hyprpaper, with matugen colors": {
+    "swww or hyprpaper, with matugen colors": "swww atau hyprpaper, dengan warna matugen"
+  },
+  "the Windows key": {
+    "the Windows key": "tombol Windows"
+  },
+  "the Windows key or ⌘ Command": {
+    "the Windows key or ⌘ Command": "tombol Windows atau ⌘ Command"
+  },
+  "the ⌘ Command key": {
+    "the ⌘ Command key": "tombol ⌘ Command"
+  },
+  "thumbs up": {
+    "thumbs up": "jempol"
+  },
+  "tiling demo": {
+    "tiling demo": "demo tiling"
+  },
+  "title bars": {
+    "title bars": "title bar"
+  },
+  "title bars demo": {
+    "title bars demo": "demo title bar"
+  },
+  "updates and Fedora Silverblue": {
+    "updates and Fedora Silverblue": "pembaruan dan Fedora Silverblue"
+  },
+  "wave": {
+    "wave": "lambaian"
+  },
+  "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": {
+    "{%1} carried <b>%2</b> from desktop %3 to desktop %4, and you went with it.": "{%1} membawa <b>%2</b> dari desktop %3 ke desktop %4, dan Anda ikut."
+  },
+  "{%1} moved to <b>%2</b>.": {
+    "{%1} moved to <b>%2</b>.": "{%1} dipindahkan ke <b>%2</b>."
+  },
+  "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": {
+    "{Alt+Space}: talk, then press it again. The first time, it asks to turn on": "{Alt+Space}: bicara, lalu tekan lagi. Pada pemakaian pertama, Anda diminta menyalakannya"
+  },
+  "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": {
+    "{Alt+Tab}. With Mac keys from the Your Style app: ⌘Tab": "{Alt+Tab}. Dengan tombol Mac dari aplikasi Gaya Anda: ⌘Tab"
+  },
+  "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Your Style app.": {
+    "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} is for the system: opening apps, moving windows and switching desktops. Want ⌘C and ⌘V? Turn on **Use ⌘ in apps, like a Mac** in the Your Style app.": "{Ctrl+C}, {Ctrl+V}, {Ctrl+Z}, {Ctrl+S}. {Super} untuk sistem: membuka aplikasi, memindahkan window, dan beralih desktop. Ingin ⌘C dan ⌘V? Nyalakan **Pakai ⌘ di aplikasi, seperti Mac** di aplikasi Gaya Anda."
+  },
+  "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": {
+    "{Ctrl+C}, {Ctrl+V}. In a terminal, use {Ctrl+Shift+C} and {Ctrl+Shift+V}.": "{Ctrl+C}, {Ctrl+V}. Di terminal, gunakan {Ctrl+Shift+C} dan {Ctrl+Shift+V}."
+  },
+  "{Super+.}": {
+    "{Super+.}": "{Super+.}"
+  },
+  "{Super+.}, like Win+.": {
+    "{Super+.}, like Win+.": "{Super+.}, seperti Win+."
+  },
+  "{Super+/} lists every shortcut any time.": {
+    "{Super+/} lists every shortcut any time.": "{Super+/} menampilkan semua pintasan kapan saja."
+  },
+  "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": {
+    "{Super+1} to {Super+0} go to desktops 1 to 10. {Super+Ctrl+Left} and {Super+Ctrl+Right} step through the ones in use.": "{Super+1} sampai {Super+0} menuju desktop 1 sampai 10. {Super+Ctrl+Left} dan {Super+Ctrl+Right} berpindah di antara yang sedang dipakai."
+  },
+  "{Super+A}": {
+    "{Super+A}": "{Super+A}"
+  },
+  "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": {
+    "{Super+A} opens quick settings: Wi-Fi, Bluetooth, sound, brightness.": "{Super+A} membuka setelan cepat: Wi-Fi, Bluetooth, suara, kecerahan."
+  },
+  "{Super+B} opens a profile without a link.": {
+    "{Super+B} opens a profile without a link.": "{Super+B} membuka profil tanpa tautan."
+  },
+  "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": {
+    "{Super+B}. Every link you click asks which browser and profile to use. The gear (or S) opens its settings": "{Super+B}. Setiap tautan yang Anda klik menanyakan browser dan profil yang dipakai. Ikon roda gigi (atau S) membuka setelannya"
+  },
+  "{Super+Down}": {
+    "{Super+Down}": "{Super+Down}"
+  },
+  "{Super+D}. Press it again to bring your windows back": {
+    "{Super+D}. Press it again to bring your windows back": "{Super+D}. Tekan lagi untuk mengembalikan window Anda"
+  },
+  "{Super+I}": {
+    "{Super+I}": "{Super+I}"
+  },
+  "{Super+I} opens DMS Settings, where almost everything here can be changed.": {
+    "{Super+I} opens DMS Settings, where almost everything here can be changed.": "{Super+I} membuka Setelan DMS, tempat hampir semua yang ada di sini bisa diubah."
+  },
+  "{Super+I}. Quick settings: {Super+A}": {
+    "{Super+I}. Quick settings: {Super+A}": "{Super+I}. Setelan cepat: {Super+A}"
+  },
+  "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": {
+    "{Super+J} flips a split. {Super+Left} {Super+Right} snap a window to a side.": "{Super+J} membalik split. {Super+Left} {Super+Right} men-snap window ke satu sisi."
+  },
+  "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": {
+    "{Super+Left}<span class=\"or\">or</span><kbd>→</kbd>": "{Super+Left}<span class=\"or\">atau</span><kbd>→</kbd>"
+  },
+  "{Super+L}": {
+    "{Super+L}": "{Super+L}"
+  },
+  "{Super+L} locks the screen.": {
+    "{Super+L} locks the screen.": "{Super+L} mengunci layar."
+  },
+  "{Super+N} shows your notifications.": {
+    "{Super+N} shows your notifications.": "{Super+N} menampilkan notifikasi Anda."
+  },
+  "{Super+P} switches to the next display profile": {
+    "{Super+P} switches to the next display profile": "{Super+P} beralih ke profil display berikutnya"
+  },
+  "{Super+Q}": {
+    "{Super+Q}": "{Super+Q}"
+  },
+  "{Super+Q} (terminals ask first)": {
+    "{Super+Q} (terminals ask first)": "{Super+Q} (terminal bertanya dulu)"
+  },
+  "{Super+R}": {
+    "{Super+R}": "{Super+R}"
+  },
+  "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": {
+    "{Super+Shift+1} to {Super+Shift+0} move the window you're in to that desktop, and you go with it.": "{Super+Shift+1} sampai {Super+Shift+0} memindahkan window yang sedang Anda pakai ke desktop itu, dan Anda ikut."
+  },
+  "{Super+Shift+C}": {
+    "{Super+Shift+C}": "{Super+Shift+C}"
+  },
+  "{Super+Shift+F} floats a window, and puts it back.": {
+    "{Super+Shift+F} floats a window, and puts it back.": "{Super+Shift+F} mengambangkan window, dan mengembalikannya."
+  },
+  "{Super+Shift+S} or {Print}": {
+    "{Super+Shift+S} or {Print}": "{Super+Shift+S} atau {Print}"
+  },
+  "{Super+Shift+S}. With Mac keys from the Your Style app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": {
+    "{Super+Shift+S}. With Mac keys from the Your Style app: ⌘⇧3, ⌘⇧4 and ⌘⇧5": "{Super+Shift+S}. Dengan tombol Mac dari aplikasi Gaya Anda: ⌘⇧3, ⌘⇧4, dan ⌘⇧5"
+  },
+  "{Super+Shift+T}, or <b>title bars</b> in the launcher": {
+    "{Super+Shift+T}, or <b>title bars</b> in the launcher": "{Super+Shift+T}, atau <b>title bar</b> di launcher"
+  },
+  "{Super+Space}": {
+    "{Super+Space}": "{Super+Space}"
+  },
+  "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": {
+    "{Super+Tab} <b>Overview.</b> Click a desktop to go there.": "{Super+Tab} <b>Overview.</b> Klik desktop untuk menuju ke sana."
+  },
+  "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": {
+    "{Super+Tab} shows every window and desktop at once. {Super+Ctrl+D} opens a fresh, empty desktop.": "{Super+Tab} menampilkan semua window dan desktop sekaligus. {Super+Ctrl+D} membuka desktop baru yang kosong."
+  },
+  "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": {
+    "{Super+Tab}, and {Super+Ctrl+Left} / {Super+Ctrl+Right}": "{Super+Tab}, dan {Super+Ctrl+Left} / {Super+Ctrl+Right}"
+  },
+  "{Super+Tab}, or swipe up with three fingers": {
+    "{Super+Tab}, or swipe up with three fingers": "{Super+Tab}, atau usap ke atas dengan tiga jari"
+  },
+  "{Super+T} opens it.": {
+    "{Super+T} opens it.": "{Super+T} membukanya."
+  },
+  "{Super+Up}": {
+    "{Super+Up}": "{Super+Up}"
+  },
+  "{Super+V}": {
+    "{Super+V}": "{Super+V}"
+  },
+  "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": {
+    "{Super+W} opens the wallpaper picker. To add your own pictures, open the **Wallpapers** app.": "{Super+W} membuka pemilih wallpaper. Untuk menambah gambar Anda sendiri, buka aplikasi **Wallpaper**."
+  },
+  "{Super} + drag": {
+    "{Super} + drag": "{Super} + seret"
+  },
+  "{Super} + right-drag": {
+    "{Super} + right-drag": "{Super} + seret dengan klik kanan"
+  },
+  "⌘+Q": {
+    "⌘+Q": "⌘+Q"
+  },
+  "⌘+Tab": {
+    "⌘+Tab": "⌘+Tab"
+  },
+  "Blender (GPU rendering)": {
+    "Blender (GPU rendering)": "Blender (render GPU)"
+  },
+  "Blender from blender.org that renders with an AMD or Intel graphics card. `ujust blender-gpu` adds it, and it updates daily. `ujust blender-gpu remove` takes it away. On NVIDIA, Blender from Bazaar already renders with the card.": {
+    "Blender from blender.org that renders with an AMD or Intel graphics card. `ujust blender-gpu` adds it, and it updates daily. `ujust blender-gpu remove` takes it away. On NVIDIA, Blender from Bazaar already renders with the card.": "Blender dari blender.org yang merender dengan kartu grafis AMD atau Intel. `ujust blender-gpu` menambahkannya, dan diperbarui setiap hari. `ujust blender-gpu remove` menghapusnya. Di NVIDIA, Blender dari Bazaar sudah merender dengan kartunya."
+  },
+  "Open AI Tools, type a name such as Claude, Codex, Hermes or Herdr, and click Install. The desktop app comes first and brings its command line along. Each tool shows its website, its license, what you need to use it, and how it installs: into your home folder, with no admin password, and system updates stay the same. Node.js, npm, uv and a C/C++ compiler are already here. Start a command line by typing its name in a terminal, such as claude; a desktop app shows in the launcher.": {
+    "Open AI Tools, type a name such as Claude, Codex, Hermes or Herdr, and click Install. The desktop app comes first and brings its command line along. Each tool shows its website, its license, what you need to use it, and how it installs: into your home folder, with no admin password, and system updates stay the same. Node.js, npm, uv and a C/C++ compiler are already here. Start a command line by typing its name in a terminal, such as claude; a desktop app shows in the launcher.": "Buka Alat AI, ketik nama seperti Claude, Codex, Hermes, atau Herdr, lalu klik Instal. Aplikasi desktop didahulukan dan membawa serta command line-nya. Setiap alat menampilkan situs web, lisensi, apa yang diperlukan untuk memakainya, dan cara instalasinya: ke folder home Anda, tanpa kata sandi admin, dan pembaruan sistem tidak berubah. Node.js, npm, uv, dan compiler C/C++ sudah tersedia. Jalankan command line dengan mengetik namanya di terminal, misalnya claude; aplikasi desktop tampil di launcher."
+  }
+}
