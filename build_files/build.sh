@@ -34,6 +34,24 @@ DMS_QML=${shells[0]%/shell.qml}
 for qv in "$(as_nobody dms qs --version --verbose 2>&1)" "$(quickshell --version --verbose 2>&1)"; do
   grep -qx 'Qt: \([0-9.]*\) (built against \1)' <<<"$qv"
 done
+# Window animations: DMS's own "DMS" style (owner, 2026-12-20), so DMS Settings -> Animations
+# shows what runs, and a change there edits it. DMS writes ~/.config/hypr/dms/animations.lua
+# only once that page changes; until then general.lua loads this, made here by DMS's own
+# generator (Common/CompositorAnimations.js, unchanged, run by node) with DMS's defaults.
+# A new DMS brings its new style with it (docs/MAINTAINING.md -> DMS settings).
+grep -q '^    compositorAnimationPreset: {$' "$DMS_QML"/Common/settings/SettingsSpec.js
+grep -A1 '^    compositorAnimationPreset: {$' "$DMS_QML"/Common/settings/SettingsSpec.js | grep 'def: "dms",' >/dev/null
+{ sed '1{/^\.pragma/d}' "$DMS_QML"/Common/CompositorAnimations.js
+  echo 'process.stdout.write(generate("hyprland", {}));'; } > /tmp/dms/anim.js
+{ printf '%s\n' "-- DMS's \"DMS\" animation style with DMS's defaults, as DMS $(rpm -q --qf '%{VERSION}' dms) writes it" \
+    "-- for Settings -> Animations. Made by Oni Blue's build from DMS's own generator; loaded" \
+    "-- by general.lua. Once you change that page, DMS's ~/.config/hypr/dms/animations.lua wins." ""
+  node /tmp/dms/anim.js; } > /usr/share/oni-blue/hypr/animations-dms.lua
+grep -q '^hl.animation({ leaf = "windowsIn", enabled = true, .*bezier = "dms_open"' /usr/share/oni-blue/hypr/animations-dms.lua
+grep -q '^hl.curve("dms_movement"' /usr/share/oni-blue/hypr/animations-dms.lua
+[ "$(grep -c '^hl.animation' /usr/share/oni-blue/hypr/animations-dms.lua)" -ge 30 ]
+grep -q 'pcall(dofile, "/usr/share/oni-blue/hypr/animations-dms.lua")' /usr/share/oni-blue/hypr/general.lua
+( ! grep -q 'slideSmooth' /usr/share/oni-blue/hypr/general.lua )
 # The greeter's Oni Blue look until someone syncs their own (tmpfiles oni-blue-greeter.conf):
 # the colors DMS makes from a new account's wallpaper, made here the same way, as nobody
 mkdir -p /usr/share/oni-blue/greeter

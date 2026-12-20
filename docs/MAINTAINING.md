@@ -354,10 +354,19 @@ leaves it alone. Found and fixed on 2026-11-29:
 
 Still ours, with no DMS setting: window corner shape (`rounding_power`), dwindle
 `precise_mouse_move`, `hover_icon_on_border`, the 1x scale for unknown screens (DMS's
-`outputs.lua` replaces it once Displays is saved), animations. DMS 2.2 has an Animations
-page (`compositorAnimationPreset` and friends): it writes `animations.lua` only once you
-change something there, and that file then wins over ours. Until then the page shows
-DMS's preset while ours runs; moving our curves into DMS's keys is still to do.
+`outputs.lua` replaces it once Displays is saved).
+
+Animations are DMS's own "DMS" style (owner, 2026-12-20, after a side-by-side video of
+the four styles in the VM). DMS 2.2's Animations page (`compositorAnimationPreset`,
+`compositorAnimationSlowdown`, `compositorAnimationOverrides`) writes `animations.lua`
+only once something there changes, and that file then wins. Until then the page shows
+its default style, so ours must be that same style: `build.sh` runs DMS's own generator
+(`Common/CompositorAnimations.js`, `generate("hyprland", {})`, unchanged, with node,
+from the shell DMS unpacked at build) into `/usr/share/oni-blue/hypr/animations-dms.lua`,
+and `general.lua` loads it. A new DMS brings its new style along; the build fails if the
+default preset stops being "dms" or the output loses its usual lines. Oni Blue's slide
+style (slide from the bottom, `slideSmooth`) ran until then; DMS can't express it (no
+slide style, no custom curve), which is why it went.
 
 Default browser: the picker keeps links (owner, 2026-11-30). Browsers make themselves
 the default (a browser's "Make default", Chromium's `xdg-settings`, Firefox through GIO),

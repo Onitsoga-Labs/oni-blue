@@ -302,13 +302,11 @@ pcall(hl.config, { misc = { focus_on_activate = true } })
 -- No "Hyprland was updated" notice or donation pop-up: Oni Blue updates Hyprland for you
 pcall(hl.config, { ecosystem = { no_update_news = true, no_donation_nag = true } })
 
--- ── Animations: smooth slide in/out ──
-hl.curve("slideSmooth", { type = "bezier", points = {{0.25, 1.0}, {0.5, 1.0}} })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 4, bezier = "slideSmooth", style = "slide bottom" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "slideSmooth", style = "slide top" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, bezier = "slideSmooth", style = "slide" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 3, bezier = "slideSmooth" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 2, bezier = "slideSmooth" })
+-- ── Animations: DMS's own "DMS" style (owner, 2026-12-20; Oni Blue's slide until then) ──
+-- The file is what DMS writes for that style, made at build by DMS's generator, so DMS
+-- Settings -> Animations shows what runs. DMS's own animations.lua loads after this once
+-- that page changes, and wins. docs/MAINTAINING.md -> DMS settings.
+pcall(dofile, "/usr/share/oni-blue/hypr/animations-dms.lua")
 
 -- Touchpad gestures: DMS Settings → Plugins → Gestures (see gestures.lua)
 pcall(dofile, "/usr/share/oni-blue/hypr/gestures.lua")
