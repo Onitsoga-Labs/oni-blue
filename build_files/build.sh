@@ -1179,6 +1179,9 @@ test -f /usr/share/wireplumber/scripts/oni/camera-off.lua
 grep -q 'custom.oni-privacy = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf
 ( ! grep -q 'custom.oni-camera-off = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf )
 gst-inspect-1.0 pipewiresink >/dev/null; gst-inspect-1.0 videotestsrc >/dev/null
+# Bar menus open on a click, not on hover (owner, 2026-12-20), with DMS's key still there
+jq -e '[.barConfigs[].hoverPopouts] | all(. == false)' /etc/skel/.config/dms/settings.json >/dev/null
+grep -q '^ *hoverPopouts: false,$' "$DMS_QML"/Common/settings/SettingsSpec.js
 grep -q '<annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-blue/camera</annotate>' \
     /usr/share/polkit-1/actions/com.onitsoga.oniblue.camera.policy
 python3 -c "import xml.dom.minidom as m; m.parse('/usr/share/polkit-1/actions/com.onitsoga.oniblue.camera.policy')"
