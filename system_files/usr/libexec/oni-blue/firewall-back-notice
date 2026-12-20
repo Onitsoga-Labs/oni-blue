@@ -1,0 +1,22 @@
+#!/bin/bash
+# One notice per account: firewalld left ONI BLUE (2026-12-20), and this PC had switched to
+# it, so oni-firewalld-gone.service turned ONI BLUE's firewall back on. Rules made with
+# firewall-cmd aren't carried over (firewalld's own format, gone with it). Run at login by
+# oni-firewall-back.service (user), only while the system's note is there.
+#   The mark holds the note's text (the time of the switch): shown again only for a new
+#   note (switched again after a rollback), whatever the clock says.
+#   An account made after the switch never needed it: marked without a word.
+#   Marked only once the notice was shown.
+NOTE=/var/lib/oni-blue/firewall-back
+d=${XDG_STATE_HOME:-$HOME/.local/state}/oni-blue
+SEEN=$d/firewall-back-seen
+note=$(cat "$NOTE") || exit 0
+mark() { mkdir -p "$d" && printf '%s\n' "$note" > "$SEEN"; }
+[ "$(cat "$SEEN" 2>/dev/null)" = "$note" ] && exit 0
+born=$(stat -c %W "$HOME" 2>/dev/null || echo 0)
+[ ! -f "$SEEN" ] && [ "${born:-0}" -gt "$(stat -c %Y "$NOTE")" ] && { mark; exit 0; }
+sleep 10   # after DMS can show notifications
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
+notify-send -a "ONI BLUE" -i security-high "$(T "ONI BLUE's firewall is back on")" \
+    "$(T "firewalld is no longer part of ONI BLUE, so ONI BLUE's own firewall protects this PC again. Ports you opened with firewall-cmd are closed: open them again in Security → Firewall.")" || exit 1
+mark

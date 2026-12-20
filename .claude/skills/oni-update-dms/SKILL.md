@@ -73,3 +73,14 @@ file and system files DMS reads.
    (`settings.json`, `session.json`, `colors.json`, `.local/state/memory.json`) against
    `/usr/lib/tmpfiles.d/oni-blue-greeter.conf`, and its sysusers name (`greeter`) against
    ours. The build checks the rest. docs/MAINTAINING.md -> Login screen.
+   Weather before login: `GreeterContent.qml` `initWeatherService` and `WeatherService`
+   must still stop on `lockScreenShowWeather` false; the seeded `lockScreenWidgetInstances`
+   must match `lockWidgetDefaults()` in `SharedSettingsSpec.js` (the build checks ids and
+   count). docs/MAINTAINING.md -> Login screen.
+10. Animations: the build runs `generate("hyprland", {})` from `Common/CompositorAnimations.js`
+   into `/usr/share/oni-blue/hypr/animations-dms.lua`. If the build fails there, read the new
+   generator (its name, arguments, the default preset in `SettingsSpec.js`) and adjust the
+   build lines, never the output. docs/MAINTAINING.md -> DMS settings.
+11. Firewall page: `core/internal/server/firewall/types.go` `Installed()` must still look only
+   for firewalld and ufw, neither of which the image has. If it starts finding something we
+   ship (nftables itself), DMS's page comes back and misreads our rules: tell the owner.

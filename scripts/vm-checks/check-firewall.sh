@@ -62,7 +62,7 @@ as systemd-run --user --collect --quiet --unit=oni-fw-web python3 -m http.server
 as systemd-run --user --collect --quiet --unit=oni-fw-local python3 -m http.server 8081 --bind 127.0.0.1
 as systemd-run --user --collect --quiet --unit=oni-fw-app /usr/libexec/oni-blue/security-app firewall
 sleep 4
-ok "window open, floating (a settings window)" "wins | jq -e 'length == 1 and .[0].floating == true'"
+ok "window open, tiled like any window (owner, 2026-12-14)" "wins | jq -e 'length == 1 and .[0].floating == false'"
 as /usr/libexec/oni-blue/security-app firewall; sleep 1
 ok "second launch: still one window"  "wins | jq -e 'length == 1'"
 shot window 1
@@ -137,6 +137,44 @@ shot off 4
 priv use-oni
 ok "on again, SSH still open"         "systemctl -q is-active oni-firewall.service && tcp 22"
 shot on-again 4
+
+# firewalld left the image (2026-12-20): DMS hides its page, use-firewalld explains, and a PC
+# that had switched to it gets ours back once, with one notice per account
+ok "firewalld isn't installed"        "! rpm -q firewalld && ! command -v firewall-cmd"
+ok "use-firewalld says how, changes nothing" "! $FW use-firewalld && systemctl -q is-active oni-firewall.service"
+# A PC that switched to firewalld while the SSH server was on: firewalld's zone let SSH in
+SSHD0=$(systemctl is-enabled sshd.service 2>/dev/null)
+$FW close 22/tcp >/dev/null
+systemctl disable --now oni-firewall.service
+systemctl enable sshd.service 2>/dev/null
+ln -sf /usr/lib/systemd/system/firewalld.service /etc/systemd/system/multi-user.target.wants/firewalld.service
+systemctl daemon-reload
+systemctl start oni-firewalld-gone.service; sleep 3
+ok "a PC that chose firewalld: ours on again" "systemctl -q is-active oni-firewall.service && nft list table inet oni_blue"
+ok "... and enabled for the next start" "systemctl -q is-enabled oni-firewall.service"
+ok "... SSH still reachable (server on)"  "tcp 22 && rule ssh '.on == true'"
+ok "... the dead firewalld link is gone" "[ ! -L /etc/systemd/system/multi-user.target.wants/firewalld.service ]"
+ok "... and the note for the notice is there" "test -s /var/lib/oni-blue/firewall-back"
+[ "$SSHD0" = enabled ] || systemctl disable sshd.service 2>/dev/null
+SEEN=/var/home/oni/.local/state/oni-blue/firewall-back-seen
+# Notify calls, counted while the notice runs (dbus-monitor started directly, so kill reaches it)
+notices() {
+    sudo -u oni DBUS_SESSION_BUS_ADDRESS=unix:path=$R/bus dbus-monitor --session "type='method_call',interface='org.freedesktop.Notifications',member='Notify'" > /tmp/fw-notify.log 2>&1 & local m=$!
+    sleep 1; as systemctl --user start oni-firewall-back.service; sleep 1; as systemctl --user start oni-firewall-back.service; sleep 1
+    kill $m; wait $m 2>/dev/null
+    grep -c 'string "ONI BLUE.s firewall is back on"' /tmp/fw-notify.log
+}
+rm -f $SEEN
+ok "one notice: ours is back on"      "[ \$(notices) = 1 ]"
+ok "... marked as seen"               "test -f $SEEN"
+shot back-notice 1
+date -Is -d '+1 min' > /var/lib/oni-blue/firewall-back   # a second switch, its time ahead of the clock
+ok "switched again later: one more notice" "[ \$(notices) = 1 ]"
+rm -f $SEEN; touch -d '2000-01-01' /var/lib/oni-blue/firewall-back
+ok "an account made after the switch: no notice, marked" "[ \$(notices) = 0 ] && test -f $SEEN"
+ok "the boot step runs only for that PC" "systemctl start oni-firewalld-gone.service; [ \"\$(systemctl show -p ConditionResult --value oni-firewalld-gone.service)\" = no ]"
+rm -f /var/lib/oni-blue/firewall-back $SEEN /tmp/fw-notify.log
+$FW open 22/tcp >/dev/null   # as before this part: the SSH rule on, for the reboot check
 
 A=$(wins | jq -r '.[0].address'); as hyprctl eval "hl.dispatch(hl.dsp.window.close({ window = \"address:$A\" }))" >/dev/null; sleep 2
 ok "closed: nothing left running"     "! pgrep -u oni -f security-app/shell.qml"

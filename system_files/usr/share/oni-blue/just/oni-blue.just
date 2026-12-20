@@ -333,8 +333,8 @@ countme state="on":
 # Oni Blue's firewall: the same protection as Fedora Workstation's, but port 22 (ssh)
 # is closed. "open 8080/tcp" or "close 8080/tcp" turns the rule for that port on or off
 # (or adds one); rules stay in /etc/oni-blue/firewall-rules.json, so updates keep them. "use-firewalld"
-# goes back to Fedora's firewalld (for firewall-cmd guides); "use-oni" comes back (and
-# turns it on after "off"). Security → Firewall in the launcher does the same with clicks.
+# switches to Fedora's firewalld, once you add it (sudo rpm-ostree install firewalld, then
+# restart; it isn't in the image); "use-oni" comes back (and turns it on after "off"). Security → Firewall in the launcher does the same with clicks.
 # Firewall: status, open|close PORT/tcp, off, use-firewalld|use-oni (your choice is kept)
 firewall action="status" port="":
     #!/usr/bin/env bash

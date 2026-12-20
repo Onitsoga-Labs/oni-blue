@@ -1,0 +1,17 @@
+# Once per account, after oni-firewalld-gone.service turned ONI BLUE's firewall back on
+# because firewalld left the image. See /usr/libexec/oni-blue/firewall-back-notice
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Say that ONI BLUE's firewall is back on
+ConditionPathExists=/var/lib/oni-blue/firewall-back
+PartOf=graphical-session.target
+After=graphical-session.target dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/firewall-back-notice
+
+[Install]
+WantedBy=graphical-session.target

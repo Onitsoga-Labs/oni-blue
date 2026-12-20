@@ -1,7 +1,7 @@
 #!/bin/bash
 # Oni Blue's firewall: oni-firewall.service, `ujust firewall` and the Security app
 # (its Firewall page, /usr/share/oni-blue/security-app, through pkexec). Runs as root, except `list`.
-#   load | unload | status | list | open PORT/PROTO... | close PORT/PROTO... | off | use-firewalld | use-oni
+#   load | unload | status | list | open PORT/PROTO... | close PORT/PROTO... | off | use-firewalld | use-oni | firewalld-gone
 #   rule-save ID|new NAME PORTS tcp|udp|both on|off | rule-on ID on|off | rule-delete ID
 # The base: /usr/share/oni-blue/firewall/oni-blue.nft (updates with the OS), ports 1025-65535
 # open and 1-1024 closed, like Fedora Workstation. Then the rules in
@@ -155,7 +155,11 @@ load() {
 
 ours_active() {
     systemctl -q is-active oni-firewall.service && return 0
-    echo "ONI BLUE's firewall is off, firewalld is in charge. Use firewall-cmd, or go back: ujust firewall use-oni" >&2
+    if systemctl -q is-active firewalld.service 2>/dev/null; then
+        echo "ONI BLUE's firewall is off, firewalld is in charge. Use firewall-cmd, or go back: ujust firewall use-oni" >&2
+    else
+        echo "ONI BLUE's firewall is off. Turn it on first: ujust firewall use-oni" >&2
+    fi
     exit 1
 }
 
@@ -256,6 +260,8 @@ case "${1:-}" in
     exit 0 ;;
   off)
     systemctl disable --now oni-firewall.service
+    # Off means off, firewalld too if someone installed it
+    [ ! -e /usr/lib/systemd/system/firewalld.service ] || systemctl disable --now firewalld.service
     echo "The firewall is off: every port is open to your network. It stays off after restarts."
     echo "Turn it on: ujust firewall use-oni" ;;
   unload) nft delete table inet oni_blue 2>/dev/null || true ;;
@@ -282,13 +288,38 @@ case "${1:-}" in
     if batch yours | nft -c -f - >/dev/null; then echo "  They load fine."
     else echo "  They have an error (above): ONI BLUE's rules are on, yours are not."; fi ;;
   use-firewalld)
+    # Not in the image since 2026-12-20 (DMS's Firewall page hides while it's gone)
+    if [ ! -e /usr/lib/systemd/system/firewalld.service ]; then
+        echo "firewalld isn't part of ONI BLUE any more: ONI BLUE's firewall does the same job." >&2
+        echo "To use it anyway: sudo rpm-ostree install firewalld, restart, then ujust firewall use-firewalld." >&2
+        exit 1
+    fi
     systemctl disable --now oni-firewall.service
     systemctl enable --now firewalld.service
     echo "firewalld is in charge now (zone $(firewall-cmd --get-default-zone)). It stays after updates."
     echo "Back to ONI BLUE's firewall: ujust firewall use-oni" ;;
   use-oni)
-    systemctl disable --now firewalld.service
+    # firewalld is there only if someone installed it (rpm-ostree)
+    [ ! -e /usr/lib/systemd/system/firewalld.service ] || systemctl disable --now firewalld.service
     systemctl enable --now oni-firewall.service
     echo "ONI BLUE's firewall is in charge now. It stays after updates." ;;
+  firewalld-gone)
+    # oni-firewalld-gone.service, at boot: firewalld left the image and this PC had switched
+    # to it. Ours comes back on (no reload mid-boot: --no-reload, then a queued start, still
+    # before network-pre.target), and the note tells each account (oni-firewall-back.service)
+    [ ! -e /usr/lib/systemd/system/firewalld.service ] || exit 0
+    rm -f /etc/systemd/system/multi-user.target.wants/firewalld.service \
+          /etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service
+    # firewalld's FedoraWorkstation zone let SSH in, ours keeps 22 closed until its rule is on:
+    # with the SSH server on, a PC reached over SSH would lock its owner out at this boot
+    if systemctl -q is-enabled sshd.service 2>/dev/null; then
+        edit --arg id ssh '.rules |= map(if .id == $id then .on = true else . end)'
+        echo "The SSH server is on: the firewall's SSH rule is on, as firewalld let SSH in"
+    fi
+    systemctl enable --no-reload oni-firewall.service
+    systemctl start --no-block oni-firewall.service
+    mkdir -p /var/lib/oni-blue
+    date -Is > /var/lib/oni-blue/firewall-back
+    echo "firewalld is gone from ONI BLUE: ONI BLUE's firewall is on again" ;;
   *) usage ;;
 esac

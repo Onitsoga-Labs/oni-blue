@@ -201,9 +201,15 @@ systemctl disable ModemManager.service
 systemctl disable systemd-homed.service systemd-homed-activate.service
 # Firewall: our own nftables table instead of firewalld (32-42 MB less), the same
 # protection as the FedoraWorkstation zone, port 22 closed (docs/MAINTAINING.md → Firewall).
-# firewalld stays installed: `ujust firewall use-firewalld` brings it back.
-systemctl disable firewalld.service
+# firewalld is out of the image (build-packages.sh), and no other firewall DMS's Firewall page
+# drives (firewalld, ufw) may come in: the page would say no rules apply while ours are on.
+for p in firewalld ufw; do ( ! rpm -q $p >/dev/null ); done
+for c in firewalld firewall-cmd ufw; do ( ! command -v $c >/dev/null ); done
 systemctl enable oni-firewall.service
+# A PC that had switched to firewalld gets ours back, once, with a notice per account
+systemctl enable oni-firewalld-gone.service
+systemctl --global enable oni-firewall-back.service
+chmod 0755 /usr/libexec/oni-blue/firewall-back-notice
 chmod 0755 /usr/libexec/oni-blue/firewall /usr/lib/NetworkManager/dispatcher.d/50-oni-blue-firewall
 # Never `flush ruleset`: it would wipe libvirt's, Podman's and Tailscale's rules
 ( ! grep -n '^[^#]*flush ruleset' /usr/share/oni-blue/firewall/oni-blue.nft /usr/libexec/oni-blue/firewall \

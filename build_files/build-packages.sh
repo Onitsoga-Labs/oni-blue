@@ -75,6 +75,12 @@ dnf5 -y remove tuned
 # One task manager: the DMS system monitor (GNOME System Monitor would be a second one)
 dnf5 -y remove gnome-system-monitor
 
+# One firewall: Oni Blue's own nftables rules (oni-firewall). firewalld was installed but off
+# since 2026-12-01; out since 2026-12-20 (owner), so DMS hides its Firewall page, which only
+# drives firewalld or ufw and said no rules applied. `rpm-ostree install firewalld` brings it
+# back for anyone who wants it (docs/MAINTAINING.md -> Firewall).
+dnf5 -y remove firewalld python3-firewall firewalld-filesystem
+
 # --- A smaller image: less to copy at install and to download in updates -----
 # (Removing only hides a base package; scripts/rechunk.sh, run after the build, is what
 # leaves it out of the published image.)

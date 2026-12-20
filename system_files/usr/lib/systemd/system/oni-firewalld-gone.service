@@ -1,0 +1,19 @@
+# firewalld left the image on 2026-12-20. A PC that had switched to it (`ujust firewall
+# use-firewalld`) still has its "enabled" link in /etc, pointing at a unit that's gone, and
+# ours off: it would start with no firewall. Once, this turns ONI BLUE's firewall back on and
+# leaves a note, so each account gets a notice (oni-firewall-back.service, user). A PC that
+# installed firewalld itself (`rpm-ostree install firewalld`) keeps it: the unit is there.
+# docs/MAINTAINING.md -> Firewall.
+[Unit]
+Description=Turn ONI BLUE's firewall back on where firewalld was chosen
+ConditionPathIsSymbolicLink=/etc/systemd/system/multi-user.target.wants/firewalld.service
+ConditionPathExists=!/usr/lib/systemd/system/firewalld.service
+Before=oni-firewall.service network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oni-blue/firewall firewalld-gone
+
+[Install]
+WantedBy=multi-user.target

@@ -316,18 +316,15 @@ new accounts only.
 
 ### Known DMS and Dux Files bugs (not ours to patch)
 
-**Settings → Network → Firewall misreads Oni Blue's firewall** (DMS 2.2, 2026-12-20).
-DMS shows that page whenever the `firewalld` program is installed
-(`core/internal/server/firewall/types.go`, `Installed()`), and it reads only firewalld
-and ufw. Oni Blue keeps firewalld installed but off (Firewall: `ujust firewall
-use-firewalld`), so the page says firewalld "is not running, so no rules apply" and
-suggests `systemctl enable --now firewalld`, while our own rules are on. Following that
-stops `oni-firewall.service` (its `Conflicts=`) and puts Fedora's zone in charge, which
-allows SSH (port 22). No DMS setting or policy key hides the page (2.2.1's
-`SettingsSpec.js`, `SettingsTabs.qml` and `clipolicy`). To see it: DMS Settings → Network
-→ Firewall on any Oni Blue. The owner's call: take firewalld out of the image (DMS then
-hides the page, and `use-firewalld` would install it first), or ask DMS for a policy key
-that hides it. No upstream issue yet. Check on each DMS update.
+**Settings → Network → Firewall reads only firewalld and ufw** (DMS 2.2). DMS shows that
+page whenever the `firewalld` or `ufw` program is there (`core/internal/server/firewall/types.go`,
+`Installed()`; `SettingsTabs.qml` hides `firewallOnly` pages otherwise). With firewalld
+installed but off, it said "no rules apply" while ours were on, and its hint would have
+put Fedora's zone (SSH open) in charge. No DMS setting or policy key hides the page, so
+firewalld left the image (owner, 2026-12-20; no upstream request, owner's call): the
+page is gone, and `build.sh` fails if firewalld or ufw comes back. Someone who installs
+firewalld with rpm-ostree gets the page back, which is right then. Check on each DMS
+update that `Installed()` still looks only for those two.
 
 The 2.2.1 releases fixed the three we tracked before (checked in their source,
 2026-12-20): Super+E jumping to another workspace
@@ -2027,8 +2024,9 @@ Two more commands change how the system is set up:
   that, and what's new stays quiet (docs/RELEASES.md).
 - `ujust ssh on|off|status`: `sshd` stays off and port 22 closed by default (owner,
   2026-12-01; the build checks sshd isn't enabled). `on` enables sshd and runs `firewall
-  open 22/tcp`, which turns the firewall's SSH rule on; `off` undoes both. With firewalld
-  in charge the firewall step says to use `firewall-cmd`.
+  open 22/tcp`, which turns the firewall's SSH rule on; `off` undoes both. With ours off, the
+  firewall step says to turn it on first (`ujust firewall use-oni`), or to use `firewall-cmd`
+  when someone installed firewalld and it's in charge.
 
 Later, when someone asks: Mullvad VPN, Cloudflare WARP, ZeroTier, OpenRGB's rules, Sunshine. Not offered: VirtualBox (kernel modules,
 Secure Boot), Waydroid, and anything that works well from Flathub.
@@ -4621,8 +4619,11 @@ mode=provide` instead (`snd-dummy` works too).
 ## Firewall
 
 Oni Blue's own nftables rules replace firewalld (2026-12-01, owner): the same protection,
-32-42 MB less, nothing running. firewalld stays installed, off. DMS 2.2's own Firewall
-page reads only firewalld, so it says no rules apply (DMS → Known DMS and Dux Files bugs).
+nothing running. firewalld stayed installed, off, until 2026-12-20, when it left the image
+(owner) so DMS 2.2 hides its Firewall page, which drives only firewalld or ufw (DMS →
+Known DMS and Dux Files bugs). Measured in the VM that day: firewalld 2.5.2 running took
+54 MB resident (43 MB PSS, 40 MB by its cgroup); ours keeps nothing in memory and reloads
+in under 0.1 s.
 
 - Rules: `/usr/share/oni-blue/firewall/oni-blue.nft`, one table, `inet oni_blue`. It
   matches Fedora's `FedoraWorkstation` zone (`/usr/lib/firewalld/zones/`): incoming TCP and
@@ -4711,15 +4712,35 @@ page reads only firewalld, so it says no rules apply (DMS → Known DMS and Dux 
   old TCP and UDP close lines still closed with the app there, a broken personal file that
   still counts as loaded, a saved rule with a typo that still loads, `rule-delete` keeping
   an off rule above 1024) and runs `list` as `nobody` (six rules, writes nothing).
-- Going back: `ujust firewall use-firewalld` (disables ours, enables firewalld; the unit
-  has `Conflicts=firewalld.service`). `ujust firewall use-oni` returns. The choice is a
-  symlink in `/etc`, so updates keep it. `firewall-cmd` guides need `use-firewalld`.
+- firewalld instead: `sudo rpm-ostree install firewalld`, restart, then `ujust firewall
+  use-firewalld` (disables ours, enables firewalld; our unit has
+  `Conflicts=firewalld.service`). Without the package, `use-firewalld` says how and
+  changes nothing. `ujust firewall use-oni` returns, with or without the package. The
+  choice is a symlink in `/etc`, so updates keep it.
+- PCs that had switched to firewalld before it left (2026-12-20): their "enabled" link
+  points at a unit that's gone, and ours is off, so they'd start with no firewall.
+  `oni-firewalld-gone.service` runs at boot only then (`ConditionPathIsSymbolicLink=` on
+  that link, and no `firewalld.service` installed): `firewall firewalld-gone` removes the
+  dead links, enables ours with `--no-reload`, queues its start (still before
+  `network-pre.target`) and writes `/var/lib/oni-blue/firewall-back`. Each account then
+  gets one notice (`oni-firewall-back.service`, user, `firewall-back-notice`, every
+  language): ours is back on, and ports opened with `firewall-cmd` must be opened again
+  (firewalld's rules went with it). Seen: `~/.local/state/oni-blue/firewall-back-seen`, which
+  holds the note's text (the switch's time): shown again only for a different note
+  (switched again after a rollback), whatever the clock says; an account
+  whose home was made after the note never gets it. With the SSH server enabled, the step
+  also turns our SSH rule on: firewalld's FedoraWorkstation zone let SSH in, and a PC
+  reached over SSH must not lock its owner out at that boot.
+  Someone who turned the firewall off (`off`) from ours has no firewalld link, so it stays
+  off. Before 2026-12-20, `off` after `use-firewalld` left firewalld running (so the PC
+  was protected), and the step turns ours on there; `off` now stops firewalld too.
 - bcvk VMs of the image (`scripts/make-iso.sh`'s builder, CI's boot test) get in over
   ssh, so they boot with `--karg systemd.mask=oni-firewall.service`. Only those
   throwaway VMs; never an installed system. make-iso.sh also makes `/var/roothome`
   before tmpfiles there (systemd 262's `provision.conf` writes `/root/.ssh` first).
 - Fedora changes the zone: compare `FedoraWorkstation.xml` and the services it names
-  with `oni-blue.nft` after a Fedora version bump.
+  (firewalld's package, no longer in the image: `dnf download firewalld` in a `fedora`
+  container) with `oni-blue.nft` after a Fedora version bump.
 - VM test: `nft list ruleset` (ours plus libvirt's, no firewalld), a NAT VM gets DHCP and
   reaches the internet, Podman with `-p`, 8080 reachable and 22
   and 445 refused from the host, the SSH rule on kept after a reboot and an update, a
@@ -5127,8 +5148,9 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
   still keeps room for network and disk drivers. A file in `/etc/sysctl.d/` named after
   `60-oni-blue-memory.conf` (for example `99-mine.conf`) wins; `60-local.conf` loses, and a
   file with the same name replaces all three settings in it. Low memory has the rest.
-  firewalld (32 MB) is gone since 2026-12-01: our own nftables rules guard the network
-  the same way, with no program running (see Firewall).
+  firewalld (off since 2026-12-01, out of the image since 2026-12-20; 54 MB resident when
+  it ran, measured 2026-12-20): our own nftables rules guard the network the same way,
+  with no program running (see Firewall).
 - Screen size barely matters: 2560x1600 used 12 MB more than 1280x800 (`VM_RES`).
 - DMS is the biggest part. Its windows load on demand already (LazyLoader). DMS sets
   its own allocator options (`MALLOC_CONF`), so changing them saved nothing.
@@ -5208,7 +5230,7 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
 
 **Cut so far:** GDM and the GNOME desktop (2026-12-01, greetd and DMS's greeter
 instead; not measured yet), tuned (power-profiles-daemon instead), ModemManager, firewalld (our
-nftables rules instead, 2026-12-01; not measured yet), the second
+nftables rules instead, 2026-12-01; 54 MB resident when it ran, measured 2026-12-20), the second
 password agent (hyprpolkitagent: about 40 MB, and it blocked DMS's own prompt), DMS's
 Digital wellbeing for new accounts (`wellbeingEnabled: false`: it logged app use to
 disk every minute), DMS's frame for new accounts (2026-11-29; frame and background blur together, software
