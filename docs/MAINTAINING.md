@@ -1930,6 +1930,15 @@ source showed why that doesn't work:
 | Firmware | Admin (`org.freedesktop.fwupd.rules`) |
 | Homebrew | The account that owns it (see Homebrew and root) |
 
+`ujust update` names the versions (2026-12-20): the one you run, the one it downloads,
+already downloaded, or that you run the newest, then which one waits for a restart.
+rpm-ostree records no version for an image it hasn't pulled (`cached-update` has none),
+so the recipe reads the image's `org.opencontainers.image.version` label from the
+registry (`skopeo inspect --no-tags` of the origin, 30 s at most, as the user: a private
+image's login is root's, so it gets none). Only words: `rpm-ostree upgrade` runs the same
+in every case, since it also updates layered packages. Offline, a local image (the test
+VM's `oci:` origin) or no label: it says only the version you run, as before.
+
 Rejected: "admins decide when" (no nightly staging, installs locked, DMS's system check
 off for standard accounts). Security fixes would wait for an admin to sign in, and it
 needs per-account DMS settings.

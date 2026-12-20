@@ -9,13 +9,33 @@ default:
 update:
     #!/bin/bash
     set -u
-    echo "System…";   { /usr/libexec/oni-blue/rpm-ostree-idle && rpm-ostree upgrade; } || true
+    # Which version comes: the image's own version label, read from its registry (rpm-ostree
+    # doesn't say). Only words: the upgrade below runs the same either way, since it also
+    # updates packages you added. Offline, or another kind of image: no version, as before.
+    st=$(rpm-ostree status --json 2>/dev/null)
+    now=$(jq -r '[.deployments[] | select(.booted)][0].version // empty' <<<"$st" 2>/dev/null)
+    ready=$(jq -r '[.deployments[] | select(.staged)][0].version // empty' <<<"$st" 2>/dev/null)
+    origin=$(jq -r '.deployments[0]."container-image-reference" // empty' <<<"$st" 2>/dev/null)
+    case "$origin" in
+        *docker://*) ref="docker://${origin#*docker://}" ;;
+        ostree-unverified-registry:*) ref="docker://${origin#ostree-unverified-registry:}" ;;
+        *) ref="" ;;
+    esac
+    new=""
+    [ -z "$ref" ] || new=$(timeout 30 skopeo inspect --no-tags "$ref" 2>/dev/null | jq -r '.Labels["org.opencontainers.image.version"] // empty' 2>/dev/null)
+    if [ -z "$new" ]; then echo "System…${now:+ (you run Oni Blue $now)}"
+    elif [ "$new" = "$now" ]; then echo "System: you run the newest Oni Blue, $now. Checking for other updates…"
+    elif [ "$new" = "$ready" ]; then echo "System: Oni Blue $new is already downloaded (you run ${now:-?}). Checking for other updates…"
+    else echo "System: downloading Oni Blue $new (you run ${now:-?})…"; fi
+    { /usr/libexec/oni-blue/rpm-ostree-idle && rpm-ostree upgrade; } || true
     echo "Apps…";     flatpak update -y --noninteractive || true
     if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
         if [ -O /home/linuxbrew/.linuxbrew ]; then echo "Homebrew…"; /home/linuxbrew/.linuxbrew/bin/brew upgrade || true
         else echo "Homebrew: skipped. It belongs to the account $(stat -c %U /home/linuxbrew/.linuxbrew) and updates itself every few hours."; fi
     fi
-    if rpm-ostree status | grep -q staged; then echo; echo "A new system version is ready. It switches over when you restart."; fi
+    ready=$(rpm-ostree status --json 2>/dev/null | jq -r '[.deployments[] | select(.staged)][0].version // empty' 2>/dev/null)
+    if [ -n "$ready" ]; then echo; echo "Oni Blue $ready is ready. It switches over when you restart (what's new in it: ujust whats-new)."
+    elif rpm-ostree status | grep -q staged; then echo; echo "A new system version is ready. It switches over when you restart."; fi
 
 # What changed in Oni Blue: this version, and an update waiting for a restart
 whats-new:
