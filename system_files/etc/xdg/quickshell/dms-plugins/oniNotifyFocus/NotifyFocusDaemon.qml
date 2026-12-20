@@ -1,18 +1,23 @@
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.Modules.Plugins
 import "NotifyMatch.js" as NotifyMatch
 
-// Oni Blue Notification buttons. A button like Open or Show tells the app to come to
+// Oni Blue Bring apps forward. A button like Open or Show tells the app to come to
 // the front. The app asks Hyprland, which needs proof that you just used that app (an
 // xdg-activation token). Quickshell, under DMS, never hands the app one (the
 // ActivationToken signal), so an app with no recent input of its own, and any X11 app,
 // only turns urgent. This plugin sees the click (the ActionInvoked signal on the session
 // bus) and, if a window of that same app turns urgent in the next few seconds, focuses
-// it. Nothing else ever moves focus. docs/MAINTAINING.md -> Notifications.
+// it. Tray icons too (2026-12-20): a click on an app's icon whose window is already open
+// often did nothing, the window staying on another workspace or screen. The helper
+// /usr/libexec/oni-blue/tray-focus sees the click and names that app's window if it still
+// isn't in front a moment later; this focuses it. Nothing else ever moves focus.
+// docs/MAINTAINING.md -> Notifications.
 PluginComponent {
     id: root
 
@@ -95,6 +100,31 @@ PluginComponent {
                 HyprlandService.focusWindow(address);
             }, 0, 3000, root);
         }
+    }
+
+    // Tray clicks: the helper prints the address of the window to focus, one per line
+    Process {
+        id: trayFocus
+        running: CompositorService.isHyprland
+        command: ["/usr/libexec/oni-blue/tray-focus"]
+        stdout: SplitParser {
+            onRead: line => {
+                const address = String(line).trim();
+                if (/^0x[0-9a-f]+$/i.test(address) && !SessionService.locked)
+                    HyprlandService.focusWindow(address);
+            }
+        }
+        // Started again if it stops (a D-Bus restart), but not in a loop
+        onRunningChanged: {
+            if (!running && CompositorService.isHyprland)
+                trayRestart.restart();
+        }
+    }
+
+    Timer {
+        id: trayRestart
+        interval: 10000
+        onTriggered: trayFocus.running = true
     }
 
     Component.onCompleted: subscribe()

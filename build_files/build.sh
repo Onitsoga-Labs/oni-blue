@@ -836,6 +836,10 @@ grep -q 'name = "oni-x11-no-focus-steal", match = { xwayland = true }, focus_on_
 test -f /etc/xdg/quickshell/dms-plugins/oniNotifyFocus/NotifyFocusDaemon.qml   # a button that opens its app brings it forward
 grep -q 'function matches' /etc/xdg/quickshell/dms-plugins/oniNotifyFocus/NotifyMatch.js   # (scripts/test-notify-focus.js)
 jq -e '.oniNotifyFocus.enabled == true' /etc/skel/.config/dms/plugin_settings.json >/dev/null
+# ... and a tray icon too: its helper's matching rules (the terminal that started an app is never it)
+test -x /usr/libexec/oni-blue/tray-focus
+python3 -I /usr/libexec/oni-blue/tray-focus --selftest >/dev/null   # exits 1 on any failure
+grep -q '/usr/libexec/oni-blue/tray-focus' /etc/xdg/quickshell/dms-plugins/oniNotifyFocus/NotifyFocusDaemon.qml
 grep -q 'name = "oni-xembed-container"' /usr/share/oni-blue/hypr/rules.lua   # its box stays invisible
 for f in /etc/xdg/uwsm/env-hyprland /usr/libexec/oni-blue/safe-mode; do grep -q '^export TERMINAL=' "$f"; done   # DMS falls back to xterm, not here
 grep -q '^close-app)' /usr/libexec/oni-blue/privacy-apps   # Close for Flatpak apps (sandbox PID)
@@ -1175,13 +1179,13 @@ jq -e '[.barConfigs[0] | .leftWidgets, .centerWidgets, .rightWidgets | .[]? | if
 # DMS's privacy indicator stays in the list but off (owner's layout), so it's one switch away
 jq -e '[.barConfigs[0] | .leftWidgets, .centerWidgets, .rightWidgets | .[]? | objects | select(.id == "privacyIndicator") | .enabled] | all(. == false)' \
    /etc/skel/.config/dms/settings.json >/dev/null
+# Bar menus open on a click, not on hover (owner, 2026-12-20), with DMS's key still there
+jq -e '[.barConfigs[].hoverPopouts] | all(. == false)' /etc/skel/.config/dms/settings.json >/dev/null
+grep -q '^ *hoverPopouts: false,$' "$DMS_QML"/Common/settings/SettingsSpec.js
 test -f /usr/share/wireplumber/scripts/oni/camera-off.lua
 grep -q 'custom.oni-privacy = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf
 ( ! grep -q 'custom.oni-camera-off = required' /usr/share/wireplumber/wireplumber.conf.d/60-oni-camera-off.conf )
 gst-inspect-1.0 pipewiresink >/dev/null; gst-inspect-1.0 videotestsrc >/dev/null
-# Bar menus open on a click, not on hover (owner, 2026-12-20), with DMS's key still there
-jq -e '[.barConfigs[].hoverPopouts] | all(. == false)' /etc/skel/.config/dms/settings.json >/dev/null
-grep -q '^ *hoverPopouts: false,$' "$DMS_QML"/Common/settings/SettingsSpec.js
 grep -q '<annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/oni-blue/camera</annotate>' \
     /usr/share/polkit-1/actions/com.onitsoga.oniblue.camera.policy
 python3 -c "import xml.dom.minidom as m; m.parse('/usr/share/polkit-1/actions/com.onitsoga.oniblue.camera.policy')"

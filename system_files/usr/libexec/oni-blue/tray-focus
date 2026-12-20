@@ -1,0 +1,180 @@
+#!/usr/bin/python3 -I
+"""Tray clicks bring the app's window to you. Run by the oniNotifyFocus DMS plugin.
+
+A click on a tray icon calls the app's StatusNotifierItem Activate. Many apps then do
+nothing when their window is already open, or ask Hyprland to come forward and only turn
+urgent (the window on another workspace or screen stays where it is). This watches for
+those calls (dbus-monitor, session bus: only Activate), waits a moment so an app that
+raises itself does so, and then prints the address of that app's window if it still
+isn't the focused one. The plugin focuses it, which takes you to its workspace and
+screen. No window (the app hides to the tray, or opens a new one): nothing is printed.
+
+The app's windows: the process that owns the tray icon and its children (Steam's window
+belongs to a child), else the same Flatpak instance (Flatpak apps reach the bus through a
+proxy), else a window class that is the icon's own name. Never a window that only
+started the app (a terminal), and never one that isn't the app's.
+
+    tray-focus              watch and print addresses, one per line
+    tray-focus --pick BUS PATH   print the address for one click now (no wait)
+    tray-focus --selftest   the matching rules, offline
+docs/MAINTAINING.md -> Notifications.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+WAIT = 0.6   # long enough for an app that raises itself, short enough to feel like a click
+LINE = re.compile(r"destination=(\S+) .*path=([^;\s]+); interface=org\.kde\.StatusNotifierItem; member=Activate\b")
+VAGUE = {"app", "org", "com", "net", "io", "desktop", "application", "tray", "trayicon", "statusicon"}
+
+
+def run(*cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=3).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", str(s or "").lower())
+
+
+def ppid(pid):
+    try:
+        with open(f"/proc/{pid}/stat") as f:
+            return int(f.read().rsplit(")", 1)[1].split()[1])
+    except (OSError, ValueError, IndexError):
+        return 0
+
+
+def flatpak_scope(pid):
+    """The app-flatpak-<id>-<n>.scope a process runs in, or ''."""
+    try:
+        with open(f"/proc/{pid}/cgroup") as f:
+            m = re.search(r"/(app-flatpak-[^/]+\.scope)", f.read())
+            return m.group(1) if m else ""
+    except OSError:
+        return ""
+
+
+def descends(pid, root, parent=ppid):
+    """pid is root or one of its children, grandchildren..."""
+    for _ in range(64):
+        if pid == root:
+            return True
+        if pid <= 1:
+            return False
+        pid = parent(pid)
+    return False
+
+
+def names(icon_id, title):
+    # Electron names its icon <App>_status_icon_N (1Password_status_icon_1), Chromium
+    # chrome_status_icon_N, which says nothing
+    icon_id = re.sub(r"_status_icon_\d+$", "", str(icon_id or ""))
+    out = [norm(icon_id), norm(title)]
+    return [n for n in out if len(n) >= 3 and n not in VAGUE and n != "chrome"]
+
+
+def pick(clients, active, owner, icon_names, scope_of=flatpak_scope, parent=ppid):
+    """The address to focus, or None. clients: hyprctl -j clients; active: the focused
+    window's address; owner: pid of the tray icon's bus connection."""
+    def by_pid(c):
+        return owner > 1 and c.get("pid", 0) > 1 and descends(c["pid"], owner, parent)
+    scope = scope_of(owner) if owner > 1 else ""
+    def by_scope(c):
+        return bool(scope) and scope_of(c.get("pid", 0)) == scope
+    def by_name(c):
+        cs = [norm(c.get("class")), norm(c.get("initialClass"))]
+        return any(n == k or (len(n) >= 4 and n in k) for n in icon_names for k in cs if k)
+    wins = [c for c in clients if c.get("mapped", True) and not c.get("hidden", False)]
+    for test in (by_pid, by_scope, by_name):
+        mine = [c for c in wins if test(c)]
+        if mine:
+            if any(c.get("address") == active for c in mine):
+                return None   # already in front
+            return min(mine, key=lambda c: c.get("focusHistoryID", 1 << 30)).get("address")
+    return None
+
+
+def owner_pid(bus):
+    out = run("busctl", "--user", "call", "org.freedesktop.DBus", "/org/freedesktop/DBus",
+              "org.freedesktop.DBus", "GetConnectionUnixProcessID", "s", bus)
+    m = re.match(r"u (\d+)", out.strip())
+    return int(m.group(1)) if m else 0
+
+
+def icon_prop(bus, path, prop):
+    out = run("busctl", "--user", "get-property", bus, path, "org.kde.StatusNotifierItem", prop)
+    m = re.match(r's "(.*)"', out.strip())
+    return m.group(1) if m else ""
+
+
+def choose(bus, path):
+    try:
+        clients = json.loads(run("hyprctl", "-j", "clients") or "[]")
+        active = json.loads(run("hyprctl", "-j", "activewindow") or "{}").get("address", "")
+    except ValueError:
+        return None
+    return pick(clients, active, owner_pid(bus), names(icon_prop(bus, path, "Id"), icon_prop(bus, path, "Title")))
+
+
+def watch():
+    mon = subprocess.Popen(
+        ["dbus-monitor", "--session", "--monitor",
+         "type='method_call',interface='org.kde.StatusNotifierItem',member='Activate'"],
+        stdout=subprocess.PIPE, text=True, bufsize=1)
+    for line in mon.stdout:
+        m = LINE.search(line)
+        if not m:
+            continue
+        time.sleep(WAIT)
+        addr = choose(m.group(1), m.group(2))
+        if addr:
+            print(addr, flush=True)
+    sys.exit(mon.wait() or 1)
+
+
+def selftest():
+    tree = {100: 1, 101: 100, 102: 101, 200: 1, 300: 1, 301: 300, 400: 1, 401: 400}
+    parent = lambda p: tree.get(p, 0)
+    scopes = {300: "app-flatpak-com.discordapp.Discord-1.scope", 301: "app-flatpak-com.discordapp.Discord-1.scope",
+              302: "app-flatpak-com.discordapp.Discord-1.scope"}
+    scope_of = lambda p: scopes.get(p, "")
+    W = lambda a, pid, cls, h=1: {"address": a, "pid": pid, "class": cls, "initialClass": cls, "focusHistoryID": h}
+    fails = 0
+    def eq(name, got, want):
+        nonlocal fails
+        ok = got == want
+        fails += not ok
+        print(("PASS " if ok else "FAIL ") + name + ("" if ok else f": got {got!r}, want {want!r}"))
+    kitty, steam = W("0xk", 400, "kitty", 0), W("0xs", 102, "steam", 3)
+    eq("a child's window (Steam's webhelper) is the app's", pick([kitty, steam], "0xk", 100, [], scope_of, parent), "0xs")
+    eq("already in front: nothing", pick([kitty, steam], "0xs", 100, [], scope_of, parent), None)
+    eq("the terminal that started it is never picked", pick([kitty], "0xk", 401, ["myapp"], scope_of, parent), None)
+    eq("no window (hidden to the tray): nothing", pick([kitty], "0xk", 100, [], scope_of, parent), None)
+    two = [W("0xa", 200, "1password", 5), W("0xb", 200, "1password", 2), kitty]
+    eq("the window used last of several", pick(two, "0xk", 200, [], scope_of, parent), "0xb")
+    discord = W("0xd", 302, "discord", 4)
+    eq("a Flatpak app through its bus proxy", pick([kitty, discord], "0xk", 301, [], scope_of, parent), "0xd")
+    eq("by the icon's name when nothing else says", pick([kitty, W("0xt", 999, "trayscale", 2)], "0xk", 0, ["trayscale"], scope_of, parent), "0xt")
+    eq("another app with a longer name isn't it", pick([W("0xx", 999, "ab", 2)], "", 0, ["abc"], scope_of, parent), None)
+    eq("Chromium's icon name says nothing", names("chrome_status_icon_1", "Signal"), ["signal"])
+    eq("Electron's icon name is the app's", names("1Password_status_icon_1", ""), ["1password"])
+    eq("a hidden window isn't picked", pick([dict(steam, hidden=True)], "", 100, [], scope_of, parent), None)
+    m = LINE.search("method call time=1.2 sender=:1.25 -> destination=:1.80 serial=9 path=/StatusNotifierItem; interface=org.kde.StatusNotifierItem; member=Activate")
+    eq("reads dbus-monitor's line", (m.group(1), m.group(2)) if m else None, (":1.80", "/StatusNotifierItem"))
+    print(f"passed {12 - fails}, failed {fails}")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--selftest"]:
+        sys.exit(selftest())
+    if sys.argv[1:2] == ["--pick"] and len(sys.argv) == 4:
+        print(choose(sys.argv[2], sys.argv[3]) or "")
+        sys.exit(0)
+    watch()

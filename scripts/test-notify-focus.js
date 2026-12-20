@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tests for the Notification buttons plugin's app match (oniNotifyFocus/NotifyMatch.js):
+// Tests for the Bring apps forward plugin's app match (oniNotifyFocus/NotifyMatch.js):
 // a window is focused after a button click only if it belongs to the app that sent the
 // notification. Run: node scripts/test-notify-focus.js. CI runs it (image.yml, Offline tests).
 const fs = require("fs");

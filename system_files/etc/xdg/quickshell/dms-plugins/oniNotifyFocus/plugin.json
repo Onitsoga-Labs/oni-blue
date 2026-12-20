@@ -1,8 +1,8 @@
 {
   "id": "oniNotifyFocus",
-  "name": "Notification buttons",
-  "description": "A notification button that opens its app brings the app to the front, even an older X11 app or one you haven't used since you logged in.",
-  "version": "1.0.0",
+  "name": "Bring apps forward",
+  "description": "A notification button or a tray icon that opens its app takes you to its window, on whatever workspace or screen it is, even an older X11 app.",
+  "version": "1.1.0",
   "author": "Onitsoga",
   "type": "daemon",
   "capabilities": ["notifications"],

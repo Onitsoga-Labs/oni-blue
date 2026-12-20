@@ -285,7 +285,7 @@ renames more (`Common/Deprecation.qml` lists them), follow it (`oni-update-dms`)
 | Oni Audio (`oniAudio`) | Quick settings row: speaker and volume slider; click for outputs and inputs, right-click to mute | See Oni Audio below |
 | Light or Dark (`oniLightDark`) | Quick settings tile and bar button for DMS's light / dark mode | `Theme.setLightMode`, like DMS's Dark mode tile. DMS has no bar widget for it (2.1.2, 2.2.1) |
 | Title bars (`titleBars`) | Dash tab for hyprbars: Auto / Show / Hide per window, All windows, buttons, Undo | Runs `hyprbars-toggle`, which writes `~/.config/hypr/hyprbars-*.txt` and runs `hyprctl reload`. See Title bars below |
-| Notification buttons (`oniNotifyFocus`) | Brings an app forward right after you click a button on its notification, when Hyprland only marked it urgent | See Notifications |
+| Bring apps forward (`oniNotifyFocus`, "Notification buttons" until 2026-12-20) | Brings an app forward right after you click a button on its notification, when Hyprland only marked it urgent, or its tray icon while its window is open elsewhere | See Notifications |
 | Lid (`oniLid`) | What closing the lid does, per account, on battery and plugged in: Sleep or Keep running. Turns the laptop's screen off (or away, with another screen) while the lid is closed | Holds logind's lid lock; see Sleep and battery → Lid and keys |
 | Wisp (`wisp`) | Glowing "Opening …" note when a shortcut opens an app | See below |
 | Oni Color Picker (`oniColorPicker`) | `Super+Shift+C` → `dms ipc call oni-color-picker pick`; card, formats, recent colors | Uses hyprpicker, falls back to `dms color pick`. Not DMS's own `color-picker` IPC target |
@@ -3400,7 +3400,7 @@ nothing of DMS is changed. DMS shows every action as a button, the app's main
 4. **X11 apps** ask through `_NET_ACTIVE_WINDOW` with no token, so on would let any of
    them (Steam, games, Wine) jump in front. `rules.lua`'s `oni-x11-no-focus-steal` keeps
    them urgent-only.
-5. **What's left, the Notification buttons plugin** (`oniNotifyFocus`, on for new
+5. **What's left, the Bring apps forward plugin** (`oniNotifyFocus`, on for new
    accounts; older ones: DMS Settings → Plugins): an X11 app, or an app with no input
    of its own since login (no serial, so no valid token), still only turns urgent. The
    plugin hears the click (`ActionInvoked`, session bus, DMS's D-Bus bridge, matched
@@ -3410,6 +3410,28 @@ nothing of DMS is changed. DMS shows every action as a button, the app's main
    notification's `desktop-entry` and app name (`NotifyMatch.js`; `node
    scripts/test-notify-focus.js`, in CI's Offline tests), so an unrelated app turning
    urgent is left alone. Not while the screen is locked.
+
+6. **Tray icons** (owner, 2026-12-20: a click on an open app's icon did nothing). DMS's
+   tray (Quickshell's SNI in `libdux-qt-runtime`) does hand the app a token
+   (`ProvideXdgActivationToken`) before `Activate`, but many apps do nothing on
+   `Activate` while their window is open, or only turn urgent. The same plugin runs
+   `/usr/libexec/oni-blue/tray-focus`: `dbus-monitor` on the session bus for
+   `org.kde.StatusNotifierItem.Activate` only, then after 0.6 s (an app that raises itself
+   has done so) it prints the app's window if it isn't focused, and the plugin focuses it
+   (`HyprlandService.focusWindow`: its workspace and screen come along). The app's window:
+   the icon's bus owner (`GetConnectionUnixProcessID`) or a child of it (Steam's
+   webhelper), else the same `app-flatpak-*.scope` (Flatpak apps reach the bus through
+   `xdg-dbus-proxy`), else a class equal to the icon's `Id`/`Title` (Electron's
+   `<App>_status_icon_N` loses its suffix; Chromium's `chrome_status_icon_N` says
+   nothing). Never a parent: the terminal that started an app isn't the app. No window
+   (hidden to the tray), or already in front: nothing moves, and the app does what it
+   does (a new window gets focus by itself). `tray-focus --selftest` (the build runs it)
+   checks the rules; `tray-focus --pick BUS PATH` shows the choice for one icon now,
+   moving nothing.
+   Cost: about 8 MB (PSS) per signed-in account for the helper and 0.3 MB for its
+   `dbus-monitor` (VM, 2026-12-20). The plugin starts it again 10 s after it stops.
+   VM check: `scripts/vm-checks/run.sh trayfocus` (a test app whose click does nothing;
+   with the helper stopped, the same click leaves you where you are).
 
 The popup's body click stays DMS's default (owner, 2026-12-15): it expands long text,
 else runs the first action. `notificationPopupBodyInvokesAction` is left alone.
