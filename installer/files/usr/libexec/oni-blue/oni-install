@@ -807,6 +807,12 @@ print(runpy.run_path("/usr/libexec/oni-blue/oni-pin", run_name="hash")["make_has
         chown -R --reference="$h" "$h/.config/oni-blue"
     fi
     echo "style: $([ "$light" = 1 ] && echo light || echo dark), from $from, scroll $scroll, touchpad natural $tnat, mouse natural $mnat, cmd keys $cmdcopy, notch $notch, RAM saver $ramsaver, terminal logo $fastfetch" >> "$LOG"
+    # A place picked: the lock screen shows its weather too (new accounts start with it off,
+    # so the login screen asks for none before anyone picks)
+    case "$weather" in location|city)
+        setjson "$h/.config/dms/settings.json" '.lockScreenShowWeather = true
+            | .lockScreenWidgetInstances |= map(if .widgetType == "lockStatus" then .config.showWeather = true else . end)' ;;
+    esac
     case "$weather" in
         location)
             # DMS's own place keys, as for a typed city; with the name too, DMS asks no

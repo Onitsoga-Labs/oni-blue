@@ -4184,6 +4184,18 @@ GNOME Shell, so the whole GNOME desktop stayed in the image. `build-packages.sh`
   `/usr/share/oni-blue/greeter/colors.json`. `build.sh` makes that file with
   `dms matugen generate` from the default dark wallpaper (as `nobody`: matugen refuses
   root). tmpfiles' `L` never replaces a file that's there, so the person's own sync wins.
+- **No weather before login (2026-12-20).** The greeter starts its weather fetch once
+  `settings.json` has loaded, without waiting for `session.json`, so until then it has
+  DMS's default place (New York, `SharedSessionSpec.js`) and asked Open-Meteo for it,
+  showing the PC's address (`GreeterContent.qml` `initWeatherService`, greeter 2.2.1, the
+  same in 2.1.2). `WeatherService` fetches nothing while `lockScreenShowWeather` is false,
+  and that key is in `settings.json`, so it's there before the fetch can start. `/etc/skel`
+  seeds it false, and `lockScreenWidgetInstances` (DMS's default lock widgets, with
+  `lock_status` `showWeather: false`): DMS copies the widget's value into the key whenever
+  the list changes, so both must agree. Weather is off on new accounts' lock screens too
+  (no place is set yet anyway); `oni-install` turns both back on when the person picks a
+  place. The build checks both keys, and that the list still has DMS's ids and widget
+  types. The real fix (wait for `session.json`) is DMS's to make; never patch it.
 - **Changing it (the person's choice).** DMS Settings → Greeter and `dms-greeter sync`
   copy one account's wallpaper, theme and settings to the login screen. Sync links that
   account's DMS files into `/var/cache/dms-greeter`, adds the account to the `greeter`
@@ -5122,9 +5134,16 @@ leave them out when you compare, or measure with `VM_HEADLESS=1` or `VM_GTK=1`
   2026-12-01; measured 2026-11-29: 1060 MB used before, 1015 MB after). DMS 2.2 ships no
   such folder, so the setting went, as planned ("remove the setting, don't copy files
   in"). Another way, not taken: unpack DMS's files at build time into `/usr` and point
-  `DMS_SHELL_DIR` there. It saves the 53 MB per user for about 50 MB more image, but
-  needs the owner's OK and a change to `.claude/rules/dms.md`, which bans pointing DMS at
-  any folder but the package's own.
+  `DMS_SHELL_DIR` there (`/usr/share/oni-blue/dms-shell`, copied unchanged from
+  `dms doctor`'s unpacking, checked byte for byte). The owner said "not now"
+  (2026-12-20), so `.claude/rules/dms.md` still bans it. Read from the 2.2.1 source, not
+  measured: it would save about 36 MB per user, not 53, for about 53 MB more image.
+  DMS checks only that `shell.qml` is there (`shellapp.go`), never the version, so
+  nothing would catch a folder from another dms. And dux-qt-runtime copies every
+  `.qml`/`.js` file whose time is 1 or less into `$XDG_RUNTIME_DIR/quickshell/vfs`
+  (`toolsupport.cpp`); ostree sets every file time in `/usr` to 0, so about 16 MB would
+  still land in memory per user. DMS's own unpacking stamps real times, so the runtime
+  only links to it.
 - DMS is two programs: the shell (`dms qs -p /run/user/<uid>/dms-shell/<rev>`, the big
   one, on dux-qt-runtime; before DMS 2.2, `qs -p`) and its helper `dms run` (about 90 MB
   PSS, but only about 10 MB its own; the rest is its program file, shared and

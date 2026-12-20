@@ -1320,6 +1320,17 @@ jq -e '.dockConfigs[0] | .borderEnabled == true and .borderColor == "primary" an
 # or none) and writes the answer into the new account.
 jq -e '(.useAutoLocation // false) == false' /etc/skel/.config/dms/settings.json >/dev/null
 jq -e '.weatherLocation == "" and .weatherCoordinates == ""' /etc/skel/.local/state/dms/session.json >/dev/null
+# The login screen asks for no weather: it reads these files, and its fetch can start before
+# session.json loads, with DMS's default city (New York). Weather off on the lock screen (the
+# login screen follows it), in both keys DMS keeps in step; the installer turns it back on for
+# an account that picked a place. The lock widgets are DMS's defaults (docs/MAINTAINING.md -> Login screen).
+S=/etc/skel/.config/dms/settings.json
+jq -e '.lockScreenShowWeather == false and ([.lockScreenWidgetInstances[] | select(.widgetType == "lockStatus") | .config.showWeather] == [false])' $S >/dev/null
+grep -q '^    lockScreenShowWeather: {' "$DMS_QML"/DCommon/Common/settings/SharedSettingsSpec.js
+for id in $(jq -r '.lockScreenWidgetInstances[] | "\(.id)/\(.widgetType)"' $S); do
+  grep -q "entry(\"${id%/*}\", \"${id#*/}\"" "$DMS_QML"/DCommon/Common/settings/SharedSettingsSpec.js
+done
+[ "$(jq '.lockScreenWidgetInstances | length' $S)" = "$(grep -c 'entry("lock_' "$DMS_QML"/DCommon/Common/settings/SharedSettingsSpec.js)" ]
 # Fedora's logo files now hold our mark (the SVG title says so)
 grep -q '<title>ONI BLUE' /usr/share/fedora-logos/fedora_logo.svg
 grep -q '<title>ONI BLUE' /usr/share/icons/hicolor/scalable/places/start-here.svg

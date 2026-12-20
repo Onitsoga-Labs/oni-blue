@@ -42,7 +42,7 @@ ok "gmail address" "$(/usr/libexec/oni-blue/web-handler --print gmail 'mailto:a@
 for d in oni-webmail-gmail oni-webmail-outlook oni-webmaps-osm oni-web-ask; do
     desktop-file-validate /usr/share/applications/$d.desktop && echo "PASS $d.desktop valid" || echo "FAIL $d.desktop"
 done
-echo "INFO DMS handlers for mailto: $(as dms ipc call apps handlers x-scheme-handler/mailto 2>&1 | head -3 | tr '\n' ' ')"
+echo "INFO handlers for mailto: $(as gio mime x-scheme-handler/mailto 2>&1 | tr '\n\t' '  ' | head -c 300)"
 echo "INFO locale.conf: $(cat /etc/locale.conf)"
 # A terminal (prompt icons) and a window with Cyrillic, Greek, Arabic and Hebrew
 as ghostty >/dev/null 2>&1 & G=$!; sleep 6

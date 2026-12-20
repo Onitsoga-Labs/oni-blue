@@ -32,6 +32,11 @@ for app in Wallpapers Security; do
     shot "$k-2-max" 0.3
     click $((X + WW - 68)) $((Y + 26)); geo $app
     ok "$app: restore puts the size back" "[ $WW -eq $W0 ] && [ $WH -eq $H0 ]"
+    # Tiled (the default since 2026-12-14), a drag drops it back into its own place, so float
+    # it first; the double-click checks then compare with the floating size
+    as hyprctl eval "hl.dispatch(hl.dsp.window.float({ action = \"enable\", window = \"address:$(win $app | jq -r .address)\" }))" >/dev/null 2>&1
+    sleep 1; geo $app; X0=$X; Y0=$Y; W0=$WW
+    ok "$app: floats" "[ \"\$(win $app | jq .floating)\" = true ]"
     # Drag the top strip (the free space left of the buttons)
     click $((X + WW - 160)) $((Y + 22)) drag 120 80; geo $app
     ok "$app: dragging the top strip moves it" "[ $X -ne $X0 ] || [ $Y -ne $Y0 ]"

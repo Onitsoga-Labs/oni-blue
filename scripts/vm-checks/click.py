@@ -54,6 +54,9 @@ def main(a):
         ev(EV_KEY, BTN_RIGHT if mode == "right" else BTN_LEFT, v)
         time.sleep(0.08)
 
+    # The cursor may already be on this point (a window grew under it): Hyprland then sends the
+    # app no motion, and the app presses where it last saw the pointer. A step off, then on.
+    move(x + 2 if x + 2 < w else x - 2, y)
     move(x, y)
     if mode == "drag":
         dx, dy = float(a[5]), float(a[6])

@@ -110,6 +110,10 @@ as pactl set-source-mute vtmic.monitor 0; as pactl set-source-volume vtmic.monit
 ok "default source is the virtual mic" "as pw-metadata 0 default.audio.source | grep -q vtmic"
 echo oni-clip-marker | as wl-copy
 KM0=$(as hyprctl devices -j | jq -r '[.keyboards[] | select(.main) | .active_keymap] | first')
+# Every notification from here on: DMS's notifications IPC has no list, and our seed keeps no history
+watch_notes() { as dbus-monitor --session "type='method_call',interface='org.freedesktop.Notifications',member='Notify'" > "$1" 2>&1 & NM=$!; sleep 1; }
+notes() { grep -o 'string "[^"]*"' "$1" | head -c "$2" | tr '\n' ' '; }
+watch_notes /tmp/dict-notify.log
 
 # One dictation: focus a window, Alt+Space, play the speech, Alt+Space (or hold.py), wait
 dictate() {  # $1 window selector, $2 name, $3 stop: key|hold
@@ -187,8 +191,9 @@ KM1=$(as hyprctl devices -j | jq -r '[.keyboards[] | select(.main) | .active_key
 note "keymap before: $KM0, after: $KM1"
 ok "the keyboard layout didn't change" "[ \"$KM0\" = \"$KM1\" ]"
 ok "the clipboard wasn't touched" "[ \"\$(as wl-paste -n 2>/dev/null)\" = oni-clip-marker ]"
-note "notifications: $(as dms ipc call notifications list 2>/dev/null | head -c 400 | tr '\n' ' ')"
-ok "no notification with the words after each dictation" "! as dms ipc call notifications list 2>/dev/null | norm | grep -q 'ask not what'"
+mon=$(kill -0 $NM 2>/dev/null && echo up); kill $NM 2>/dev/null; sleep 0.5
+note "notifications: $(notes /tmp/dict-notify.log 400)"
+ok "no notification with the words after each dictation" "[ $mon = up ] && ! norm </tmp/dict-notify.log | grep -q 'ask not what'"
 note "apps using a microphone after: $(mic_users)"
 ok "the microphone is closed again" "! mic_users | grep -qi voxtype"
 note "voxtype processes: $(pgrep -u oni -c -f voxtype)"
@@ -243,8 +248,10 @@ echo; echo "== 12. Turn off; Alt+Space offers to turn on"
 as /usr/libexec/oni-blue/dictation off
 ok "dictation off stops the service" "! as systemctl --user -q is-active voxtype.service"
 ok "... and it no longer starts at login" "! as systemctl --user -q is-enabled voxtype.service"
+watch_notes /tmp/dict-offer.log
 key alt+space; sleep 2; shot 7-offer
-note "notifications: $(as dms ipc call notifications list 2>/dev/null | head -c 300)"
+kill $NM 2>/dev/null; sleep 0.5
+note "notifications: $(notes /tmp/dict-offer.log 300)"
 pkill -u oni -f 'dictation toggle'
 
 echo; echo "== Put the account back"
