@@ -30,6 +30,7 @@ ok "compositor floor" "$(as systemctl --user show -p MemoryMin --value wayland-w
 ok "OOM policy" "$(as systemctl --user show -p OOMPolicy --value dms.service)" "continue"
 ok "session oomd" "$(as systemctl --user show -p ManagedOOMMemoryPressure --value session.slice)" "auto"
 ok "app swap kill" "$(as systemctl --user show -p ManagedOOMSwap --value app.slice)" "auto"
+ok "low-memory notice" "$(as systemctl --user is-active oni-oom-notice.service)" "active"   # check-oom-notice.sh fills RAM to see it
 # launch hands a command over as typed: systemd expands $ in a unit's command line
 rm -f $R/oni-launch-test; as /usr/libexec/oni-blue/launch sh -c 'printf %s "$0-${1}" > "$XDG_RUNTIME_DIR/oni-launch-test"' 'a$b' '${c}'; sleep 3
 ok "launch keeps \$" "$(cat $R/oni-launch-test 2>/dev/null)" 'a$b-${c}'

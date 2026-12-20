@@ -1,0 +1,104 @@
+#!/usr/bin/python3 -I
+"""Which app each unit in a systemd out-of-memory line belongs to, for oom-notice.
+
+    oom-notice-app UNIT...
+
+prints a line per app unit: UNIT, KEY, NAME and ICON, split by tabs. NAME is the app's
+menu name in the person's language (DMS's Language setting, then the locale). Other units
+print nothing: slices (app.slice repeats every close), dms.service, systemd-run's
+run-p….service. Started once per close, never kept running (PyGObject takes about 37 MB).
+"""
+import os
+import re
+import sys
+
+sys.path.insert(0, '/usr/share/oni-blue/i18n')
+from oni_i18n import locale  # noqa: E402
+
+# How each way Oni Blue starts an app names its unit, most specific first
+SHAPES = [re.compile(p) for p in (
+    r'app-dms-(?P<id>.+)-[0-9a-z]+\.scope',          # DMS's dock and launcher, oniLauncher
+    r'app-[^-]+-(?P<id>.+)@[0-9a-f]{8}\.service',     # uwsm app -t service: the launch helper
+    r'app-[^-]+-(?P<id>.+)-[0-9a-f]{8}\.scope',       # uwsm app: Hyprland's key bindings
+    r'app-(?P<id>.+)@autostart\.service',             # started at login
+    r'app-flatpak-(?P<id>.+)-[0-9]+\.scope',          # Flatpak
+    r'app-(?P<id>.+)-(?P<pid>[0-9]+)\.scope',         # Chromium and Electron move into their own
+)]
+ICON = 'utilities-system-monitor'   # when the app has none
+# Programs that only start another (sh -c …, env …): their name says nothing about the app
+WRAPPERS = {'sh', 'bash', 'fish', 'env', 'python3', 'flatpak', 'xdg-open'}
+
+
+def parse(unit):
+    """(app id, pid or None) for an app's unit, else None. systemd writes '-' as \\x2d."""
+    for shape in SHAPES:
+        m = shape.fullmatch(unit)
+        if m:
+            raw = re.sub(rb'\\x([0-9a-fA-F]{2})', lambda x: bytes([int(x[1], 16)]), m['id'].encode())
+            return raw.decode('utf-8', 'replace'), m.groupdict().get('pid')
+    return None
+
+
+def comm(pid, unit):
+    """The process name behind a scope an app made itself, while it's still in there."""
+    try:
+        with open(f'/proc/{pid}/cgroup', encoding='utf-8') as f:
+            if not f.read().rstrip().endswith('/' + unit):
+                return None   # gone, or the number is someone else's now
+        with open(f'/proc/{pid}/comm', encoding='utf-8') as f:
+            return f.read().strip()
+    except OSError:
+        return None
+
+
+def gio():
+    os.environ['LANGUAGE'] = locale()   # before GLib reads it: names in our language
+    import gi
+    gi.require_version('Gio', '2.0')
+    from gi.repository import Gio
+    try:
+        gi.require_version('GioUnix', '2.0')   # GLib 2.86 on; older GLib has it in Gio
+        from gi.repository import GioUnix as unix
+    except (ImportError, ValueError):
+        unix = Gio
+    return unix.DesktopAppInfo, Gio.AppInfo
+
+
+def find(lookup, app, proc):
+    """The app's menu entry: by its process name or id, then by window class or program."""
+    names = [n for n in (proc, app) if n]   # Helium's scope carries Chromium's id
+    for n in names:
+        try:
+            return lookup[0].new(n + '.desktop')
+        except TypeError:   # no such entry
+            pass
+    want = {n.lower() for n in names} - WRAPPERS
+    for a in lookup[1].get_all():
+        wm = a.get_startup_wm_class() if hasattr(a, 'get_startup_wm_class') else None
+        if (wm or '').lower() in want or os.path.basename(a.get_executable() or '').lower() in want:
+            return a
+    return None
+
+
+def main(units):
+    lookup = None
+    for unit in dict.fromkeys(units):
+        got = parse(unit)
+        if not got:
+            continue
+        app, pid = got
+        a = None
+        try:
+            lookup = lookup or gio()
+            a = find(lookup, app, comm(pid, unit) if pid else None)
+        except (ImportError, ValueError):
+            pass   # no PyGObject: the id stands in for the name
+        icon = a.get_icon() if a else None
+        short = app.rsplit('.', 1)[-1] if app.count('.') >= 2 else app   # org.chromium.Chromium
+        line = (unit, (a.get_id() if a else None) or app, (a.get_name() if a else None) or short,
+                (icon.to_string() if icon else None) or ICON)
+        print('\t'.join(' '.join(str(x).split()) for x in line), flush=True)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

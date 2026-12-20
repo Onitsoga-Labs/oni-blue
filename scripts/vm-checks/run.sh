@@ -7,9 +7,9 @@
 #   scripts/vm-checks/run.sh                     all checks
 #   scripts/vm-checks/run.sh gtk3 wallpapers     only these
 # Checks: gtk3 wallpapers titlebars launcher nightlight presets i18n winbuttons fingerprint touchpad tray bigpicture greetersync trayorder pickerfocus audio-widget privacy closeback relock sleep (check-<name>.sh here; sleep puts the VM to sleep and wakes it, so it runs last).
-# Only by name, because they download apps, need files in output/vmshare or change oni's keyring
-# or firewall: 3d aitools blender dictation electron-keyring firewall keyring-apps maker passwords
-# round slicers pancake steam workapps.
+# Only by name, because they download apps, need files in output/vmshare, change oni's keyring
+# or firewall, or fill the VM's memory: 3d aitools blender dictation electron-keyring firewall
+# keyring-apps maker oom-notice passwords round slicers pancake steam workapps.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 HERE=scripts/vm-checks

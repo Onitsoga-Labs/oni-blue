@@ -1,0 +1,22 @@
+# Says which app was closed when memory ran out. See /usr/libexec/oni-blue/oom-notice
+[Unit]
+# Not for the login screen: its user (greeter) runs user services too
+ConditionUser=!greeter
+Description=Say which app was closed for low memory
+PartOf=graphical-session.target
+After=graphical-session.target dms.service
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+# If it keeps failing, stop trying instead of logging every 10 s
+StartLimitIntervalSec=10min
+StartLimitBurst=5
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/oni-blue/oom-notice
+Restart=on-failure
+RestartSec=10s
+# With the shell, under the session's memory floor: it must still run when memory is short
+Slice=session.slice
+
+[Install]
+WantedBy=graphical-session.target

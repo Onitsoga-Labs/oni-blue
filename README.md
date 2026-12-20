@@ -502,7 +502,7 @@ against on purpose.
 | Classic problem | Guard |
 |---|---|
 | New version boots but is broken | Health checks after boot. If they fail a few times, the PC rolls back to the previous version by itself |
-| System freezes when RAM runs out | The desktop keeps memory of its own, so the pointer moves and `Ctrl+Shift+Esc` opens the task manager. When RAM and compressed swap (zram) are both full, the kernel closes one process within seconds instead of freezing, and the rest of that app keeps running. Nothing is written to the disk |
+| System freezes when RAM runs out | The desktop keeps memory of its own, so the pointer moves and `Ctrl+Shift+Esc` opens the task manager. When RAM and compressed swap (zram) are both full, the kernel closes one process within seconds instead of freezing, and the rest of that app keeps running. A notice says which app it was. Nothing is written to the disk |
 | Filesystem slowly degrades | Monthly filesystem checkup (Btrfs scrub) runs in the background |
 | Dying drive goes unnoticed | Disk health monitoring (SMART) warns you early |
 | Power cut during an update | Updates are atomic: you boot either the old or the new version, never a mix. A UPS is supported out of the box |

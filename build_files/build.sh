@@ -328,6 +328,7 @@ systemctl --global enable oni-electron-keyring.service oni-electron-keyring.path
 systemctl --global enable oni-ups-check.service    # offer UPS setup when one is plugged in
 systemctl --global enable oni-xembed-tray.service   # old X11 apps' tray icons in DMS's tray
 systemctl --global enable oni-dms-power-late.service   # power profiles after a slow first boot
+systemctl --global enable oni-oom-notice.service   # says which app was closed when memory ran out
 chmod 0755 /usr/libexec/oni-blue/dms-relock
 systemctl --global enable oni-dms-relock.service   # lock screen back if DMS restarts while locked
 chmod 0755 /usr/bin/oni-setup-ups /usr/libexec/oni-blue/ups-check
@@ -1188,6 +1189,13 @@ grep -qx 'DefaultOOMPolicy=continue' /usr/lib/systemd/user.conf.d/50-oni-blue.co
 # systemd applies drop-ins by file name, last wins: Fedora's oomd files must sort before ours
 test -f /usr/lib/systemd/user/slice.d/10-oomd-per-slice-defaults.conf
 [ "$(ls /usr/lib/systemd/user/slice.d /usr/lib/systemd/user/app.slice.d /usr/lib/systemd/user/session.slice.d /usr/lib/systemd/user/-.slice.d | grep '\.conf$' | sort | tail -n1)" = 50-oni-oomd.conf ]
+# A notice says which app was closed: it follows the person's own journal (no group needed)
+# and names the app from its menu entry with GioUnix, in the person's language
+test -x /usr/libexec/oni-blue/oom-notice; bash -n /usr/libexec/oni-blue/oom-notice
+test -L /etc/systemd/user/graphical-session.target.wants/oni-oom-notice.service
+grep -qx 'Slice=session.slice' /usr/lib/systemd/user/oni-oom-notice.service
+grep -q 'MESSAGE_ID=fe6faa94e7774663a0da52717891d8ef MESSAGE_ID=d989611b15e44c9dbf31e3c81256e4ed' /usr/libexec/oni-blue/oom-notice
+[ "$(HOME=/nonexistent LANG=de_DE.UTF-8 python3 -B -I /usr/libexec/oni-blue/oom-notice-app app.slice 'app-dms-com.onitsoga.OniBlue.Wallpapers-mxqttkx4xarb.scope' | cut -f2,3)" = "$(printf 'com.onitsoga.OniBlue.Wallpapers.desktop\tHintergrundbilder')" ]
 # Oni Blue's fonts (DMS settings, GTK and fontconfig defaults name them)
 fc-cache -f >/dev/null
 for f in "Atkinson Hyperlegible Next" "Atkinson Hyperlegible Mono" "IBM Plex Sans Light"; do [ -n "$(fc-list "$f" family)" ]; done

@@ -2366,8 +2366,8 @@ outside DMS, so `I18n` isn't there. They share one helper in `/usr/share/oni-blu
 - Shell helpers: `/usr/share/oni-blue/i18n/oni-tr [--dir FOLDER] "Text with %1" "$x"`
   prints the translation. Notifications, zenity text and notification buttons go through it.
   Without `--dir` it uses `/usr/share/oni-blue/i18n/translations` (notices from
-  `apps-status`, `disk-watch`, `ups-check`, `wait-online`, and the
-  PDF Viewer). The browser helpers use the Browser picker's folder.
+  `apps-status`, `disk-watch`, `oom-notice`, `ups-check`, `wait-online`, and the
+  PDF Viewer). `oom-notice` borrows DMS's "System Monitor" words for its button. The browser helpers use the Browser picker's folder.
   `camera-black` names the black picture with `"Camera off"` from the Privacy controls
   plugin's folder; the check can't see that key there, so it's kept by hand.
 - Never translate what a window or script parses: JSON keys and values, status words, the
@@ -5150,6 +5150,10 @@ the look), the second clipboard history
 (cliphist, 2026-11-29). Before adding anything that runs at every login, measure it this
 way. Differences under about 20 MB are within the noise between two boots.
 
+The low-memory notice (2026-12-20) keeps `journalctl -f` and a bash loop running: about
+1 MB private (journalctl measured 0.6 MB anon, 1.7 MB PSS, no CPU at rest), no disk
+writes. Its Python lookup runs only when something is closed.
+
 **DMS settings that don't help at idle** (checked in its source): the audio visualizer
 runs `cava` only while music plays; the CPU and RAM bar widgets poll the daemon every
 3 s but hold almost nothing; wallpapers are decoded at screen size, so a 4K file costs
@@ -5207,6 +5211,7 @@ lived on. Each time systemd then stopped the whole app (`OOMPolicy=stop`).
 | oomd's reach | `/usr/lib/systemd/user/-.slice.d/50-oni-oomd.conf`, `session.slice.d/50-oni-oomd.conf`, `app.slice.d/50-oni-oomd.conf` | Fedora's `slice.d/10-oomd-per-slice-defaults.conf` watches every user slice at 80% for 20 s, the user's root slice (`user@UID.service`) and `session.slice` too. `ManagedOOMMemoryPressure=auto` there, since oomd's pick under them can land on the compositor, DMS, PipeWire or dbus; `app.slice`, `app-graphical.slice`, `background.slice`, the user's `user.slice` and `system.slice` stay watched. `ManagedOOMSwap=auto` on `app.slice` answers Fedora systemd 262.3's `app.slice.d/10-oomd-app-slice-swap-defaults.conf`: with RAM and swap over 90% it closes the whole app holding the most swap, often an idle one, and ignores `avoid` |
 | One process per close | `/usr/lib/systemd/user.conf.d/50-oni-blue.conf` | `DefaultOOMPolicy=continue`: a kernel close takes one process, not its unit (one tab, not the browser; a program run in a terminal, not every terminal window; Xwayland, not the session). Login sessions work this way since systemd 253. DMS still comes back: `dms run` exits with 128+signal when `qs` dies (dux-go `shellapp/supervise.go`), so `Restart=on-failure` applies |
 | Plugin launches | oniLauncher (Run, terminal, links), What's new, Security | Through `/usr/libexec/oni-blue/launch`, so each gets its own unit (uwsm's, with `ExitType=cgroup`) instead of running inside DMS's protected one. launch doubles every `$` first, since systemd expands `$` in a unit's command line (a Run command like `$HOME/bin/x` would vanish). In safe mode, which has no uwsm and keeps its settings folders in memory, launch starts the app in place with `setsid -f` |
+| Notice | `/usr/libexec/oni-blue/oom-notice`, `oom-notice-app`, `/usr/lib/systemd/user/oni-oom-notice.service` | Says which app was closed, with its icon and a **System Monitor** button (`dms ipc call processlist open`). systemd's user manager writes `<unit>: The kernel OOM killer killed some processes in this unit.` (`MESSAGE_ID=fe6faa94e7774663a0da52717891d8ef`) or `systemd-oomd killed N process(es)` (`d989611b15e44c9dbf31e3c81256e4ed`) to the person's own journal, which every account can read (persistent journal, split by user). `journalctl --user -f -n0 -o cat --output-fields=USER_UNIT` follows just those; it waits 3 s so one close that logs a few lines (`app.slice` repeats it) gives one notice per app, and names an app again only after 10 minutes, kept in memory: nothing is written. `oom-notice-app` turns the unit into the app (patterns below), with Python's GioUnix for the menu name in the person's language and the icon; PyGObject is loaded only per close (about 37 MB for 0.1 s). A unit still running after the 3 s lost one process: "Part of … was closed", the tab or window may need to reload. In `session.slice`, so it runs under the session's floor. Units that are no app say nothing: slices, `dms.service` (a terminal DMS starts runs in there), systemd-run's `run-p…` |
 
 **Who gets closed.** The kernel picks by size plus `oom_score_adj` (one point is
 (RAM + swap) / 1000: 46 MB on 30 GB of RAM with its 15 GB of zram). Chromium and Electron
@@ -5214,6 +5219,21 @@ set their renderers to 300 and everything else is at 200, so renderers go first 
 the hog is about 4.6 GB bigger. With `DefaultOOMPolicy=continue` that costs a tab, not
 the app. Kernel 7.3 can't pick by cgroup (BPF OOM isn't merged). Kills show as
 `invoked oom-killer` in `journalctl -k`.
+Every account sees its own: `journalctl --user MESSAGE_ID=fe6faa94e7774663a0da52717891d8ef`
+(kernel) or `d989611b15e44c9dbf31e3c81256e4ed` (oomd); `journalctl -k` needs wheel or adm.
+
+**From a unit to an app** (`oom-notice-app`, first match wins; systemd writes `-` in an id
+as `\x2d`): `app-dms-<id>-<base36>.scope` (DMS's dock and launcher, so oniLauncher too;
+`LaunchUnit.js`), `app-Hyprland-<id or command>@<8 hex>.service` (`uwsm app -t service`:
+our `launch`), `app-Hyprland-<id or command>-<8 hex>.scope` (`uwsm app`: key bindings),
+`app-<id>@autostart.service`, `app-flatpak-<id>-<n>.scope`, `app-<id>-<pid>.scope`
+(Chromium and Electron move into one of their own; Helium's is `org.chromium.Chromium`,
+so the process name, while it's still in the scope, is tried before the id). Then the menu
+entry: `<name>.desktop`, else one whose `StartupWMClass` or program matches, else the id's
+last part. A wrapper (`sh`, `env`, `flatpak`…, `WRAPPERS`) never matches a program: a
+command typed into the launcher's Run box runs as `sh -c` and is named "sh". GLib skips an entry whose program isn't installed. If DMS stops naming its launch
+scopes this way (`DMS_DEFAULT_LAUNCH_PREFIX`, set inside the `dms` program), its launches
+stay in `dms.service` and say nothing.
 
 **Not used** (checked against kernel 7.3, systemd 262 and Fedora 45, 2026-12-19):
 - `OOMScoreAdjust` on DMS or the compositor: children inherit it (`systemd-run --scope`
@@ -5252,7 +5272,9 @@ that Fedora's oomd drop-ins sort before ours (systemd applies drop-ins by name, 
 wins). `self-test`: zstd, the guard, DMS's slice. In a VM after `vm-update`:
 `scripts/vm-checks/check-round.sh` (it also checks that launch hands a command over with
 its `$` intact); `oomctl dump` lists no `session.slice` and no bare
-`user@1000.service`. Then fill RAM from a terminal with data zram can't shrink:
+`user@1000.service`. The notice: `scripts/test-oom-notice/run.sh` offline (CI runs it), and in the VM
+`scripts/vm-checks/check-oom-notice.sh` fills RAM from a scope named like a DMS launch of
+Wallpapers and checks the notice names it. Then fill RAM from a terminal with data zram can't shrink:
 
 ```sh
 python3 -c 'import os; a = [os.urandom(64 << 20) for _ in iter(int, 1)]'

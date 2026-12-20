@@ -1,0 +1,43 @@
+#!/bin/bash
+# Says which app was closed when memory ran out (docs/MAINTAINING.md -> Low memory).
+# systemd's user manager writes a line to your own journal when the kernel or systemd-oomd
+# ends a process in one of your units. This follows only those two lines, keeps what it
+# said in memory and writes nothing. oni-oom-notice.service runs it.
+set -uo pipefail
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "$1"; }
+QUIET=600   # seconds before the same app is named again
+
+tell() {   # UNIT NAME ICON
+    local title body safe=${2//&/'&amp;'}   # quoted: & in a bare replacement is the match
+    safe=${safe//</'&lt;'}; safe=${safe//>/'&gt;'}   # the body is markup
+    # Still running after the burst: one process went (a tab, a window), not the app
+    if systemctl --user is-active --quiet "$1"; then
+        title=$(T "Part of %1 was closed to free up memory" "$2")
+        body=$(T "%1 is still open, but a tab or window may need to reload." "$safe")
+    else
+        title=$(T "%1 was closed to free up memory" "$2")
+        body=$(T "Memory ran out, so it was closed to keep the rest of the desktop working.")
+    fi
+    gdbus wait --session --timeout 30 org.freedesktop.Notifications >/dev/null 2>&1
+    # -A waits for a click: 10 minutes at most, then the notice stays but its button stops
+    {
+        choice=$(timeout 10m notify-send --app-name="ONI BLUE" -i "$3" -u normal \
+            -A default="$(T "System Monitor")" -- "$title" "$body")
+        [ "$choice" = default ] && dms ipc call processlist open >/dev/null 2>&1
+    } &
+}
+
+declare -A told
+journalctl --user -f -n0 -q -o cat --output-fields=USER_UNIT \
+    MESSAGE_ID=fe6faa94e7774663a0da52717891d8ef MESSAGE_ID=d989611b15e44c9dbf31e3c81256e4ed |
+while read -r unit; do
+    units=("$unit")
+    while read -r -t 3 unit; do units+=("$unit"); done   # one close can log a few lines
+    while IFS=$'\t' read -r unit key name icon; do
+        [ -n "$key" ] || continue
+        last=${told[$key]:-0}
+        (( EPOCHSECONDS - last < QUIET )) && continue
+        told[$key]=$EPOCHSECONDS
+        tell "$unit" "$name" "$icon"
+    done < <(/usr/libexec/oni-blue/oom-notice-app "${units[@]}")
+done
