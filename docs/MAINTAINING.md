@@ -999,7 +999,7 @@ Coding agents, and models:
 |---|---|---|---|
 | Claude | Anthropic | `claude` | Claude Desktop: Anthropic's apt repository (signed, below) |
 | Codex | OpenAI | `codex` | ChatGPT: OpenAI's apt repository (signed) |
-| Antigravity | Google | `agy` | Antigravity: newest link on its download page (HTTPS only), tar. Editor: Antigravity IDE, the feed its own updater reads, with the SHA-256, tar |
+| Antigravity | Google | `agy` | Antigravity: newest link on its download page (HTTPS only), tar; its program is `antigravity-app` since 2.42.0 (`antigravity` before). Editor: Antigravity IDE, the feed its own updater reads, with the SHA-256, tar |
 | Grok Build | SpaceXAI | `grok` | Editor: Grok Build (`cursor`), cursor.com's latest-download API (HTTPS only), AppImage |
 | Copilot | GitHub | `copilot` | GitHub Copilot: `github/app` release, GitHub's SHA-256 for the file |
 | Amp | Amp | `amp` | Amp Desktop: Amp's apt repository (signed) |
@@ -1153,9 +1153,12 @@ Desktop apps (`update_app` and friends in `ai-tools`):
   `--enable-logging=stderr --v=1`: "BASIC_TEXT" without the flag, "GNOME_LIBSECRET" with
   it. Flathub's Signal and Slack, and VS Code: Saved passwords → Browsers and Electron apps.
 - Apt repositories are read the way apt does: the key is imported into a throwaway GnuPG
-  home and its fingerprint pinned, `InRelease` is used if there is one, else `Release`
-  with `Release.gpg`, and the package's SHA-256 comes from the signed `Packages` list. On
-  2026-12-07 Anthropic's repository had only `Release` and `Release.gpg`.
+  home and its fingerprint pinned, `InRelease` is used if it checks out, else `Release`
+  with `Release.gpg` (each against the pinned key; neither good: nothing installs), and
+  the package's SHA-256 comes from the signed `Packages` list. On 2026-12-07 Anthropic's
+  repository had only `Release` and `Release.gpg`; from 2026-12-18 its `InRelease` had a
+  bad signature while `Release.gpg` was good, which stopped Claude Desktop's updates until
+  the fallback (2026-12-20).
 - GitHub releases use the checksum GitHub keeps for each file (`digest`). The `yml` feeds
   are the ones each app's own updater reads, with a SHA-512 per file. A `json` feed names
   its fields, or finds them with a function (Kiro's lists three files per release), and

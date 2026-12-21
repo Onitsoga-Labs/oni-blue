@@ -170,9 +170,11 @@ try:
     got = latest_apt(s)
     check('a changed InRelease: refused',
           says(got, "The signature of %1 doesn't check out. Nothing was installed.", REPO), got)
-    put(f'{dists}/InRelease', None)
     put(f'{dists}/Release', release)
     put(f'{dists}/Release.gpg', gpg('--detach-sign', '--armor', '--output', '-', rel))
+    got = latest_apt(s)
+    check('a bad InRelease but a good Release.gpg (Anthropic, 2026-12-18): Release.gpg', got == want, got)
+    put(f'{dists}/InRelease', None)
     got = latest_apt(s)
     check('no InRelease: Release and Release.gpg', got == want, got)
     put(f'{dists}/Release', release.replace(b'Origin: test', b'Origin: else'))
@@ -267,7 +269,7 @@ try:
     def tarball(asar_files):
         b = io.BytesIO()
         with tarfile.open(fileobj=b, mode='w:gz') as t:
-            for name, data, mode in (('antigravity', b'#!/bin/sh\n', 0o755), ('chrome-sandbox', b'', 0o755),
+            for name, data, mode in (('antigravity-app', b'#!/bin/sh\n', 0o755), ('chrome-sandbox', b'', 0o755),
                                      ('resources/app.asar', asar(asar_files), 0o644)):
                 i = tarfile.TarInfo('Antigravity/' + name)
                 i.size, i.mode, i.mtime = len(data), mode, 1700000000
@@ -289,10 +291,10 @@ try:
     check("…and leaves the running one's files alone", os.path.isfile(f'{r}/.dl.other/download'))
     shutil.rmtree(r, ignore_errors=True)
 
-    mk(f'{r}/1.0.0/antigravity', '#!/bin/sh\n', 0o755)
+    mk(f'{r}/1.0.0/antigravity-app', '#!/bin/sh\n', 0o755)
     os.symlink('1.0.0', f'{r}/current')
     mk(f'{r}/.dl.cut-off/download')                                # what runs that were cut off left
-    mk(f'{r}/.0.9.new/antigravity')
+    mk(f'{r}/.0.9.new/antigravity-app')
     for a, ver in ((gh, '0.1'), (oc, '1.4.2')):                    # installed; OpenCode is up to date
         mk(f'{m.root(a)}/{ver}/{a["id"]}.AppImage', '', 0o755)
         os.symlink(ver, f'{m.root(a)}/current')
@@ -327,7 +329,7 @@ try:
           sorted(os.listdir(r)) == ['.lock', '1.0.0', '1.2.3', 'current', 'files'], sorted(os.listdir(r)))
     entry = (read(f'{apps}/antigravity.desktop') or '').splitlines()
     check('its menu entry starts our copy, quoted, with the keyring flag',
-          f'Exec="{r}/current/antigravity" --password-store=gnome-libsecret %U' in entry, entry)
+          f'Exec="{r}/current/antigravity-app" --password-store=gnome-libsecret %U' in entry, entry)
     check('its icon comes out of app.asar',
           'Icon=antigravity' in entry and read(f'{icons}/512x512/apps/antigravity.png', 'rb') == b'PNG', entry)
 

@@ -362,15 +362,28 @@ def latest_apt(s, w):
         raise Fail(tr("The signing key of %1 doesn't match. Nothing was installed.", s['repo']))
     dists = f"{s['repo']}/dists/stable"
     rel = os.path.join(w, 'Release')
-    try:                     # InRelease, or Release with its separate Release.gpg: apt takes either
+
+    def good(st):
+        sig = st and [l.split() for l in st.stdout.decode().splitlines() if l.startswith('[GNUPG:] VALIDSIG ')]
+        return bool(st and not st.returncode and sig and s['fpr'] in (sig[0][2], sig[0][-1]))
+    # InRelease, or Release with its separate Release.gpg: apt takes either. Both are tried,
+    # each checked against the key: Anthropic's InRelease of 2026-12-18 had a bad signature
+    # while its Release.gpg was good
+    st = None
+    try:
         fetch(f'{dists}/InRelease', os.path.join(w, 'InRelease'), say_404=False)
-        st = gpg(w, '--output', rel, '--decrypt', os.path.join(w, 'InRelease'))
+        st = gpg(w, '--output', rel, '--yes', '--decrypt', os.path.join(w, 'InRelease'))
     except Fail:
-        fetch(f'{dists}/Release', rel)
-        fetch(f'{dists}/Release.gpg', os.path.join(w, 'Release.gpg'))
-        st = gpg(w, '--verify', os.path.join(w, 'Release.gpg'), rel)
-    sig = [l.split() for l in st.stdout.decode().splitlines() if l.startswith('[GNUPG:] VALIDSIG ')]
-    if st.returncode or not sig or s['fpr'] not in (sig[0][2], sig[0][-1]):
+        pass
+    if not good(st):
+        try:
+            fetch(f'{dists}/Release', rel)
+            fetch(f'{dists}/Release.gpg', os.path.join(w, 'Release.gpg'))
+            st = gpg(w, '--verify', os.path.join(w, 'Release.gpg'), rel)
+        except Fail:
+            if st is None:           # neither is there: the download's own words
+                raise
+    if not good(st):
         raise Fail(tr("The signature of %1 doesn't check out. Nothing was installed.", s['repo']))
     index = f'main/binary-{DEB_ARCH}/Packages'
     sums, want = False, None
@@ -1266,7 +1279,7 @@ row('Antigravity', 'Google', CODING,
              link=r'https://storage\.googleapis\.com/antigravity-public/antigravity-hub/'
                   r'([0-9][0-9.]*)-[0-9]+/linux-{arch}/Antigravity\.tar\.gz',
              arch={'x86_64': 'x64', 'aarch64': 'arm'}),
-        'tar', bin='antigravity', icon=('asar', 'resources/app.asar', 'icon.png')),
+        'tar', bin='antigravity-app', icon=('asar', 'resources/app.asar', 'icon.png')),
     # Antigravity IDE, the editor, split off from the app (2.x). The feed its own updater
     # reads gives the download and its SHA-256; the version is in the download's path
     editor=app('antigravity-ide', 'Antigravity IDE', 'antigravity-ide',
@@ -1300,6 +1313,7 @@ row('Amp', 'Amp', CODING,
     app('amp-desktop', 'Amp Desktop', 'amp-desktop',
         dict(kind='apt', repo='https://static.ampcode.com/linux',
              key='https://static.ampcode.com/linux/amp.asc',
+    # The program is antigravity-app since 2.42.0 (2026-12), antigravity before
              fpr='26B08A8375D99B8A42DF4A1C4D51480EEEEC728B', pkg='amp-desktop'),
         'deb', bin='opt/amp/amp-desktop'))
 row('OpenCode', 'Anomaly', CODING,          # OpenCode 2: /install only installs OpenCode 1
