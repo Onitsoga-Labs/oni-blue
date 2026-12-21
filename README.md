@@ -439,7 +439,7 @@ Updates come in two kinds:
 |---|---|---|
 | GNOME Web, Firefox, Brave and any other browser you add in Bazaar | Flathub | Our daily Flatpak update, automatically |
 | Command-line tools you add with `brew` | Homebrew | Homebrew's daily upgrade, automatically |
-| AI agents from the AI Tools app (Claude Code, Codex, Aider...) | Each maker's own installer | Each tool's own updater |
+| AI agents from the AI Tools app (Claude Code, Codex, Aider...) | Each maker's own installer | Each tool's own updater, or **Update** in the AI Tools app |
 | Ollama (AI Tools app or `ujust install-ollama`) | Ollama's GitHub releases, checked against their checksums | Our daily updater, automatically |
 | Bazaar, Celluloid, File Roller and every app you get in Bazaar (Steam, Zed...) | Flathub | Our daily Flatpak update, automatically |
 | Desktop apps from the AI Tools app (Claude Desktop, ChatGPT, Grok Build...) | Each maker's download: Anthropic's, OpenAI's and Amp's signed packages, GitHub releases, the maker's own feed | Our daily updater, automatically (Factory and Hermes Desktop: their own) |

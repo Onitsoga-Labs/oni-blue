@@ -1036,7 +1036,8 @@ install-ollama *args:
     echo "Cloud models and web search are off. To turn them on, set disable_ollama_cloud to false in ~/.ollama/server.json."
 
 # AI tools: AI agents with their desktop apps, Ollama and LM Studio (ujust ai list,
-# ujust ai install codex chatgpt, ujust ai remove codex). Same as the AI Tools app.
+# ujust ai install codex chatgpt, ujust ai update codex, ujust ai remove codex). Same as
+# the AI Tools app.
 # AI tools: pick AI agents, their desktop apps, Ollama or LM Studio to install
 ai *args:
     /usr/libexec/oni-blue/ai-tools {{args}}

@@ -19,7 +19,9 @@ maker's signature or checksum where there is one, are unpacked into your home fo
                                comes from, what's checked, where it goes, how it updates
   ai-tools install NAME...     e.g. ai-tools install claude-code claude-desktop
   ai-tools remove NAME...      removing a command line removes its desktop app too
-  ai-tools update [NAME...]    update the installed desktop apps (the daily timer runs this)
+  ai-tools update              update the installed desktop apps (the daily timer runs this)
+  ai-tools update NAME...      update these now, command lines too: each checks for a newer
+                               version and installs it (the window's Update buttons)
   ai-tools open NAME           start an installed desktop app
   ai-tools run NAME            open an installed agent in the terminal
   ai-tools setup NAME          the extra setup an install does, again (Hermes: its voice);
@@ -996,6 +998,43 @@ def update_apps(names):
     return ok
 
 
+def update_script(p):
+    """What brings a command line, or an app its maker installs, up to date: its maker's
+    update command, Oni Blue's Ollama updater, else its install command again, which
+    fetches the newest version (settings stay, as when it was installed)."""
+    s = p['src'] if 'src' in p else p
+    u = s['updates']
+    if u == 'daily':
+        return '/usr/libexec/oni-blue/ollama-update'
+    return u if u and u not in ('self', 'web', 'reinstall') else s['install']
+
+
+def update_parts(ps):
+    """Update now: each one looks for a newer version and installs it. A desktop app and its
+    command line that share one update command run it once."""
+    ok, ran = True, set()
+    for p in ps:
+        if not installed(p):
+            print(tr("%1 isn't installed.", p['name']))
+            ok = False
+        elif 'src' in p and not own(p):
+            print(f"\n{B}{tr('Updating %1…', p['name'])}{O}")
+            try:
+                update_app(p)
+            except Exception as e:           # a line saying why, not a traceback
+                print(why(e))
+                ok = False
+        elif update_script(p) not in ran:
+            ran.add(update_script(p))
+            print(f"\n{B}{tr('Updating %1…', p['name'])}{O}")
+            if run(update_script(p)) and installed(p):
+                print(f"{G}{tr('%1 is up to date.', p['name'])}{O}")
+            else:
+                print(tr("%1 couldn't be updated. The lines above say why.", p['name']))
+                ok = False
+    return ok
+
+
 # --- The list -------------------------------------------------------------------------
 def pad(text, width):
     """text and spaces up to width, counting wide (CJK) letters as two."""
@@ -1274,6 +1313,7 @@ row('Antigravity', 'Google', CODING,
         ' | HOME="$PWD" bash -s -- --dir "$HOME/.local/bin"',
         f'rm -f {L}/agy; rm -rf ~/.cache/antigravity', name='Antigravity CLI', updates='self', checks='sha512'),
     # Only a .tar.gz for Linux, with no checksum; the download page names the newest
+    # The program is antigravity-app since 2.42.0 (2026-12), antigravity before
     app('antigravity', 'Antigravity', 'antigravity',
         dict(kind='page', url='https://antigravity.google/download/?os=linux',
              link=r'https://storage\.googleapis\.com/antigravity-public/antigravity-hub/'
@@ -1313,7 +1353,6 @@ row('Amp', 'Amp', CODING,
     app('amp-desktop', 'Amp Desktop', 'amp-desktop',
         dict(kind='apt', repo='https://static.ampcode.com/linux',
              key='https://static.ampcode.com/linux/amp.asc',
-    # The program is antigravity-app since 2.42.0 (2026-12), antigravity before
              fpr='26B08A8375D99B8A42DF4A1C4D51480EEEEC728B', pkg='amp-desktop'),
         'deb', bin='opt/amp/amp-desktop'))
 row('OpenCode', 'Anomaly', CODING,          # OpenCode 2: /install only installs OpenCode 1
@@ -1574,6 +1613,8 @@ def main(argv):
         return 0 if all([install_app(p) if 'src' in p else install_cli(p) for p in find(rest)]) else 1
     elif cmd == 'remove' and rest:
         return 0 if all([remove_app(p) if 'src' in p else remove_cli(p) for p in find(rest)]) else 1
+    elif cmd == 'update' and rest:
+        return 0 if update_parts(find(rest)) else 1
     elif cmd == 'update':
         ok = update_apps(rest)
         if not rest:

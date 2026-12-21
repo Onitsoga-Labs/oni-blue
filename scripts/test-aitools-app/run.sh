@@ -44,6 +44,8 @@ shot 18-how-details   ONI_AI_PICK=claude-code ONI_AI_HOW=1
 shot 19-managers      ONI_AI_SEARCH=herder
 shot 20-emdash-how    ONI_AI_PICK=emdash ONI_AI_HOW=1
 shot 21-german-how    LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8 ONI_AI_PICK=ollama ONI_AI_HOW=1
+shot 22-updating      ONI_AI_PICK=claude-code FAKE_INSTALLED=claude-code,claude-desktop ONI_AI_DO=update:claude-desktop FAKE_HOLD=20 ONI_AI_SHOT_DELAY=3000
+shot 23-update-all-de LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8 ONI_AI_FILTER=installed FAKE_INSTALLED=claude-code,claude-desktop,ollama,codex ONI_AI_PICK=codex ONI_AI_DO=update:all FAKE_STEP=0.05 ONI_AI_SHOT_DELAY=4000
 echo "Pictures: $out"
 echo "passed $pass, failed $fail"
 [ "$fail" -eq 0 ]

@@ -14,7 +14,7 @@
 //
 // Testing: ONI_AI_TOOLS_CMD swaps the helper, ONI_AI_SEARCH types into the search,
 // ONI_AI_FILTER=installed shows only what's installed, ONI_AI_PICK=<id> picks a tool,
-// ONI_AI_DO=<install|remove>:<id> starts a change, ONI_AI_SHOT=<png> saves a picture and
+// ONI_AI_DO=<install|remove|update>:<id> starts a change (update:all, Update all), ONI_AI_SHOT=<png> saves a picture and
 // quits (ONI_AI_SHOT_DELAY, ms), ONI_AI_HOW=1 opens How it installs on each form.
 // scripts/test-aitools-app/run.sh shows each state.
 import QtQuick
@@ -120,7 +120,7 @@ ShellRoot {
         queue = queue.slice(1)
         setLog(job.row, { state: "running" })
         // The installers' progress bars redraw with \r: each redraw becomes a line here
-        jobProc.command = ["bash", "-c", 'set -o pipefail; "$0" "$@" 2>&1 | stdbuf -oL tr "\\r" "\\n"', tool, job.op, job.id]
+        jobProc.command = ["bash", "-c", 'set -o pipefail; "$0" "$@" 2>&1 | stdbuf -oL tr "\\r" "\\n"', tool, job.op].concat(job.id.split(" "))
         jobProc.running = true
     }
     // Colors and cursor moves out; a progress bar ("####   45.2%") only moves the bar
@@ -150,6 +150,13 @@ ShellRoot {
             root.job = null
             listProc.running = true
             root.next()
+        }
+    }
+    // Every installed tool looks for a newer version, one tool at a time (its forms together)
+    function updateAll() {
+        for (const x of tools) {
+            const on = [x.cli, x.app, x.editor].filter(p => p && p.installed)
+            if (on.length) start(x, "update", { id: on.map(p => p.id).join(" "), name: x.name })
         }
     }
     function toButtons() { if (cur) [appPart, cliPart, editorPart].some(p => p.visible && p.focusFirst()) }
@@ -329,6 +336,14 @@ ShellRoot {
                             model: [root.t("All"), root.installedCount ? root.t("Installed (%1)").arg(root.installedCount) : root.t("Installed")]
                             current: root.onlyInstalled ? 1 : 0
                             onPicked: i => root.onlyInstalled = i === 1
+                        }
+                        Btn {
+                            visible: root.onlyInstalled && root.installedCount > 0
+                            enabled: !root.job && !root.queue.length
+                            Layout.fillWidth: true
+                            small: true
+                            icon: "update"; text: root.t("Update all")
+                            onClicked: root.updateAll()
                         }
                         Flickable {
                             id: list
@@ -531,6 +546,7 @@ ShellRoot {
                                       : !p.installed && detail.x0.cli && !detail.x0.cli.installed ? root.t("Comes with its command line, %1.").arg(detail.x0.cli.name) : ""
                                 onInstall: root.start(root.cur, "install", p)
                                 onRemove: root.start(root.cur, "remove", p)
+                                onUpdate: root.start(root.cur, "update", p)
                                 onOpenIt: root.open(p, "app")
                             }
                             Part {
@@ -549,6 +565,7 @@ ShellRoot {
                                       ? root.t("Removing it also removes the desktop app, %1.").arg(detail.x0.app.name) : ""
                                 onInstall: root.start(root.cur, "install", p)
                                 onRemove: root.start(root.cur, "remove", p)
+                                onUpdate: root.start(root.cur, "update", p)
                                 onOpenIt: root.open(p, "cli")
                             }
                             Part {
@@ -565,6 +582,7 @@ ShellRoot {
                                 hint: p && !p.ok ? root.t("%1 isn't made for this kind of PC yet.").arg(p.name) : ""
                                 onInstall: root.start(root.cur, "install", p)
                                 onRemove: root.start(root.cur, "remove", p)
+                                onUpdate: root.start(root.cur, "update", p)
                                 onOpenIt: root.open(p, "editor")
                             }
 
@@ -599,12 +617,12 @@ ShellRoot {
                                         Text {
                                             Layout.fillWidth: true; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignLeft
                                             text: {
-                                                const n = act.lg.name || "", inst = act.lg.op === "install"
+                                                const n = act.lg.name || "", inst = act.lg.op === "install", upd = act.lg.op === "update"
                                                 switch (act.lg.state) {
-                                                case "waiting": return (inst ? root.t("Waiting to install %1…") : root.t("Waiting to remove %1…")).arg(n)
-                                                case "running": return (inst ? root.t("Installing %1…") : root.t("Removing %1…")).arg(n)
-                                                case "ok": return (inst ? root.t("%1 is installed.") : root.t("%1 is removed.")).arg(n)
-                                                case "fail": return (inst ? root.t("%1 didn't install.") : root.t("%1 couldn't be removed.")).arg(n)
+                                                case "waiting": return (upd ? root.t("Waiting to update %1…") : inst ? root.t("Waiting to install %1…") : root.t("Waiting to remove %1…")).arg(n)
+                                                case "running": return (upd ? root.t("Updating %1…") : inst ? root.t("Installing %1…") : root.t("Removing %1…")).arg(n)
+                                                case "ok": return (upd ? root.t("%1 is up to date.") : inst ? root.t("%1 is installed.") : root.t("%1 is removed.")).arg(n)
+                                                case "fail": return (upd ? root.t("%1 couldn't be updated.") : inst ? root.t("%1 didn't install.") : root.t("%1 couldn't be removed.")).arg(n)
                                                 }
                                                 return ""
                                             }
@@ -732,6 +750,7 @@ ShellRoot {
         const d = (Quickshell.env("ONI_AI_DO") || "").split(":")
         if (tested || d.length !== 2) return
         tested = true
+        if (d[0] === "update" && d[1] === "all") { updateAll(); return }
         const row = tools.find(x => forms(x).some(p => p.id === d[1]))
         if (row) start(row, d[0], forms(row).find(p => p.id === d[1]))
     }
@@ -935,9 +954,10 @@ ShellRoot {
         readonly property bool working: !!root.cur && root.busy(root.cur.id)
         signal install()
         signal remove()
+        signal update()
         signal openIt()
         function focusFirst() {
-            for (const b of [installB, openB, removeB]) if (b.visible && b.enabled) { b.forceActiveFocus(); return true }
+            for (const b of [installB, openB, updateB, removeB]) if (b.visible && b.enabled) { b.forceActiveFocus(); return true }
             return false
         }
         Layout.fillWidth: true
@@ -948,9 +968,11 @@ ShellRoot {
             id: pc
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 20 }
             spacing: 12
-            RowLayout {
+            // Installed: Open, Update and Remove go on their own line, under the name
+            GridLayout {
                 Layout.fillWidth: true
-                spacing: 14
+                columns: pt.part.installed ? (root.hasIcons ? 2 : 1) : (root.hasIcons ? 3 : 2)
+                columnSpacing: 14; rowSpacing: 12
                 Rectangle {
                     visible: root.hasIcons
                     implicitWidth: 40; implicitHeight: 40; radius: 20
@@ -990,15 +1012,27 @@ ShellRoot {
                         color: pt.part.installed ? root.primary : root.dim
                     }
                 }
-                Row {
+                // A narrow (tiled) window: the buttons wrap
+                Flow {
                     spacing: 8
                     visible: pt.part.ok !== false
+                    Layout.columnSpan: pt.part.installed && root.hasIcons ? 2 : 1
+                    Layout.leftMargin: pt.part.installed && root.hasIcons ? 54 : 0
+                    Layout.fillWidth: !!pt.part.installed
+                    Layout.preferredWidth: pt.part.installed ? -1 : installB.implicitWidth
                     Btn {
                         id: openB
                         visible: !!pt.part.installed && pt.canOpen
                         enabled: !pt.working
                         icon: "open_in_new"; text: root.t("Open")
                         onClicked: pt.openIt()
+                    }
+                    Btn {
+                        id: updateB
+                        visible: !!pt.part.installed
+                        enabled: !pt.working
+                        icon: "update"; text: root.t("Update")
+                        onClicked: pt.update()
                     }
                     Btn {
                         id: removeB

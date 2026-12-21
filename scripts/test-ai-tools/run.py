@@ -442,6 +442,34 @@ try:
     check('ai-tools info: links, license and how each form installs',
           got == 0 and 'https://code.claude.com/docs/en/setup' in out and 'Closed source' in out
           and 'downloads.claude.ai/claude-desktop/apt/stable' in out and '~/.local/bin/claude' in out, out)
+
+    # Update now (the window's Update buttons): each form's own way, scripts stubbed
+    p = {q['id']: q for q in m.parts()}
+    us = {i: m.update_script(p[i]) for i in ('grok', 'claude-code', 'codex', 'moltis', 'muse', 'ollama',
+                                             'hermes-desktop', 'factory-desktop')}
+    check('update: its update command, else its install again, Ollama by its updater',
+          us['grok'] == 'grok update' and us['claude-code'] == p['claude-code']['install']
+          and us['codex'] == p['codex']['install'] and us['moltis'] == p['moltis']['install']
+          and us['muse'] == p['muse']['install'] and us['ollama'] == '/usr/libexec/oni-blue/ollama-update'
+          and us['hermes-desktop'] == 'hermes update'
+          and us['factory-desktop'] == p['factory-desktop']['src']['install'], us)
+    ran, real = [], (m.run, m.installed, m.update_app)
+    try:
+        m.run = lambda s: ran.append(s) or s != 'grok update'
+        m.installed = lambda q: q['id'] != 'kilo'
+        m.update_app = lambda a, timer=False: ran.append('app:' + a['id'])
+        got, out, err = run(m.update_parts, m.find(['hermes', 'hermes-desktop', 'claude-desktop']))
+        check('update: Hermes and its app run hermes update once; a downloaded app its own way',
+              got is True and ran == ['hermes update', 'app:claude-desktop']
+              and tr('%1 is up to date.', 'Hermes Agent') in out, (ran, out))
+        ran.clear()
+        got, out, err = run(m.update_parts, m.find(['grok', 'kilo', 'claude-code']))
+        check("update: a failed one and one that isn't installed say so, the rest still run",
+              got is False and ran == ['grok update', p['claude-code']['install']]
+              and tr("%1 couldn't be updated. The lines above say why.", 'Grok Build CLI') in out
+              and tr("%1 isn't installed.", 'Kilo') in out, (ran, out))
+    finally:
+        m.run, m.installed, m.update_app = real
 finally:
     for what in ('--kill', '--remove-socketdir'):                 # the signing key's gpg-agent
         subprocess.run(['gpgconf', what] + (['gpg-agent'] if what == '--kill' else []),

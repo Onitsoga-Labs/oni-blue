@@ -26,9 +26,9 @@ if cmd == ['list', '--json']:
                 if k != 'cli':
                     r[k]['open'] = r[k]['installed']
     print(json.dumps(rows))
-elif cmd[:1] in (['install'], ['remove']):
-    n = cmd[1]
-    print(f"\n\033[1m{'Installing' if cmd[0] == 'install' else 'Removing'} {n}…\033[0m", flush=True)
+elif cmd[:1] in (['install'], ['remove'], ['update']):
+    n = ' '.join(cmd[1:])
+    print(f"\n\033[1m{dict(install='Installing', remove='Removing', update='Updating')[cmd[0]]} {n}…\033[0m", flush=True)
     print('Downloading from the maker…', flush=True)
     for p in (5, 18, 37, 52):
         sys.stdout.write('\r' + '#' * (p // 3) + ' ' * (34 - p // 3) + f' {p}.0%')

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Test VM only (account oni/oni). The AI Tools window on the desktop: it opens from its
-# launcher entry as one floating window, typing finds a tool, Enter then Enter installs
+# launcher entry as one window, typing finds a tool, Enter then Enter installs
 # Claude Code with the installer's lines showing, Open starts it in the terminal, the
 # desktop app installs with its maker's own menu entry and keeps it through an update,
 # Remove takes both away, Escape twice closes the window. Command lines get no launcher
@@ -54,7 +54,7 @@ as gio launch /usr/share/applications/com.onitsoga.OniBlue.AiTools.desktop >/dev
 ok "the window opened" "wait_for '[ \$(count) -eq 1 ]' 20"
 sleep 2
 note "$(win | jq -c '.[0] | {floating, size, at}')"
-ok "it floats" "[ \"\$(win | jq '.[0].floating')\" = true ]"
+ok "it tiles, like other apps (since 2026-12-14)" "[ \"\$(win | jq '.[0].floating')\" = false ]"
 ok "the list has Claude's logo" "as $AT list --json | jq -e '.[] | select(.id == \"claude-code\") | .logo | endswith(\"logos/claude-code.svg\")'"
 shot 1-open
 as /usr/libexec/oni-blue/ai-tools-app; sleep 2
@@ -81,7 +81,8 @@ echo "== 5. Open it from the window"
 front
 before=$(as hyprctl clients -j | jq -c '[.[].address]')
 key -k Escape   # back to the search
-key -k Return   # to the first button: Open
+key -k Return   # to the first button: Claude Desktop's Install (the desktop app comes first)
+key -k Tab; key -k Tab   # past its Details to Claude Code's Open
 key -k Return
 ok "Claude Code runs (in the terminal)" "wait_for 'pgrep -u oni -x claude' 20"
 ok "in the home folder" "[ \"\$(readlink /proc/\$(pgrep -u oni -x claude | head -1)/cwd)\" = $H ]"
@@ -110,11 +111,13 @@ ok "one entry for it, still starting current/" "[ \$(grep -l 'claude-desktop/cur
 as sed -i 's/ --password-store=gnome-libsecret//' "$CE"
 as timeout 300 $AT update claude-desktop >/dev/null 2>&1
 ok "an entry from before the keyring flag gets it at the next update" "grep -q '^Exec=.*--password-store=gnome-libsecret' \"$CE\""
+out=$(as timeout 600 $AT update claude-code claude-desktop 2>&1); rc=$?; echo "$out" | tail -4 | sed 's/^/      /'
+ok "Update now: Claude Code by its installer, the app checked (both up to date)" "[ $rc = 0 ] && [ -x $H/.local/bin/claude ] && echo \"\$out\" | grep -q 'Claude Code is up to date' && echo \"\$out\" | grep -q 'Claude Desktop .* is up to date'"
+ok "the window has Update buttons" "grep -q 'onUpdate: root.start(root.cur, \"update\", p)' /usr/share/oni-blue/ai-tools-app/shell.qml"
 
 echo "== 8. Remove the command line (takes the app too)"
-front
-key "claude"; key -k Return                     # to Open
-key -k Tab; key -k Return                       # Remove
+pkill -u oni -f ai-tools-app/shell.qml; sleep 1
+as env ONI_AI_PICK=claude-code ONI_AI_DO=remove:claude-code qs -n -p /usr/share/oni-blue/ai-tools-app/shell.qml >/dev/null 2>&1 &
 ok "Claude Code removed" "wait_for '[ ! -e $H/.local/bin/claude ]' 120"
 ok "Claude Desktop removed with it" "wait_for '[ ! -d $CD/current ]' 60"
 ok "its menu entry too" "! grep -l 'claude-desktop/current/' $APPS/*.desktop"
