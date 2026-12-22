@@ -3574,7 +3574,8 @@ them as StatusNotifierItems.
 - **Updating:** set `PLASMA_TAG` to Fedora's plasma-workspace version and
   `PLASMA_COMMIT` to what that tag points at
   (`git ls-remote https://invent.kde.org/plasma/plasma-workspace.git refs/tags/vX.Y.Z`).
-  If the build breaks, check what `xembed-sni-proxy/CMakeLists.txt` now takes from the
+  When KDE's server refuses the builders (403, 2026-12-22), the same commit comes from KDE's
+  GitHub mirror. If the build breaks, check what `xembed-sni-proxy/CMakeLists.txt` now takes from the
   top of Plasma's tree (today `c_ptr.h` and `config-workspace.h`).
 - **Runs as** `oni-xembed-tray.service` (user, enabled globally, only in the Hyprland
   session, not for the greeter), after DMS. Check: `systemctl --user status oni-xembed-tray`.

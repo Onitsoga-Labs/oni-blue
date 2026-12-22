@@ -21,14 +21,18 @@ for i in 1 2 3; do
   echo "dnf install failed (try $i of 3), waiting 60 s"; sleep 60
 done
 
-# The pinned commit, not the tag (a moved tag can't change what we build)
+# The pinned commit, not the tag (a moved tag can't change what we build). KDE's own server,
+# then its GitHub mirror: invent.kde.org answered GitHub's builders with 403 (2026-12-22).
 for i in 1 2 3 4; do
-  rm -rf /tmp/p
-  git init -q /tmp/p && git -C /tmp/p fetch -q --depth 1 https://invent.kde.org/plasma/plasma-workspace.git "$PLASMA_COMMIT" \
-    && git -C /tmp/p checkout -q FETCH_HEAD && break
+  for src in https://invent.kde.org/plasma/plasma-workspace.git https://github.com/KDE/plasma-workspace.git; do
+    rm -rf /tmp/p
+    git init -q /tmp/p && git -C /tmp/p fetch -q --depth 1 "$src" "$PLASMA_COMMIT" \
+      && git -C /tmp/p checkout -q FETCH_HEAD && break 2
+  done
   [ "$i" = 4 ] && exit 1
   sleep 5
 done
+[ "$(git -C /tmp/p rev-parse HEAD)" = "$PLASMA_COMMIT" ]
 
 # Plasma builds it as part of the whole tree: give it the two files it takes from there
 # (c_ptr.h, and config-workspace.h for its version string) and a small top CMakeLists.
