@@ -6,14 +6,14 @@
 # Boot that VM with VM_RES=2560x1600: the title bars check needs a wide screen.
 #   scripts/vm-checks/run.sh                     all checks
 #   scripts/vm-checks/run.sh gtk3 wallpapers     only these
-# Checks: gtk3 wallpapers titlebars launcher nightlight presets i18n winbuttons fingerprint touchpad tray trayfocus bigpicture greetersync trayorder pickerfocus audio-widget privacy closeback relock sleep (check-<name>.sh here; sleep puts the VM to sleep and wakes it, so it runs last).
+# Checks: gtk3 wallpapers titlebars titlebar-close launcher nightlight presets i18n winbuttons fingerprint touchpad tray trayfocus bigpicture greetersync trayorder pickerfocus audio-widget privacy closeback relock sleep (check-<name>.sh here; sleep puts the VM to sleep and wakes it, so it runs last).
 # Only by name, because they download apps, need files in output/vmshare, change oni's keyring
 # or firewall, or fill the VM's memory: 3d aitools blender dictation electron-keyring firewall
 # keyring-apps maker oom-notice passwords round slicers pancake steam workapps.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 HERE=scripts/vm-checks
-ALL=(gtk3 wallpapers titlebars launcher nightlight presets i18n winbuttons fingerprint touchpad tray trayfocus bigpicture greetersync trayorder pickerfocus audio-widget privacy closeback relock sleep)
+ALL=(gtk3 wallpapers titlebars titlebar-close launcher nightlight presets i18n winbuttons fingerprint touchpad tray trayfocus bigpicture greetersync trayorder pickerfocus audio-widget privacy closeback relock sleep)
 case "${1:-}" in
     ""|--all) NAMES=("${ALL[@]}") ;;
     -h|--help) sed -n 2,12p "$0"; exit 0 ;;
@@ -32,7 +32,7 @@ done
 # The night light check runs the installer's night_place, which isn't in the OS image
 mkdir -p "$V/check-nightlight-files" && cp installer/files/usr/libexec/oni-blue/oni-install "$V/check-nightlight-files/"
 cp "$HERE/in-vm.sh" "$V/vm-checks.sh"
-cp "$HERE/press.py" "$HERE/click.py" "$HERE/touchpad.py" "$HERE/sni.py" "$HERE/mouse.py" "$V/"
+cp "$HERE/rudeclose.py" "$HERE/press.py" "$HERE/click.py" "$HERE/touchpad.py" "$HERE/sni.py" "$HERE/mouse.py" "$V/"
 printf '%s\n' "${NAMES[@]}" > "$V/vm-checks-list"
 rm -f "$V/vm-checks-summary.txt"
 start=$(date +%s)

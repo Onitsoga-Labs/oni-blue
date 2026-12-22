@@ -2661,6 +2661,13 @@ because that build only sees `build_files/`. It fails when:
   - **When DMS updates:** the tab uses `DashTabComponent`, `DButtonGroup`, `DButton`,
     `DActionButton`, `Paths.getAppIcon` / `getAppName`-style lookups and
     `dms ipc call dash open plugin_titleBars` (the launcher entry). Check they still exist.
+- **A window that goes away without closing** (2026-12-22). Closing Nubo Bot crashed Hyprland:
+  when an app quits, its `xdg_toplevel` can be freed before its surface, and Hyprland still
+  draws the window once more for the closing animation. Patch 1 walked
+  `xdgDecoration->m_decorations`, whose keys are raw `wl_resource*`, and read one that was
+  freed. Now it finds the toplevel from the live list (`xdgShell->m_toplevels`) and only
+  compares pointers; with no toplevel left it keeps the last answer. **Never read through a
+  key of that map.** `scripts/vm-checks/run.sh titlebar-close` closes 25 windows in that order.
 - **Updating the pins** (when the reminder issue opens, or a build says a pin is gone):
   1. Newest versions: the issue's table, or in `fedora:45` with the COPR enabled,
      `dnf5 repoquery --latest-limit=1 hyprland aquamarine hyprutils hyprlang hyprgraphics hyprcursor hyprwire`.

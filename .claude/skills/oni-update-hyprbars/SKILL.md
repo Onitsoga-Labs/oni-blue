@@ -27,7 +27,9 @@ skill and the doc.
 - Each patch starts with `grep -q` guards on the exact upstream lines it changes. A guard
   failing means upstream moved the code: don't loosen the guard, port the patch.
   1. Auto bars: `oniDrawsOwnTitleBar()` sets `m_hidden` per window from xdg-decoration,
-     then KDE server-decoration, then X11 `_MOTIF_WM_HINTS` (`oniX11NoFrame`).
+     then KDE server-decoration, then X11 `_MOTIF_WM_HINTS` (`oniX11NoFrame`). It never reads
+     through a key of `m_decorations` (freed when an app quits: Hyprland crashed, 2026-12-22);
+     `scripts/vm-checks/run.sh titlebar-close` checks that.
   2. Button feedback: `m_iOniPressed` + `oniButtonAt()` in `barDeco.hpp/.cpp`. Press
      remembers the button, release acts if still on it. Touch acts at once.
   3. Glyphs: Phosphor-Thin first in the font list, 0.95 of the button, centered on the

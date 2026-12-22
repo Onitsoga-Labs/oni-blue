@@ -71,14 +71,25 @@ h = h.replace('    bool                       m_hidden             = false;\n',
 open(hpp, 'w').write(h)
 
 s = open(deco).read()
-helper = r"""#include "barDeco.hpp"
-
-#include <optional>
-#include <vector>
-#include <unordered_map>
-#include <memory>
-#include <string>
+# XDGShell.hpp before barDeco.hpp, which includes it too: only its first include opens it up.
+# The standard headers come first, so theirs stay as they are.
+helper = r"""#include <algorithm>
+#include <any>
 #include <array>
+#include <chrono>
+#include <functional>
+#include <map>
+#include <memory>
+#include <optional>
+#include <sstream>
+#include <string>
+#include <unordered_map>
+#include <vector>
+#define private public
+#include <hyprland/src/protocols/XDGShell.hpp>
+#undef private
+#include "barDeco.hpp"
+
 #define private public
 #include <hyprland/src/protocols/XDGDecoration.hpp>
 #include <hyprland/src/protocols/ServerDecorationKDE.hpp>
@@ -86,7 +97,6 @@ helper = r"""#include "barDeco.hpp"
 #include <hyprland/src/xwayland/XWayland.hpp>
 #undef private
 #include <hyprland/src/desktop/view/window/Window.hpp>
-#include <hyprland/src/protocols/XDGShell.hpp>
 #include <hyprland/src/protocols/core/Compositor.hpp>
 #include <hyprland/src/xwayland/XSurface.hpp>
 
@@ -125,24 +135,32 @@ static bool oniX11NoFrame(PHLWINDOW w) {
 #endif
 }
 
-// True when the window draws its own title bar, or shouldn't have one (Oni Blue).
-static bool oniDrawsOwnTitleBar(PHLWINDOW w, bool x11NoFrame) {
+// True when the window draws its own title bar, or shouldn't have one (Oni Blue). was: the
+// answer so far, kept while a window closes: its app may have taken its toplevel away already.
+// m_decorations is keyed by each app's toplevel resource, and an entry can outlive it (an app
+// that quits without cleaning up), so a key is only ever compared, never followed: following
+// one crashed Hyprland on 2026-12-22 (scripts/vm-checks/check-titlebar-close.sh).
+static bool oniDrawsOwnTitleBar(PHLWINDOW w, bool x11NoFrame, bool was) {
     if (!w)
         return false;
     if (w->backend().isX11())
         return x11NoFrame || w->backend().traits().suggestsNoBorder;
     const auto SURF = w->backend().surface();
     if (!SURF)
-        return false;
-    if (PROTO::xdgDecoration) {
-        for (auto& [tl, deco] : PROTO::xdgDecoration->m_decorations) {
-            if (!tl || !deco)
-                continue;
-            const auto TOP = CXDGToplevelResource::fromResource(tl);
-            if (!TOP || !TOP->m_owner || TOP->m_owner->m_surface.lock() != SURF)
-                continue;
-            return deco->mostRecentlyRequested == ZXDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE;
+        return was;
+    if (PROTO::xdgDecoration && PROTO::xdgShell) {
+        SP<CXDGToplevelResource> top;
+        for (auto& t : PROTO::xdgShell->m_toplevels) {
+            if (t && t->m_owner && t->m_owner->m_surface.lock() == SURF) {
+                top = t;
+                break;
+            }
         }
+        if (!top || !top->m_resource || !top->m_resource->resource())
+            return was;
+        const auto IT = PROTO::xdgDecoration->m_decorations.find(top->m_resource->resource());
+        if (IT != PROTO::xdgDecoration->m_decorations.end() && IT->second)
+            return IT->second->mostRecentlyRequested == ZXDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE;
     }
     if (PROTO::serverDecorationKDE) {
         for (auto& deco : PROTO::serverDecorationKDE->m_decos) {
@@ -158,14 +176,14 @@ s = s.replace('#include "barDeco.hpp"\n', helper, 1)
 s = s.replace('    m_hidden            = false;\n',
               '    m_oniRule           = std::nullopt;\n'
               '    m_oniX11NoFrame     = oniX11NoFrame(PWINDOW);\n'
-              '    m_hidden            = oniDrawsOwnTitleBar(PWINDOW, m_oniX11NoFrame);\n', 1)
+              '    m_hidden            = oniDrawsOwnTitleBar(PWINDOW, m_oniX11NoFrame, m_hidden);\n', 1)
 s = s.replace('        m_hidden = truthy(PWINDOW->m_ruleApplicator->m_otherProps.props.at(g_pGlobalState->nobarRuleIdx)->effect);\n',
               '        m_hidden = *(m_oniRule = truthy(PWINDOW->m_ruleApplicator->m_otherProps.props.at(g_pGlobalState->nobarRuleIdx)->effect));\n', 1)
 s = s.replace('    if (m_hidden || !validMapped(m_pWindow) || !ENABLED)\n',
               '    // Oni Blue: follow what the app asks for now (no rule set): it may ask after\n'
               '    // the window opened, or switch while it runs.\n'
               '    if (!m_oniRule.has_value() && validMapped(m_pWindow)) {\n'
-              '        const bool OWN = oniDrawsOwnTitleBar(m_pWindow.lock(), m_oniX11NoFrame);\n'
+              '        const bool OWN = oniDrawsOwnTitleBar(m_pWindow.lock(), m_oniX11NoFrame, m_hidden);\n'
               '        if (OWN != m_hidden) {\n'
               '            m_hidden = OWN;\n'
               '            g_pDecorationPositioner->repositionDeco(this);\n'
@@ -175,7 +193,7 @@ s = s.replace('    if (m_hidden || !validMapped(m_pWindow) || !ENABLED)\n',
               '    if (m_hidden || !validMapped(m_pWindow) || !ENABLED)\n', 1)
 open(deco, 'w').write(s)
 PY
-grep -q 'oniDrawsOwnTitleBar(PWINDOW, m_oniX11NoFrame)' "$DECO"
+grep -q 'oniDrawsOwnTitleBar(PWINDOW, m_oniX11NoFrame, m_hidden)' "$DECO"
 grep -q 'm_hidden = \*(m_oniRule = truthy' "$DECO"
 grep -q 'const bool OWN = oniDrawsOwnTitleBar' "$DECO"
 grep -q 'std::optional<bool>        m_oniRule;' "$DHPP"
