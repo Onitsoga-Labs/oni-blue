@@ -37,6 +37,7 @@ LOGOS = {
     'hermes': (LOBE + 'hermesagent.svg', LOBE_L),
     'openclaw': (LOBE + 'openclaw-color.svg', LOBE_L),
     'grok-bot': (LOBE + 'grokbot.svg', LOBE_L),
+    'nubobot': ('https://siteglade.com/favicon.svg', "Siteglade's site icon (no license stated)"),
     'zeroclaw': ('https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/master/apps/tauri/icons/icon.svg',
                  'its own repository (Apache-2.0)'),
     'nanobot': ('https://raw.githubusercontent.com/HKUDS/nanobot/main/images/nanobot_mark.svg',

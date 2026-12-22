@@ -45,7 +45,8 @@ jobs:
         run: python3 scripts/check-build-checks.py
 
       # Seconds each, no image needed: launcher entries for toolbox apps, dock pins after an
-      # app's entry changes, the AI apps' download feeds, menu entries and failed updates,
+      # app's entry changes, the AI apps' download feeds, menu entries and failed updates, the
+      # checks on submitted AI tools,
       # Blender's GPU rendering setup (card, release, checksum, update, remove), and the notice
       # that names an app closed for low memory
       - name: Offline tests (container apps, dock pins, AI tools, Blender GPU, lid, notification buttons, low memory)
@@ -54,6 +55,7 @@ jobs:
           bash scripts/test-container-apps/run.sh
           bash scripts/test-dock-pins/run.sh
           python3 scripts/test-ai-tools/run.py
+          python3 -I scripts/test-community.py
           bash scripts/test-blender-gpu/run.sh
           node scripts/test-lid.js
           node scripts/test-notify-focus.js

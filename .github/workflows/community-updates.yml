@@ -1,0 +1,80 @@
+# New versions of the AI tools people submitted (community/README.md): once a day, one pull
+# request per tool with a newer release, with the same report as a new submission. PCs get
+# the new version only after the owner merges it.
+# The first job reads other projects' releases and can't write. The second writes, and
+# takes only the finished files from it.
+name: community-updates
+on:
+  schedule: [{ cron: '0 15 * * *' }]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: { group: community-updates }
+
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions: { contents: read }
+    outputs:
+      found: ${{ steps.look.outputs.found }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Look for newer releases
+        id: look
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 -I scripts/community.py updates > changed
+          cat changed
+          [ -s changed ] || exit 0
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clamav squashfs-tools
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam --quiet
+          mkdir out
+          while read -r id version; do
+            cp "community/tools/$id.json" out/
+            printf '%s\n' "$version" > "out/$id.version"
+            python3 -I scripts/community.py report "community/tools/$id.json" > "out/$id.md" || true
+          done < changed
+          echo "found=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.look.outputs.found
+        with: { name: updates, path: out, retention-days: 7 }
+
+  propose:
+    needs: look
+    if: needs.look.outputs.found
+    runs-on: ubuntu-24.04
+    # actions: write starts community-try.yml: a pull request opened with this token starts none
+    permissions: { contents: write, pull-requests: write, actions: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: true }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: updates, path: /tmp/updates }
+      - name: One pull request per tool
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for j in /tmp/updates/*.json; do
+            id="$(basename "$j" .json)"; f="community/tools/$id.json"; b="community/$id"
+            version="$(head -c 40 "/tmp/updates/$id.version")"
+            [[ "$id" =~ ^[a-z0-9][a-z0-9-]{1,38}$ && "$version" =~ ^[0-9A-Za-z][0-9A-Za-z.+_-]*$ && -f "$f" ]] || continue
+            if git fetch -q --depth=1 origin "$b" 2>/dev/null && git show "FETCH_HEAD:$f" 2>/dev/null | cmp -s - "$j"; then
+              echo "$id $version: already proposed"; continue      # open, or closed: a no stays a no
+            fi
+            git switch -q -C "$b" "$GITHUB_SHA"
+            cp "$j" "$f"
+            git add "$f"
+            git commit -q -m "AI Tools: $id $version"
+            git push -q --force origin "$b"
+            title="AI Tools: $id $version"
+            n="$(gh pr list --head "$b" --state open --json number --jq '.[0].number // empty')"
+            if [ -n "$n" ]; then gh pr edit "$n" --title "$title" --body-file "/tmp/updates/$id.md"
+            else gh pr create --head "$b" --base main --title "$title" --body-file "/tmp/updates/$id.md"; fi
+            gh workflow run community-try.yml --ref "$b" -f file="$f"
+          done

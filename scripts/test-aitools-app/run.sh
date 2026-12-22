@@ -10,7 +10,7 @@ here="$(cd "$(dirname "$0")" && pwd)"; repo="$(cd "$here/../.." && pwd)"
 app="$repo/system_files/usr/share/oni-blue/ai-tools-app/shell.qml"
 out="${1:-$(mktemp -d)}"; mkdir -p "$out"
 unset WAYLAND_DISPLAY
-export QT_QPA_PLATFORM=offscreen ONI_AI_TOOLS_CMD="$here/bin/ai-tools" LANG="${LANG:-en_US.UTF-8}"
+export QT_QPA_PLATFORM=offscreen ONI_AI_TOOLS_CMD="$here/bin/ai-tools" ONI_AI_COMMUNITY="$here/community" LANG="${LANG:-en_US.UTF-8}"
 pass=0 fail=0
 # name, then the settings for that picture
 shot() {
@@ -46,6 +46,10 @@ shot 20-emdash-how    ONI_AI_PICK=emdash ONI_AI_HOW=1
 shot 21-german-how    LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8 ONI_AI_PICK=ollama ONI_AI_HOW=1
 shot 22-updating      ONI_AI_PICK=claude-code FAKE_INSTALLED=claude-code,claude-desktop ONI_AI_DO=update:claude-desktop FAKE_HOLD=20 ONI_AI_SHOT_DELAY=3000
 shot 23-update-all-de LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8 ONI_AI_FILTER=installed FAKE_INSTALLED=claude-code,claude-desktop,ollama,codex ONI_AI_PICK=codex ONI_AI_DO=update:all FAKE_STEP=0.05 ONI_AI_SHOT_DELAY=4000
+shot 24-nubobot       ONI_AI_PICK=nubobot
+shot 25-community     ONI_AI_PICK=demo-tool ONI_AI_HOW=1 ONI_AI_SEARCH=community
+shot 26-community-de  LANG=de_DE.UTF-8 LC_ALL=de_DE.UTF-8 ONI_AI_PICK=demo-tool FAKE_INSTALLED=demo-tool
+shot 27-community-ar  LANG=ar_EG.UTF-8 LC_ALL=ar_EG.UTF-8 ONI_AI_PICK=demo-tool
 echo "Pictures: $out"
 echo "passed $pass, failed $fail"
 [ "$fail" -eq 0 ]

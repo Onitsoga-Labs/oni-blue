@@ -1,8 +1,9 @@
 //@ pragma AppId com.onitsoga.OniBlue.AiTools
 // Oni Blue: AI Tools. One window to find an AI tool by typing, then install, open or
 // remove its desktop app, its command line or its code editor with a click. The desktop app
-// comes first and its Install is the main button (it brings its command line along). Four
-// groups: assistants, coding agents, agent managers and models on this PC. Each tool shows its
+// comes first and its Install is the main button (it brings its command line along). Five
+// groups: assistants, coding agents, agent managers, models on this PC, and Community (tools
+// other people submitted, community/README.md in the repo). Each tool shows its
 // maker's own pages, its license, what you need to use it, and how each form installs:
 // where it comes from, what's checked, where it goes, how it updates and why it's done that
 // way (ai-tools how(), and facts.json next to this file). The tools, and every change,
@@ -29,9 +30,9 @@ ShellRoot {
 
     // ---- the tools (ai-tools list --json) ---------------------------------------------------
     readonly property string tool: Quickshell.env("ONI_AI_TOOLS_CMD") || "/usr/libexec/oni-blue/ai-tools"
-    // [{id, name, by, group (assistants|coding|managers|local), runs (pc|cloud|""), bg, also, letters,
+    // [{id, name, by, group (assistants|coding|managers|local|community), runs (pc|cloud|""), bg, also, letters,
     //   color, logo, site, code, docs, license, kind (open|source|mixed|closed), about, needs,
-    //   cli, app, editor}]: cli, app and editor are null when the tool has none; each has `how`
+    //   community (who submitted it, or ""), withdrawn, cli, app, editor}]: cli, app and editor are null when the tool has none; each has `how`
     property var tools: []
     property bool loaded: false
     property bool listBad: false
@@ -67,7 +68,7 @@ ShellRoot {
     function has(x) { return forms(x).some(p => p.installed) }
     function groupName(g) {
         return g === "assistants" ? t("Assistants") : g === "coding" ? t("Coding agents")
-             : g === "managers" ? t("Agent managers") : t("Run AI models on this PC")
+             : g === "managers" ? t("Agent managers") : g === "community" ? t("Community") : t("Run AI models on this PC")
     }
     // What's searched: the names and commands, the group, the kinds of forms it has (in this
     // language and in English: "ide", "bot"), and the names it had before (Cursor, Windsurf)
@@ -75,7 +76,7 @@ ShellRoot {
         const kinds = (x.cli ? t("Command line") + " terminal cli " : "") + (x.app ? t("Desktop app") + " app desktop " : "")
                     + (x.editor ? t("Code editor") + " editor ide " : "")
         const group = groupName(x.group) + (x.group === "assistants" ? " assistant bot" : x.group === "coding" ? " coding agent"
-                    : x.group === "managers" ? " manager orchestrator parallel worktree session" : " model local")
+                    : x.group === "managers" ? " manager orchestrator parallel worktree session" : x.group === "community" ? " community" : " model local")
         return plain([x.name, x.by, x.also, group, kinds].concat(forms(x).map(p => [p.name, p.id, p.cmd || ""].join(" "))).join(" "))
     }
     readonly property var shown: {
@@ -167,12 +168,13 @@ ShellRoot {
     }
 
     // ---- how a form installs, in words (the facts: ai-tools how()) -------------------------
-    function upd(h) { return h.updates === "self" || h.updates === "daily" || h.updates === "reinstall" || h.updates === "web" || !h.updates ? "" : h.updates }
+    function upd(h) { return h.updates === "self" || h.updates === "daily" || h.updates === "reinstall" || h.updates === "web" || h.updates === "approved" || !h.updates ? "" : h.updates }
     function howLine(h, by) {
         const from = { script: t("%1's installer"), pypi: t("From PyPI"), npm: t("From npm"), oni: t("Oni Blue's installer"),
-                       release: t("%1's GitHub release"), apt: t("%1's signed package"), github: t("%1's GitHub release"),
+                       release: t("%1's GitHub release"), approved: t("%1's GitHub release"), apt: t("%1's signed package"), github: t("%1's GitHub release"),
                        download: t("%1's download"), own: t("%1's installer"), built: t("Built on this PC") }[h.method] || ""
         const up = h.updates === "self" ? t("updates itself") : h.updates === "daily" ? t("updated daily")
+                 : h.updates === "approved" ? t("new versions are approved first")
                  : h.updates === "reinstall" ? t("no updates of its own") : h.updates === "web" ? t("updates from its web page")
                  : h.updates ? t("updates with %1").arg(h.updates) : ""
         return [from.indexOf("%1") >= 0 ? from.arg(by) : from, t("into your home folder"), up].filter(x => x).join(" · ")
@@ -185,6 +187,7 @@ ShellRoot {
                   release: t("The ready-made programs from %1's release."),
                   apt: t("%1's Debian package, from its signed repository, unpacked into your home folder."),
                   github: t("%1's release on GitHub."),
+                  approved: t("%1's release on GitHub."),
                   download: t("%1's own download."),
                   own: t("%1's own installer."),
                   built: t("%1 has no download for Linux yet, so its own command builds the app on this PC.") }[h.method] || "").arg(by)
@@ -192,6 +195,7 @@ ShellRoot {
     function checkText(h, by) {
         if (h.check === "none") return t("Not checked: %1 publishes no checksum for it. It comes over a secure connection (HTTPS).").arg(by)
         if (h.check === "signature") return t("Oni Blue checks %1's signature before anything is installed.").arg(by)
+        if (h.method === "approved") return t("Oni Blue compares the download with the one it approved, and stops if they differ.")
         if (h.by === "npm") return t("npm compares the download with the checksum the npm registry keeps.")
         if (h.by === "uv") return t("uv compares the download with the checksum PyPI keeps.")
         if (h.by === "oni") return t("Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.").arg(by)
@@ -201,6 +205,7 @@ ShellRoot {
         return h.updates === "self" ? t("It updates itself.")
              : h.updates === "daily" ? t("Oni Blue looks for a new version every day and installs it.")
              : h.updates === "reinstall" ? t("It doesn't update itself. For a newer version, remove it and install it again: your settings stay.")
+             : h.updates === "approved" ? t("Oni Blue approves each new version first. It then arrives with Oni Blue's updates.")
              : h.updates === "web" ? t("With the Update now button on its web page.")
              : t("Run this in a terminal:")
     }
@@ -213,6 +218,7 @@ ShellRoot {
                   release: t("%1's installer builds it from source when a download fails, which can take a long time. These are the same programs, ready-made."),
                   apt: t("%1 makes it for Debian and Ubuntu. Added to the system instead, it would have to be added again at every system update."),
                   github: t("It's %1's own build for Linux. In your home folder it leaves the system alone."),
+                  approved: t("It's %1's own build for Linux. In your home folder it leaves the system alone."),
                   download: t("It's %1's own build for Linux. In your home folder it leaves the system alone."),
                   built: t("That's how %1 makes its app for Linux today, and how it updates it.") }[h.method] || "").arg(by)
     }
@@ -379,6 +385,14 @@ ShellRoot {
                                         ToolRow { tool: modelData.tool; Layout.fillWidth: true }
                                     }
                                 }
+                                // Makers can add their own: how to, on GitHub
+                                Btn {
+                                    visible: root.loaded && !root.onlyInstalled && root.query === ""
+                                    Layout.topMargin: 14; Layout.leftMargin: 10
+                                    small: true
+                                    icon: "add"; text: root.t("Submit a tool")
+                                    onClicked: root.visit("https://github.com/Onitsoga-Labs/oni-blue/tree/main/community")
+                                }
                                 // Nothing found: say what to try
                                 ColumnLayout {
                                     visible: root.loaded && !root.listBad && !root.shown.length
@@ -471,6 +485,7 @@ ShellRoot {
                                         text: (detail.x0.group === "assistants" ? root.t("AI assistant by %1")
                                               : detail.x0.group === "coding" ? root.t("Coding agent by %1")
                                               : detail.x0.group === "managers" ? root.t("Agent manager by %1")
+                                              : detail.x0.group === "community" ? root.t("Community tool by %1")
                                               : root.t("AI models on this PC, by %1")).arg(detail.x0.by || "")
                                         font.family: root.font; font.pixelSize: 14; color: root.dim
                                     }
@@ -501,6 +516,22 @@ ShellRoot {
                                         text: root.licenseText(detail.x0)
                                         font.family: root.font; font.pixelSize: 13; color: root.dim
                                     }
+                                }
+                            }
+
+                            // Someone else submitted it: who, and what approval does and doesn't mean
+                            Rectangle {
+                                visible: (detail.x0.community || "") !== ""
+                                Layout.fillWidth: true
+                                implicitHeight: comFact.implicitHeight + 32
+                                radius: 20
+                                color: detail.x0.withdrawn ? root.alpha(root.errContainer, 0.45) : root.card
+                                Fact {
+                                    id: comFact
+                                    anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 16 }
+                                    icon: detail.x0.withdrawn ? "error" : "groups"
+                                    text: detail.x0.withdrawn ? root.t("Oni Blue took this tool off its list. Remove it.")
+                                          : root.t("Submitted by %1, not made by Oni Blue. Each version is checked and approved before it's listed here, but no check can prove a program is safe.").arg(detail.x0.community || "")
                                 }
                             }
 

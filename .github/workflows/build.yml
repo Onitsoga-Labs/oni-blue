@@ -15,12 +15,13 @@
 # build without the key fails (docs/RELEASES.md).
 # Every :stable build also gets an installer ISO in the download bucket (iso.yml): one per
 # image, and one for ARM PCs (a trial while it's new: its failure doesn't fail the run).
-# The website (web/) deploys through Cloudflare, so changes only there build no OS.
+# The website (web/) deploys through Cloudflare, so changes only there build no OS. Nor do
+# submitted AI tools (community/): community.yml checks those, and the next nightly ships them.
 name: build-image
 # Publishes once a day and when run by hand (Actions → build-image → Run workflow), not on
 # every push to main: changes on main reach PCs with the next nightly.
 on:
-  pull_request: { paths-ignore: [web/**] }
+  pull_request: { paths-ignore: [web/**, community/**] }
   schedule: [{ cron: '0 6 * * *' }]   # nightly, so Fedora and app updates flow in
   workflow_dispatch:
 

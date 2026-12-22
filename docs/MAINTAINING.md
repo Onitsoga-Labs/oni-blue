@@ -979,7 +979,7 @@ The window (2026-12-07), our own Quickshell app like Security; it runs only whil
 | Updates | Owner (2026-12-20): the window checks for updates and installs them. **Update** on an installed form, and **Update all** above the list under Installed (one job per tool, its installed forms together), run `ai-tools update ID...`: a downloaded app or editor goes through `update_app` (the daily timer's check: "is up to date", or the new version); anything else runs `update_script()`: its maker's update command from `updates`, Oni Blue's `ollama-update` for Ollama (`daily`), else (`self`, `web`, `reinstall`, none) its install command again, which fetches the newest version and keeps its settings, as at install. A desktop app and its command line that share one command (Hermes) run it once. `ai-tools update` with no names stays the daily timer's (downloaded apps only): command lines aren't updated unattended, since some makers' updaters restart services or ask questions. `scripts/test-ai-tools/run.py` checks the choice; the VM check `aitools` updates Claude Code and Claude Desktop for real |
 | Changes | One at a time: `bash -c 'ai-tools install\|remove\|update ID 2>&1 \| stdbuf -oL tr "\r" "\n"'`, so a progress bar's redraws arrive as lines. A line that's only a bar and a percentage moves the bar (`line()`); the others show under the tool, the last 300, selectable, without color codes. More clicks wait in line (`queue`). The exit code says done or not, then the list is read again. Closing while one runs asks once more, Super+Q too: the window comes straight back with the warning (VM test: `scripts/vm-checks/run.sh closeback`) |
 | Open | An agent's command line: `ai-tools run ID`, in the default terminal. A desktop app: `ai-tools open ID` starts its menu entry with `gio launch` (found in the app's `files` list), else our launcher script in `~/.local/bin`, else (Hermes Desktop) the program itself. Factory gets no Open button: its own installer writes its entry, which the launcher shows |
-| Testing | `scripts/test-aitools-app/run.sh [OUT]`, in the dev image (it needs python3, and DMS's icon font for the real look): `podman run --rm -v "$PWD:/repo:z" -w /repo -e HOME=/tmp/h -e XDG_RUNTIME_DIR=/tmp/xdg localhost/oni-blue-dx:dev bash -c 'mkdir -p /tmp/h /tmp/xdg && chmod 700 /tmp/xdg && scripts/test-aitools-app/run.sh output/aitools-shots'`. Twenty-three states with a stand-in `ai-tools` (`bin/`, with the repo's `facts.json`): start, a search, Installed only, installing with its bar, a failure, done, no match, models, German, Arabic, an assistant in the cloud (Grok Bot), three forms (Antigravity), a search for "ide", an old name ("windsurf"), an assistant on this PC (ZeroClaw), an editor only (Zed), the desktop app first (Hermes), Details open (Claude), a search for "herder", Emdash's Details, German Details (Ollama), updating (Claude Desktop), Update all in German. `ONI_AI_TOOLS_CMD`, `ONI_AI_SEARCH`, `ONI_AI_FILTER`, `ONI_AI_PICK`, `ONI_AI_DO`, `ONI_AI_HOW` (Details open), `ONI_AI_SHOT` |
+| Testing | `scripts/test-aitools-app/run.sh [OUT]`, in the dev image (it needs python3, and DMS's icon font for the real look): `podman run --rm -v "$PWD:/repo:z" -w /repo -e HOME=/tmp/h -e XDG_RUNTIME_DIR=/tmp/xdg localhost/oni-blue-dx:dev bash -c 'mkdir -p /tmp/h /tmp/xdg && chmod 700 /tmp/xdg && scripts/test-aitools-app/run.sh output/aitools-shots'`. Twenty-seven states with a stand-in `ai-tools` (`bin/`, with the repo's `facts.json`): start, a search, Installed only, installing with its bar, a failure, done, no match, models, German, Arabic, an assistant in the cloud (Grok Bot), three forms (Antigravity), a search for "ide", an old name ("windsurf"), an assistant on this PC (ZeroClaw), an editor only (Zed), the desktop app first (Hermes), Details open (Claude), a search for "herder", Emdash's Details, German Details (Ollama), updating (Claude Desktop), Update all in German, Nubo Bot, and a community tool (`community/demo-tool.json`) in English, German and Arabic. `ONI_AI_TOOLS_CMD`, `ONI_AI_SEARCH`, `ONI_AI_FILTER`, `ONI_AI_PICK`, `ONI_AI_DO`, `ONI_AI_HOW` (Details open), `ONI_AI_SHOT` |
 
 The list (2026-12-07, groups and editors 2026-12-09): command line, then desktop app or code
 editor (where from, how it's checked).
@@ -991,6 +991,7 @@ Assistants:
 | Hermes | Nous Research | `hermes` | Hermes Desktop: built on the PC by `hermes desktop --build-only`. Runs on this PC; `hermes gateway install` |
 | OpenClaw | OpenClaw | `openclaw` | OpenClaw: GitHub release, SHA-256 (x86 only). Runs on this PC; `openclaw gateway install` |
 | Grok Bot | SpaceXAI | none | Grok Bot: the feed xAI's deployment guide names for scripted installs, AppImage (HTTPS only). Runs in xAI's cloud |
+| Nubo Bot | Siteglade | none | Nubo Bot: the feed its own updater reads (`siteglade.com/desktop/updates/linux/latest-linux.yml`, `-arm64` for ARM), AppImage, SHA-512. Closed source. Runs in Siteglade's cloud; work on this PC and starting at login stay off until the person sets that up in the app (read in 1.0.34, 2026-12-22) |
 | ZeroClaw | ZeroClaw Labs | `zeroclaw` (and `zerocode`, `zerorelay`): the release's tarball, checked against its `SHA256SUMS` | ZeroClaw: GitHub release, SHA-256 (x86 only). Runs on this PC; `zeroclaw service install` |
 | nanobot | HKU Data Intelligence Lab | `nanobot`: `uv tool install nanobot-ai` | none for Linux. Runs on this PC; `nanobot gateway install-service --manager systemd` |
 | Moltis | Moltis | `moltis`: its installer with `--method=binary` (SHA-256) | none. Runs on this PC; `moltis service install` |
@@ -1289,6 +1290,38 @@ VM (a container has no user systemd), and a GPU.
 
 How others do it (2026-12-07): Bluefin ships gcc, gcc-c++, make and pip, and lists AI tools in a
 Homebrew Brewfile (`ujust bbrew`).
+
+### Community tools (owner, 2026-12-22)
+
+People submit AI tools on GitHub, one JSON file each in `community/tools/`, and the owner
+approves each one, and each new version, by merging it. The guide for them is
+`community/README.md`. Parts:
+
+| Part | Where |
+|---|---|
+| The rules for a file, and installing one | `ai-tools` → "Community tools": `FIELDS`, `community_bad()`, `community_rows()`. A file is data, never commands. The address is built from `repo`, `tag` and `file`, always a GitHub release; it installs only with the approved SHA-256 |
+| In the image | The Containerfile copies `community/tools/` to `/usr/share/oni-blue/ai-tools-app/community/`. A file that breaks a rule, uses a command the system or another tool has, or lacks a language isn't listed; the rest still are |
+| The checker | `scripts/community.py` (`check`, `report`, `try`, `start`, `updates`). It loads `ai-tools` itself, so both use the same rules |
+| `community.yml` | On each pull request in `community/`: a report as a comment. `pull_request_target`, so a submission can't change its own check. **Never check out or run anything from the pull request there** |
+| `community-try.yml` | Installs it in a container and lists the files; starts a command with no network. It runs the submitted program, so it has no secrets and a read-only token |
+| `community-updates.yml` | Daily: a pull request per tool with a newer release (branch `community/<id>`). Its first job only reads; the second writes and takes only finished files. The Actions setting "Allow GitHub Actions to create and approve pull requests" must stay on |
+
+To review one:
+1. Read the comment. "Must be fixed" is red until it's done; "Look at this" is your call.
+2. Open the `community-try` check: which files did it make? A menu entry with another app's
+   name is a no. For a first-time submitter GitHub waits for **Approve and run**; look at the
+   changed files first, and approve only when it's one file in `community/tools`.
+3. Translate `about` and `needs`: add `"translations": {"de": {"about": "…", "needs": "…"}, …}`
+   with all 23 languages. `scripts/community.py check community/tools/<id>.json` says what's missing.
+4. Squash and merge to approve, or close it. It ships with the next nightly.
+
+To take one off the list, set `"withdrawn": true`; don't delete the file, or PCs that have
+the tool can't remove it from the app. It reaches PCs with their next update, and doesn't
+uninstall anything by itself.
+
+Limits: a virus scan finds known malware only, and `--version` isn't real use. A desktop app
+is installed but not started. Checked offline: `scripts/test-ai-tools/run.py`, with 29 bad
+submissions, and `scripts/test-community.py` (the report and new versions, on an invented project).
 
 ### Dictation (owner, 2026-12-07)
 
@@ -3590,7 +3623,8 @@ CI: `.github/workflows/build.yml` calls `image.yml` twice. Pull requests (Renova
 branches too) get `packages: read`, so no action they run can push an image; main gets
 `packages: write`. Checkout keeps no token (`persist-credentials: false`). Only the Sign
 step sees the signing key. Renovate waits 14 days before taking a new action release. `hyprland-pins.yml` (weekly)
-only reads the repo and writes issues (`contents: read`, `issues: write`).
+only reads the repo and writes issues (`contents: read`, `issues: write`). The three
+`community*.yml` handle files from strangers: AI tools → Community tools says which may run what.
 Signing and the update policy: docs/RELEASES.md → Signing.
 
 nethogs keeps its capabilities, but only `wheel` may run it (0750).

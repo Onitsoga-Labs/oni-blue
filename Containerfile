@@ -63,6 +63,8 @@ RUN --mount=type=bind,from=packages-ctx,source=/,target=/ctx \
     /ctx/build-packages.sh
 
 COPY system_files/ /
+# AI tools other people submitted (community/README.md): data the AI Tools app lists
+COPY community/tools/ /usr/share/oni-blue/ai-tools-app/community/
 COPY --from=icons /out/ /
 COPY --from=hyprbars /out/libhyprbars.so /usr/lib64/hyprland/plugins/libhyprbars.so
 COPY --from=hyprbars /out/hyprland-version /usr/lib64/hyprland/plugins/hyprbars.built-for

@@ -19,6 +19,7 @@ open an issue. Fetched and cleaned for Qt's SVG renderer by
 | `hermes.svg` | https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/hermesagent.svg | lobe-icons (MIT) |
 | `openclaw.svg` | https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/openclaw-color.svg | lobe-icons (MIT) |
 | `grok-bot.svg` | https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/grokbot.svg | lobe-icons (MIT) |
+| `nubobot.svg` | https://siteglade.com/favicon.svg | Siteglade's site icon (no license stated) |
 | `zeroclaw.svg` | https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/master/apps/tauri/icons/icon.svg | its own repository (Apache-2.0) |
 | `nanobot.svg` | https://raw.githubusercontent.com/HKUDS/nanobot/main/images/nanobot_mark.svg | its own repository (MIT) |
 | `moltis.svg` | https://raw.githubusercontent.com/moltis-org/moltis/main/crates/web/src/assets/icons/icon-base.svg | its own repository (MIT) |

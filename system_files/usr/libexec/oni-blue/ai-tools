@@ -19,7 +19,8 @@ maker's signature or checksum where there is one, are unpacked into your home fo
                                comes from, what's checked, where it goes, how it updates
   ai-tools install NAME...     e.g. ai-tools install claude-code claude-desktop
   ai-tools remove NAME...      removing a command line removes its desktop app too
-  ai-tools update              update the installed desktop apps (the daily timer runs this)
+  ai-tools update              update the installed desktop apps and community tools (the
+                               daily timer runs this)
   ai-tools update NAME...      update these now, command lines too: each checks for a newer
                                version and installs it (the window's Update buttons)
   ai-tools open NAME           start an installed desktop app
@@ -83,14 +84,15 @@ def why(e):
     return str(e) if isinstance(e, Fail) else f'{type(e).__name__}: {e}'
 
 
-def row(name, by, group, cli=None, app=None, editor=None, runs=None, bg=None, also='', logo=None):
+def row(name, by, group, cli=None, app=None, editor=None, runs=None, bg=None, also='', logo=None, community=None):
     """One tool. runs: where an assistant does its work, 'pc' or 'cloud'. bg: the command
     that sets up its background service (nothing starts at login until then). also: other
-    names it's found by (what it used to be called). logo: another tool's logo file."""
+    names it's found by (what it used to be called). logo: another tool's logo file.
+    community: its file, for a tool someone submitted (community_rows)."""
     if cli:
         cli.setdefault('name', name)
     r = dict(name=name, by=by, group=group, cli=cli, app=app, editor=editor, runs=runs, bg=bg,
-             also=also, logo=logo)
+             also=also, logo=logo, community=community)
     r['id'] = next(p['id'] for p in (cli, app, editor) if p)
     for kind, p in (('cli', cli), ('app', app), ('editor', editor)):
         if p:
@@ -268,7 +270,7 @@ LOOKS = {   # letters, color
     'zed': ('Zed', '#084CCF'),
     'ollama': ('Ol', '#3A3F4B'), 'lms': ('LM', '#4B3FC8'),
     'herdr': ('Hd', '#8B5E1A'), 'agent-deck': ('AD', '#2F6B4F'), 'claude-squad': ('CS', '#B4552D'),
-    'ccmanager': ('CM', '#3D5A99'), 'emdash': ('Em', '#1F1F24'),
+    'nubobot': ('Nu', '#2B2B2B'), 'ccmanager': ('CM', '#3D5A99'), 'emdash': ('Em', '#1F1F24'),
 }
 
 
@@ -415,6 +417,9 @@ def latest(a, w):
     arch = s.get('arch', {}).get(ARCH, ARCH)
     if s['kind'] == 'apt':
         return latest_apt(s, w)
+    if s['kind'] == 'approved':     # a community tool: the version and checksum approved with it
+        d = s['downloads'][ARCH]
+        return s['version'], approved_url(s, d), ('sha256', d['sha256'])
     if s['kind'] == 'github':       # the release's asset, with the checksum GitHub keeps for it
         rel = json.loads(fetch(f"https://api.github.com/repos/{s['repo']}/releases/latest"))
         pat = re.compile(s['asset'].format(arch=arch))
@@ -691,6 +696,8 @@ def lock(a):
 
 def update_app(a, timer=False):
     """Install or update one desktop app from its maker's download."""
+    if (a['row']['community'] or {}).get('withdrawn'):
+        raise Fail(tr("%1 was taken off the list, so it can't be installed or updated.", a['name']))
     if ARCH not in a['arch']:
         raise Fail(tr("%1 isn't made for this kind of PC yet.", a['name']))
     r = root(a)
@@ -879,6 +886,8 @@ def as_json():
             id=r['id'], name=r['name'], by=r['by'], group=GROUPS[r['group']], runs=r['runs'] or '',
             bg=r['bg'] or '', also=r['also'], letters=letters, color=color,
             **{k: f.get(k) or '' for k in ('site', 'code', 'docs', 'license', 'kind', 'about', 'needs')},
+            community=(r['community'] or {}).get('submitted_by', ''),
+            withdrawn=bool((r['community'] or {}).get('withdrawn')),
             logo=next((p for p in [os.path.join(LOGOS, (r['logo'] or r['id']) + '.svg')] if os.path.isfile(p)), ''),
             cli=dict(id=c['id'], name=c['name'], cmd=c['cmd'], ok=ARCH in c['arch'],
                      installed=bool(where(c)), open=r['group'] != LOCAL, how=how(c)) if c else None,
@@ -895,10 +904,12 @@ FACTS = os.environ.get('ONI_AI_FACTS') or '/usr/share/oni-blue/ai-tools-app/fact
 
 
 def facts():
+    known = {r['id']: community_facts(r['community']) for r in ROWS if r['community']}
     try:
-        return {f['id']: f for f in json.load(open(FACTS, encoding='utf-8'))}
+        known.update({f['id']: f for f in json.load(open(FACTS, encoding='utf-8'))})
     except (OSError, ValueError):
-        return {}
+        pass
+    return known
 
 
 def short(url):
@@ -913,7 +924,8 @@ def tilde(p):
 def how(p):
     """How one form installs, in facts the window and `ai-tools info` put into words:
       method   script (the maker's install command), pypi or npm (its package there),
-               release (the ready-made programs of its GitHub release), oni (Oni Blue's own
+               release (the ready-made programs of its GitHub release), approved (a community
+               tool: the release Oni Blue approved), oni (Oni Blue's own
                installer for it), apt (the maker's signed Debian package, unpacked), github
                (its GitHub release), download (the maker's own download), own (the maker's
                installer for the app), built (the maker's command builds it here)
@@ -922,9 +934,14 @@ def how(p):
                maker publishes no checksum), or '' (the maker's installer: not known)
       by       who checks it: oni (this tool), installer (the maker's installer), npm, uv
       where    the folders and files it puts in your home folder
-      updates  self, daily (oni-ai-apps-update.timer), or the command that updates it
+      updates  self, daily (oni-ai-apps-update.timer), approved (a community tool: each version
+               is approved first), or the command that updates it
     Every one installs into your home folder, with no admin password, so nothing changes
     in the system or its updates."""
+    if p['row']['community']:
+        where = [tilde(os.path.join(APPS_DIR, p['id'])), f"~/.local/bin/{p['cmd']}"]
+        return dict(method='approved', src=f"github.com/{p['row']['community']['repo']}/releases", check='sha256',
+                    by='oni', where=where, updates='approved', note='')
     if 'src' not in p:                       # a command line
         i = p['install']
         url = (re.findall(r'https://[^\s|"\']+', i) or [''])[0]
@@ -1107,6 +1124,8 @@ def menu():
                 if rm:
                     continue                     # removing everything takes numbers
                 for r in shown:                  # editors are big downloads: one at a time, by number
+                    if r['community']:           # and a tool from someone else only when it's picked itself
+                        continue
                     ok = forms(r)
                     if m.group(2) == '+' and among(r['app'], ok) and not have_app(r['app']):
                         jobs.append(lambda a=r['app']: install_app(a))
@@ -1148,10 +1167,10 @@ def menu():
 # ~/.local/bin instead, which is on PATH in every shell here (and first on PATH while they
 # run, so the ones without an opt-out leave .bashrc alone).
 # Desktop apps: see app(). Checked 2026-12-07. docs/MAINTAINING.md -> AI tools.
-ASSIST, CODING, MANAGERS, LOCAL, PASSWORDS = ("Assistants", "Coding agents", "Agent managers",
-                                             "Run AI models on this PC", "Password managers")
+ASSIST, CODING, MANAGERS, LOCAL, PASSWORDS, COMMUNITY = (
+    "Assistants", "Coding agents", "Agent managers", "Run AI models on this PC", "Password managers", "Community")
 GROUPS.update({ASSIST: 'assistants', CODING: 'coding', MANAGERS: 'managers', LOCAL: 'local',
-               PASSWORDS: 'passwords'})
+               PASSWORDS: 'passwords', COMMUNITY: 'community'})
 L = '~/.local/bin'
 X64 = ('x86_64',)
 
@@ -1253,6 +1272,16 @@ row('Grok Bot', 'SpaceXAI', ASSIST,
             dict(kind='json', url='https://api2.cursor.sh/updates/api/download/stable/linux-{arch}/sand',
                  version='version', download='downloadUrl', arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
             'appimage'), runs='cloud', also='grokbot xai')
+# Nubo Bot (Siteglade, Germany): bots that work on computers in Siteglade's cloud; the app is
+# where you talk to them. The feed its own updater reads, with a SHA-512 per file (package
+# checked 2026-12-22, 1.0.34). Work on this PC is off, and so is starting at login, until the
+# person sets it up in the app
+row('Nubo Bot', 'Siteglade', ASSIST,
+    app=app('nubobot', 'Nubo Bot', 'nubobot',
+            dict(kind='yml', url='https://siteglade.com/desktop/updates/linux/latest-linux{arch}.yml',
+                 arch={'x86_64': '', 'aarch64': '-arm64'}),
+            'appimage', note="It can work on this PC only after you set that up in the app."),
+    runs='cloud', also='nubobot siteglade')
 # ZeroClaw: the release's own programs, checked against its SHA256SUMS. Its installer isn't
 # used: when a download fails it builds ZeroClaw from source instead, Rust toolchain and all.
 # `zeroclaw update` updates it where it is. Its desktop app is made for x86 PCs only
@@ -1520,6 +1549,192 @@ row('Proton Pass', 'Proton', PASSWORDS,
         'deb', bin='usr/bin/proton-pass', arch=X64))
 
 
+# --- Community tools ------------------------------------------------------------------
+# Tools other people submit on GitHub: one JSON file each in the repo's community/tools,
+# listed once the owner merges it (community/README.md; docs/MAINTAINING.md -> Community
+# tools). A file is data, never commands: every field is checked here, the download is always
+# a file of the project's own GitHub release, and it installs only when it matches the
+# checksum that was approved. A new version is a new approval. scripts/community.py runs the
+# same checks on a submission. A file that doesn't pass, or isn't translated yet, isn't listed.
+COMMUNITY_DIR = os.environ.get('ONI_AI_COMMUNITY') or os.path.join(os.path.dirname(FACTS), 'community')
+TAR = ('.tar.gz', '.tgz', '.tar.xz', '.tar.zst', '.tar.bz2')
+PACKED = TAR + ('.zip', '.7z', '.rar', '.gz', '.xz', '.zst', '.bz2', '.rpm', '.deb', '.appimage', '.flatpak', '.snap', '.sh')
+WORDS = r'[^\x00-\x1f\x7f-\x9f<>&%\\\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]'   # no markup, no %1, no hidden characters
+FIELDS = {   # name: (what it may be, how to say so)
+    'id': (r'[a-z0-9][a-z0-9-]{1,38}', 'small letters, digits and -, the same as the file name'),
+    'name': (r"\w[\w .,+'()!:-]{1,39}", 'the name, 2 to 40 letters, digits, spaces and simple punctuation'),
+    'by': (r"\w[\w .,+'()!:-]{1,39}", 'who makes it, 2 to 40 letters, digits, spaces and simple punctuation'),
+    'about': (WORDS + '{10,140}', 'one line in English, 10 to 140 characters, with no < > & % or \\'),
+    'needs': (WORDS + '{4,140}', 'one line in English on what a person needs to use it, with no < > & % or \\'),
+    'site': (r'https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(/[A-Za-z0-9_./~#?=+-]*)?', 'an https address'),
+    'docs': (r'(https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(/[A-Za-z0-9_./~#?=+-]*)?)?', 'an https address, or empty'),
+    'license': (r'[A-Za-z0-9 .+-]{0,40}', 'its license, such as MIT, or empty when it is closed source'),
+    'repo': (r'[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}', 'the GitHub project, as owner/name'),
+    'type': (r'cli|app', 'cli (works in a terminal) or app (has its own window)'),
+    'command': (r'[a-z0-9][a-z0-9._+-]{1,38}', 'the command that starts it: small letters, digits and . _ + -'),
+    'version': (r'[0-9A-Za-z][0-9A-Za-z.+_-]{0,38}', 'the version, such as 1.4.0'),
+    'tag': (r'[A-Za-z0-9][A-Za-z0-9._+@/-]{0,80}', "the release's tag, such as v1.4.0"),
+    'submitted_by': (r'[A-Za-z0-9-]{1,39}', 'your GitHub name'),
+}
+
+
+# Licenses the Open Source Initiative approved; any other name shows as "Source available"
+OPEN = re.compile(r'(MIT|Apache|BSD|0BSD|ISC|[AL]?GPL|MPL|EPL|EUPL|Zlib|Unlicense|Artistic|BSL-1\.0)([ .0-9+-]|$)', re.I)
+
+
+def approved_url(t, d):
+    return f"https://github.com/{t['repo']}/releases/download/{urllib.parse.quote(t['tag'], safe='')}/{urllib.parse.quote(d['file'])}"
+
+
+def packing(t, d):
+    """How one download is packed: tar, deb, appimage, or '' for the program itself; None: not one we take."""
+    f = d['file'].lower()
+    kind = 'tar' if f.endswith(TAR) else 'deb' if f.endswith('.deb') else 'appimage' if f.endswith('.appimage') else ''
+    return kind if kind in (('deb', 'appimage') if t['type'] == 'app' else ('tar', '')) and (kind or not f.endswith(PACKED)) else None
+
+
+def community_bad(t, stem):
+    """What's wrong with a submission, in words for its author; [] when it's fine."""
+    if not isinstance(t, dict):
+        return ['the file must be one JSON object, { ... }']
+    bad = [f'`{k}` must be {what}' for k, (pat, what) in FIELDS.items()
+           if not isinstance(t.get(k), str) or not re.fullmatch(pat, t[k])]
+    bad += [f"`{re.sub('[^A-Za-z0-9 _-]', '', k)[:40]}` isn't a field" for k in t if k not in FIELDS and k not in ('downloads', 'translations', 'withdrawn')]
+    if not isinstance(t.get('withdrawn', False), bool):
+        bad.append('`withdrawn` must be true or false')
+    words = t.get('translations', {})
+    if not isinstance(words, dict) or not all(
+            isinstance(w, dict) and set(w) == {'about', 'needs'}
+            and all(isinstance(v, str) and re.fullmatch(WORDS + '{2,300}', v) for v in w.values()) for w in words.values()):
+        bad.append('`translations` must hold `about` and `needs` for each language')
+    if bad:
+        return bad
+    if t['id'] != stem:
+        bad.append(f"`id` must be the same as the file name ({stem})")
+    if '..' in t['tag']:
+        bad.append("`tag` can't hold ..")
+    downloads = t.get('downloads')
+    if not isinstance(downloads, dict) or not downloads or not set(downloads) <= set(BOTH):
+        return bad + ['`downloads` must hold x86_64, aarch64 or both']
+    for arch, d in downloads.items():
+        if not isinstance(d, dict) or not set(d) <= {'file', 'sha256', 'program'} or not all(isinstance(v, str) for v in d.values()):
+            bad.append(f'`downloads.{arch}` must hold `file`, `sha256` and, for an archive or a .deb, `program`')
+        elif not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+@~-]{0,150}', d.get('file', '')):
+            bad.append(f"`downloads.{arch}.file` must be the name of a file in the release")
+        elif not re.fullmatch(r'[0-9a-f]{64}', d.get('sha256', '')):
+            bad.append(f"`downloads.{arch}.sha256` must be the file's SHA-256 (GitHub shows it next to the file)")
+        elif packing(t, d) is None:
+            bad.append(f"`downloads.{arch}.file`: " + ('an app must be an .AppImage or a .deb' if t['type'] == 'app' else
+                       'a command must be the program itself or a ' + ', '.join(TAR)))
+        elif packing(t, d) in ('tar', 'deb'):
+            if not re.fullmatch(r'[A-Za-z0-9._+@][A-Za-z0-9 ._+@/-]{0,200}', d.get('program', '')) or '..' in d['program']:
+                bad.append(f"`downloads.{arch}.program` must be the program's path inside the download, with no / in front")
+        elif 'program' in d:
+            bad.append(f"`downloads.{arch}.program` isn't needed for this kind of file")
+    if not bad and len({packing(t, d) for d in downloads.values()}) > 1:
+        bad.append('both `downloads` must be the same kind of file')
+    # A name another tool here or the system already has would take that one's place
+    mine = [p for r in ROWS if not r['community'] for p in (r['cli'], r['app'], r['editor']) if p]
+    if t['id'] in {p['id'] for p in mine} | {r['id'] for r in ROWS if not r['community']}:
+        bad.append(f"`id`: AI Tools already has a {t['id']}")
+    if t['command'] in {p['cmd'] for p in mine}:
+        bad.append(f"`command`: another tool in AI Tools already uses {t['command']}")
+    return bad
+
+
+def untranslated(t):
+    """The languages of the window (the files next to facts.json) a submission has no words in yet."""
+    try:
+        langs = sorted(n[:-5] for n in os.listdir(os.path.join(os.path.dirname(FACTS), 'translations')) if n.endswith('.json'))
+    except OSError:
+        langs = []
+    return [n for n in langs if n not in t.get('translations', {})]
+
+
+def community_facts(t):
+    """What facts.json says about our own tools, for a submitted one, in the person's language."""
+    try:
+        from oni_i18n import locale
+        loc = locale()
+    except Exception:
+        loc = 'en'
+    w = next((t['translations'][c] for c in (loc, re.split('[_-]', loc)[0]) if c in t.get('translations', {})), t)
+    return dict(id=t['id'], site=t['site'], code=f"https://github.com/{t['repo']}", docs=t['docs'], license=t['license'],
+                kind='closed' if not t['license'] else 'open' if OPEN.match(t['license']) else 'source',
+                about=w['about'], needs=w['needs'])
+
+
+def community_cli(t):
+    """A submitted command: one program, from the approved download, into ~/.local/bin. The
+    version it installed goes next to the apps, so the daily timer sees when a newer one is approved."""
+    d, q = t['downloads'].get(ARCH), shlex.quote
+    home = q(os.path.join(APPS_DIR, t['id']))
+    bin_ = f"{L}/{q(t['command'])}"
+    if t.get('withdrawn'):
+        install = 'echo ' + q(tr("%1 was taken off the list, so it can't be installed or updated.", t['name'])) + '; exit 1'
+    elif not d:
+        install = 'exit 1'
+    else:
+        tar = packing(t, d) == 'tar'
+        install = (f"curl -fL --proto =https --progress-bar -o download {q(approved_url(t, d))}"
+                   f" && echo {q(d['sha256'] + '  download')} | sha256sum -c --quiet"
+                   + (' && mkdir files && tar -xf download -C files' if tar else '')
+                   + f" && install -Dm755 -- {q('files/' + d['program']) if tar else 'download'} {bin_}"
+                   f" && mkdir -p {home} && printf %s {q(t['version'])} > {home}/version")
+    return cli(t['id'], t['command'], install, f'rm -f {bin_}; rm -rf {home}', paths=(f"{L}/{t['command']}",),
+               updates='reinstall', arch=tuple(t['downloads']))
+
+
+def community_rows():
+    """Every submission that's in order becomes a row. One that was withdrawn shows only
+    where it's installed, so it can still be removed."""
+    try:
+        files = sorted(n for n in os.listdir(COMMUNITY_DIR) if n.endswith('.json'))
+    except OSError:
+        return
+    cmds = set()
+    for n in files:
+        try:
+            with open(os.path.join(COMMUNITY_DIR, n), encoding='utf-8') as f:
+                t = json.load(f)
+        except (OSError, ValueError):
+            continue
+        # ~/.local/bin comes first on PATH: never a name the system has a program for
+        if community_bad(t, n[:-5]) or untranslated(t) or t['command'] in cmds or shutil.which(t['command'], path='/usr/bin:/usr/sbin'):
+            continue
+        if t.get('withdrawn') and not os.path.isdir(os.path.join(APPS_DIR, t['id'])):
+            continue
+        cmds.add(t['command'])
+        if t['type'] == 'cli':
+            row(t['name'], t['by'], COMMUNITY, community_cli(t), community=t)
+        else:
+            d = next(iter(t['downloads'].values()))
+            src = dict(kind='approved', **{k: t[k] for k in ('repo', 'tag', 'version', 'downloads')})
+            row(t['name'], t['by'], COMMUNITY, community=t, app=app(
+                t['id'], t['name'], t['command'], src, packing(t, d), bin=t['downloads'].get(ARCH, d).get('program'),
+                arch=tuple(t['downloads'])))
+
+
+def update_community():
+    """The daily timer: submitted commands installed here get the version approved since."""
+    ok = True
+    for r in ROWS:
+        c = r['cli']
+        if not r['community'] or not c or r['community'].get('withdrawn'):
+            continue
+        try:
+            with open(os.path.join(APPS_DIR, c['id'], 'version'), encoding='utf-8') as f:
+                have = f.read()
+        except OSError:
+            continue                 # not installed, or not by us
+        if have != r['community']['version']:
+            ok = install_cli(c) and ok
+    return ok
+
+
+community_rows()
+
+
 def parts():
     for r in ROWS:
         for p in (r['cli'], r['app'], r['editor']):
@@ -1539,6 +1754,10 @@ def info(p):
            'mixed': t('Command line open source (%1), app closed source', f.get('license')),
            'closed': t('Closed source')}.get(f.get('kind'), '')
     print(f"\n{B}{r['name']}{O}  {D}{by}{O}")
+    if r['community']:
+        print(t("Oni Blue took this tool off its list. Remove it.") if r['community'].get('withdrawn') else
+              t("Submitted by %1, not made by Oni Blue. Each version is checked and approved before it's listed here, but no check can prove a program is safe.",
+                r['community']['submitted_by']))
     for line in (t(f['about']) if f.get('about') else '', lic,
                  t('To use it: %1', t(f['needs'])) if f.get('needs') else ''):
         if line:
@@ -1555,13 +1774,15 @@ def info(p):
                  if h['check'] == 'none' else
                  t("Oni Blue checks %1's signature before anything is installed.", by) if h['check'] == 'signature' else
                  '' if not h['check'] else
+                 t("Oni Blue compares the download with the one it approved, and stops if they differ.")
+                 if h['method'] == 'approved' else
                  t("npm compares the download with the checksum the npm registry keeps.") if h['by'] == 'npm' else
                  t("uv compares the download with the checksum PyPI keeps.") if h['by'] == 'uv' else
                  t("Oni Blue compares the download with the checksum %1 publishes, and stops if they differ.", by)
                  if h['by'] == 'oni' else
                  t("Its installer compares the download with %1's checksum, and stops if they differ.", by))
         upd = {'self': t('updates itself'), 'daily': t('updated daily'), 'web': t('updates from its web page'),
-               'reinstall': t('no updates of its own'), '': ''}.get(h['updates'], h['updates'])
+               'reinstall': t('no updates of its own'), 'approved': t('new versions are approved first'), '': ''}.get(h['updates'], h['updates'])
         print(f"\n{B}{q['name']}{O}  {D}{kind} · {q['id']}{O}")
         for label, v in (('Comes from', h['src']), ('Checked', check), ('Goes to', '\n'.join(h['where'])),
                          ('Updates', upd), ('Good to know', t(h['note']) if h['note'] else '')):
@@ -1618,6 +1839,7 @@ def main(argv):
     elif cmd == 'update':
         ok = update_apps(rest)
         if not rest:
+            ok = update_community() and ok
             ok = finish_setups() and ok
         return 0 if ok else 1
     elif cmd == 'setup' and len(rest) == 1:

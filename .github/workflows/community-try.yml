@@ -1,0 +1,51 @@
+# Installs a submitted AI tool the way a PC does, in a throwaway container, and lists the
+# files it made (community/README.md). This runs what someone submitted, so it has no
+# secrets and a token that can only read this public repo; the container has no extra
+# rights, and no network when it starts the program.
+# A pull request could change this file too. community.yml, which can't be changed that way,
+# says so when one touches anything besides its own tool.
+name: community-try
+on:
+  pull_request:
+    paths: [community/tools/**]
+  workflow_dispatch:                 # community-updates.yml starts it on its own branches
+    inputs:
+      file: { type: string, required: true }
+
+permissions: {}
+
+jobs:
+  try:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 2 }
+
+      - name: Install it in a container
+        env:
+          FILE: ${{ inputs.file }}
+        run: |
+          FV="$(sed -n 's/^ARG FEDORA_VERSION=//p' Containerfile)"
+          podman build -q -t try - <<EOF
+          FROM registry.fedoraproject.org/fedora:$FV
+          RUN dnf -y -q install python3 curl tar gzip xz zstd bzip2 procps-ng desktop-file-utils && useradd -m tester
+          USER tester
+          EOF
+          if [ -n "$FILE" ]; then printf '%s\n' "$FILE" > files
+          else git diff --name-only --diff-filter=AM HEAD^1 HEAD -- 'community/tools/*.json' > files; fi
+          bad=0
+          while read -r f; do
+            [[ "$f" =~ ^community/tools/[a-z0-9][a-z0-9-]{1,38}\.json$ ]] || { echo "Skipped: not a tool's file"; continue; }
+            podman volume create home >/dev/null
+            box() { podman run --rm --cap-drop=all --security-opt=no-new-privileges --memory=4g --pids-limit=512 \
+                      -v "$PWD:/repo:ro" -v home:/home/tester -w /home/tester "$@"; }
+            { echo "### $(basename "$f" .json)"; echo '```'
+              box try python3 -I /repo/scripts/community.py try "/repo/$f" 2>&1 || bad=1
+              box --network=none try python3 -I /repo/scripts/community.py start "/repo/$f" 2>&1 || bad=1
+              echo '```'; } > log
+            cat log; head -c 100000 log >> "$GITHUB_STEP_SUMMARY"
+            podman volume rm -f home >/dev/null
+          done < files
+          exit $bad
