@@ -78,11 +78,12 @@ as $AT list --json >/dev/null
 ok "the old entry and its icon are gone" "[ ! -e $APPS/$OLD.desktop ] && [ ! -e $H/.local/share/icons/hicolor/scalable/apps/$OLD.svg ]"
 
 echo "== 5. Open it from the window"
+ok "Claude Desktop came with it (within 5 min)" "wait_for '[ -e $H/.local/share/claude-desktop/current ]' 300"; sleep 2
 front
 before=$(as hyprctl clients -j | jq -c '[.[].address]')
 key -k Escape   # back to the search
-key -k Return   # to the first button: Claude Desktop's Install (the desktop app comes first)
-key -k Tab; key -k Tab   # past its Details to Claude Code's Open
+key -k Return   # to the first button: Claude Desktop's Open (Install brought it along, after its command line)
+key -k Tab; key -k Tab; key -k Tab; key -k Tab   # past its Update, Remove and Details to Claude Code's Open
 key -k Return
 ok "Claude Code runs (in the terminal)" "wait_for 'pgrep -u oni -x claude' 20"
 ok "in the home folder" "[ \"\$(readlink /proc/\$(pgrep -u oni -x claude | head -1)/cwd)\" = $H ]"
