@@ -334,6 +334,30 @@ try:
     check('its icon comes out of app.asar',
           'Icon=antigravity' in entry and read(f'{icons}/512x512/apps/antigravity.png', 'rb') == b'PNG', entry)
 
+    link = f'{apps}/antigravity-url-handler.desktop'
+    check('its links get a hidden entry of their own', {'NoDisplay=true', 'MimeType=x-scheme-handler/antigravity;',
+          f'Exec="{r}/current/antigravity-app" --password-store=gnome-libsecret %U'}
+          <= set((read(link) or '').splitlines()), read(link))
+    check('…which Open never starts', m.app_start(ag) == ['gio', 'launch', f'{apps}/antigravity.desktop'], m.app_start(ag))
+    os.remove(link)                                                # installed before links had an entry
+    mk(f'{r}/files', '\n'.join(sorted(m.recorded(ag) - {link})) + '\n')
+    got, out, err = run(m.update_apps, ['antigravity'])
+    check('…and an app installed before gets it at the daily update, without a new version',
+          got is True and read(link) and link in m.recorded(ag), (got, err))
+
+    print("== An app with its own installer (Hermes Desktop): its links' entry")
+    he = app('hermes-desktop')
+    hp = os.path.expanduser(he['src']['paths'][0])
+    hl = f'{apps}/hermes-desktop-url-handler.desktop'
+    run(m.update_apps, ['hermes-desktop'])
+    check('not installed: none', not os.path.exists(hl))
+    mk(hp, '#!/bin/sh\n', 0o755)
+    run(m.update_apps, ['hermes-desktop'])
+    check('installed: written at the daily update', 'MimeType=x-scheme-handler/hermes;' in (read(hl) or ''), read(hl))
+    he['src'] = dict(he['src'], remove=f'rm -f "{hp}"')
+    run(m.remove_app, he)
+    check('…and gone with the app', not os.path.exists(hl) and not os.path.exists(hp))
+
     print("== A code editor on its own (Antigravity IDE): a feed with the SHA-256, a space in the address")
     ide = app('antigravity-ide')
     rr = m.root(ide)

@@ -1434,6 +1434,11 @@ desktop-file-validate /usr/share/applications/oni-webmail-gmail.desktop /usr/sha
 grep -qx 'x-scheme-handler/mailto=oni-web-ask.desktop' /usr/share/applications/hyprland-mimeapps.list
 grep -qx 'x-scheme-handler/geo=oni-web-ask.desktop' /usr/share/applications/hyprland-mimeapps.list
 test "$(/usr/libexec/oni-blue/web-handler --print osm geo:1,2)" = 'https://www.openstreetmap.org/?mlat=1&mlon=2#map=15/1/2'
+# App links (claude-cli://, zed://): xdg-open opens the app, or says that none does. The edit
+# and its check: docs/MAINTAINING.md -> App links
+grep -qx 'x-scheme-handler/claude-cli=claude-code-url-handler.desktop' /usr/share/applications/hyprland-mimeapps.list
+bash /ctx/xdg-open.sh
+bash /ctx/check-links.sh
 # No password manager in the image (owner, 2026-12-02): people pick their own. Security →
 # Saved passwords installs Bitwarden or KeePassXC from Flathub, 1Password with ujust
 ( ! rpm -q keepassxc >/dev/null ); ( ! rpm -q 1password >/dev/null ); ( ! rpm -q bitwarden >/dev/null )

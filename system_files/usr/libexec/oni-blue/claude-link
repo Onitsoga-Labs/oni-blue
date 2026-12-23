@@ -1,0 +1,13 @@
+#!/bin/bash
+# Open a claude-cli:// link in Claude Code, which shows its text for you to send or not.
+# Claude Code claims these links itself, but only once you've sent it something in a
+# terminal, so someone who uses it from Claude Desktop had no app for them. Its own entry has
+# the same file name and wins over ours. docs/MAINTAINING.md -> App links.
+c=$HOME/.local/bin/claude
+[ -x "$c" ] || c=$(command -v claude)
+# Its own switch for these links (disableDeepLinkRegistration) turns ours off too
+if [ -z "$c" ] || grep -qsE '"disableDeepLinkRegistration"[[:space:]]*:[[:space:]]*"disable"' \
+    ~/.claude/settings.json /etc/claude-code/managed-settings.json /etc/claude-code/managed-settings.d/*.json; then
+    exec x-www-browser "$1"
+fi
+exec "$c" --handle-uri "$1"

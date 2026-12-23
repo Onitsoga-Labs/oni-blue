@@ -118,14 +118,16 @@ def cli(id, cmd, install, remove, paths=(), done=None, says=(), name=None, arch=
                 origin=origin, more=more, note=note, **({'name': name} if name else {}))
 
 
-def app(id, name, cmd, src, fmt, bin=None, root=None, icon=None, arch=BOTH, env=None, note=None):
+def app(id, name, cmd, src, fmt, bin=None, root=None, icon=None, arch=BOTH, env=None, note=None, link=None):
     """A desktop app. src says where the newest version is found (see latest()); fmt is
     deb, appimage or tar; bin is the program inside the package; cmd names the launcher
     in ~/.local/bin; icon is where a tar's icon is, as (file inside the tree) or
     ('asar', archive inside the tree, file inside the archive); env, variables the program
-    starts with; note, one more thing the window says about how it installs (translated there)."""
+    starts with; note, one more thing the window says about how it installs (translated there);
+    link, for an app whose package claims no links of its own (a sign-in that comes back from
+    the browser): the scheme it takes, and the option it wants before the address."""
     return dict(id=id, name=name, cmd=cmd, src=src, fmt=fmt, bin=bin, root=root, icon=icon,
-                arch=arch, env=env or {}, note=note)
+                arch=arch, env=env or {}, note=note, link=link)
 
 
 def env():
@@ -595,6 +597,30 @@ def exec_quote(s):
                          '%%' if ch == '%' else ch for ch in s) + '"'
 
 
+def link_path(a):
+    return os.path.join(DATA, 'applications', a['id'] + '-url-handler.desktop')
+
+
+def link_entry(a, exec_line, files):
+    """A hidden menu entry that sends the app its links (see app())."""
+    scheme, option = a['link']
+    write(link_path(a), f"[Desktop Entry]\nType=Application\nName={a['name']}\nNoDisplay=true\n"
+          f"Exec={exec_line} {option + ' ' if option else ''}%U\nMimeType=x-scheme-handler/{scheme};\n", files)
+
+
+def refresh_entries():
+    subprocess.run(['update-desktop-database', os.path.join(DATA, 'applications')],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def own_link(a):
+    """The same for an app with its own installer, which left it out (Hermes Desktop)."""
+    start = app_start(a) if own(a) and a['link'] and not os.path.exists(link_path(a)) else None
+    if start:
+        link_entry(a, ' '.join(map(exec_quote, start)), set())
+        refresh_entries()
+
+
 def menu_entries(a, ver, files):
     """Menu entries and icons from the package, pointing at our copy."""
     r, cur = root(a), os.path.join(root(a), 'current')
@@ -673,8 +699,9 @@ def menu_entries(a, ver, files):
     if not os.path.exists(launcher) or mark in open(launcher, errors='replace').read():
         write(launcher, f'#!/bin/sh\n{mark}\nexec {sh_line} "$@"\n', files)
         os.chmod(launcher, 0o755)
-    subprocess.run(['update-desktop-database', os.path.join(DATA, 'applications')],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if a['link']:
+        link_entry(a, exec_line, files)
+    refresh_entries()
 
 
 def recorded(a):
@@ -721,7 +748,8 @@ def update_app(a, timer=False):
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 except (OSError, subprocess.TimeoutExpired):
                     pass
-            if chromium(vd) and not any(
+            # So does an app installed before its links had an entry (2026-12-23)
+            if a['link'] and link_path(a) not in old or chromium(vd) and not any(
                     KEYRING_FLAG in open(p, encoding='utf-8', errors='replace').read()
                     for p in old if p.endswith('.desktop') and os.path.isfile(p)):
                 files = set()
@@ -788,6 +816,9 @@ def remove_app(a):
         if not ok or have_app(a):
             print(tr("%1 couldn't be removed. The lines above say why.", a['name']))
             return False
+        if a['link'] and os.path.exists(link_path(a)):
+            os.remove(link_path(a))
+            refresh_entries()
         print(tr("%1 is removed.", a['name']))
         return True
     r = root(a)
@@ -824,6 +855,7 @@ def install_app(a):
     print(f"\n{B}{tr('Installing %1…', a['name'])}{O}")
     if own(a):
         ok = run(a['src']['install']) and have_app(a)
+        own_link(a)
     else:
         try:
             update_app(a)
@@ -846,7 +878,8 @@ def app_start(a):
         return next(([p] + ([KEYRING_FLAG] if chromium(os.path.dirname(p)) else [])
                      for p in map(os.path.expanduser, a['src']['paths'])
                      if os.path.isfile(p) and os.access(p, os.X_OK)), None)
-    entries = sorted(p for p in recorded(a) if p.endswith('.desktop') and os.path.isfile(p))
+    entries = sorted((p for p in recorded(a) if p.endswith('.desktop') and os.path.isfile(p)),
+                     key=lambda p: ('\nNoDisplay=true' in open(p, errors='replace').read(), p))   # links' entries last
     if entries:
         return ['gio', 'launch', entries[0]]
     launcher = os.path.join(LOCAL_BIN, a['cmd'] or '')
@@ -1005,10 +1038,13 @@ def update_apps(names):
     ok = True
     remove_old_entries()
     for a in apps():
-        if (names and a['id'] not in names) or own(a) or not have_app(a):
+        if (names and a['id'] not in names) or not have_app(a):
             continue
         try:
-            update_app(a, timer=True)
+            if own(a):
+                own_link(a)
+            else:
+                update_app(a, timer=True)
         except Exception as e:               # one app's error never stops the others' updates
             print(f"{a['name']}: {why(e)}", file=sys.stderr)
             ok = False
@@ -1181,11 +1217,11 @@ def path_version(url):
     return m.group(1) if m else None
 
 
-def own_app(id, name, install, remove, paths, arch=BOTH, updates=None, built=False):
+def own_app(id, name, install, remove, paths, arch=BOTH, updates=None, built=False, link=None):
     """A desktop app its maker installs and updates with its own installer. updates: 'self'
     or the command that updates it; built: the maker's command builds it on this PC."""
     return app(id, name, None, dict(kind='cmd', install=install, remove=remove, paths=paths,
-                                    updates=updates, built=built), None, arch=arch)
+                                    updates=updates, built=built), None, arch=arch, link=link)
 
 
 # --- Assistants: agents that do everyday work for you (mail, calendar, research), and that
@@ -1253,7 +1289,7 @@ row('Hermes', 'Nous Research', ASSIST,
             'hermes uninstall --gui --yes; rm -f ~/.local/share/applications/com.nousresearch.hermes.desktop',
             ('~/.hermes/hermes-agent/apps/desktop/release/linux-unpacked/Hermes',
              '~/.hermes/hermes-agent/apps/desktop/release/linux-arm64-unpacked/Hermes'),
-            updates='hermes update', built=True), runs='pc', bg='hermes gateway install')
+            updates='hermes update', built=True, link=('hermes', '')), runs='pc', bg='hermes gateway install')
 row('OpenClaw', 'OpenClaw', ASSIST,
     cli('openclaw', 'openclaw',
         'curl -fsSL https://openclaw.ai/install-cli.sh | bash'
@@ -1348,7 +1384,7 @@ row('Antigravity', 'Google', CODING,
              link=r'https://storage\.googleapis\.com/antigravity-public/antigravity-hub/'
                   r'([0-9][0-9.]*)-[0-9]+/linux-{arch}/Antigravity\.tar\.gz',
              arch={'x86_64': 'x64', 'aarch64': 'arm'}),
-        'tar', bin='antigravity-app', icon=('asar', 'resources/app.asar', 'icon.png')),
+        'tar', bin='antigravity-app', icon=('asar', 'resources/app.asar', 'icon.png'), link=('antigravity', '')),
     # Antigravity IDE, the editor, split off from the app (2.x). The feed its own updater
     # reads gives the download and its SHA-256; the version is in the download's path
     editor=app('antigravity-ide', 'Antigravity IDE', 'antigravity-ide',
@@ -1356,7 +1392,8 @@ row('Antigravity', 'Google', CODING,
                               '/api/update/linux-{arch}/stable/latest',
              version=lambda j: path_version(j['url']) or j['version'], download='url', sha256='sha256hash',
              arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
-        'tar', bin='antigravity-ide', icon=('resources/app/resources/linux/code.png',)), also='gemini')
+        'tar', bin='antigravity-ide', icon=('resources/app/resources/linux/code.png',),
+        link=('antigravity-ide', '--open-url')), also='gemini')
 # Cursor is Grok Build since 2026-11-30: the Grok Build CLI took over the Cursor CLI (its
 # agent and cursor-agent commands too), and the Cursor editor is the Grok Build editor
 row('Grok Build', 'SpaceXAI', CODING,
@@ -1368,7 +1405,7 @@ row('Grok Build', 'SpaceXAI', CODING,
     editor=app('grok-build-desktop', 'Grok Build', 'cursor',
         dict(kind='json', url='https://cursor.com/api/download?platform=linux-{arch}&releaseTrack=stable',
              version='version', download='downloadUrl', arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
-        'appimage'), also='cursor xai')
+        'appimage', link=('cursor', '--open-url')), also='cursor xai')
 row('Copilot', 'GitHub', CODING,
     cli('copilot', 'copilot', 'curl -fsSL https://gh.io/copilot-install | bash',
         f'rm -f {L}/copilot', name='Copilot CLI', updates='copilot update', checks='sha256'),
@@ -1462,7 +1499,8 @@ row('Kiro', 'Amazon', CODING,
                                      if r['version'] == j['currentRelease']                 # certificate and
                                      and r['updateTo']['url'].endswith('.tar.gz')),         # signature
              arch={'x86_64': 'x64', 'aarch64': 'arm64'}),
-        'tar', bin='kiro', icon=('resources/app/resources/linux/code.png',)), also='aws')
+        'tar', bin='kiro', icon=('resources/app/resources/linux/code.png',),
+        link=('kiro', '--open-url')), also='aws')
 # Zed: GitHub's release, with GitHub's checksum. Zed would update itself inside this copy;
 # ZED_UPDATE_EXPLANATION tells it Oni Blue does that, and it shows that line instead
 row('Zed', 'Zed Industries', CODING,

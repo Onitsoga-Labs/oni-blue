@@ -37,6 +37,8 @@ check "the pin gets an alias with its own id" is "$(key foo-1.0 X-Oni-Pin-Alias)
 check "…that opens the new entry" is "$(key foo-1.0 Exec)" "foo2 %U"
 check "…hidden from the launcher" is "$(key foo-1.0 NoDisplay)" true
 check "…naming what it stands for" is "$(key foo-1.0 X-Oni-Pin-Alias-Of)" foo-2.0
+entry "$APPS" foo-url-handler Foo "foo2 --open-url %U" NoDisplay=true; run
+check "…never the app's hidden entry for links, even a newer one" is "$(key foo-1.0 Exec)" "foo2 %U"
 before=$(stat -c %Y "$APPS/foo-1.0.desktop"); sleep 1; run
 check "a second run leaves it as it is" is "$(stat -c %Y "$APPS/foo-1.0.desktop")" "$before"
 check "the pins aren't changed" has '"foo-1.0"' "$SESSION"

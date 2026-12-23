@@ -2905,6 +2905,36 @@ with it is `1c38205`. To bring the look back, prefer DMS's own settings (Window 
 - Testing from a script: call the portal from a client that stays connected and waits
   for `Response` (`gdbus call` exits at once, and the portal then closes the dialog).
 
+## App links
+
+An address with an app's own scheme (`claude-cli://`, `zed://`, `cursor://`): a sign-in that
+comes back from the browser, or "open in the app". Owner, 2026-12-23: a `claude-cli://` link
+opened GNOME Web. Browsers, Electron apps, Qt (DMS) and Ghostty hand links to `xdg-open`, which on
+Hyprland uses its own generic code. Three things went wrong there:
+
+| What | Fix |
+|---|---|
+| It cuts an app's `Exec=` line at every space and keeps the quotes, so it skipped any app that writes its path in quotes: Claude Code's own entry, Factory, OpenClaw and GitHub Copilot after their first start (Tauri's deep-link plugin), and Zed (our entry sets a variable with spaces) | `build_files/xdg-open.sh` edits `/usr/bin/xdg-open`: a quoted `Exec` with a place for the address (`%u`) starts through `gio launch`. Every other line runs the same code as before. The build fails if the line it anchors on is gone |
+| With no app for a link it tries a list of browsers, and `/usr/bin/epiphany` (`epiphany-runtime`, from the base image) is on it | `/usr/bin/x-www-browser`, the first name on that list, is ours: web addresses (`localhost:3000` too) go to the browser picker, a file goes to `gio open` first (it knows JSON and SVG are text; xdg-open doesn't), and anything else gets a notice that no app opens it. It always ends with 0, or xdg-open tries the next browser |
+| Nothing claimed the link | See below |
+
+- **Claude Code** claims `claude-cli` itself, but only once you've sent it something in a
+  terminal, so not for someone who uses it from Claude Desktop (which takes only `claude://`).
+  Our hidden `claude-code-url-handler.desktop` runs `/usr/libexec/oni-blue/claude-link`.
+  Claude Code's own entry has the same file name, so it wins from the day it's written.
+  `disableDeepLinkRegistration` in its settings, yours or an admin's, turns ours off too. The link's text waits in
+  the prompt box; nothing is sent until the person presses Enter.
+- **AI Tools apps** whose package claims no links: `link=(scheme, option)` on their row in
+  `ai-tools` writes a hidden `<id>-url-handler.desktop` (Antigravity, Antigravity IDE, Kiro,
+  the Grok Build editor and Hermes Desktop). VS Code's relatives want `--open-url` before the address. Apps
+  installed before 2026-12-23 get it at the daily update. For a new app, look for
+  `x-scheme-handler` in its package and `setAsDefaultProtocolClient` or `urlProtocol` in its code.
+- Not `BROWSER`: `xdg-settings` then refuses to change the default browser. A handler for
+  `x-scheme-handler/unknown` does nothing: xdg-open never asks for it.
+- `gio open` and Flatpak apps (the portal) never fell back to a browser.
+- **Check:** `build_files/check-links.sh` runs in every build. By hand, seconds:
+  `podman run --rm -v ./build_files:/ctx:ro,z localhost/oni-blue-dx:dev bash /ctx/check-links.sh`.
+
 ## Browser picker
 
 - `/usr/libexec/oni-blue/browser-picker`. Links go to it (it's the default browser).

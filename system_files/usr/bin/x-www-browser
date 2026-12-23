@@ -1,0 +1,27 @@
+#!/bin/bash
+# What xdg-open runs when no app claims a link or a file: x-www-browser is the first name on
+# its list of browsers. Without it, a link for an app that isn't there (claude-cli://) opened
+# GNOME Web (owner, 2026-12-23). Web addresses go to the browser picker; for the rest, a
+# notice says that no app opens it. docs/MAINTAINING.md -> App links.
+# Always ends with 0: after any other answer xdg-open tries the next browser on its list.
+T() { /usr/share/oni-blue/i18n/oni-tr "$@" 2>/dev/null || printf '%s\n' "${1//%1/"${2:-}"}"; }
+u=${1:-}
+# host:port typed without http:// (localhost:3000) looks like a link scheme, but isn't one
+[[ ${u,,} =~ ^(localhost|[a-z0-9-]+(\.[a-z0-9-]+)+):[0-9]+(/|$) ]] && u=http://$u
+if [ -e "$u" ] || [[ ${u,,} == file:* ]]; then
+    # GLib also knows that JSON and SVG are text, so Text Editor opens them; xdg-open doesn't
+    gio open "$u" 2>/dev/null && exit 0
+    name=$(basename -- "$u")
+    [ -e "$u" ] || printf -v name %b "${name//%/\\x}"    # a file:// link: %20 is a space
+    title=$(T "No app opens this file")
+    text=$(T "None of your apps opens %1. Bazaar, the app store, may have one that does." "$name")
+elif [[ ${u,,} =~ ^(https?|about): || ! $u =~ ^[A-Za-z][A-Za-z0-9+.-]*: ]]; then
+    "${ONI_PICKER:-/usr/libexec/oni-blue/browser-picker}" ${u:+"$u"}
+    exit 0
+else
+    title=$(T "No app opens this link")
+    text=$(T "None of your apps opens %1 links. Install the app this link is for, then try again." "${u%%:*}")
+fi
+text=${text//&/"&amp;"}; text=${text//</"&lt;"}    # the notice's text is markup, a file name isn't
+timeout 10 notify-send --app-name="ONI BLUE" -i oni-blue -- "$title" "$text"
+exit 0

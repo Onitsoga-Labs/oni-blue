@@ -243,7 +243,8 @@ def keep_pins():
             continue                  # Quickshell's own class match finds the only one
         cands = by_cls[:]
         for v in real.values():
-            if v in cands or not runs(v):
+            # Hidden: an app's second entry with the same name, only for its links (ai-tools)
+            if v in cands or not runs(v) or v.get("NoDisplay") == "true":
                 continue
             # Not the program: every Flatpak starts "flatpak", and an AppImage's file
             # name changes with its version

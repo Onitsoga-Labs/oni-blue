@@ -90,3 +90,5 @@ application/pdf=com.onitsoga.OniBlue.PdfViewer.desktop
 # DMS Settings -> Default apps, a click asks which site gets the link (oni-web-ask).
 x-scheme-handler/mailto=oni-web-ask.desktop
 x-scheme-handler/geo=oni-web-ask.desktop
+# claude-cli:// links open Claude Code, also before it claims them itself (claude-link)
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
