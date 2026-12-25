@@ -8,7 +8,7 @@ import qs.Modules.ControlCenter.Widgets
 
 // One quick settings widget for sound, one row (owner, 2026-12-03): the speaker icon and
 // the volume slider of the default output. A click on the speaker drops DMS's detail band
-// under the row with every output and input (picking one makes it the default); a
+// under the row with every output and input (picking one makes it the default) and the mic's level; a
 // right-click mutes. Settings → Plugins → Audio swaps the two. All through DMS's own
 // AudioService, the same calls as DMS's audio tiles. Nothing else is stored here.
 //
@@ -56,7 +56,10 @@ PluginComponent {
     readonly property var outputs: devices(false)
     readonly property var inputs: devices(true)
     readonly property real labelHeight: CcMetrics.sectionLabelTopGap + CcMetrics.sectionLabelBottomGap + Theme.fontSizeMedium * 1.4
-    readonly property real rowsHeight: (Math.max(1, outputs.length) + Math.max(1, inputs.length)) * (CcMetrics.rowHeight + Theme.groupedListGap)
+    // The default mic, even one hidden from the list: apps still record from it
+    readonly property bool hasMic: !!AudioService.source?.audio && !AudioService.source.isSink
+    readonly property real micHeight: hasMic ? CcMetrics.sliderRowHeight + CcMetrics.rowPaddingV * 2 + Theme.groupedListGap : 0
+    readonly property real rowsHeight: (Math.max(1, outputs.length) + Math.max(1, inputs.length)) * (CcMetrics.rowHeight + Theme.groupedListGap) + micHeight
 
     // What Edit mode and the detail band's title show
     ccWidgetIcon: AudioService.volumeIconName(sink)
@@ -174,6 +177,14 @@ PluginComponent {
                                 CcListRow {
                                     visible: section.list.length === 0
                                     title: section.modelData ? root.t("No input device") : root.t("No output device")
+                                }
+
+                                // DMS's own mic slider: its icon mutes (owner, 2026-12-25: no mic slider to find)
+                                AudioSliderRow {
+                                    objectName: "oniAudioMic"
+                                    visible: section.modelData && root.hasMic
+                                    node: AudioService.source
+                                    isInput: true
                                 }
 
                                 Repeater {

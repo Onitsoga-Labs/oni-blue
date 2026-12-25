@@ -451,6 +451,8 @@ devices, right-click to mute; the plugin's settings swap the two (`click`: `devi
   (no pill behind it, like DMS's own slider). Found once, not as a binding (that loops).
   No DMS file changes.
 - The devices: `ccDetailContent` (a list of outputs, then inputs, in DMS's `CcListRow`).
+  Above the inputs, the mic's level: DMS's own `AudioSliderRow` with `isInput` (owner,
+  2026-12-25: there was no mic slider to find). `micHeight` makes room for it.
   The speaker calls the tile's `clicked()`; with `ccWidgetIsToggle: false` and a detail,
   `PluginTile` opens DMS's detail band under the row. A click on the slider sets the
   volume (and unmutes).
@@ -4639,6 +4641,27 @@ After updates, check:
   A new one that sends data is off by default, or a question for the owner.
 - dnf's own countme isn't used: `dnf-makecache` never runs on an image system
   (`ConditionPathExists=!/run/ostree-booted`).
+
+## Microphone level
+
+Owner, 2026-12-25: Claude heard them only after a wait, or when they shouted. Chromium's
+automatic gain (WebRTC) changes the **system's** mic level through PipeWire's PulseAudio
+part. Loud speech turned a fake mic from 100% to 67% in 12 seconds; quiet speech at 42% got
+no help for 18. WirePlumber saves the level, so it stays down for every app.
+
+- `/usr/share/pipewire/pipewire-pulse.conf.d/60-oni-mic-level.conf`: PipeWire's own
+  `block-source-volume` for Chromium browsers (they call themselves `<Browser> input`) and the
+  Electron apps we know by name. They still even out the voice in software. An app that's
+  missing: add the `application.process.binary` or `application.name` that `pactl list clients`
+  shows. Not every app: Zoom and sound mixers have their own mic slider.
+- The person's own slider is separate: Oni Audio, DMS and `wpctl` talk to PipeWire directly.
+- To undo it for an app, a rule of your own in
+  `~/.config/pipewire/pipewire-pulse.conf.d/90-mine.conf` (the line is in our file). A file
+  with our file's name doesn't replace it: PipeWire adds up every file's rules, and the last
+  one that matches wins, quirks and all. So an app in PipeWire's own rules
+  (`pipewire-pulse.conf`: Teams, Firefox) needs those quirks repeated.
+- **Check:** `build_files/check-mic-level.sh` runs in every build. By hand, seconds:
+  `podman run --rm -v ./build_files:/ctx:ro,z localhost/oni-blue-dx:dev bash /ctx/check-mic-level.sh`.
 
 ## Privacy controls (bar, ONI-209, 2026-12-03)
 

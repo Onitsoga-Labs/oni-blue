@@ -11,7 +11,7 @@ click opens a popout where you can act on them.
 - **Any click opens the popout.** Nothing switches from the bar itself, so a stray
   click never mutes a call or turns the camera off (owner, 2026-12-03).
 - **Microphones:** one switch mutes every microphone, and any plugged in while they're
-  muted. Apps keep running and hear silence. Unmuting one in DMS's own audio panel ends it.
+  muted. Apps keep running and hear silence. Unmuting one in quick settings (its icon or its slider) ends it.
 - **Camera:** one switch turns the camera off. Apps keep running and see a black
   picture; nothing crashes or asks again. It stays off after a restart, until you
   turn it on. It asks for no password.

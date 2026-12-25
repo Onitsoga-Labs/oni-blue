@@ -108,7 +108,7 @@ ok "quick settings open" "[ \"\$(ipc control-center status)\" = visible ]"
 # the Input label between outputs and inputs.
 PX=$((SW - 490)); PY=207                     # the speaker
 SL=$((SW - 455)); SR=$((SW - 273)); SY=207   # the slider's track, ends included
-ROW_X=$((SW - 300)); ROW0_Y=346; ROW_H=58; LABEL_H=37
+ROW_X=$((SW - 300)); ROW0_Y=346; ROW_H=58; LABEL_H=37; MIC_H=74   # MIC_H: the mic slider above the inputs (measured offscreen, 2026-12-25)
 
 echo; echo "== Mute: right-click the speaker"
 click $PX $PY right; shot 2-muted 0.3
@@ -135,7 +135,7 @@ nouts=$(echo "$outs" | grep -c .)
 echo "outputs: $(echo $outs)"; echo "inputs: $(echo $ins)"
 y_of() { # y_of NAME: the middle of NAME's row in the panel
   local i=0 n; for n in $outs; do [ "$n" = "$1" ] && { echo $((ROW0_Y + ROW_H * i)); return; }; i=$((i + 1)); done
-  i=0; for n in $ins; do [ "$n" = "$1" ] && { echo $((ROW0_Y + ROW_H * (nouts + i) + LABEL_H)); return; }; i=$((i + 1)); done; }
+  i=0; for n in $ins; do [ "$n" = "$1" ] && { echo $((ROW0_Y + ROW_H * (nouts + i) + LABEL_H + MIC_H)); return; }; i=$((i + 1)); done; }
 pick() { # pick NAME [SHOT]: open the panel with the speaker, click NAME's row, close the panel
   click $PX $PY
   [ "${2:-}" ] && shot "$2" 0.2
